@@ -157,7 +157,12 @@ let backendPromise: Promise<Backend> | null = null;
 export function getBackend(): Promise<Backend> {
   if (!backendPromise) {
     backendPromise =
-      process.env.NEXT_PUBLIC_STANDALONE === "1" ? import("./browserBackend").then((m) => m.browserBackend) : Promise.resolve(httpBackend);
+      process.env.NEXT_PUBLIC_STANDALONE === "1"
+        ? import("./browserBackend").then((m) => m.browserBackend)
+        : import("./offline").then((m) => {
+            m.startOffline(httpBackend);
+            return m.withOffline(httpBackend);
+          });
   }
   return backendPromise;
 }
