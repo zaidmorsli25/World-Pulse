@@ -1,5 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
+import { createPortal } from "react-dom";
+import { GUIDES, GUIDES_BY_ID, type Guide } from "@/data/explainers";
 import type { PublicTrend } from "@/lib/trends";
 import type { Claim, NewsEvent, SourceRef } from "@/lib/types";
 import { useGame } from "../game/GameProvider";
@@ -143,6 +145,11 @@ function TrendBlock({ t, byId }: { t: PublicTrend; byId: Map<string, NewsEvent> 
         <h3 className="font-display text-xl font-bold text-navy-900">{t.name}</h3>
       </div>
       <p className="mt-1 text-sm italic text-navy-700">{t.cause}</p>
+      {GUIDES_BY_ID.get(t.id) && (
+        <div className="mt-3">
+          <GuideCard g={GUIDES_BY_ID.get(t.id)!} />
+        </div>
+      )}
       <div className="mt-3 space-y-2 text-[17px] leading-relaxed text-navy-900">
         {t.summary.map((p, i) => (
           <p key={i}>{p}</p>
@@ -184,31 +191,134 @@ function TrendBlock({ t, byId }: { t: PublicTrend; byId: Map<string, NewsEvent> 
   );
 }
 
+function GuideView({ g }: { g: Guide }) {
+  return (
+    <article className="space-y-5 text-[17px] leading-relaxed text-navy-900">
+      <p className="text-navy-700">{g.dek}</p>
+      <p className="text-xs text-navy-700/70">
+        {g.minutes} min read · facts checked {g.asOf}
+      </p>
+      {g.chapters.map((c) => (
+        <section key={c.heading}>
+          <h4 className="mb-2 font-display text-xl font-bold">{c.heading}</h4>
+          {c.paragraphs.map((p, i) => (
+            <p key={i} className="mb-3">
+              {p}
+            </p>
+          ))}
+        </section>
+      ))}
+      <section>
+        <h4 className="mb-2 font-display text-xl font-bold">Key players</h4>
+        <ul className="space-y-1.5">
+          {g.players.map((p) => (
+            <li key={p.name}>
+              <b>{p.name}</b>: {p.role}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h4 className="mb-2 font-display text-xl font-bold">Words to know</h4>
+        <ul className="space-y-1.5">
+          {g.terms.map((t) => (
+            <li key={t.term}>
+              <b>{t.term}</b>: {t.meaning}
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section>
+        <h4 className="mb-2 font-display text-xl font-bold">What to watch</h4>
+        <ul className="list-disc space-y-1 pl-5">
+          {g.watch.map((w) => (
+            <li key={w}>{w}</li>
+          ))}
+        </ul>
+      </section>
+      <div className="border-t border-parchment-200 pt-2 text-sm">
+        <p className="font-semibold text-navy-800">Reporting this guide draws on</p>
+        <ul className="mt-1 space-y-1">
+          {g.sources.map((s) => (
+            <li key={s.url}>
+              <a href={s.url} target="_blank" rel="noreferrer" className="text-ocean-600 underline">
+                {s.publication}: {s.headline}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
+
+function GuideCard({ g, open }: { g: Guide; open?: boolean }) {
+  return (
+    <details open={open} className="group rounded-3xl bg-white/85 ring-1 ring-parchment-200">
+      <summary className="flex cursor-pointer list-none items-start gap-3 p-5">
+        <span className="mt-1 text-navy-500 transition group-open:rotate-90">▶</span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-display text-xl font-bold text-navy-900">In depth: {g.title}</span>
+          <span className="block text-sm text-navy-700">{g.minutes} min read</span>
+        </span>
+      </summary>
+      <div className="px-5 pb-6 sm:px-10">
+        <GuideView g={g} />
+      </div>
+    </details>
+  );
+}
+
 export function ReadingSection() {
   const { news } = useGame();
-  const [tab, setTab] = useState<"trends" | "stories">("trends");
+  const [tab, setTab] = useState<"guides" | "trends" | "stories">("guides");
+  const [full, setFull] = useState(false);
   const events = useMemo(() => [...(news?.events ?? [])].sort((a, b) => b.importance.score - a.importance.score), [news]);
   const byId = useMemo(() => new Map(events.map((e) => [e.id, e])), [events]);
   const trends = (news?.trends ?? []).filter((t) => t.status === "active");
   const offline = typeof navigator !== "undefined" && !navigator.onLine;
 
-  return (
-    <SectionPanel title="Reading Room" subtitle="Sit back and read. No quizzes, no timers. Saved on this device for offline reading.">
-      {offline && <p className="mb-3 rounded-2xl bg-gold-300/30 px-4 py-2 text-sm text-navy-900">You&apos;re offline. Showing the stories saved on this device.</p>}
-      <div className="mb-4 flex gap-2">
-        <button className={`btn !py-1.5 text-sm ${tab === "trends" ? "btn-primary" : "btn-ghost"}`} onClick={() => setTab("trends")}>
-          Big trends ({trends.length})
-        </button>
-        <button className={`btn !py-1.5 text-sm ${tab === "stories" ? "btn-primary" : "btn-ghost"}`} onClick={() => setTab("stories")}>
-          All stories ({events.length})
+  const body = (
+    <>
+      {offline && <p className="mb-3 rounded-2xl bg-gold-300/30 px-4 py-2 text-sm text-navy-900">You&apos;re offline. Showing what is saved on this device.</p>}
+      <div className="mb-4 flex flex-wrap gap-2">
+        {(
+          [
+            ["guides", `In-depth guides (${GUIDES.length})`],
+            ["trends", `Big trends (${trends.length})`],
+            ["stories", `All stories (${events.length})`],
+          ] as const
+        ).map(([id, label]) => (
+          <button key={id} className={`btn !py-1.5 text-sm ${tab === id ? "btn-primary" : "btn-ghost"}`} onClick={() => setTab(id)}>
+            {label}
+          </button>
+        ))}
+        <button className="btn btn-ghost ml-auto !py-1.5 text-sm" onClick={() => setFull((f) => !f)}>
+          {full ? "✕ Exit full screen" : "⤢ Full screen"}
         </button>
       </div>
       <div className="mx-auto max-w-3xl space-y-5 pb-10">
+        {tab === "guides" && GUIDES.map((g) => <GuideCard key={g.id} g={g} />)}
         {tab === "trends" &&
           (trends.length ? trends.map((t) => <TrendBlock key={t.id} t={t} byId={byId} />) : <p className="text-navy-700">No trends are active right now.</p>)}
         {tab === "stories" && (events.length ? events.map((e) => <StoryCard key={e.id} e={e} />) : <p className="text-navy-700">No stories saved yet.</p>)}
-        <p className="text-xs text-navy-700/70">Summaries are WorldPulse&apos;s own, written from the approved outlets. Tap a source to read the full article (needs a connection).</p>
+        <p className="text-xs text-navy-700/70">Written in WorldPulse&apos;s own words from the approved outlets. Tap a source to read the full article (needs a connection).</p>
       </div>
+    </>
+  );
+
+  if (full && typeof document !== "undefined")
+    return createPortal(
+      <div className="fixed inset-0 z-[1000] overflow-y-auto bg-parchment-50 px-4 pb-10 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8">
+        <h1 className="mb-3 font-display text-2xl font-bold text-navy-900">Reading Room</h1>
+        {body}
+      </div>,
+      document.body,
+    );
+
+  return (
+    <SectionPanel title="Reading Room" subtitle="Sit back and read. No quizzes, no timers. Saved on this device for offline reading.">
+      {body}
     </SectionPanel>
   );
 }

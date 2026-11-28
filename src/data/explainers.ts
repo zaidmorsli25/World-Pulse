@@ -1,0 +1,367 @@
+// In-depth guides for the Reading Room: long-form, original explainers on the biggest ongoing
+// stories, written in WorldPulse's own words. Facts come from the approved outlets' reporting
+// (listed under each guide) and the stories already published on the map. Shipped in the app
+// bundle, so they are cached by the service worker and readable offline.
+import type { Publication } from "@/lib/types";
+
+export interface GuideChapter {
+  heading: string;
+  paragraphs: string[];
+}
+
+export interface Guide {
+  /** matches a trend id when the guide belongs to a trend */
+  id: string;
+  title: string;
+  dek: string;
+  /** date the facts were last checked (YYYY-MM-DD) */
+  asOf: string;
+  minutes: number;
+  chapters: GuideChapter[];
+  players: { name: string; role: string }[];
+  terms: { term: string; meaning: string }[];
+  watch: string[];
+  sources: { publication: Publication; headline: string; url: string }[];
+}
+
+export const GUIDES: Guide[] = [
+  {
+    id: "the-us-israel-war-with-iran",
+    title: "The US-Israel war with Iran",
+    dek: "How a decades-long standoff over Iran's nuclear programme became open war, why a narrow strip of sea matters so much, and why the fighting reaches your energy bill.",
+    asOf: "2026-11-28",
+    minutes: 14,
+    chapters: [
+      {
+        heading: "The short version",
+        paragraphs: [
+          "On 28 February 2026 the United States and Israel launched large, coordinated air strikes on Iran, aimed at destroying its military and nuclear capabilities. Iran's Supreme Leader, Ayatollah Ali Khamenei, was killed in the opening strikes along with several of the country's top commanders. Iran answered by firing missiles and drones at Israel and at the Gulf Arab states that host American troops, and by asserting control over the Strait of Hormuz, the sea lane that carries a large share of the world's oil and gas.",
+          "Since then the war has moved through ceasefires, an interim deal, a collapse back into fighting, and a long, grinding standoff. By late November 2026 talks had stalled, the US was enforcing a naval blockade of Iranian ports, and Iranian drones were still hitting targets in the Gulf. The effects are felt far away: in higher gas prices in Europe, in a reignited war in Yemen, and in the nervousness of every country that depends on shipping through the Gulf.",
+        ],
+      },
+      {
+        heading: "Roots: a 40-year standoff",
+        paragraphs: [
+          "Iran has been ruled since its 1979 revolution by a Shia Islamic system led by a Supreme Leader. The revolution turned Iran from a close US ally into one of its fiercest opponents, and Iran has long described Israel as an illegitimate state. Over the decades Iran built a network of allied armed groups across the region, often called the 'axis of resistance': Hezbollah in Lebanon, the Houthis in Yemen, militias in Iraq and Syria, and Hamas in Gaza.",
+          "At the centre of the conflict is Iran's nuclear programme. Iran says it enriches uranium only for civilian energy and medicine. Israel and the US fear it is keeping open the option of building a nuclear weapon, because uranium enriched to very high levels can be used in a bomb. A 2015 deal limited Iran's programme in return for lifting sanctions, but the US left that deal in 2018 during President Trump's first term, and Iran then expanded its enrichment.",
+          "The immediate prelude came in June 2025, in what became known as the 12-day war. Israel struck Iranian nuclear and military sites on 13 June 2025, and the US then bombed the nuclear sites at Natanz, Fordow and Isfahan. A US-brokered ceasefire ended that round, but talks between Washington and Tehran broke down afterwards.",
+        ],
+      },
+      {
+        heading: "Why the war started in February 2026",
+        paragraphs: [
+          "Iran entered 2026 weakened. Large protests over inflation and the battered post-war economy spread in late 2025 and early 2026, and were met with a deadly crackdown and a days-long communications blackout. President Trump publicly encouraged the protesters.",
+          "In February 2026 the US and Iran held 3 rounds of indirect talks, mediated by Oman and hosted in Geneva. The two sides wanted different things. The US wanted limits on Iran's missiles and its support for armed groups, as well as its nuclear programme. Iran insisted the talks should cover only the nuclear issue. On 19 February Trump gave Iran 15 days to reach a deal. Before that deadline ran out, on 28 February, the US and Israel struck.",
+          "The opening strikes were devastating. Alongside Khamenei, they killed the commander of the Revolutionary Guards, the armed forces chief of staff and the defence minister. One Israeli strike hit an elementary school in the southern town of Minab, killing about 175 people, according to reporting at the time. On 8 March Iran named Khamenei's son, Mojtaba Khamenei, as the new Supreme Leader. He has not been seen in public since, and is believed to have been injured in the first strikes.",
+        ],
+      },
+      {
+        heading: "The Strait of Hormuz: the war's pressure point",
+        paragraphs: [
+          "The Strait of Hormuz is a narrow channel between Iran and Oman, the only sea route out of the Persian Gulf. Tankers carrying oil from Saudi Arabia, Iraq, Kuwait and the UAE, and liquefied natural gas from Qatar, must pass through it. That gives Iran a powerful weapon: it does not need to win battles to hurt its enemies, it only needs to make shipping through the strait dangerous.",
+          "Iran asserted control of the strait as soon as the war began. Through spring and summer it repeatedly attacked or threatened ships, while the US tried escorts, an alternative US-overseen shipping route and, from 13 April, a blockade of Iranian ports. Who controls the strait, and whether ships must pay Iran to use it, became the core issue in every negotiation. The US wants it open to all and toll-free, as before the war. Iran's military calls control of the strait an 'unbreakable red line'.",
+        ],
+      },
+      {
+        heading: "Ceasefires, a deal, and its collapse",
+        paragraphs: [
+          "On 7 April 2026 the US and Iran agreed a 2-week ceasefire, which Trump later extended indefinitely. Face-to-face talks in Islamabad, Pakistan, on 12 April lasted hours but produced no agreement. Pakistan and Qatar became the main go-betweens.",
+          "In June the two sides reached an interim deal. Trump signed it on 17 June. It called for Iran to dilute its stockpile of highly enriched uranium, and in return waived US sanctions so Iran could sell its oil freely. It also called for the strait to be fully reopened, with wording suggesting Iran would manage traffic.",
+          "The deal did not hold. On 25 June an Iranian drone hit a cargo ship using the US-overseen alternative route, which Iran said broke the deal. The US struck Iranian missile and drone sites; Iran attacked another tanker and hit Kuwait and Bahrain. On 7 July, after more attacks on ships, the US struck more than 60 Revolutionary Guard boats and air-defence sites and brought back oil sanctions. On 8 July Trump declared the ceasefire over, while saying talks could continue. US strikes then widened to bridges and power stations, and the US reimposed its blockade of Iranian ports.",
+        ],
+      },
+      {
+        heading: "Where things stand now",
+        paragraphs: [
+          "By late November 2026 the war had settled into a dangerous standoff rather than a full-scale air campaign, but it was far from over. Talks to end it had stalled. The US was enforcing its blockade, and on 27 November US forces struck a vessel trying to run it, as the Wall Street Journal reported. Iranian drone and missile attacks on Gulf states that host US forces continued: on 26 November 2 Italian technicians were killed in a drone strike in Kuwait that Kuwait and Italy blamed on Iran, which denied it.",
+          "The war also spread through Iran's allies. Israel fought Hezbollah in southern Lebanon from early March, making its deepest incursion in more than 25 years, before the two countries began their first direct talks in decades. In Yemen, the Iran-backed Houthis took advantage of the chaos to push against Saudi-backed government forces, and struck a skyscraper in the Saudi capital, Riyadh, the New York Times reports.",
+        ],
+      },
+      {
+        heading: "Why it matters far from the Gulf",
+        paragraphs: [
+          "The clearest ripple is energy. In March an Iranian strike hit Qatar's giant Ras Laffan gas plant, one of the world's most important sources of liquefied natural gas. Qatar's exports were badly disrupted, and gas prices jumped around the world. In Britain, wholesale gas prices more than doubled; the energy regulator Ofgem announced on 25 November that the cap on household energy bills will rise 26% in January, mainly because of the conflict, the BBC reports.",
+          "Higher energy prices feed into inflation, which affects interest rates, food prices and politics in countries that are nowhere near the fighting. That is why analysts say the path of energy prices depends heavily on whether the war escalates or eases.",
+          "There is also a bigger strategic question. Iran's leadership has been gutted and its economy squeezed, but it has shown it can impose huge costs through the strait and through its allies. Whether a weakened Iran ends up more willing to make a deal, or more determined to rebuild its nuclear programme as insurance, is one of the most important open questions in world politics.",
+        ],
+      },
+    ],
+    players: [
+      { name: "Donald Trump", role: "US president. Ordered the strikes with Israel, signed the June interim deal, then declared the ceasefire over in July. Wants the strait open and toll-free." },
+      { name: "JD Vance", role: "US vice president, a lead voice in the summer negotiations." },
+      { name: "Benjamin Netanyahu", role: "Israel's prime minister. Co-launched the war and fights Iran's ally Hezbollah in Lebanon." },
+      { name: "Mojtaba Khamenei", role: "Iran's Supreme Leader since 8 March 2026, son of Ali Khamenei. Not seen in public since the war began." },
+      { name: "Revolutionary Guards (IRGC)", role: "Iran's most powerful military force. Runs the attacks on shipping and on Gulf states." },
+      { name: "Qatar and Pakistan", role: "The main mediators. Qatar is also a target: its gas plant was hit and it has been attacked again." },
+      { name: "Gulf states", role: "Kuwait, Bahrain, Qatar, the UAE and Saudi Arabia host US forces and have been struck by Iran." },
+      { name: "Hezbollah and the Houthis", role: "Iran-backed armed groups in Lebanon and Yemen that widened the war." },
+    ],
+    terms: [
+      { term: "Enrichment", meaning: "Increasing the share of the useful uranium isotope U-235. Low levels fuel power plants; very high levels can be used in a nuclear weapon." },
+      { term: "Strait of Hormuz", meaning: "The narrow sea passage between Iran and Oman, the only exit from the Persian Gulf for oil and gas tankers." },
+      { term: "Blockade", meaning: "Using naval forces to stop ships entering or leaving a country's ports." },
+      { term: "LNG", meaning: "Liquefied natural gas: gas cooled into a liquid so it can be shipped by tanker. Qatar is one of the biggest exporters." },
+      { term: "Axis of resistance", meaning: "Iran's name for its network of allied armed groups across the Middle East." },
+    ],
+    watch: [
+      "Whether negotiations restart, and who mediates them.",
+      "Whether Iranian attacks on Gulf states and on shipping continue, or ease.",
+      "Any agreement on who controls the Strait of Hormuz and whether ships pay tolls.",
+      "Energy prices this winter, especially gas in Europe.",
+      "Signs of who really holds power in Tehran.",
+    ],
+    sources: [
+      { publication: "NPR", headline: "The U.S. and Iran blow past red lines as they lurch back toward all-out war", url: "https://www.npr.org/2026/07/18/nx-s1-5898916/us-iran-escalate-strikes" },
+      { publication: "BBC News", headline: "UK household energy bills to rise 26% in January", url: "https://www.bbc.co.uk/news/articles/cv1j6wk020p8o" },
+      { publication: "BBC News", headline: "Two Italian technicians killed in drone strike in Kuwait", url: "https://www.bbc.co.uk/news/articles/c39w9y5dx4k5o" },
+      { publication: "The Wall Street Journal", headline: "U.S. strikes vessel attempting blockade run near Iran", url: "https://www.wsj.com/world/middle-east/u-s-strikes-vessel-attempting-blockade-run-near-iran-338439e4" },
+      { publication: "The New York Times", headline: "Defending Aden: Yemen's holdout against the Houthis", url: "https://www.nytimes.com/video/world/middleeast/100000011300541/defending-aden-yemens-holdout-against-the-houthis.html" },
+    ],
+  },
+  {
+    id: "russia-s-war-in-ukraine",
+    title: "Russia's war in Ukraine",
+    dek: "Why Russia invaded, how the war turned into a grinding fight over land, power plants and long-range strikes, and what is blocking a peace deal.",
+    asOf: "2026-11-28",
+    minutes: 13,
+    chapters: [
+      {
+        heading: "The short version",
+        paragraphs: [
+          "On 24 February 2022 Russia launched a full-scale invasion of Ukraine. It is the largest war in Europe since 1945. More than 4 and a half years later, Russia holds roughly a fifth of Ukraine's territory, mostly in the east and south, and the front line moves slowly at enormous human cost. Estimates reported by the BBC put Ukrainian deaths at about 100,000 troops and 18,000 civilians, probably more; Russian losses are believed to be far higher.",
+          "Today the war is fought on 3 fronts at once: the ground war in the east, an air war in which Russia pounds Ukraine's power grid and Ukraine strikes deep into Russia, and a diplomatic contest in which the US is trying to broker a peace deal that both sides can accept.",
+        ],
+      },
+      {
+        heading: "Roots: 2014 and before",
+        paragraphs: [
+          "Ukraine and Russia share centuries of history; Ukraine was part of the Russian Empire and then the Soviet Union until it became independent in 1991. Vladimir Putin, Russia's leader since 2000, has argued that Ukrainians and Russians are 'one people' and has treated Ukraine's turn towards Europe and NATO as a threat.",
+          "In 2014 Ukrainians ousted a pro-Russian president after mass protests. Russia responded by seizing and annexing Crimea, and backing armed separatists in the eastern Donbas region (Donetsk and Luhansk). Peace agreements signed in Minsk never ended that war, which killed about 14,000 people before 2022.",
+        ],
+      },
+      {
+        heading: "The invasion and how it changed",
+        paragraphs: [
+          "Russia's 2022 plan seemed to assume Kyiv would fall within days. It did not. Ukrainian forces, armed increasingly by the US and Europe, pushed Russia back from Kyiv in spring 2022 and recaptured large areas around Kharkiv and Kherson that autumn. Russia then annexed 4 Ukrainian regions on paper, although it does not fully control any of them except Luhansk.",
+          "From 2023 the war became a war of attrition. A Ukrainian counter-offensive that summer failed to break through Russian defences. Russia slowly advanced in the Donbas at heavy cost. Drones transformed the battlefield: cheap, mass-produced drones now cause much of the killing at the front, and both sides use long-range drones to hit targets hundreds of kilometres away.",
+        ],
+      },
+      {
+        heading: "The energy war and the 4th winter",
+        paragraphs: [
+          "Every winter Russia targets Ukraine's power stations, substations and heating systems with missiles and drones, trying to leave civilians without light, heat or water and to wear down the will to fight. Ukraine is now entering its 4th winter of full-scale war in those conditions, the BBC reports. In mid-November Russia also hit Kyiv with ballistic missiles that disabled 2 of the 9 bridges over the Dnipro river.",
+          "Ukraine has hit back with its own long-range campaign. It struck the Kerch bridge linking Russia to occupied Crimea in November, and, as the New York Times reports, it is widening strikes on Russian oil refineries, fuel depots, weapons plants and ships to cut off the fuel, weapons and money Russia uses to wage the war. In late November a Ukrainian drone strike on Russian ships off Libya drew threats from Libya's eastern forces and a rebuke from Italy's prime minister, Giorgia Meloni, a sign of how far the war now reaches.",
+        ],
+      },
+      {
+        heading: "The peace talks",
+        paragraphs: [
+          "Since returning to office in January 2025 President Trump has pushed to end the war. In November 2025 the US put forward a 28-point peace plan, later cut to about 20 points, along with separate documents on security guarantees and rebuilding Ukraine. In 2026 US envoys, including Steve Witkoff and Jared Kushner, have hosted talks between Ukrainian and Russian officials, several of them in Abu Dhabi. The most tangible results so far have been prisoner exchanges.",
+          "The core disputes are simple to state and very hard to solve. Territory: Russia demands all of the Donbas, including parts Ukraine still holds, as a condition for peace, and Ukraine refuses to give up land it has defended. Security: Ukraine wants firm guarantees, ideally from the US and Europe, that Russia will not attack again after a ceasefire; Russia rejects Western troops in Ukraine and Ukraine joining NATO. Sequence: Ukraine and Europe want a ceasefire first, Russia wants a full settlement on its terms first.",
+          "The latest Abu Dhabi round made no clear progress. In a BBC interview on 27 November President Zelensky said the US was not pressing Russia hard enough. Talks are expected to resume in December, and EU leaders are due to decide on a large loan for Ukraine at their summit in mid-December.",
+        ],
+      },
+      {
+        heading: "Inside Russia",
+        paragraphs: [
+          "The war has hardened Putin's rule at home. Critics are jailed, independent media and opposition parties are gone, and the economy has been reorganised around military production. The New York Times reports that memorials to the victims of Stalin's Gulag labour camps are being removed across Russia, as the Kremlin rehabilitates Stalin's image and wartime repression grows. How long Russia can keep paying for the war, as Ukraine targets its oil income, is a central question for both sides.",
+        ],
+      },
+      {
+        heading: "Why it matters",
+        paragraphs: [
+          "The war decides whether a large country can redraw borders in Europe by force. It has reshaped Europe's security, pushing Finland and Sweden into NATO and driving the biggest rise in European defence spending in decades. It also affects the world economy, through energy and food prices, and US politics, where support for Ukraine has become a dividing line.",
+        ],
+      },
+    ],
+    players: [
+      { name: "Vladimir Putin", role: "Russia's president. Launched the invasion and demands all of the Donbas as the price of peace." },
+      { name: "Volodymyr Zelensky", role: "Ukraine's president. Says the US is not pressing Russia hard enough in talks." },
+      { name: "Donald Trump", role: "US president, pushing for a deal and backing the peace process through his envoys." },
+      { name: "Steve Witkoff and Jared Kushner", role: "Trump's envoys, who have run the US-brokered talks." },
+      { name: "European Union", role: "Ukraine's largest financial backer; weighing a big new loan in December 2026." },
+      { name: "Giorgia Meloni", role: "Italy's prime minister, who rebuked Ukraine over the strike off Libya." },
+    ],
+    terms: [
+      { term: "Donbas", meaning: "The industrial east of Ukraine, made up of the Donetsk and Luhansk regions, and the main prize Russia is fighting for." },
+      { term: "Crimea", meaning: "The peninsula Russia seized and annexed in 2014, linked to Russia by the Kerch bridge." },
+      { term: "War of attrition", meaning: "A war decided by which side can keep absorbing losses longest, rather than by fast breakthroughs." },
+      { term: "Security guarantees", meaning: "Commitments by other countries to help defend Ukraine if Russia attacks again after a ceasefire." },
+    ],
+    watch: [
+      "Whether peace talks resume in December, and whether Europe joins them.",
+      "How Ukraine's power grid holds up through the winter.",
+      "The EU summit on 17 and 18 December and the proposed loan for Ukraine.",
+      "Ukraine's long-range strikes on Russian oil and the US reaction to them.",
+    ],
+    sources: [
+      { publication: "BBC News", headline: "Ukraine braces for a 4th winter of war", url: "https://www.bbc.co.uk/news/articles/c3pw4yrr8kz9o" },
+      { publication: "BBC News", headline: "Zelensky criticises US focus in peace talks", url: "https://www.bbc.co.uk/news/articles/c820q9wgrpyyo" },
+      { publication: "The New York Times", headline: "Italy's Meloni rebukes Ukraine over strike on Russian ships off Libya", url: "https://www.nytimes.com/2026/11/25/world/middleeast/libya-ukraine-russia-haftar.html" },
+      { publication: "The New York Times", headline: "Russia removes memorials to Gulag victims", url: "https://www.nytimes.com/2026/11/27/world/europe/russia-gulag-memory.html" },
+      { publication: "The New York Times", headline: "Ukraine widens its long-range strikes on Russia", url: "https://www.nytimes.com/2026/11/28/world/europe/ukraine-russia-long-range-strikes.html" },
+    ],
+  },
+  {
+    id: "trump-s-new-tariffs-over-excess-capacity",
+    title: "Trump's tariffs and the fight over world trade",
+    dek: "What tariffs are, why the Supreme Court struck down Trump's first wave, and why the new 'excess capacity' tariffs target China, Europe and 12 other economies.",
+    asOf: "2026-11-28",
+    minutes: 12,
+    chapters: [
+      {
+        heading: "The short version",
+        paragraphs: [
+          "On 24 November 2026 the US government proposed new tariffs, which are taxes on imported goods, on 14 of its biggest trading partners, including China, the EU, Japan, South Korea, Vietnam and India. The rates could reach 40% for China and 35% for Vietnam, with 20% or 25% for most others, though some would be capped by earlier trade deals.",
+          "This is the second big wave of Trump tariffs. The first, imposed from 2025 under an emergency law, was struck down by the Supreme Court in February 2026. The new tariffs use a different law, and are aimed at what the White House calls 'excess capacity': countries producing far more than they can sell at home and flooding world markets with cheap goods.",
+        ],
+      },
+      {
+        heading: "Tariffs 101",
+        paragraphs: [
+          "A tariff is paid by the company that imports a product, not by the foreign country that made it. Importers usually pass at least part of the cost on to customers, which is why economists and critics say tariffs raise prices for consumers. Supporters argue tariffs protect domestic factories and jobs, push other countries to lower their own barriers, and raise money for the government.",
+          "Tariffs also work as a bargaining tool. A country threatened with a high rate may agree to buy more American goods, invest in US factories or open its markets in return for a lower rate. Many of the deals Trump struck in 2025 worked that way.",
+        ],
+      },
+      {
+        heading: "The first wave and the Supreme Court",
+        paragraphs: [
+          "In 2025 Trump used the International Emergency Economic Powers Act (IEEPA), a 1977 law meant for national emergencies, to impose sweeping tariffs: at least 10% on goods from most countries, up to 145% on Chinese goods at the peak, and 25% on Canada and Mexico, with Canada's rate later raised to 35%. He argued that trade deficits and the flow of fentanyl were national emergencies.",
+          "On 20 February 2026 the Supreme Court ruled 6 to 3 that IEEPA did not give the president that power. Chief Justice John Roberts wrote that when Congress gives away its power to tax imports, it does so clearly and with careful limits, and it had not done so here. Justices Thomas, Alito and Kavanaugh dissented. The government had collected more than $130 billion from those tariffs, NPR reported, and the ruling raised the question of refunds for importers.",
+          "The ruling did not end tariffs. Other laws let the president impose them for specific reasons and after set procedures, such as Section 232 (national security) and Section 301 (unfair trade practices). Many of Trump's tariffs on steel, aluminium, cars and other goods rest on those laws and were untouched.",
+        ],
+      },
+      {
+        heading: "The new tariffs: 'excess capacity'",
+        paragraphs: [
+          "The November proposal uses Section 301 of the Trade Act of 1974, which lets the US Trade Representative act against foreign practices that are 'unreasonable or discriminatory' and burden US commerce. Trump used the same law against China in 2018.",
+          "The White House argues that these 14 economies use subsidies, cheap state loans, low wages and other policies that lead them to overproduce goods such as steel, cars, chips, solar panels and batteries, then sell the surplus abroad at prices American factories cannot match. China is the main target, which is why its proposed rate is highest.",
+          "Because Section 301 requires an investigation and public consultation, the tariffs are not expected to take effect until next year, and they could face legal challenges.",
+        ],
+      },
+      {
+        heading: "The reactions",
+        paragraphs: [
+          "Trading partners responded in different ways. China warned it could retaliate, which puts pressure on the US-China trade truce reached in 2025, due to expire on 10 January, the Wall Street Journal reports. Japan and Singapore sought lower rates; others reacted with anger, the BBC and Bloomberg report.",
+          "In Washington, Democrats in Congress oppose the plan. Senator Tim Kaine told NPR he is backing bills to limit the president's tariff powers, arguing tariffs raise prices for American families.",
+        ],
+      },
+      {
+        heading: "Why it matters",
+        paragraphs: [
+          "The US is the world's largest importer, so its tariffs shape prices and supply chains everywhere. Higher US tariffs can push up prices for American shoppers, hurt exporters abroad and redirect cheap goods to other markets, which can trigger tariffs elsewhere. The fight is also about power: whether the US president can reshape world trade on his own, and how far the US and China will go in separating their economies.",
+        ],
+      },
+    ],
+    players: [
+      { name: "Donald Trump", role: "US president; sees tariffs as a tool to rebuild American industry and win concessions." },
+      { name: "US Trade Representative (USTR)", role: "The agency running the Section 301 process behind the new tariffs." },
+      { name: "The Supreme Court", role: "Struck down the 2025 emergency tariffs in February 2026, 6 to 3." },
+      { name: "China", role: "The main target, facing a proposed 40% rate, and threatening to retaliate." },
+      { name: "The EU, Japan, South Korea, Vietnam, India", role: "Among the other 13 economies named; several are negotiating for lower rates." },
+      { name: "Sen. Tim Kaine", role: "A Democrat backing bills to limit the president's tariff powers." },
+    ],
+    terms: [
+      { term: "Tariff", meaning: "A tax on imported goods, paid by the importer." },
+      { term: "IEEPA", meaning: "A 1977 emergency law Trump used for his first wave of tariffs, which the Supreme Court said did not allow them." },
+      { term: "Section 301", meaning: "Part of a 1974 trade law that lets the US act against unfair foreign trade practices after an investigation." },
+      { term: "Excess capacity", meaning: "When a country's factories can make far more than its own market buys, so the surplus is exported cheaply." },
+      { term: "Trade truce", meaning: "A temporary US-China agreement to pause or lower tariffs while talks continue." },
+    ],
+    watch: [
+      "The public consultation and any legal challenges to the new tariffs.",
+      "Whether China retaliates, and what happens to the truce on 10 January.",
+      "Deals that lower rates for individual countries.",
+      "Bills in Congress to limit the president's tariff powers.",
+    ],
+    sources: [
+      { publication: "NPR", headline: "Supreme Court strikes down Trump's tariffs", url: "https://www.npr.org/2026/02/20/nx-s1-5672383/supreme-court-tariffs" },
+      { publication: "BBC News", headline: "US announces new tariffs on many trading partners, including China", url: "https://www.bbc.co.uk/news/articles/c893r9ke5p97o" },
+      { publication: "NPR", headline: "Trump administration proposes new tariffs on major trading partners", url: "https://www.npr.org/2026/11/26/nx-s1-6054103/trump-administration-proposes-new-tariffs-on-goods-from-major-u-s-trading-partners" },
+      { publication: "The Wall Street Journal", headline: "U.S. set to raise tariffs on China, EU and others", url: "https://www.wsj.com/economy/trade/u-s-set-to-raise-tariffs-on-china-eu-and-others-e991efdb" },
+      { publication: "The Wall Street Journal", headline: "New tariffs on China could undermine trade truce", url: "https://www.wsj.com/world/new-tariffs-on-china-could-undermine-trade-truce-with-u-s-bf43adcf" },
+      { publication: "NPR", headline: "Sen. Tim Kaine shares why he opposes Trump's proposed tariffs", url: "https://www.npr.org/2026/11/26/nx-s1-6053944/sen-tim-kaine-d-va-shares-why-he-opposes-trumps-proposed-tariffs" },
+      { publication: "Bloomberg", headline: "Trading partners respond to Trump tariff plans", url: "https://www.bloomberg.com/news/newsletters/2026-11-26/trading-partners-respond-to-trump-tariff-plans" },
+    ],
+  },
+  {
+    id: "the-ai-chip-race",
+    title: "The AI chip race",
+    dek: "Why a few kinds of computer chip have become as strategic as oil, how the US tries to keep them from China, and how Nvidia ended up at the centre of a spy scandal.",
+    asOf: "2026-11-28",
+    minutes: 12,
+    chapters: [
+      {
+        heading: "The short version",
+        paragraphs: [
+          "Modern artificial intelligence runs on specialised chips, above all the graphics processors (GPUs) made by the US company Nvidia. Demand for them has exploded, making Nvidia one of the most valuable companies in the world and turning AI spending into a driver of growth from Germany to Asia.",
+          "Because these chips are so powerful, the US treats them as a national security asset. It limits sales of the most advanced ones to China, and keeps tightening the rules as Chinese firms find ways around them. In November 2026 that fight produced a new US rule on chip sales in Southeast Asia, a criminal investigation into chip smuggling, and the departure of Nvidia's famous chief executive amid an espionage scandal.",
+        ],
+      },
+      {
+        heading: "Why chips matter so much",
+        paragraphs: [
+          "Training a large AI model means doing trillions of calculations in parallel, and GPUs are built for exactly that. Tech companies are spending hundreds of billions of dollars on data centres filled with them. Whoever has the most advanced chips can build the most capable AI, which is why governments see chips as a source of economic and military power.",
+          "Making cutting-edge chips is extremely hard. Nvidia designs them, Taiwan's TSMC manufactures most of them, and the machines needed to make them come from a handful of companies in the Netherlands, Japan and the US. That concentration gives the US and its allies leverage, and makes the supply chain a target.",
+        ],
+      },
+      {
+        heading: "The US-China chip contest",
+        paragraphs: [
+          "Since 2022 the US has blocked the sale of its most advanced AI chips and chipmaking equipment to China, and tightened those rules repeatedly as Nvidia designed slower chips for the Chinese market. Under Trump the approach has shifted at times: the administration has allowed sales of Nvidia's H200 chip to approved Chinese customers.",
+          "China has pushed back by trying to build its own industry. Beijing has largely withheld permission for Chinese firms to import Nvidia chips, steering them towards domestic chips such as Huawei's. Chinese AI companies have also tried to get around the US rules in 2 ways: by buying chips smuggled through third countries, and by renting computing power in data centres abroad, especially in Southeast Asia.",
+        ],
+      },
+      {
+        heading: "November 2026: closing the loopholes",
+        paragraphs: [
+          "In mid-November the US Commerce Department issued a new rule aimed at both loopholes. Exporters now need a licence to send advanced AI chips to Indonesia, Malaysia, Singapore, Thailand and Brazil, which the US says carry an 'unacceptable risk of diversion'. Large data-centre operators anywhere also need a licence to give companies headquartered in China access to those chips. Nvidia paused shipments to partners in the 4 Southeast Asian countries, the New York Times reports.",
+          "The rule came alongside a criminal investigation, led by the Justice Department, into a Singapore-based data-centre company, Megaspeed, accused of funnelling Nvidia chips to China; Megaspeed denies it. Bloomberg found Nvidia's top Blackwell chips, which are banned for sale to China, installed at a Shanghai data centre linked to a former Megaspeed executive, Alice Huang.",
+        ],
+      },
+      {
+        heading: "The Nvidia scandal",
+        paragraphs: [
+          "The investigation reached the top of Nvidia. Jensen Huang, the co-founder who led Nvidia for more than 30 years, resigned as chief executive in mid-November amid a board investigation into allegations involving Alice Huang (no relation), whom unnamed US officials described in media reports as linked to Chinese intelligence. China called the spying claims groundless. Nvidia's shares fell sharply.",
+          "Then President Trump intervened, pressing Nvidia's board to bring Jensen Huang back despite the security concerns, the New York Times reports. Huang has long criticised US limits on chip sales to China, arguing they help China build a rival chip industry. The episode shows how tightly business, national security and politics are now wound together in the chip industry.",
+        ],
+      },
+      {
+        heading: "Why it matters",
+        paragraphs: [
+          "The AI boom is now a major force in the world economy. Bloomberg reports that AI investment is throwing a lifeline to German industry, hit hard by a slump in car-making, and the Wall Street Journal says AI-linked exports are powering growth in Asia. If that spending slows, or if chip supply is disrupted, the effects would spread far beyond tech.",
+          "The chip contest is also a test of whether export controls work. Every new rule pushes China to find a workaround or build its own chips. Allies are not always on board either: France and the Netherlands have opposed a proposed US law on tech exports to China. How this plays out will help decide who leads in AI, one of the defining technologies of the century.",
+        ],
+      },
+    ],
+    players: [
+      { name: "Nvidia", role: "The leading maker of AI chips and one of the world's most valuable companies." },
+      { name: "Jensen Huang", role: "Nvidia's co-founder and long-time chief executive; resigned in November 2026, with Trump pushing for his return." },
+      { name: "US Commerce Department", role: "Writes and enforces the export rules on chips, including the new Southeast Asia licence rule." },
+      { name: "Megaspeed", role: "A Singapore-based data-centre company under US criminal investigation for allegedly diverting chips to China." },
+      { name: "China and Huawei", role: "China is building its own AI chips, with Huawei the leading supplier." },
+      { name: "Singapore, Malaysia, Thailand, Indonesia", role: "Data-centre hubs now covered by the US licence requirement." },
+    ],
+    terms: [
+      { term: "GPU", meaning: "Graphics processing unit: a chip that does many calculations at once, now the workhorse of AI." },
+      { term: "Export controls", meaning: "Government rules that limit which products can be sold to which countries or companies." },
+      { term: "Diversion", meaning: "When controlled goods sold to one country are secretly passed on to a banned destination." },
+      { term: "Remote access", meaning: "Using computers in a data centre over the internet, without physically owning the chips." },
+      { term: "Blackwell", meaning: "Nvidia's most advanced generation of AI chips, banned for sale to China." },
+    ],
+    watch: [
+      "How strictly the new licence rule is enforced, and how Southeast Asian countries respond.",
+      "The Megaspeed investigation and any charges.",
+      "Who leads Nvidia, and whether Jensen Huang returns.",
+      "Whether AI investment keeps growing, or starts to cool.",
+    ],
+    sources: [
+      { publication: "The New York Times", headline: "Nvidia halts sales in Southeast Asia after new US rule", url: "https://www.nytimes.com/2026/11/26/business/nvidia-southeast-asia-sales.html" },
+      { publication: "The New York Times", headline: "Trump backs Jensen Huang's return to Nvidia", url: "https://www.nytimes.com/2026/11/24/world/nvidia-trump-stocks-china-books.html" },
+      { publication: "Bloomberg", headline: "Blackwell chips found at Alice Huang-linked China site", url: "https://www.bloomberg.com/news/videos/2026-11-27/blackwell-chips-found-at-alice-huang-linked-china-site-video" },
+      { publication: "Bloomberg", headline: "AI boom hands lifeline to German industry rocked by car slump", url: "https://www.bloomberg.com/news/articles/2026-11-27/ai-boom-hands-lifeline-to-german-industry-rocked-by-car-slump" },
+    ],
+  },
+];
+
+export const GUIDES_BY_ID = new Map(GUIDES.map((g) => [g.id, g]));
