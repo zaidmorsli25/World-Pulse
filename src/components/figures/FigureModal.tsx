@@ -4,9 +4,68 @@ import { COUNTRY_BY_ID } from "@/lib/client/world";
 import { useGame } from "../game/GameProvider";
 import { fmtDay } from "../ui/bits";
 import { CATEGORY_META, CategoryIcon } from "../ui/icons";
-import { Modal } from "../ui/Modal";
+import { Modal, useLayer } from "../ui/Modal";
 import { usePortrait } from "@/lib/client/portraits";
 import { FigureBadge } from "./FigureBadge";
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+import type { Figure } from "@/data/figures";
+
+/** Wikimedia thumbnails are 320px wide; ask for a sharper copy when the photo is enlarged. */
+const bigger = (url: string) => url.replace(/\/(\d{2,4})px-([^/]+)$/, (_m, _w, rest) => `/800px-${rest}`);
+
+/** Click the portrait to see it large; click anywhere (or press Escape) to close. */
+function PhotoZoom({ f }: { f: Figure }) {
+  const photo = usePortrait(f.id);
+  const p = f.portrait ?? photo;
+  const [open, setOpen] = useState(false);
+  const [src, setSrc] = useState<string | null>(null);
+  useLayer(open, () => setOpen(false));
+  if (!p) return <FigureBadge figure={f} size={76} />;
+  return (
+    <>
+      <button
+        onClick={() => {
+          setSrc(bigger(p.url));
+          setOpen(true);
+        }}
+        className="group relative shrink-0 rounded-2xl outline-none ring-gold-400 transition hover:scale-105 focus-visible:ring-4"
+        aria-label={`Enlarge photo of ${f.name}`}
+        title="Click to enlarge"
+      >
+        <FigureBadge figure={f} size={76} />
+        <span className="absolute -left-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-gold-400 text-xs text-navy-900 shadow transition group-hover:scale-110" aria-hidden>
+          ⤢
+        </span>
+      </button>
+      <AnimatePresence>
+        {open && src && (
+          <motion.div
+            className="fixed inset-0 z-[90] grid cursor-zoom-out place-items-center bg-navy-950/85 p-4 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(false)}
+            role="dialog"
+            aria-label={`Photo of ${f.name}`}
+          >
+            <motion.figure initial={{ scale: 0.85 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }} transition={{ type: "spring", stiffness: 300, damping: 26 }} className="flex max-h-full flex-col items-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={src} alt={f.name} onError={() => src !== p.url && setSrc(p.url)} className="max-h-[78dvh] w-auto max-w-[min(92vw,640px)] rounded-3xl object-contain shadow-2xl ring-4 ring-white/80" />
+              <figcaption className="mt-3 text-center text-white">
+                <span className="block font-display text-xl font-bold">{f.name}</span>
+                <span className="block text-sm text-white/75">{f.position}</span>
+                <span className="mt-1 block text-xs text-white/55">
+                  Photo: {p.credit} ({p.license}) · click anywhere to close
+                </span>
+              </figcaption>
+            </motion.figure>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+}
 
 function yearsSince(iso: string) {
   const ms = Date.now() - Date.parse(iso);
@@ -26,7 +85,7 @@ export function FigureModal() {
       {f && (
         <div className="scroll-thin overflow-y-auto">
           <header className="flex items-center gap-4 bg-gradient-to-br from-navy-800 to-navy-600 px-6 pb-5 pt-7 text-white">
-            <FigureBadge figure={f} size={76} />
+            <PhotoZoom f={f} />
             <div className="pr-8">
               <h2 className="font-display text-2xl font-bold leading-tight">{f.name}</h2>
               <p className="text-sm text-white/85">{f.position}</p>

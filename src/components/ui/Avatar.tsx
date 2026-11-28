@@ -554,7 +554,7 @@ const HATS_THAT_HIDE_BUNS = new Set(["fedora", "beret", "cap"]);
 
 const CROPS = { full: "0 0 200 200", head: "28 12 144 144", face: "56 60 88 88" } as const;
 
-export function AvatarFigure({ avatar, equipped, size = 64, ring = true, className, crop = "full" }: { avatar: AvatarConfig; equipped: PlayerState["equipped"]; size?: number; ring?: boolean; className?: string; crop?: keyof typeof CROPS }) {
+export function AvatarFigure({ avatar, equipped, size = 64, ring = true, className, crop = "full", bare = false }: { avatar: AvatarConfig; equipped: PlayerState["equipped"]; size?: number; ring?: boolean; className?: string; crop?: keyof typeof CROPS; bare?: boolean }) {
   const uid = useId().replace(/:/g, "");
   const a = fullAvatar(avatar);
   const skin = SKIN[a.skin];
@@ -573,9 +573,7 @@ export function AvatarFigure({ avatar, equipped, size = 64, ring = true, classNa
   return (
     <svg width={size} height={size} viewBox={CROPS[crop]} className={className} aria-hidden>
       <defs>
-        <clipPath id={`${uid}c`}>
-          <circle cx="100" cy="100" r="96" />
-        </clipPath>
+        <clipPath id={`${uid}c`}>{bare ? <rect x="-20" y="-20" width="240" height="226" /> : <circle cx="100" cy="100" r="96" />}</clipPath>
         <clipPath id={`${uid}h`}>
           <path d={head} />
         </clipPath>
@@ -585,8 +583,8 @@ export function AvatarFigure({ avatar, equipped, size = 64, ring = true, classNa
         </radialGradient>
       </defs>
       <g clipPath={`url(#${uid}c)`}>
-        <circle cx="100" cy="100" r="96" fill={`url(#${uid}bg)`} />
-        <circle cx="150" cy="44" r="40" fill="#fff" opacity=".07" />
+        {!bare && <circle cx="100" cy="100" r="96" fill={`url(#${uid}bg)`} />}
+        {!bare && <circle cx="150" cy="44" r="40" fill="#fff" opacity=".07" />}
         <HairBack style={a.hair} c={hair} lo={hairLo} hat={!!hatArt && HATS_THAT_HIDE_BUNS.has(hatArt)} />
         <path d={NECK} fill={skinLo} />
         <path d="M86 132 Q100 146 114 132 L114 140 Q100 152 86 140 Z" fill={skinLo2} opacity=".55" />
@@ -623,7 +621,36 @@ export function AvatarFigure({ avatar, equipped, size = 64, ring = true, classNa
         <Accessory id={equipped.accessory} />
         <Headwear id={equipped.headwear} />
       </g>
-      {ring && crop === "full" && <circle cx="100" cy="100" r="95" fill="none" stroke="#fff" strokeWidth="6.5" />}
+      {ring && !bare && crop === "full" && <circle cx="100" cy="100" r="95" fill="none" stroke="#fff" strokeWidth="6.5" />}
+    </svg>
+  );
+}
+
+/** The avatar as a whole standing figure (head and shoulders from AvatarFigure, plus a body), for HQ rooms. */
+export function AvatarStanding({ avatar, equipped, className }: { avatar: AvatarConfig; equipped: PlayerState["equipped"]; className?: string }) {
+  const item = equipped.outfit ? CATALOG_BY_ID.get(equipped.outfit) : undefined;
+  const base = item?.color ?? "#5b7fa6";
+  const lo = shade(base, -0.22);
+  const skin = SKIN[fullAvatar(avatar).skin];
+  const trousers = item?.art === "uniform" ? shade(base, -0.1) : "#2b3445";
+  return (
+    <svg viewBox="0 0 200 350" className={className} aria-hidden>
+      <path d="M30 196L170 196L158 284L42 284Z" fill={base} />
+      <path d="M140 196L170 196L158 284L146 284Z" fill={lo} opacity=".45" />
+      <path d="M100 200V280" stroke={lo} strokeWidth="2" opacity=".6" />
+      <path d="M32 196Q12 238 24 296L44 296Q40 244 52 212Z" fill={shade(base, -0.08)} />
+      <path d="M168 196Q188 238 176 296L156 296Q160 244 148 212Z" fill={lo} />
+      <circle cx="34" cy="302" r="11" fill={skin} />
+      <circle cx="166" cy="302" r="11" fill={skin} />
+      <rect x="42" y="278" width="116" height="12" rx="3" fill="#1d2430" />
+      <rect x="94" y="279" width="12" height="10" rx="2" fill="#d4a73a" />
+      <rect x="50" y="288" width="46" height="48" rx="6" fill={trousers} />
+      <rect x="104" y="288" width="46" height="48" rx="6" fill={shade(trousers, -0.12)} />
+      <ellipse cx="70" cy="340" rx="28" ry="9" fill="#1d2430" />
+      <ellipse cx="130" cy="340" rx="28" ry="9" fill="#1d2430" />
+      <svg x="0" y="0" width="200" height="200" viewBox="0 0 200 200" overflow="visible">
+        <AvatarFigure avatar={avatar} equipped={equipped} size={200} bare />
+      </svg>
     </svg>
   );
 }

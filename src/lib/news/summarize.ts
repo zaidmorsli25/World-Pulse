@@ -25,6 +25,7 @@ const ClaimSchema = z.object({
 
 const QuestionSchema = z.object({
   type: z.enum(["multiple_choice", "true_false", "country_id", "figure_id", "cause_effect", "map"]),
+  skill: z.enum(["recall", "inference", "critical"]).optional(),
   prompt: z.string(),
   choices: z.array(z.string()),
   answerIndex: z.number().int(),
@@ -50,6 +51,10 @@ export const BriefingSchema = z.object({
   whyItMatters: z.array(ClaimSchema),
   whatNext: z.array(ClaimSchema),
   questions: z.array(QuestionSchema),
+  /** visual aids; optional so older writers still validate */
+  connections: z.array(z.object({ from: z.string(), to: z.string(), label: z.string() })).optional(),
+  timeline: z.array(z.object({ when: z.string(), text: z.string() })).optional(),
+  keyTerms: z.array(z.object({ term: z.string(), meaning: z.string() })).optional(),
 });
 export type GeneratedBriefing = z.infer<typeof BriefingSchema>;
 
@@ -69,7 +74,15 @@ Rules:
 - Politically neutral language. Present relevant competing perspectives fairly, without treating unsupported claims as equally credible.
 - Aim for a 2–4 minute read in total across the sections, in plain language.
 - Use ISO 3166-1 alpha-3 codes for countries, and figure ids only from the provided directory.
-- Write 3 to 5 quiz questions answerable ONLY from your briefing text, testing comprehension rather than trivia. Mix formats. "evidence" must be an exact phrase copied from your briefing that proves the answer. For map questions the player sees the candidate countries highlighted on a map; for country_id questions the player sees an unlabeled silhouette of each candidate and must pick the one matching the prompt (so never name the answer in a country_id prompt, and use countries with recognizable shapes). For map/country_id questions give countryIds aligned with choices; for figure_id give figureIds aligned with choices; otherwise leave those arrays empty. true_false questions have choices ["True","False"].
+- Write 5 to 7 quiz questions answerable ONLY from your briefing text, and give each a "skill":
+  * "recall" (2 or 3 questions): a key fact the briefing states, phrased in new words rather than copied word for word.
+  * "inference" (at least 2): a conclusion that is not stated outright but follows clearly from facts in the briefing, e.g. "Based on the briefing, why is X likely to Y?", "What does Z suggest about...?", "Which country has the most to lose if...?". Only one answer may be defensible; the others must be plausible but contradicted or unsupported by the briefing.
+  * "critical" (at least 1): thinking about the reporting itself, e.g. which statement is an allegation rather than a confirmed fact, what evidence would confirm a disputed claim, how the other side sees it, what information is still missing, or which cause-and-effect chain the briefing supports.
+  For inference and critical questions, the explanation must walk through the reasoning in 1 to 3 short sentences ("The briefing says A, and B; so C."). Use the cause_effect type for chains of consequences. Mix formats. "evidence" must be an exact phrase copied from your briefing that the answer is built on. For map questions the player sees the candidate countries highlighted on a map; for country_id questions the player sees an unlabeled silhouette of each candidate and must pick the one matching the prompt (so never name the answer in a country_id prompt, and use countries with recognizable shapes). For map/country_id questions give countryIds aligned with choices; for figure_id give figureIds aligned with choices; otherwise leave those arrays empty. true_false questions have choices ["True","False"].
+- Visual aids (keep them short; the player sees them as diagrams next to the text, and every item must restate something your briefing already says):
+  * "connections": 3 to 7 links for a connection map. "from" and "to" are names exactly as written in "involved"; "label" is 1 to 4 words describing the relationship (e.g. "sanctions", "mediates talks", "buys oil from").
+  * "timeline": 3 to 6 key moments, oldest first, with "when" as a short date ("2014", "Feb 2022", "Nov 24") and one short sentence.
+  * "keyTerms": 1 to 3 terms a newcomer may not know (e.g. "ceasefire", "tariff", "quorum"), each with a one-sentence plain definition.
 - Set relevant=false for celebrity, entertainment, sport or purely domestic stories with no international significance.
 - consequences and significance are numbers between 0 and 1 that estimate the international consequences and the economic/humanitarian/diplomatic/political significance, independent of how much coverage the story received.`;
 

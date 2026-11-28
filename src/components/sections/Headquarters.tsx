@@ -10,6 +10,10 @@ import { useGame } from "../game/GameProvider";
 import { Building, FLOOR_ORDER, RoomDiorama, type FloorState, type RoomId } from "../hq/Building";
 import { BriefingRoom, LibraryRoom, OfficeRoom, ROOM_INFO, RooftopRoom, SituationRoom } from "../hq/Rooms";
 import { SectionPanel } from "../ui/bits";
+import { BriefingScene, LibraryScene, OfficeScene, RooftopScene, SituationScene } from "../hq/Scenes";
+import { Actor, RoomStage } from "../hq/Stage";
+
+const ROOM_PANEL: Record<RoomId, string> = { office: "Decorate", library: "Your trend books", situation: "Story tracker", briefing: "Fact or opinion?", rooftop: "Capital spotter" };
 import { Coin } from "../ui/icons";
 
 const ROOM_VIEW: Record<RoomId, () => React.ReactElement> = {
@@ -21,10 +25,11 @@ const ROOM_VIEW: Record<RoomId, () => React.ReactElement> = {
 };
 
 export function HeadquartersSection() {
-  const { player, backend, run, go, trends, toast } = useGame();
+  const { player, backend, run, go, trends, toast, news, openBook, openEvent } = useGame();
   const [room, setRoom] = useState<RoomId | null>(null);
   const [hover, setHover] = useState<RoomId | null>(null);
   const [busy, setBusy] = useState(false);
+  const [askN, setAsk] = useState(0);
   const rank = levelFromXp(player.xp).rankIndex;
   const books = trends.filter((t) => player.trendBooks?.[t.id]?.following).map((t) => t.color);
 
@@ -54,11 +59,28 @@ export function HeadquartersSection() {
   };
   const enter = (r: RoomId) => {
     sound.play("open");
+    setAsk(0);
     setRoom(r);
   };
 
   if (room && !state(room).locked) {
     const View = ROOM_VIEW[room];
+    const stageFloors = FLOOR_ORDER.map((r) => ({ id: r, name: ROOM_INFO[r].name, locked: state(r).locked }));
+    const ask = () => setAsk((n) => n + 1);
+    const scene =
+      room === "office" ? (
+        <OfficeScene player={player} onDesk={() => go("briefing")} onMap={() => go("map")} onShelf={() => enter("library")} onDecorate={ask} onProfile={() => go("profile")} />
+      ) : room === "library" ? (
+        <LibraryScene player={player} trends={trends} onBook={(id) => openBook(id)} onFollow={ask} onMap={() => go("map")} />
+      ) : room === "situation" ? (
+        <SituationScene events={news?.events ?? []} player={player} onEvent={(id) => openEvent(id)} onMap={() => go("map")} onPanel={ask} />
+      ) : room === "briefing" ? (
+        <BriefingScene events={news?.events ?? []} onEvent={(id) => openEvent(id)} onPanel={ask} />
+      ) : (
+        <RooftopScene onTelescope={ask} onMap={() => go("map")} />
+      );
+    const actor =
+      room === "office" ? { left: 6, bottom: 4, width: 13 } : room === "library" ? { left: 51, bottom: 5, width: 11 } : room === "situation" ? { left: 64, bottom: 4, width: 11 } : room === "briefing" ? { left: 5, bottom: 4, width: 11 } : { left: 74, bottom: 6, width: 10 };
     return (
       <SectionPanel
         title={ROOM_INFO[room].name}
@@ -69,12 +91,19 @@ export function HeadquartersSection() {
           </button>
         }
       >
-        {room !== "office" && (
-          <div className="mb-5 hidden h-36 items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-b from-ocean-500/15 to-parchment-100 sm:flex">
-          <RoomDiorama room={room} books={books} className="h-full" />
-          </div>
-        )}
-        <View />
+        <RoomStage
+          key={room}
+          room={room}
+          name={ROOM_INFO[room].name}
+          floors={stageFloors}
+          onGo={(id) => enter(id as RoomId)}
+          scene={scene}
+          overlay={<Actor player={player} {...actor} />}
+          panel={<View />}
+          panelLabel={ROOM_PANEL[room]}
+          sky={room === "rooftop" ? "#0b1430" : room === "situation" ? "#0b121c" : "#1b1410"}
+          openPanel={askN}
+        />
       </SectionPanel>
     );
   }

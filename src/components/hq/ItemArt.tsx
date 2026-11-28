@@ -1,6 +1,7 @@
 // Original SVG artwork for headquarters items and collectibles. Every item is drawn in a
 // 100×100 box so it can be shown as a shop thumbnail or placed in the HQ scene.
 import type { ShopItem } from "@/lib/game/catalog";
+import { DecorArt, DecorView } from "./Decor";
 
 const shade = (hex: string, amt: number) => {
   const n = parseInt(hex.replace("#", ""), 16);
@@ -9,6 +10,8 @@ const shade = (hex: string, amt: number) => {
 };
 
 export function ItemArt({ item }: { item: ShopItem }) {
+  const extra = DecorArt({ item });
+  if (extra) return extra;
   const c = item.color;
   const a = item.accent ?? "#d4a73a";
   switch (item.art) {
@@ -345,6 +348,8 @@ function Stand() {
 
 /** Window view for each headquarters room. */
 export function RoomView({ art }: { art: string }) {
+  const extra = DecorView({ art });
+  if (extra) return extra;
   switch (art) {
     case "city":
       return (

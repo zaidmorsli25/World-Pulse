@@ -4,7 +4,7 @@
  * "Demo scenario: not real news". Background sections draw only on long-established reference
  * facts. Never present these as verified live reporting.
  */
-import type { Category, Claim, Involved, NewsEvent, Quiz, QuizQuestion, Region, SourceRef } from "@/lib/types";
+import type { Briefing, Category, Claim, Involved, NewsEvent, Quiz, QuizQuestion, Region, SourceRef } from "@/lib/types";
 import { scoreImportance } from "@/lib/news/importance";
 
 interface DemoSpec {
@@ -23,6 +23,9 @@ interface DemoSpec {
   whyItMatters: Claim[];
   whatNext: Claim[];
   questions: Omit<QuizQuestion, "id">[];
+  connections?: Briefing["connections"];
+  timeline?: Briefing["timeline"];
+  keyTerms?: Briefing["keyTerms"];
 }
 
 const F = (text: string): Claim => ({ text, kind: "fact" });
@@ -72,6 +75,25 @@ const SPECS: DemoSpec[] = [
       { type: "figure_id", prompt: "Who is the President of Ukraine?", choices: ["Vladimir Putin", "Volodymyr Zelenskyy", "Serhii Koretskyi", "Donald Tusk"], figureIds: ["vladimir-putin", "volodymyr-zelenskyy", "serhii-koretskyi", "donald-tusk"], answerIndex: 1, explanation: "Volodymyr Zelenskyy has been Ukraine's president since 2019.", evidence: "Ukraine has been led by President Volodymyr Zelenskyy since 2019" },
       { type: "true_false", prompt: "True or false: the accusations about delayed releases were independently confirmed.", choices: ["True", "False"], answerIndex: 1, explanation: "False. The briefing labels them allegations that could not be independently confirmed.", context: "Separating allegations from facts is a key skill when following conflict news.", evidence: "neither claim could be independently confirmed" },
       { type: "map", prompt: "Find the country that launched a full-scale invasion of Ukraine in 2022.", choices: ["Belarus", "Russia", "Poland", "Romania"], countryIds: ["BLR", "RUS", "POL", "ROU"], answerIndex: 1, explanation: "Russia launched the full-scale invasion in February 2022.", evidence: "Russia launched its full-scale invasion of Ukraine in February 2022" },
+      { type: "multiple_choice", skill: "inference", prompt: "Based on the briefing, why do prisoner exchanges keep happening even when peace talks stall?", choices: ["Both governments gain something concrete and can cooperate on it without agreeing on the wider war", "The exchanges are ordered by the UN Security Council", "Russia and Ukraine have signed a peace treaty", "The mediators pay for every released prisoner"], answerIndex: 0, explanation: "The briefing says exchanges continued even when broader talks stalled, and that they are one of the few channels where the governments still cooperate directly. So each side gets its people home without having to settle the bigger dispute.", evidence: "one of the few channels where the two governments still cooperate directly" },
+      { type: "multiple_choice", skill: "critical", prompt: "Each side says the other delayed releasing wounded soldiers. What would best show whether either claim is true?", choices: ["A statement from one of the two governments", "Independent records, such as from the mediator, of when each soldier was released", "How many times the claim is repeated online", "Which side made the claim first"], answerIndex: 1, explanation: "Both claims come from parties to the war, so neither side's word settles it. Records from someone outside the dispute, such as the mediator, are the kind of evidence that could confirm or rule them out.", context: "When only the parties to a conflict make a claim, news outlets label it an allegation until someone independent checks it.", evidence: "neither claim could be independently confirmed" },
+    ],
+    connections: [
+      { from: "United Arab Emirates", to: "Ukraine", label: "mediates" },
+      { from: "United Arab Emirates", to: "Russia", label: "mediates" },
+      { from: "Ukraine", to: "Russia", label: "swap prisoners" },
+      { from: "Volodymyr Zelenskyy", to: "Ukraine", label: "leads" },
+      { from: "Vladimir Putin", to: "Russia", label: "leads" },
+    ],
+    timeline: [
+      { when: "2019", text: "Volodymyr Zelenskyy becomes President of Ukraine." },
+      { when: "Feb 2022", text: "Russia launches its full-scale invasion of Ukraine." },
+      { when: "2022 onward", text: "Prisoner exchanges continue even when peace talks stall." },
+      { when: "Demo day", text: "Several hundred prisoners are exchanged with UAE mediation." },
+    ],
+    keyTerms: [
+      { term: "Mediator", meaning: "A neutral country or person who helps 2 sides reach an agreement without taking either side." },
+      { term: "Prisoner of war", meaning: "A member of the armed forces captured by the enemy during a war; international law sets rules for how they are treated." },
     ],
   },
   {
@@ -113,6 +135,23 @@ const SPECS: DemoSpec[] = [
       { type: "multiple_choice", prompt: "Which two forces are fighting the war?", choices: ["Sudanese Armed Forces and Rapid Support Forces", "Sudan and South Sudan", "Sudan and Chad", "Two rival UN missions"], answerIndex: 0, explanation: "The war is between the Sudanese Armed Forces and the paramilitary RSF.", evidence: "between the Sudanese Armed Forces and the paramilitary Rapid Support Forces (RSF)" },
       { type: "map", prompt: "Through which neighbouring country are aid trucks being routed?", choices: ["Egypt", "Chad", "Ethiopia", "Libya"], countryIds: ["EGY", "TCD", "ETH", "LBY"], answerIndex: 1, explanation: "Aid is routed through the Adre crossing from Chad.", evidence: "Adre border crossing from neighbouring Chad" },
       { type: "cause_effect", prompt: "According to the briefing, what do aid deliveries depend on?", choices: ["Higher oil prices", "Both sides guaranteeing safe passage", "A new UN Secretary-General", "The end of the rainy season only"], answerIndex: 1, explanation: "Agencies said deliveries depend on safe passage from both sides.", evidence: "deliveries depend on both sides guaranteeing safe passage" },
+      { type: "cause_effect", skill: "inference", prompt: "If fighting continues through the rainy season, what is the most likely effect on the famine response?", choices: ["Aid access stays unpredictable, so fewer people are reliably reached", "Aid becomes easier because roads are less busy", "Chad closes its border to refugees", "The famine ends because harvests improve"], answerIndex: 0, explanation: "The briefing says deliveries depend on both sides guaranteeing safe passage, and that without a ceasefire access is likely to stay unpredictable in the rainy season. Less reliable access means fewer people reached on time.", evidence: "Without a ceasefire, access is likely to remain unpredictable during the rainy season" },
+      { type: "multiple_choice", skill: "critical", prompt: "The briefing marks who blocked earlier aid routes as Disputed. What is the most careful way to describe it?", choices: ["The Rapid Support Forces blocked the routes", "The Sudanese Armed Forces blocked the routes", "The 2 warring sides blame each other, and the facts are not settled", "Nobody has ever blocked aid in Sudan"], answerIndex: 2, explanation: "A disputed claim means the sides tell different stories. Naming either one as responsible would go further than the reporting does.", evidence: "The two warring sides dispute who is responsible for earlier blockages of aid routes" },
+    ],
+    connections: [
+      { from: "Sudanese Armed Forces", to: "Rapid Support Forces", label: "at war" },
+      { from: "UN humanitarian agencies", to: "Sudan", label: "deliver food aid" },
+      { from: "Chad", to: "Sudan", label: "aid route, hosts refugees" },
+      { from: "UN humanitarian agencies", to: "Chad", label: "route trucks via Adre" },
+    ],
+    timeline: [
+      { when: "Apr 2023", text: "War breaks out between the Sudanese Armed Forces and the RSF." },
+      { when: "2023 onward", text: "Millions are displaced; Chad takes in hundreds of thousands of refugees." },
+      { when: "Demo day", text: "UN agencies expand food aid to parts of Darfur facing famine." },
+    ],
+    keyTerms: [
+      { term: "Famine", meaning: "The most severe level of food crisis, when many people lack food and hunger-related deaths rise." },
+      { term: "Paramilitary", meaning: "An armed group organised like an army but outside a country's regular armed forces." },
     ],
   },
   {
@@ -548,6 +587,9 @@ export function buildDemoContent(now: Date): { events: NewsEvent[]; quizzes: Qui
         whyItMatters: s.whyItMatters,
         whatNext: s.whatNext,
         readingMinutes: Math.max(2, Math.round(wordCount / 120)),
+        connections: s.connections,
+        timeline: s.timeline,
+        keyTerms: s.keyTerms,
       },
       sources: [demoSource(s.id, when.toISOString())],
       quizId,

@@ -6,7 +6,7 @@
  */
 import { buildDemoTrends } from "@/data/demo/trends";
 import { toPublicTrends } from "@/lib/trends";
-import { REWARDS } from "@/lib/config";
+import { quizMaxCoins } from "@/lib/config";
 import { buildDemoContent } from "@/data/demo/events";
 import { FIGURE_IDS } from "@/data/figures";
 import {
@@ -146,8 +146,8 @@ export const browserBackend: Backend = {
   async news() {
     const maxCoins: Record<string, number> = {};
     for (const e of content.events) {
-      const n = QUIZZES.get(e.quizId)?.questions.length ?? 0;
-      if (n) maxCoins[e.id] = n * REWARDS.coinsPerCorrect + REWARDS.perfectBonusCoins;
+      const n = quizMaxCoins(QUIZZES.get(e.quizId)?.questions ?? []);
+      if (n) maxCoins[e.id] = n;
     }
     return { mode: "demo", updatedAt: anchor.toISOString(), events: content.events, maxCoins, trends: demoTrends() };
   },
@@ -198,7 +198,7 @@ export const browserBackend: Backend = {
       const quiz = quizOf(quizId);
       const r = mutate((p, now) => startQuiz(p, quiz, now));
       return {
-        quiz: { id: quiz.id, eventId: quiz.eventId, questions: quiz.questions.map(({ id, type, prompt, choices, countryIds, figureIds }) => ({ id, type, prompt, choices, countryIds, figureIds })) },
+        quiz: { id: quiz.id, eventId: quiz.eventId, questions: quiz.questions.map(({ id, type, skill, prompt, choices, countryIds, figureIds }) => ({ id, type, skill: skill ?? "recall", prompt, choices, countryIds, figureIds })) },
         resumed: r.resumed,
         player: r.state,
         replay: !!r.state.quizRecords[quiz.id],

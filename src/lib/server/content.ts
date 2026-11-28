@@ -45,6 +45,6 @@ export function toPublicQuiz(q: Quiz): PublicQuiz {
   return {
     id: q.id,
     eventId: q.eventId,
-    questions: q.questions.map(({ id, type, prompt, choices, countryIds, figureIds }) => ({ id, type, prompt, choices, countryIds, figureIds })),
+    questions: q.questions.map(({ id, type, skill, prompt, choices, countryIds, figureIds }) => ({ id, type, skill: skill ?? "recall", prompt, choices, countryIds, figureIds })),
   };
 }

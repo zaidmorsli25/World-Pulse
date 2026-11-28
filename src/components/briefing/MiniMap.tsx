@@ -39,23 +39,35 @@ export function QuizRegionMap({ countryIds, selected, correct, onPick, disabled 
   }, [world, countryIds]);
 
   if (!data) return <div className="h-[220px] animate-pulse rounded-2xl bg-ocean-400/20" />;
+  const answered = correct !== null;
+  // Once answered, the rest of the map fades to grey so the answer stands out: the correct country
+  // turns bright gold with a pulsing outline and a check badge, a wrong pick turns red.
+  const order = data.cand.map((_, i) => i).sort((a, b) => (a === correct ? 1 : 0) - (b === correct ? 1 : 0));
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full rounded-2xl" style={{ background: "linear-gradient(#2d86cc,#1f67a8)" }} role="group" aria-label="Map of the candidate countries">
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full rounded-2xl transition-[background] duration-500" style={{ background: answered ? "linear-gradient(#5d7a96,#4a6580)" : "linear-gradient(#2d86cc,#1f67a8)" }} role="group" aria-label="Map of the candidate countries">
       {data.all.map((c) => (
-        <path key={c.id} d={c.d} fill="#7dba67" stroke="#3f7334" strokeWidth={0.5} />
+        <path key={c.id} d={c.d} fill={answered ? "#b9c0c6" : "#7dba67"} stroke={answered ? "#8e979f" : "#3f7334"} strokeWidth={0.5} />
       ))}
-      {data.cand.map((c, i) => {
+      {order.map((i) => {
+        const c = data.cand[i];
         if (!c) return null;
         const isCorrect = correct === i;
         const isSel = selected === i;
-        const fill = correct !== null ? (isCorrect ? "#3fbf6f" : isSel ? "#e5484d" : "#c9d6c2") : isSel ? "#fff3c4" : HIGHLIGHT[i % HIGHLIGHT.length];
+        const fill = answered ? (isCorrect ? "#ffc933" : isSel ? "#e5484d" : "#dfe3e6") : isSel ? "#fff3c4" : HIGHLIGHT[i % HIGHLIGHT.length];
         return (
           <g key={c.id}>
+            {answered && isCorrect && (
+              <path d={c.d} fill="none" stroke="#ffc933" strokeWidth={9} strokeLinejoin="round" opacity={0.55}>
+                <animate attributeName="stroke-width" values="4;14;4" dur="1.6s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.75;0.15;0.75" dur="1.6s" repeatCount="indefinite" />
+              </path>
+            )}
             <path
               d={c.d}
               fill={fill}
-              stroke="#fff"
-              strokeWidth={isSel ? 2.4 : 1.2}
+              stroke={answered && isCorrect ? "#0d1a2e" : "#fff"}
+              strokeWidth={answered && isCorrect ? 2.6 : isSel ? 2.4 : 1.2}
+              style={{ transition: "fill .4s" }}
               className={disabled ? "" : "cursor-pointer transition hover:brightness-110"}
               onClick={() => !disabled && onPick(i)}
             />
@@ -69,9 +81,9 @@ export function QuizRegionMap({ countryIds, selected, correct, onPick, disabled 
                     <circle cx={c.c[0]} cy={c.c[1]} r={2.2} fill="#0d1a2e" stroke="#fff" strokeWidth={1} />
                   </>
                 )}
-                <circle cx={c.badge[0]} cy={c.badge[1]} r={11} fill={c.small ? fill : "#0d1a2e"} stroke={c.small ? "#0d1a2e" : "none"} strokeWidth={2} opacity={c.small ? 1 : 0.85} />
-                <text x={c.badge[0]} y={c.badge[1] + 4.5} textAnchor="middle" fontSize={13} fontWeight={700} fill={c.small ? "#0d1a2e" : "#fff"} fontFamily="'Fredoka Variable', system-ui" pointerEvents="none">
-                  {LETTERS[i]}
+                <circle cx={c.badge[0]} cy={c.badge[1]} r={answered && isCorrect ? 14 : 11} fill={answered && isCorrect ? "#2f9e44" : answered && isSel ? "#e5484d" : c.small ? fill : "#0d1a2e"} stroke={answered && isCorrect ? "#fff" : c.small ? "#0d1a2e" : "none"} strokeWidth={answered && isCorrect ? 2.5 : 2} opacity={c.small || answered ? 1 : 0.85} />
+                <text x={c.badge[0]} y={c.badge[1] + 4.5} textAnchor="middle" fontSize={answered && isCorrect ? 15 : 13} fontWeight={700} fill={c.small && !answered ? "#0d1a2e" : "#fff"} fontFamily="'Fredoka Variable', system-ui" pointerEvents="none">
+                  {answered && isCorrect ? "✓" : answered && isSel ? "✗" : LETTERS[i]}
                 </text>
               </g>
             )}

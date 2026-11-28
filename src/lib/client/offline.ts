@@ -138,7 +138,7 @@ export function withOffline(http: Backend): Backend {
         const pub = {
           id: quiz.id,
           eventId: quiz.eventId,
-          questions: quiz.questions.map(({ id, type, prompt, choices, countryIds, figureIds }) => ({ id, type, prompt, choices, countryIds, figureIds })),
+          questions: quiz.questions.map(({ id, type, prompt, choices, countryIds, figureIds, skill }) => ({ id, type, prompt, choices, countryIds, figureIds, skill: skill ?? "recall" })),
         };
         return { quiz: pub, resumed: res.resumed, player: res.state, replay: !!res.state.quizRecords[quiz.id] };
       }

@@ -135,10 +135,22 @@ export function BigPictureModal() {
 }
 
 function BigPicture({ t }: { t: PublicTrend }) {
-  const { openBigPicture, openEvent, setLensTrend, eventsById, go, section, player, openBook } = useGame();
+  const { openBigPicture, openEvent, setLensTrend, eventsById, go, section, player, openBook, openEventId } = useGame();
   const { read, total } = useTrendProgress(t);
+  // Opened from a briefing (or its quiz): that briefing stays open underneath, so offer a way back.
+  const under = openEventId ? eventsById.get(openEventId) : undefined;
   return (
     <>
+      {under && (
+        <button
+          onClick={() => openBigPicture(null)}
+          className="flex shrink-0 items-center gap-2 bg-gold-400 px-5 py-2.5 pr-14 text-left text-sm font-bold text-navy-900 transition hover:bg-gold-300 sm:px-8"
+        >
+          <span aria-hidden>←</span>
+          <span className="min-w-0 truncate">Back to {under.title}</span>
+          <span className="ml-auto hidden shrink-0 font-semibold text-navy-900/70 sm:inline">Your quiz progress is saved</span>
+        </button>
+      )}
       <header className="relative shrink-0 px-6 pb-5 pt-6 text-white sm:px-8" style={{ background: `linear-gradient(135deg, ${t.color}, ${shade(t.color)})` }}>
         <div className="absolute inset-0 opacity-15" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, #fff 0, transparent 40%)" }} />
         <div className="relative pr-10">
@@ -257,6 +269,7 @@ function BigPicture({ t }: { t: PublicTrend }) {
             className="btn btn-blue"
             onClick={() => {
               openBigPicture(null);
+              openEvent(null);
               setLensTrend(t.id);
               if (section !== "map") go("map");
             }}
@@ -271,7 +284,7 @@ function BigPicture({ t }: { t: PublicTrend }) {
 
 /** "Part of a bigger story" box inside an event's briefing. */
 export function EventTrends({ eventId }: { eventId: string }) {
-  const { trends, openBigPicture, openEvent } = useGame();
+  const { trends, openBigPicture } = useGame();
   const mine = trends.filter((t) => t.status === "active" && t.links.some((l) => l.eventId === eventId));
   if (!mine.length) return null;
   return (
@@ -294,10 +307,7 @@ export function EventTrends({ eventId }: { eventId: string }) {
               </span>
               <button
                 className="btn btn-ghost !py-1.5 text-sm"
-                onClick={() => {
-                  openEvent(null);
-                  openBigPicture(t.id);
-                }}
+                onClick={() => openBigPicture(t.id)}
               >
                 See the big picture
               </button>

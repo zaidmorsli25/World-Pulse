@@ -1,12 +1,16 @@
 "use client";
 import { useEffect, useState } from "react";
-import { sound } from "./sound";
+import { sound, type Ambience, type MusicTrack } from "./sound";
 
 export interface Settings {
   sfxOn: boolean;
   musicOn: boolean;
   sfxVolume: number;
   musicVolume: number;
+  musicTrack: MusicTrack;
+  /** ambient soundscape; "room" follows the HQ room on screen */
+  ambience: Ambience;
+  ambienceVolume: number;
   motion: "system" | "reduced" | "full";
   showLabels: boolean;
   showGraticule: boolean;
@@ -14,7 +18,7 @@ export interface Settings {
   trendLinesAlways: boolean;
 }
 
-export const DEFAULT_SETTINGS: Settings = { sfxOn: true, musicOn: false, sfxVolume: 0.6, musicVolume: 0.35, motion: "system", showLabels: true, showGraticule: true, trendLinesAlways: false };
+export const DEFAULT_SETTINGS: Settings = { sfxOn: true, musicOn: false, sfxVolume: 0.6, musicVolume: 0.35, musicTrack: "strategy", ambience: "room", ambienceVolume: 0.5, motion: "system", showLabels: true, showGraticule: true, trendLinesAlways: false };
 const KEY = "worldpulse-settings";
 
 /** Per-device preferences (audio, motion, map display). Stored in localStorage when available. */

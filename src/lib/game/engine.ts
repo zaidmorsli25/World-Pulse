@@ -4,7 +4,7 @@
  * XP maths can never be manipulated from the browser.
  */
 import { AVATAR_LIMITS, REQUIRED_AVATAR_KEYS } from "./avatarOptions";
-import { REWARDS, RANKS } from "../config";
+import { REWARDS, RANKS, SKILL_REWARDS } from "../config";
 import type {
   AvatarConfig,
   Category,
@@ -57,7 +57,7 @@ export function newPlayer(userId: string, username: string, now: Date): { state:
     streak: { count: 1, best: 1, lastActiveDay: day, shields: 1 },
     quizRecords: {},
     inventory: [...STARTER_ITEMS],
-    equipped: { outfit: "outfit-casual", background: "bg-basement", desk: "desk-folding", wallmap: "map-poster", monitor: "mon-laptop", bookshelf: "shelf-crate", display: [] },
+    equipped: { outfit: "outfit-casual", background: "bg-basement", desk: "desk-folding", wallmap: "map-poster", monitor: "mon-laptop", bookshelf: "shelf-crate", plant: "plant-fern", rug: "rug-woven", display: [] },
     achievements: {},
     countriesExplored: [],
     figuresViewed: [],
@@ -88,6 +88,14 @@ export interface EngineResult {
 function settle(before: PlayerState, s: PlayerState, ledger: LedgerEntry[], now: Date): EngineResult {
   const events: GameEvents = { achievements: [], coins: 0, xp: 0 };
   // Achievements can cascade (e.g. "Collector" after a rank reward), so loop until stable.
+  // Starter items added after a player signed up (e.g. the potted fern) arrive once, already placed.
+  for (const id of STARTER_ITEMS) {
+    if (s.inventory.includes(id)) continue;
+    s.inventory.push(id);
+    const item = CATALOG_BY_ID.get(id)!;
+    const slot = item.slot as Exclude<typeof item.slot, "display">;
+    if (item.slot !== "display" && !s.equipped[slot]) s.equipped[slot] = id;
+  }
   for (let guard = 0; guard < 5; guard++) {
     let changed = false;
     // Rank rewards
@@ -231,8 +239,17 @@ export function completeQuiz(p: PlayerState, quiz: Quiz, category: Category, now
   const prev = s.quizRecords[quiz.id];
   const prevBest = prev?.bestCorrect ?? 0;
   const firstCompletion = !prev;
-  let coins = firstCompletion ? correct * REWARDS.coinsPerCorrect : REWARDS.replayCoins;
-  let xp = firstCompletion ? correct * REWARDS.xpPerCorrect : REWARDS.replayXp;
+  // Each correct answer pays by its skill: inference and critical-thinking questions are worth more.
+  const earned = results.reduce(
+    (a, r, i) => {
+      if (!r.correct) return a;
+      const k = SKILL_REWARDS[quiz.questions[i].skill ?? "recall"];
+      return { coins: a.coins + k.coins, xp: a.xp + k.xp };
+    },
+    { coins: 0, xp: 0 },
+  );
+  let coins = firstCompletion ? earned.coins : REWARDS.replayCoins;
+  let xp = firstCompletion ? earned.xp : REWARDS.replayXp;
   if (firstCompletion && perfect) {
     coins += REWARDS.perfectBonusCoins;
     xp += REWARDS.perfectBonusXp;
@@ -300,7 +317,7 @@ export function equip(p: PlayerState, itemId: string | null, slot: string, now: 
     }
     return settle(p, s, [], now);
   }
-  const valid = ["outfit", "headwear", "accessory", "background", "desk", "wallmap", "monitor", "bookshelf", "flag", "globe"] as const;
+  const valid = ["outfit", "headwear", "accessory", "background", "desk", "wallmap", "monitor", "bookshelf", "flag", "globe", "plant", "lamp", "rug", "pet"] as const;
   type V = (typeof valid)[number];
   if (!valid.includes(slot as V)) throw new GameError("bad_slot", "Unknown slot.");
   if (itemId === null) {

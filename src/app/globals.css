@@ -108,3 +108,31 @@ html {
   animation-iteration-count: 1 !important;
   transition-duration: 0.001ms !important;
 }
+
+/* HQ ambient animation (pets, flames, screens). Stilled when motion is reduced. */
+@keyframes wp-tail { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
+.wp-tail { transform-box: fill-box; transform-origin: 0% 100%; animation: wp-tail 1.8s ease-in-out infinite; }
+@keyframes wp-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+.wp-blink { transform-box: fill-box; transform-origin: center; animation: wp-blink 4s infinite; }
+@keyframes wp-flicker { 0%, 100% { transform: scale(1, 1); opacity: 0.95; } 25% { transform: scale(0.94, 1.08); opacity: 0.85; } 50% { transform: scale(1.05, 0.93); opacity: 1; } 75% { transform: scale(0.97, 1.04); opacity: 0.9; } }
+.wp-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: wp-flicker 0.9s ease-in-out infinite; }
+@keyframes wp-drift { from { transform: translateX(-30%); } to { transform: translateX(130%); } }
+.wp-drift { animation: wp-drift 90s linear infinite; }
+@keyframes wp-twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+.wp-twinkle { animation: wp-twinkle 3s ease-in-out infinite; }
+@keyframes wp-spin { to { transform: rotate(360deg); } }
+.wp-spin { transform-box: fill-box; transform-origin: center; animation: wp-spin 14s linear infinite; }
+@keyframes wp-scan { 0% { transform: translateY(0); } 100% { transform: translateY(100%); } }
+@keyframes wp-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.wp-glow { animation: wp-glow 2.6s ease-in-out infinite; }
+@keyframes wp-rain { from { transform: translateY(-20%); } to { transform: translateY(20%); } }
+.wp-rain { animation: wp-rain 0.7s linear infinite; }
+@keyframes wp-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.wp-ticker { animation: wp-ticker 60s linear infinite; }
+@keyframes wp-sway { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(-6deg); } }
+.wp-sway { transform-box: fill-box; transform-origin: 0% 50%; animation: wp-sway 2.4s ease-in-out infinite; }
+@keyframes wp-steam { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 0.6; } 100% { transform: translateY(-40px); opacity: 0; } }
+.wp-steam { animation: wp-steam 3.2s ease-out infinite; }
+.reduce-motion .wp-tail, .reduce-motion .wp-blink, .reduce-motion .wp-flame, .reduce-motion .wp-drift, .reduce-motion .wp-twinkle, .reduce-motion .wp-spin, .reduce-motion .wp-glow, .reduce-motion .wp-rain, .reduce-motion .wp-ticker, .reduce-motion .wp-sway, .reduce-motion .wp-steam { animation: none; }
+.hq-hot { cursor: pointer; transition: filter 160ms ease; }
+.hq-hot:hover, .hq-hot:focus-visible { filter: drop-shadow(0 0 6px #ffd76a) drop-shadow(0 0 2px #ffd76a) brightness(1.08); outline: none; }
