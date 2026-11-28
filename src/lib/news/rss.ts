@@ -56,6 +56,8 @@ export function stripTracking(url: string): string {
   try {
     const u = new URL(url);
     for (const k of [...u.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$|mc_cid$|mc_eid$|cmp$)/i.test(k)) u.searchParams.delete(k);
+    // UN News feed items point at a redirect (/feed/view/en/story/...); use the article's own address.
+    if (u.hostname === "news.un.org" && u.pathname.startsWith("/feed/view/")) u.pathname = u.pathname.slice("/feed/view".length);
     return u.toString();
   } catch {
     return url;

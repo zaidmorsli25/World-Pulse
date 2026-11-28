@@ -91,6 +91,7 @@ describe("sources and parsing", () => {
     expect(items.map((i) => i.url)).toEqual(["https://apnews.com/article/lebanon-unifil-c758141b"]);
     expect(items[0].syndicatedFrom).toBeNull();
     expect(stripTracking("https://www.cbc.ca/news/x?cmp=rss&id=4")).toBe("https://www.cbc.ca/news/x?id=4");
+    expect(stripTracking("https://news.un.org/feed/view/en/story/2026/11/1168893")).toBe("https://news.un.org/en/story/2026/11/1168893");
   });
   it("uses only approved publications and never ships a Reuters feed without explicit config", () => {
     const feeds = configuredFeeds({});
