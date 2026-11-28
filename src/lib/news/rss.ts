@@ -51,11 +51,24 @@ export function stableId(s: string): string {
   return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
 }
 
+/** Removes tracking parameters (utm_*, fbclid, etc.) so the same article always has the same URL. */
+export function stripTracking(url: string): string {
+  try {
+    const u = new URL(url);
+    for (const k of [...u.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$|mc_cid$|mc_eid$|cmp$)/i.test(k)) u.searchParams.delete(k);
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
 /** Detects wire copy republished by another approved outlet, e.g. nytimes.com/reuters/... */
 export function detectSyndication(publication: Publication, url: string, text: string): Publication | null {
   const u = url.toLowerCase();
   if (publication !== "Reuters" && (/\/reuters\//.test(u) || /^\(?reuters\)?\s*[-–—]/i.test(text))) return "Reuters";
   if (publication !== "Bloomberg" && (/\/bloomberg\//.test(u) || /^\(?bloomberg\)?\s*[-–—]/i.test(text))) return "Bloomberg";
+  // AP datelines look like "BEIRUT (AP) — ..."; CBC and NPR often run AP copy.
+  if (publication !== "Associated Press" && /^[A-Z][A-Za-z .,'-]{0,60}\(AP\)\s*[-–—]/.test(text)) return "Associated Press";
   return null;
 }
 
@@ -66,7 +79,7 @@ export function parseFeed(xml: string, feed: FeedConfig): RawArticle[] {
   items.forEach((it, rank) => {
     const item = it as Record<string, unknown>;
     const link = typeof item.link === "string" ? item.link : ((item.link as Record<string, string>)?.["@_href"] ?? cleanText(item.guid));
-    const url = cleanText(link, 1000);
+    const url = stripTracking(cleanText(link, 1000));
     const headline = cleanText(item.title, 300);
     if (!headline || !url || !urlBelongsTo(feed.publication, url)) return;
     const date = new Date(cleanText(item.pubDate ?? item.published ?? item.updated ?? item["dc:date"]));

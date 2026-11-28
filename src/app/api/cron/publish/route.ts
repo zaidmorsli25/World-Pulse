@@ -72,7 +72,7 @@ export const POST = handler({ limit: 10, body: Body }, async ({ req, body }) => 
       notes.push({ id: p.id, title, result: `rejected: ${reason}` });
       continue;
     }
-    // Extra reporting is accepted only from the six approved publications, on their own domains.
+    // Extra reporting is accepted only from the approved publications, on their own domains.
     const extras: RawArticle[] = [];
     const refs = new Map<string, string>();
     const skipped: string[] = [];
