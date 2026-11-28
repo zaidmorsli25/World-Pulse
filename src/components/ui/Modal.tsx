@@ -1,8 +1,38 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { sound } from "@/lib/client/sound";
 import { NavIcon } from "./icons";
+
+// Open layers (modals, photo viewers) in the order they opened. Only the top one answers Escape,
+// so closing a layer over a briefing never closes the briefing (or loses its quiz) as well.
+let nextLayer = 0;
+const layers: number[] = [];
+
+/** Registers an open layer. Returns its stacking depth (0 = first) and whether it is on top. */
+export function useLayer(open: boolean, onEscape: () => void) {
+  const [depth, setDepth] = useState(0);
+  const cb = useRef(onEscape);
+  cb.current = onEscape;
+  useEffect(() => {
+    if (!open) return;
+    const id = ++nextLayer;
+    layers.push(id);
+    setDepth(layers.length - 1);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || layers[layers.length - 1] !== id) return;
+      e.stopPropagation();
+      cb.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      const i = layers.indexOf(id);
+      if (i >= 0) layers.splice(i, 1);
+    };
+  }, [open]);
+  return depth;
+}
 
 /** Accessible modal: focus moves in, Escape closes, focus is restored on close. */
 export function Modal({
@@ -21,17 +51,16 @@ export function Modal({
   className?: string;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const depth = useLayer(open, () => {
+    sound.play("close");
+    onClose();
+  });
   useEffect(() => {
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
     const t = setTimeout(() => ref.current?.focus(), 30);
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        sound.play("close");
-        onClose();
-      }
-      if (e.key === "Tab" && ref.current) {
+      if (e.key === "Tab" && ref.current && ref.current.contains(document.activeElement)) {
         const f = ref.current.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
         if (!f.length) return;
         const first = f[0];
@@ -56,7 +85,7 @@ export function Modal({
   return (
     <AnimatePresence>
       {open && (
-        <motion.div className="fixed inset-0 z-40 flex items-end justify-center p-0 sm:items-center sm:p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+        <motion.div style={{ zIndex: 40 + depth * 2 }} className="fixed inset-0 flex items-end justify-center p-0 sm:items-center sm:p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
           <div
             className="absolute inset-0 bg-navy-950/55 backdrop-blur-[2px]"
             onClick={() => {

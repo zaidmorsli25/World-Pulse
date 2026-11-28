@@ -5,7 +5,7 @@
 import countries from "@/data/generated/countries.json";
 import { FIGURE_IDS } from "@/data/figures";
 import { NEWS } from "../config";
-import type { Category, Involved, NewsEvent, Quiz, Region } from "../types";
+import type { Briefing, Category, Involved, NewsEvent, Quiz, Region } from "../types";
 import type { LiveNews, Store, StoredArticle } from "../server/store/types";
 import { categorize, detectFigures, relevance } from "./classify";
 import { clusterArticles, dedupe, independentOutlets, type Cluster } from "./cluster";
@@ -13,7 +13,7 @@ import { scoreImportance } from "./importance";
 import { fetchFeed, stableId, type RawArticle } from "./rss";
 import { configuredFeeds } from "./sources";
 import { Summarizer, type GeneratedBriefing } from "./summarize";
-import { briefingText, COUNTRY_IDS, sanitizeClaims, validateQuiz } from "./validate";
+import { briefingText, COUNTRY_IDS, sanitizeClaims, sanitizeVisuals, validateQuiz } from "./validate";
 
 type CountryRec = { id: string; region: string | null; latlng: number[] | null };
 const COUNTRY = new Map((countries as CountryRec[]).map((c) => [c.id, c]));
@@ -61,7 +61,7 @@ export function buildEvent(c: Cluster, g: GeneratedBriefing, now: Date): { event
   const ids = new Set(c.articles.map((a) => a.id));
   const whatHappened = sanitizeClaims(g.whatHappened, ids, true);
   if (!whatHappened.length) return { reason: "no supported claims about the event" };
-  const briefing = {
+  const briefing: Briefing = {
     whatHappened,
     background: sanitizeClaims(g.background, ids, false),
     whyItMatters: sanitizeClaims(g.whyItMatters, ids, false),
@@ -74,6 +74,7 @@ export function buildEvent(c: Cluster, g: GeneratedBriefing, now: Date): { event
       }),
     readingMinutes: 2,
   };
+  Object.assign(briefing, sanitizeVisuals(briefing, g));
   const text = briefingText(briefing);
   const { valid, issues } = validateQuiz(
     g.questions.map((q) => ({

@@ -2,7 +2,6 @@
 import { useEffect, useState } from "react";
 import type { LedgerRow } from "@/lib/client/backend";
 import { COUNTRY_BY_ID } from "@/lib/client/world";
-import { continentsExplored } from "@/lib/game/achievements";
 import { levelFromXp } from "@/lib/game/progression";
 import { useGame } from "../game/GameProvider";
 import { AvatarStudio } from "../profile/AvatarStudio";
@@ -28,8 +27,7 @@ export function ProfileSection() {
     ["Perfect scores", player.stats.perfectQuizzes],
     ["Accuracy", player.stats.questionsAnswered ? `${Math.round((player.stats.correctAnswers / player.stats.questionsAnswered) * 100)}%` : "—"],
     ["Countries explored", player.countriesExplored.length],
-    ["Continents", `${continentsExplored(player).length} / 5`],
-    ["Leaders studied", player.figuresViewed.length],
+    ["Trends followed", Object.values(player.trendBooks ?? {}).filter((b) => b.following).length],
     ["Current streak", `${player.streak.count} days`],
     ["Best streak", `${player.streak.best} days`],
     ["Items owned", player.inventory.length],

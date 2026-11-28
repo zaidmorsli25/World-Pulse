@@ -77,6 +77,13 @@ export interface Importance {
   breakdown: ImportanceBreakdown;
 }
 
+/** A labelled link between 2 actors in the briefing's connection map (names from `involved`). */
+export interface Connection {
+  from: string;
+  to: string;
+  label: string;
+}
+
 export interface Briefing {
   whatHappened: Claim[];
   background: Claim[];
@@ -84,6 +91,12 @@ export interface Briefing {
   whyItMatters: Claim[];
   whatNext: Claim[];
   readingMinutes: number;
+  /** Visual learning aids (added Nov 2026; older briefings have none). */
+  connections?: Connection[];
+  /** key moments, oldest first; `when` is a short date such as "2014" or "Nov 2026" */
+  timeline?: { when: string; text: string }[];
+  /** plain-language definitions of the key terms a reader needs */
+  keyTerms?: { term: string; meaning: string }[];
 }
 
 export interface NewsEvent {
@@ -105,9 +118,19 @@ export interface NewsEvent {
 
 export type QuestionType = "multiple_choice" | "true_false" | "country_id" | "figure_id" | "cause_effect" | "map";
 
+/**
+ * What a question asks of the player. Recall: something the briefing states. Inference: a
+ * conclusion that follows from what it states. Critical: weighing evidence, labels, motives or
+ * missing information. Deeper questions pay more.
+ */
+export const QUESTION_SKILLS = ["recall", "inference", "critical"] as const;
+export type QuestionSkill = (typeof QUESTION_SKILLS)[number];
+
 export interface QuizQuestion {
   id: string;
   type: QuestionType;
+  /** missing means recall (older quizzes) */
+  skill?: QuestionSkill;
   prompt: string;
   choices: string[];
   answerIndex: number;
@@ -150,7 +173,12 @@ export type Slot =
   | "flag"
   | "globe"
   | "display"
-  | "room";
+  | "room"
+  // office decor added in the Nov 2026 HQ update; the pet follows you through every room
+  | "plant"
+  | "lamp"
+  | "rug"
+  | "pet";
 
 export const RARITIES = ["common", "uncommon", "rare", "epic", "legendary"] as const;
 export type Rarity = (typeof RARITIES)[number];

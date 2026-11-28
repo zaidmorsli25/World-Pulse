@@ -126,13 +126,44 @@ describe("demo content", () => {
       }
     }
   });
-  it("has 3–5 valid questions per quiz, grounded in the briefing text", () => {
+  it("has 3–7 valid questions per quiz, grounded in the briefing text", () => {
     for (const e of events) {
       const q = quizzes.find((x) => x.id === e.quizId)!;
       expect(q.questions.length).toBeGreaterThanOrEqual(3);
-      expect(q.questions.length).toBeLessThanOrEqual(5);
+      expect(q.questions.length).toBeLessThanOrEqual(7);
       const { issues } = validateQuiz(q.questions, briefingText(e.briefing));
       expect(issues, `${e.id}: ${JSON.stringify(issues)}`).toEqual([]);
     }
+  });
+});
+
+describe("deeper quizzes and visual aids", () => {
+  it("keeps question skills, orders recall before inference before critical, and pays more for thinking", async () => {
+    const { validateQuiz } = await import("@/lib/news/validate");
+    const { SKILL_REWARDS } = await import("@/lib/config");
+    const text = "The talks failed because both sides refused to move.";
+    const base = { type: "multiple_choice" as const, choices: ["A", "B"], answerIndex: 0, explanation: "x", evidence: "both sides refused to move" };
+    const { valid } = validateQuiz(
+      [
+        { ...base, prompt: "c?", skill: "critical" },
+        { ...base, prompt: "i?", skill: "inference" },
+        { ...base, prompt: "r?" },
+      ],
+      text,
+    );
+    expect(valid.map((q) => q.skill ?? "recall")).toEqual(["recall", "inference", "critical"]);
+    expect(SKILL_REWARDS.critical.coins).toBeGreaterThan(SKILL_REWARDS.inference.coins);
+    expect(SKILL_REWARDS.inference.coins).toBeGreaterThan(SKILL_REWARDS.recall.coins);
+  });
+
+  it("drops connections that do not name people or countries in the briefing", async () => {
+    const { sanitizeVisuals } = await import("@/lib/news/validate");
+    const involved = [
+      { name: "Chad", kind: "country" as const, role: "r" },
+      { name: "Sudan", kind: "country" as const, role: "r" },
+    ];
+    const v = sanitizeVisuals({ involved }, { connections: [{ from: "chad", to: "Sudan", label: "aid route" }, { from: "Chad", to: "Mars", label: "x" }, { from: "Sudan", to: "Chad", label: "dup" }], timeline: [{ when: "", text: "no date" }] });
+    expect(v.connections).toEqual([{ from: "Chad", to: "Sudan", label: "aid route" }]);
+    expect(v.timeline).toEqual([]);
   });
 });

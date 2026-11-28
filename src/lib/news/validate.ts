@@ -16,8 +16,39 @@ export const normalize = (s: string) =>
     .replace(/[^a-z0-9%]+/g, " ")
     .trim();
 
-export function briefingText(b: Pick<Briefing, "whatHappened" | "background" | "whyItMatters" | "whatNext" | "involved">): string {
-  return [...b.whatHappened, ...b.background, ...b.whyItMatters, ...b.whatNext].map((c) => c.text).join(" ") + " " + b.involved.map((i) => `${i.name} ${i.role}`).join(" ");
+export function briefingText(b: Pick<Briefing, "whatHappened" | "background" | "whyItMatters" | "whatNext" | "involved" | "timeline" | "keyTerms">): string {
+  return (
+    [...b.whatHappened, ...b.background, ...b.whyItMatters, ...b.whatNext].map((c) => c.text).join(" ") +
+    " " +
+    b.involved.map((i) => `${i.name} ${i.role}`).join(" ") +
+    (b.timeline?.length ? " " + b.timeline.map((t) => `${t.when} ${t.text}`).join(" ") : "") +
+    (b.keyTerms?.length ? " " + b.keyTerms.map((t) => `${t.term} ${t.meaning}`).join(" ") : "")
+  );
+}
+
+/** Keeps only well-formed visual aids: connection ends must name someone in the briefing. */
+export function sanitizeVisuals(b: Pick<Briefing, "involved">, g: { connections?: { from: string; to: string; label: string }[]; timeline?: { when: string; text: string }[]; keyTerms?: { term: string; meaning: string }[] }) {
+  const names = new Map(b.involved.map((i) => [normalize(i.name), i.name]));
+  const seen = new Set<string>();
+  const connections = (g.connections ?? [])
+    .map((c) => ({ from: names.get(normalize(c.from ?? "")), to: names.get(normalize(c.to ?? "")), label: (c.label ?? "").trim().slice(0, 40) }))
+    .filter((c): c is { from: string; to: string; label: string } => {
+      if (!c.from || !c.to || c.from === c.to || !c.label) return false;
+      const k = [c.from, c.to].sort().join("|");
+      if (seen.has(k)) return false;
+      seen.add(k);
+      return true;
+    })
+    .slice(0, 8);
+  const timeline = (g.timeline ?? [])
+    .map((t) => ({ when: (t.when ?? "").trim().slice(0, 24), text: (t.text ?? "").trim().slice(0, 220) }))
+    .filter((t) => t.when && t.text)
+    .slice(0, 6);
+  const keyTerms = (g.keyTerms ?? [])
+    .map((t) => ({ term: (t.term ?? "").trim().slice(0, 40), meaning: (t.meaning ?? "").trim().slice(0, 260) }))
+    .filter((t) => t.term && t.meaning)
+    .slice(0, 4);
+  return { connections, timeline, keyTerms };
 }
 
 export interface QuestionIssue {
@@ -31,6 +62,7 @@ export function validateQuestion(q: Omit<QuizQuestion, "id">, text: string): str
   if (q.choices.some((c) => !c?.trim())) return "empty choice";
   if (new Set(q.choices.map(normalize)).size !== q.choices.length) return "duplicate choices";
   if (!Number.isInteger(q.answerIndex) || q.answerIndex < 0 || q.answerIndex >= q.choices.length) return "answer index out of range";
+  if (q.skill !== undefined && !["recall", "inference", "critical"].includes(q.skill)) return "unknown skill";
   if (q.type === "true_false" && (q.choices.length !== 2 || normalize(q.choices[0]) !== "true" || normalize(q.choices[1]) !== "false")) return "true/false choices must be True, False";
   if (q.type === "map" || q.type === "country_id") {
     if (!q.countryIds || q.countryIds.length !== q.choices.length) return "countryIds must align with choices";
@@ -53,7 +85,10 @@ export function validateQuiz(questions: Omit<QuizQuestion, "id">[], text: string
     if (problem) issues.push({ index, problem });
     else valid.push(q);
   });
-  return { valid: valid.slice(0, 5), issues };
+  // Recall first, then inference, then critical thinking: the quiz builds from what happened to why.
+  const rank = { recall: 0, inference: 1, critical: 2 } as const;
+  const ordered = valid.slice(0, 7).map((q, i) => ({ q, i })).sort((a, b) => rank[a.q.skill ?? "recall"] - rank[b.q.skill ?? "recall"] || a.i - b.i).map((x) => x.q);
+  return { valid: ordered, issues };
 }
 
 /** Keeps only citations to articles in the cluster; event claims must keep at least one. */

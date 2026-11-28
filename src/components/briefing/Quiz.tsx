@@ -4,7 +4,8 @@ import { useCallback, useEffect, useState } from "react";
 import type { AnswerPayload, CompletePayload } from "@/lib/client/backend";
 import { sound } from "@/lib/client/sound";
 import { levelFromXp } from "@/lib/game/progression";
-import type { NewsEvent, PublicQuiz } from "@/lib/types";
+import type { NewsEvent, PublicQuiz, QuestionSkill } from "@/lib/types";
+import { SKILL_REWARDS } from "@/lib/config";
 import { FigureBadge } from "../figures/FigureBadge";
 import { useGame } from "../game/GameProvider";
 import { AnimatedNumber, Confetti, XPBar } from "../ui/bits";
@@ -20,8 +21,29 @@ const TYPE_LABEL: Record<string, string> = {
   map: "Map challenge",
 };
 
+const SKILL_STYLE: Record<QuestionSkill, { cls: string; icon: string }> = {
+  recall: { cls: "bg-ocean-400/15 text-ocean-700", icon: "🧠" },
+  inference: { cls: "bg-[#8e4ec6]/15 text-[#6b2fa3]", icon: "🔎" },
+  critical: { cls: "bg-gold-400/30 text-[#8a5a00]", icon: "⚖️" },
+};
+
+function SkillTag({ skill, replay }: { skill: QuestionSkill; replay: boolean }) {
+  const k = SKILL_REWARDS[skill];
+  return (
+    <span className={`chip inline-flex items-center gap-1 ${SKILL_STYLE[skill].cls}`} title={k.tip}>
+      <span aria-hidden>{SKILL_STYLE[skill].icon}</span> {k.label}
+      {!replay && (
+        <span className="ml-1 inline-flex items-center gap-0.5 font-bold">
+          · <Coin size={13} /> {k.coins}
+        </span>
+      )}
+    </span>
+  );
+}
+
 export function QuizView({ event, onExit, onDone }: { event: NewsEvent; onExit: () => void; onDone: () => void }) {
-  const { backend, apply, toast, player } = useGame();
+  const { backend, apply, toast, player, trends, openBigPicture } = useGame();
+  const trend = trends.find((t) => t.status === "active" && t.links.some((l) => l.eventId === event.id));
   const [quiz, setQuiz] = useState<PublicQuiz | null>(null);
   const [replay, setReplay] = useState(false);
   const [idx, setIdx] = useState(0);
@@ -130,7 +152,7 @@ export function QuizView({ event, onExit, onDone }: { event: NewsEvent; onExit: 
       </div>
     );
   if (!quiz) return <div className="grid flex-1 place-items-center p-10 font-display text-navy-700">Preparing your quiz…</div>;
-  if (result) return <QuizResults result={result} xpBefore={xpBefore} replay={replay} onDone={onDone} onReview={onExit} />;
+  if (result) return <QuizResults result={result} xpBefore={xpBefore} replay={replay} onDone={onDone} onReview={onExit} skills={quiz.questions.map((x, i) => ({ skill: x.skill ?? "recall", correct: !!feedback[i]?.correct }))} />;
 
   const q = quiz.questions[idx];
   const fb = feedback[idx];
@@ -140,9 +162,16 @@ export function QuizView({ event, onExit, onDone }: { event: NewsEvent; onExit: 
   return (
     <div className="scroll-thin flex-1 overflow-y-auto px-6 py-6 sm:px-8">
       <div className="mb-4 flex items-center justify-between gap-3">
-        <button className="text-sm font-semibold text-ocean-700 hover:underline" onClick={onExit}>
-          ← Re-read briefing
-        </button>
+        <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <button className="text-sm font-semibold text-ocean-700 hover:underline" onClick={onExit}>
+            ← Re-read briefing
+          </button>
+          {trend && (
+            <button className="text-sm font-semibold text-ocean-700 hover:underline" onClick={() => openBigPicture(trend.id)} title="Opens on top of your quiz. Close it to come straight back here.">
+              🧵 The big picture
+            </button>
+          )}
+        </span>
         <div className="flex gap-1.5" aria-label={`Question ${idx + 1} of ${quiz.questions.length}`}>
           {quiz.questions.map((_, i) => (
             <span key={i} className={`h-2.5 w-8 rounded-full ${feedback[i] ? (feedback[i]!.correct ? "bg-land-500" : "bg-[#e5484d]") : i === idx ? "bg-gold-400" : "bg-parchment-200"}`} />
@@ -152,9 +181,12 @@ export function QuizView({ event, onExit, onDone }: { event: NewsEvent; onExit: 
       {replay && <p className="mb-3 rounded-xl bg-ocean-400/10 px-3 py-2 text-sm text-ocean-700">Practice replay: rewards for this quiz were already collected.</p>}
 
       <motion.div key={q.id} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }}>
-        <p className="text-xs font-bold uppercase tracking-wider text-ocean-700">
-          Question {idx + 1} of {quiz.questions.length} · {TYPE_LABEL[q.type]}
-        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-xs font-bold uppercase tracking-wider text-ocean-700">
+            Question {idx + 1} of {quiz.questions.length} · {TYPE_LABEL[q.type]}
+          </p>
+          <SkillTag skill={q.skill ?? "recall"} replay={replay} />
+        </div>
         <h3 className="mt-1 font-display text-xl font-bold text-navy-900 sm:text-2xl">{q.prompt}</h3>
 
         {q.type === "map" && q.countryIds && (
@@ -199,7 +231,7 @@ export function QuizView({ event, onExit, onDone }: { event: NewsEvent; onExit: 
                   onClick={() => choose(i)}
                   className={`flex items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left font-semibold transition ${
                     state === "right"
-                      ? "border-land-500 bg-land-500/15 text-land-600"
+                      ? "border-land-600 bg-land-500 text-white shadow-[0_0_0_4px_rgba(115,178,95,0.3)]"
                       : state === "wrong"
                         ? "border-[#e5484d] bg-[#e5484d]/10 text-[#a8262b]"
                         : sel === i
@@ -221,6 +253,7 @@ export function QuizView({ event, onExit, onDone }: { event: NewsEvent; onExit: 
         {fb && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`mt-4 rounded-2xl p-4 ${fb.correct ? "bg-land-500/15" : "bg-[#fff4e5]"}`} role="status">
             <p className="font-display text-lg font-bold text-navy-900">{fb.correct ? "Correct! 🎉" : "Not quite, but now you know."}</p>
+            {(q.skill ?? "recall") !== "recall" && <p className="mt-2 text-xs font-bold uppercase tracking-wider text-navy-700/70">How to reason it out</p>}
             <p className="mt-1 text-navy-800">{fb.explanation}</p>
             {fb.context && <p className="mt-2 text-sm text-navy-700/80">💡 {fb.context}</p>}
           </motion.div>
@@ -238,7 +271,8 @@ export function QuizView({ event, onExit, onDone }: { event: NewsEvent; onExit: 
   );
 }
 
-function QuizResults({ result, xpBefore, replay, onDone, onReview }: { result: CompletePayload; xpBefore: number; replay: boolean; onDone: () => void; onReview: () => void }) {
+function QuizResults({ result, xpBefore, replay, onDone, onReview, skills }: { result: CompletePayload; xpBefore: number; replay: boolean; onDone: () => void; onReview: () => void; skills: { skill: QuestionSkill; correct: boolean }[] }) {
+  const bySkill = (["recall", "inference", "critical"] as const).map((k) => ({ k, total: skills.filter((s) => s.skill === k).length, right: skills.filter((s) => s.skill === k && s.correct).length })).filter((x) => x.total > 0);
   const info = levelFromXp(xpBefore + result.xp);
   const stars = result.perfect ? 3 : result.correct / result.total >= 0.6 ? 2 : result.correct > 0 ? 1 : 0;
   return (
@@ -255,6 +289,16 @@ function QuizResults({ result, xpBefore, replay, onDone, onReview }: { result: C
       <p className="mt-1 text-lg text-navy-700">
         You scored <b>{result.correct}</b> out of <b>{result.total}</b>
       </p>
+
+      {bySkill.length > 1 && (
+        <div className="mx-auto mt-4 flex max-w-md flex-wrap justify-center gap-2">
+          {bySkill.map((x) => (
+            <span key={x.k} className={`chip ${SKILL_STYLE[x.k].cls}`}>
+              {SKILL_STYLE[x.k].icon} {SKILL_REWARDS[x.k].label}: {x.right}/{x.total}
+            </span>
+          ))}
+        </div>
+      )}
 
       <div className="mx-auto mt-6 grid max-w-sm grid-cols-2 gap-3">
         <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="rounded-2xl bg-gold-300/30 p-4">

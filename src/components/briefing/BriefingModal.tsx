@@ -11,6 +11,7 @@ import { CATEGORY_META, CategoryIcon, Coin, NavIcon, XpIcon } from "../ui/icons"
 import { Modal } from "../ui/Modal";
 import { EventTrends } from "../trends/TrendPanels";
 import { QuizView } from "./Quiz";
+import { ConnectionMap, KeyIdeas, StoryTimeline } from "./Visuals";
 
 export const CLAIM_KIND: Record<ClaimKind, { label: string; cls: string; tip: string }> = {
   fact: { label: "Confirmed", cls: "bg-land-500/15 text-land-600", tip: "Confirmed by the reporting" },
@@ -99,12 +100,15 @@ function BriefingBody({ e }: { e: NewsEvent }) {
           <Section title="What happened?" emoji="📍">
             <Claims claims={e.briefing.whatHappened} />
           </Section>
-          {e.briefing.background.length > 0 && (
+          <KeyIdeas e={e} />
+          {(e.briefing.background.length > 0 || (e.briefing.timeline?.length ?? 0) > 1) && (
             <Section title="Background" emoji="📜">
               <Claims claims={e.briefing.background} />
+              <StoryTimeline e={e} />
             </Section>
           )}
           <Section title="Who is involved?" emoji="👥">
+            <ConnectionMap e={e} />
             <div className="flex flex-wrap gap-2">
               {e.briefing.involved.map((p, i) => {
                 const fig = p.kind === "figure" && p.ref ? FIGURES_BY_ID.get(p.ref) : undefined;

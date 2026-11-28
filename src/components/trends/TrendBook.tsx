@@ -14,31 +14,74 @@ import { fmtDay, KindBadge, shade } from "./TrendPanels";
 const TABS = ["Pages", "Timeline", "Connect the dots", "What happens next"] as const;
 type Tab = (typeof TABS)[number];
 
-/** Follow / unfollow a trend. Following puts its book on the HQ library shelf. */
+/**
+ * Follow a trend. Following puts its book on the HQ library shelf. Once followed, this shows a
+ * plain "Following" badge: unfollowing only happens in the Library ("Remove trend"), so a stray
+ * click can never drop a book and its progress.
+ */
 export function FollowButton({ t, className = "" }: { t: PublicTrend; className?: string }) {
   const { player, backend, run, toast } = useGame();
   const [busy, setBusy] = useState(false);
   const following = !!player.trendBooks?.[t.id]?.following;
   if (t.status !== "active" && !following) return null;
+  if (following)
+    return (
+      <span className={`inline-flex items-center gap-1.5 rounded-2xl bg-land-500/15 px-3 py-2 text-sm font-bold text-land-600 ring-1 ring-land-500/30 ${className}`} title="To stop following, use Remove trend in your Headquarters library.">
+        <NavIcon.book size={18} /> ✓ Following
+      </span>
+    );
   return (
     <button
-      className={`btn ${following ? "btn-ghost" : "btn-blue"} ${className}`}
+      className={`btn btn-blue ${className}`}
       disabled={busy}
-      aria-pressed={following}
       onClick={async () => {
         setBusy(true);
         const first = !player.trendBooks?.[t.id]?.followRewarded;
-        const r = await run(backend.followTrend(t.id, !following));
+        const r = await run(backend.followTrend(t.id, true));
         setBusy(false);
-        if (r && !following) {
+        if (r) {
           sound.play("coin");
           toast({ kind: "info", title: `Following "${t.name}"`, body: `Its book is on your Headquarters library shelf.${first ? ` +${TREND_REWARDS.followXp} XP` : ""}`, icon: "📘" });
         }
       }}
     >
       <NavIcon.book size={18} />
-      {following ? "Following" : "Follow this trend"}
+      Follow this trend
     </button>
+  );
+}
+
+/** The only way to unfollow: a two-step "Remove trend" in the HQ library. */
+export function RemoveTrendButton({ t, className = "" }: { t: PublicTrend; className?: string }) {
+  const { backend, run, toast } = useGame();
+  const [confirm, setConfirm] = useState(false);
+  const [busy, setBusy] = useState(false);
+  if (!confirm)
+    return (
+      <button className={`text-xs font-semibold text-[#b4262b] hover:underline ${className}`} onClick={() => setConfirm(true)}>
+        Remove trend
+      </button>
+    );
+  return (
+    <span className={`inline-flex flex-wrap items-center gap-2 rounded-xl bg-[#e5484d]/10 px-2 py-1 text-xs ${className}`}>
+      <span className="font-semibold text-navy-900">Take this book off your shelf?</span>
+      <button
+        className="rounded-lg bg-[#e5484d] px-2 py-1 font-bold text-white disabled:opacity-60"
+        disabled={busy}
+        onClick={async () => {
+          setBusy(true);
+          const r = await run(backend.followTrend(t.id, false));
+          setBusy(false);
+          setConfirm(false);
+          if (r) toast({ kind: "info", title: `Removed "${t.name}"`, body: "Follow it again any time while the trend is running. Your earned rewards stay yours.", icon: "📕" });
+        }}
+      >
+        Remove
+      </button>
+      <button className="rounded-lg bg-white px-2 py-1 font-bold text-navy-900 ring-1 ring-parchment-200" onClick={() => setConfirm(false)}>
+        Keep it
+      </button>
+    </span>
   );
 }
 
@@ -61,7 +104,10 @@ function Book({ t }: { t: PublicTrend }) {
   const claimable = (t.predictions ?? []).filter((p) => p.answer !== undefined && book?.predictions?.[p.id] && !book.predictions[p.id].claimedAt).length;
   return (
     <>
-      <header className="relative shrink-0 overflow-hidden px-6 pb-4 pt-6 text-white sm:px-8" style={{ background: `linear-gradient(135deg, ${t.color}, ${shade(t.color, 0.45)})` }}>
+      <header className="relative shrink-0 overflow-hidden px-6 pb-4 pt-6 text-white sm:px-8" style={{ background: `repeating-linear-gradient(45deg, rgba(255,255,255,.045) 0 2px, transparent 2px 5px), linear-gradient(135deg, ${t.color}, ${shade(t.color, 0.45)})` }}>
+        {/* gold-tooled frame, like a cloth hardcover */}
+        <div className="pointer-events-none absolute inset-y-2 left-7 right-2 rounded-md border-2 border-[#f2c94c]/55" />
+        <div className="pointer-events-none absolute left-7 top-2 h-5 w-5 rounded-br-xl border-b-2 border-r-2 border-[#f2c94c]/55" />
         {/* book spine stitching */}
         <div className="absolute inset-y-0 left-0 w-4" style={{ background: shade(t.color, 0.35) }} />
         <div className="absolute inset-y-0 left-4 w-px border-l-2 border-dashed border-white/30" />

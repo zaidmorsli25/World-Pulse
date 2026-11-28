@@ -100,6 +100,37 @@ export const CATALOG: ShopItem[] = [
   i({ id: "globe-brass", name: "Brass Armillary Globe", slot: "globe", rarity: "rare", price: 520, minRank: 2, description: "Rings of polished brass.", art: "armillary", color: "#d4a73a" }),
   i({ id: "globe-floating", name: "Levitating Globe", slot: "globe", rarity: "epic", price: 1600, minRank: 5, description: "Floats over a magnetic base.", art: "globe-float", color: "#4fb3ff", accent: "#1d2430" }),
 
+  // ---------------------------------------------------------------- more office pieces (Nov 2026 update)
+  i({ id: "desk-standing", name: "Standing Desk", slot: "desk", rarity: "uncommon", price: 340, minRank: 1, description: "For reading the news on your feet.", art: "desk", color: "#d9d2c3", accent: "#3d4f66" }),
+  i({ id: "desk-resolute", name: "Carved Partners Desk", slot: "desk", rarity: "epic", price: 1700, minRank: 5, description: "Heavy carved timber, built for treaty-sized paperwork.", art: "desk", color: "#5a3620", accent: "#e0b84a" }),
+  i({ id: "map-blueprint", name: "Shipping Lanes Chart", slot: "wallmap", rarity: "uncommon", price: 320, minRank: 1, description: "Every major sea route, in blueprint blue.", art: "map", color: "#2f5d9e", accent: "#e9eef2" }),
+  i({ id: "mon-curved", name: "Curved Ultrawide", slot: "monitor", rarity: "rare", price: 700, minRank: 2, description: "One huge screen for 6 news feeds side by side.", art: "dual", color: "#20252d", accent: "#ff7ab6" }),
+  i({ id: "shelf-ladder", name: "Library Ladder Shelf", slot: "bookshelf", rarity: "epic", price: 1250, minRank: 4, description: "Tall shelves with a rolling brass ladder.", art: "shelf-tall", color: "#7a4a2a" }),
+  i({ id: "flag-un", name: "Blue Assembly Banner", slot: "flag", rarity: "rare", price: 420, minRank: 2, description: "A sky-blue banner with a laurel-wrapped globe.", art: "banner", color: "#5b9bd5" }),
+  i({ id: "globe-night", name: "Night Lights Globe", slot: "globe", rarity: "rare", price: 680, minRank: 3, description: "Shows the planet's cities glowing after dark.", art: "globe", color: "#14213d", accent: "#ffd76a" }),
+  i({ id: "bg-desert", name: "Desert Observatory", slot: "background", rarity: "rare", price: 800, minRank: 3, description: "Clear skies over red dunes.", art: "desert", color: "#d9874a" }),
+  i({ id: "bg-rainforest", name: "Rainforest Field Station", slot: "background", rarity: "epic", price: 1300, minRank: 4, description: "Research hut under a green canopy.", art: "rainforest", color: "#2f7a4a" }),
+
+  // ---------------------------------------------------------------- plants, lamps, rugs
+  i({ id: "plant-fern", name: "Potted Fern", slot: "plant", rarity: "common", price: 0, minRank: 0, starter: true, description: "It forgives you for forgetting to water it.", art: "fern", color: "#3f9b5a", accent: "#c9763a" }),
+  i({ id: "plant-monstera", name: "Monstera", slot: "plant", rarity: "uncommon", price: 160, minRank: 0, description: "Big split leaves, big personality.", art: "monstera", color: "#2f8a4e", accent: "#e9e1cf" }),
+  i({ id: "plant-bonsai", name: "Bonsai Tree", slot: "plant", rarity: "rare", price: 480, minRank: 2, description: "Patience, in tree form.", art: "bonsai", color: "#4e8c3a", accent: "#2b3a55" }),
+  i({ id: "plant-olive", name: "Olive Tree", slot: "plant", rarity: "epic", price: 950, minRank: 4, description: "The olive branch: a symbol of peace since ancient times.", art: "olive", color: "#7d9a5a", accent: "#b9a27a" }),
+  i({ id: "lamp-desk", name: "Banker's Lamp", slot: "lamp", rarity: "common", price: 90, minRank: 0, description: "Green glass shade, warm light.", art: "lamp-banker", color: "#2f7a4a", accent: "#d4a73a" }),
+  i({ id: "lamp-arc", name: "Arc Floor Lamp", slot: "lamp", rarity: "uncommon", price: 260, minRank: 1, description: "A sweeping brass arc over your reading chair.", art: "lamp-arc", color: "#d4a73a", accent: "#fff3c4" }),
+  i({ id: "lamp-globe", name: "Lantern of the Seas", slot: "lamp", rarity: "rare", price: 560, minRank: 2, description: "A ship's lantern that glows like a lighthouse.", art: "lamp-lantern", color: "#b0302f", accent: "#ffd76a" }),
+  i({ id: "rug-woven", name: "Woven Rug", slot: "rug", rarity: "common", price: 0, minRank: 0, starter: true, description: "Soft underfoot.", art: "rug", color: "#b5462f", accent: "#e8c07a" }),
+  i({ id: "rug-compass", name: "Compass Rose Rug", slot: "rug", rarity: "uncommon", price: 220, minRank: 0, description: "North is always where you left it.", art: "rug-compass", color: "#2b3a55", accent: "#e0b84a" }),
+  i({ id: "rug-map", name: "World Map Rug", slot: "rug", rarity: "rare", price: 520, minRank: 2, description: "Walk across continents on your way to the desk.", art: "rug-map", color: "#2d86cc", accent: "#7dba67" }),
+  i({ id: "rug-silk", name: "Silk Road Carpet", slot: "rug", rarity: "epic", price: 1100, minRank: 4, description: "Patterned after carpets traded along old caravan routes.", art: "rug", color: "#7a2a3a", accent: "#e0b84a" }),
+
+  // ---------------------------------------------------------------- office pets (they follow you around the HQ)
+  i({ id: "pet-cat", name: "Office Cat", slot: "pet", rarity: "uncommon", price: 400, minRank: 0, description: "Naps on reports. Follows you from floor to floor.", art: "cat", color: "#e0974a", accent: "#fff3e0" }),
+  i({ id: "pet-dog", name: "Loyal Beagle", slot: "pet", rarity: "uncommon", price: 450, minRank: 1, description: "Always happy to see you back from a briefing.", art: "dog", color: "#a8703a", accent: "#fbf3e6" }),
+  i({ id: "pet-parrot", name: "Talking Parrot", slot: "pet", rarity: "rare", price: 750, minRank: 2, description: "Repeats headlines. Mostly correctly.", art: "parrot", color: "#2fa35a", accent: "#e5484d" }),
+  i({ id: "pet-fox", name: "Arctic Fox", slot: "pet", rarity: "epic", price: 1400, minRank: 4, description: "A snowy companion from the far north.", art: "cat", color: "#eef2f5", accent: "#9fb4c7" }),
+  i({ id: "pet-owl", name: "Night Owl", slot: "pet", rarity: "legendary", price: 2400, minRank: 6, description: "Wise, watchful, and up for the late news.", art: "owl", color: "#8a6a4a", accent: "#ffd76a" }),
+
   // ---------------------------------------------------------------- collectibles (display shelf, cosmetic only)
   i({ id: "col-airliner", name: "Airliner Model", slot: "display", rarity: "common", price: 150, minRank: 0, description: "A long-haul airliner in desk scale.", art: "airliner", color: "#e8edf2", accent: "#2f80ed" }),
   i({ id: "col-tank-classic", name: "Classic Tank Model", slot: "display", rarity: "uncommon", price: 300, minRank: 0, description: "A museum-style historical tank model.", art: "tank", color: "#6b7a4b" }),
@@ -113,6 +144,9 @@ export const CATALOG: ShopItem[] = [
   i({ id: "col-rocket", name: "Heavy-Lift Rocket Model", slot: "display", rarity: "epic", price: 1400, minRank: 4, description: "Ready for launch.", art: "rocket", color: "#f2f2f2", accent: "#d64545" }),
   i({ id: "col-carrier", name: "Aircraft Carrier Model", slot: "display", rarity: "epic", price: 1500, minRank: 5, description: "A huge flat-top with tiny aircraft.", art: "carrier", color: "#6f7c8b" }),
   i({ id: "col-station", name: "Space Station Model", slot: "display", rarity: "legendary", price: 2800, minRank: 7, description: "Modules, trusses and huge solar wings.", art: "station", color: "#cfd6dd", accent: "#d4a73a" }),
+  i({ id: "col-dove", name: "Peace Dove Statuette", slot: "display", rarity: "rare", price: 560, minRank: 2, description: "Porcelain dove with an olive sprig.", art: "dove", color: "#f4f4f2", accent: "#7d9a5a" }),
+  i({ id: "col-gavel", name: "Summit Gavel", slot: "display", rarity: "uncommon", price: 280, minRank: 1, description: "Calls any meeting to order.", art: "gavel", color: "#7a4f2a", accent: "#d4a73a" }),
+  i({ id: "col-hourglass", name: "Negotiator's Hourglass", slot: "display", rarity: "rare", price: 620, minRank: 3, description: "For when the deadline really matters.", art: "hourglass", color: "#d4a73a", accent: "#f2d9a0" }),
   i({ id: "col-golden-globe", name: "Golden Globe Trophy", slot: "display", rarity: "legendary", price: 0, minRank: 8, rankReward: true, description: "Awarded on promotion to Geopolitical Expert.", art: "trophy", color: "#e7b93b" }),
 ];
 
@@ -141,4 +175,8 @@ export const SLOT_LABEL: Record<Slot, string> = {
   globe: "Globes",
   display: "Collectibles",
   room: "Building Floors",
+  plant: "Plants",
+  lamp: "Lamps",
+  rug: "Rugs",
+  pet: "Office Pets",
 };

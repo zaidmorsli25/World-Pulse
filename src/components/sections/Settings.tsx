@@ -1,6 +1,6 @@
 "use client";
 import { VERIFIED_AS_OF } from "@/data/figures";
-import { sound } from "@/lib/client/sound";
+import { AMBIENCES, MUSIC_TRACKS, sound } from "@/lib/client/sound";
 import { useGame } from "../game/GameProvider";
 import { fmtDay, SectionPanel, timeAgo } from "../ui/bits";
 
@@ -53,8 +53,37 @@ export function SettingsSection() {
             }}
           />
           <Slider label="Effects volume" value={settings.sfxVolume} disabled={!settings.sfxOn} onChange={(v) => setSettings({ sfxVolume: v })} />
-          <Toggle label="Background music" hint="Calm generated ambient music" on={settings.musicOn} onChange={(v) => setSettings({ musicOn: v })} />
+          <Toggle label="Background music" hint="Original music generated as you play" on={settings.musicOn} onChange={(v) => setSettings({ musicOn: v })} />
+          <div className={`py-2.5 ${settings.musicOn ? "" : "opacity-60"}`}>
+            <span className="mb-1.5 block text-sm font-semibold text-navy-800">Track</span>
+            <div className="grid gap-1.5 sm:grid-cols-2">
+              {MUSIC_TRACKS.map((t) => (
+                <button key={t.id} onClick={() => setSettings({ musicTrack: t.id, musicOn: true })} aria-pressed={settings.musicTrack === t.id} className={`rounded-2xl border-2 px-3 py-2 text-left transition ${settings.musicTrack === t.id ? "border-gold-400 bg-gold-300/20" : "border-parchment-200 bg-white hover:border-ocean-400"}`}>
+                  <span className="block text-sm font-bold text-navy-900">
+                    {settings.musicTrack === t.id && settings.musicOn ? "♪ " : ""}
+                    {t.name}
+                  </span>
+                  <span className="block text-xs text-navy-700/75">{t.mood}</span>
+                </button>
+              ))}
+            </div>
+          </div>
           <Slider label="Music volume" value={settings.musicVolume} disabled={!settings.musicOn} onChange={(v) => setSettings({ musicVolume: v })} />
+          <div className="py-2.5">
+            <span className="block font-semibold text-navy-900">Ambient sounds</span>
+            <span className="mb-1.5 block text-xs text-navy-700/70">Soundscapes that play under the music. &quot;Match my HQ room&quot; changes with each Headquarters floor.</span>
+            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+              {AMBIENCES.map((a) => (
+                <button key={a.id} onClick={() => setSettings({ ambience: a.id })} aria-pressed={settings.ambience === a.id} className={`flex flex-col items-center gap-0.5 rounded-2xl border-2 px-2 py-2 text-center transition ${settings.ambience === a.id ? "border-gold-400 bg-gold-300/20" : "border-parchment-200 bg-white hover:border-ocean-400"}`}>
+                  <span className="text-xl" aria-hidden>
+                    {a.icon}
+                  </span>
+                  <span className="text-xs font-bold leading-tight text-navy-900">{a.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <Slider label="Ambience volume" value={settings.ambienceVolume} disabled={settings.ambience === "off"} onChange={(v) => setSettings({ ambienceVolume: v })} />
         </Card>
 
         <Card title="Motion and map">

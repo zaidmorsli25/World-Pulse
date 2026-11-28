@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildDemoContent } from "@/data/demo/events";
-import { REWARDS } from "@/lib/config";
+import { quizMaxCoins, REWARDS, SKILL_REWARDS } from "@/lib/config";
 import { CATALOG, MAX_DISPLAY } from "@/lib/game/catalog";
 import { answerQuestion, completeQuiz, equip, exploreCountry, GameError, newPlayer, purchase, startQuiz, touchDaily, updateAvatar } from "@/lib/game/engine";
 import { levelFromXp, rankIndexForLevel } from "@/lib/game/progression";
@@ -24,11 +24,13 @@ describe("quiz rewards", () => {
     const n = quiz.questions.length;
     expect(r.correct).toBe(n);
     expect(r.perfect).toBe(true);
-    const base = n * REWARDS.coinsPerCorrect + REWARDS.perfectBonusCoins;
+    // recall pays the base rate; inference and critical-thinking questions pay more
+    const base = quiz.questions.reduce((a, q) => a + SKILL_REWARDS[q.skill ?? "recall"].coins, 0) + REWARDS.perfectBonusCoins;
+    expect(base).toBe(quizMaxCoins(quiz.questions));
     // Achievements (e.g. First Briefing) may add more on top; the quiz ledger entry is exact.
     const quizEntry = r.ledger.find((l) => l.kind === "quiz")!;
     expect(quizEntry.coins).toBe(base);
-    expect(quizEntry.xp).toBe(n * REWARDS.xpPerCorrect + REWARDS.perfectBonusXp);
+    expect(quizEntry.xp).toBe(quiz.questions.reduce((a, q) => a + SKILL_REWARDS[q.skill ?? "recall"].xp, 0) + REWARDS.perfectBonusXp);
     expect(r.state.coins).toBeGreaterThanOrEqual(p.coins + base);
   });
 

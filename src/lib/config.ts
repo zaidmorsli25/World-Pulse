@@ -6,10 +6,11 @@ const num = (v: string | undefined, d: number) => (v !== undefined && v !== "" &
 const env = typeof process !== "undefined" ? process.env : ({} as Record<string, string | undefined>);
 
 export const REWARDS = {
+  /** coins for a correct recall answer; inference and critical-thinking answers pay more (SKILL_REWARDS) */
   coinsPerCorrect: num(env.WP_COINS_PER_CORRECT, 20),
   xpPerCorrect: num(env.WP_XP_PER_CORRECT, 10),
-  perfectBonusCoins: num(env.WP_PERFECT_BONUS_COINS, 25),
-  perfectBonusXp: num(env.WP_PERFECT_BONUS_XP, 25),
+  perfectBonusCoins: num(env.WP_PERFECT_BONUS_COINS, 40),
+  perfectBonusXp: num(env.WP_PERFECT_BONUS_XP, 30),
   /** Only the first completed attempt pays; replays are practice. */
   replayCoins: 0,
   replayXp: 0,
@@ -17,6 +18,19 @@ export const REWARDS = {
   streakDailyCoins: num(env.WP_STREAK_DAILY_COINS, 10),
   exploreCountryXp: 2,
 };
+
+/** Reward per correct answer by question skill. Thinking questions are worth more than recall. */
+export const SKILL_REWARDS: Record<"recall" | "inference" | "critical", { coins: number; xp: number; label: string; tip: string }> = {
+  recall: { coins: REWARDS.coinsPerCorrect, xp: REWARDS.xpPerCorrect, label: "Recall", tip: "Something the briefing states" },
+  inference: { coins: 35, xp: 15, label: "Inference", tip: "A conclusion you can draw from the briefing" },
+  critical: { coins: 50, xp: 20, label: "Critical thinking", tip: "Weigh the evidence, the labels and what is missing" },
+};
+
+/** The most a quiz can pay on a first completion. */
+export function quizMaxCoins(questions: { skill?: "recall" | "inference" | "critical" }[]): number {
+  if (!questions.length) return 0;
+  return questions.reduce((n, q) => n + SKILL_REWARDS[q.skill ?? "recall"].coins, 0) + REWARDS.perfectBonusCoins;
+}
 
 /**
  * Importance model weights (must sum to 1). See docs/IMPORTANCE.md.

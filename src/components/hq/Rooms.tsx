@@ -9,8 +9,8 @@ import type { ClaimKind, NewsEvent, Slot } from "@/lib/types";
 import { REGIONS } from "@/lib/types";
 import { CLAIM_KIND } from "../briefing/BriefingModal";
 import { useGame } from "../game/GameProvider";
-import { FollowButton } from "../trends/TrendBook";
-import { HQScene, ItemThumb } from "./HQScene";
+import { FollowButton, RemoveTrendButton } from "../trends/TrendBook";
+import { ItemThumb } from "./HQScene";
 import type { RoomId } from "./Building";
 
 export const ROOM_INFO: Record<RoomId, { name: string; item?: string; learn: string }> = {
@@ -52,8 +52,8 @@ function Card({ children, className = "" }: { children: React.ReactNode; classNa
 
 // ------------------------------------------------------------------------------------------------ Office
 
-const SLOTS: Slot[] = ["background", "desk", "wallmap", "monitor", "bookshelf", "flag", "globe", "display", "outfit", "headwear", "accessory"];
-const OPTIONAL: Slot[] = ["headwear", "accessory", "wallmap", "monitor", "bookshelf", "flag", "globe"];
+const SLOTS: Slot[] = ["background", "desk", "wallmap", "monitor", "bookshelf", "flag", "globe", "lamp", "plant", "rug", "pet", "display", "outfit", "headwear", "accessory"];
+const OPTIONAL: Slot[] = ["headwear", "accessory", "wallmap", "monitor", "bookshelf", "flag", "globe", "lamp", "plant", "rug", "pet"];
 
 export function OfficeRoom() {
   const { player, backend, run, go } = useGame();
@@ -72,10 +72,10 @@ export function OfficeRoom() {
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-      <HQScene player={player} />
+    <Card>
       <div>
-        <h3 className="mb-2 font-display text-lg font-bold text-navy-900">Decorate</h3>
+        <h3 className="mb-1 font-display text-lg font-bold text-navy-900">Decorate your office</h3>
+        <p className="mb-3 text-sm text-navy-700/80">Everything you place shows up in the room above. Your pet follows you to every floor.</p>
         <div className="mb-3 flex flex-wrap gap-1.5" role="tablist" aria-label="Item slot">
           {SLOTS.map((s) => (
             <button key={s} role="tab" aria-selected={slot === s} onClick={() => setSlot(s)} className={`rounded-xl px-2.5 py-1 text-sm font-semibold transition ${slot === s ? "bg-navy-800 text-white" : "bg-parchment-100 text-navy-700 hover:bg-parchment-200"}`}>
@@ -96,7 +96,7 @@ export function OfficeRoom() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
             {owned.map((it) => {
               const on = slot === "display" ? shelf.includes(it.id) : current === it.id;
               return (
@@ -122,7 +122,7 @@ export function OfficeRoom() {
           </button>
         )}
       </div>
-    </div>
+    </Card>
   );
 }
 
@@ -142,25 +142,36 @@ export function LibraryRoom() {
         {shelf.length === 0 ? (
           <p className="rounded-2xl border-2 border-dashed border-parchment-200 p-5 text-center text-sm text-navy-700/80">Your shelf is empty. Follow a trend below to put its book here.</p>
         ) : (
-          <div className="flex flex-wrap items-end gap-3 border-b-8 border-[#8a5a32] px-2 pb-0.5">
-            {shelf.map((t, i) => {
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {shelf.map((t) => {
               const pages = trendPages(player, t).length;
-              const total = new Set(t.links.map((l) => l.eventId)).size;
+              const total = Math.max(1, new Set(t.links.map((l) => l.eventId)).size);
               const quiz = books[t.id]?.quiz;
               const ready = connectQuizOpen(player, t) && !quiz;
-              const h = 128 + ((i * 17) % 28);
               return (
-                <button key={t.id} onClick={() => openBook(t.id)} className="group relative flex w-[4.25rem] flex-col items-center justify-between rounded-t-md px-1.5 pb-2 pt-3 text-center text-white shadow-[inset_-6px_0_0_rgba(0,0,0,.18),inset_4px_0_0_rgba(255,255,255,.18)] transition hover:-translate-y-2 focus-visible:-translate-y-2" style={{ background: t.color, height: h }} aria-label={`Open the book for ${t.name}: ${pages} of ${total} pages`}>
-                  <span className="line-clamp-4 text-[11px] font-extrabold leading-tight [text-shadow:0_1px_0_rgba(0,0,0,.3)]">{t.name}</span>
-                  <span className="rounded-full bg-black/25 px-1.5 text-[10px] font-bold">
-                    {pages}/{total}
-                  </span>
-                  {ready && <span className="absolute -right-2 -top-2 rounded-full bg-gold-400 px-1.5 text-[10px] font-extrabold text-navy-900 shadow">Quiz!</span>}
-                  {quiz && <span className="absolute -right-2 -top-2 rounded-full bg-land-500 px-1.5 text-[10px] font-extrabold text-white shadow">{quiz.correct}/{quiz.total}</span>}
-                </button>
+                <li key={t.id} className="flex items-center gap-4 rounded-2xl bg-white/70 p-3 ring-1 ring-parchment-200">
+                  <BookCover t={t} pages={pages} total={total} onOpen={() => openBook(t.id)} />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-display font-bold leading-tight text-navy-900">{t.name}</p>
+                    <p className="mt-0.5 text-xs text-navy-700/80">
+                      {pages} of {total} pages{t.status === "retired" ? " · trend has ended" : ""}
+                    </p>
+                    <div className="mt-1.5 h-1.5 rounded-full bg-parchment-200">
+                      <div className="h-1.5 rounded-full" style={{ width: `${(pages / total) * 100}%`, background: t.color }} />
+                    </div>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <button className="btn btn-blue !px-3 !py-1 text-sm" onClick={() => openBook(t.id)}>
+                        Open book
+                      </button>
+                      {ready && <span className="chip bg-gold-400 text-navy-900">Quiz ready!</span>}
+                      {quiz && <span className="chip bg-land-500/15 text-land-600">Quiz {quiz.correct}/{quiz.total}</span>}
+                      <RemoveTrendButton t={t} />
+                    </div>
+                  </div>
+                </li>
               );
             })}
-          </div>
+          </ul>
         )}
       </Card>
 
@@ -187,6 +198,30 @@ export function LibraryRoom() {
         )}
       </Card>
     </div>
+  );
+}
+
+/** A hardcover book cover: cloth texture, gold frame, title plate, page edges and a ribbon. */
+export function BookCover({ t, pages, total, onOpen, size = 1 }: { t: { name: string; color: string }; pages: number; total: number; onOpen?: () => void; size?: number }) {
+  const w = 84 * size;
+  const h = 116 * size;
+  return (
+    <button onClick={onOpen} className="group relative shrink-0 transition hover:-translate-y-1 hover:rotate-[-2deg]" style={{ width: w + 8, height: h + 6 }} aria-label={`Open the book for ${t.name}`}>
+      {/* page block */}
+      <span className="absolute right-0 top-[3px] rounded-r-md" style={{ width: w, height: h, background: "repeating-linear-gradient(0deg,#f6eedb 0 2px,#e8dcc0 2px 3px)" }} />
+      {/* cover */}
+      <span className="absolute left-0 top-0 flex flex-col items-center justify-center overflow-hidden rounded-l-sm rounded-r-md p-2 text-center shadow-[4px_6px_12px_rgba(0,0,0,.28)]" style={{ width: w, height: h, background: `linear-gradient(90deg, rgba(0,0,0,.35) 0 7%, rgba(255,255,255,.12) 7% 9%, transparent 9%), repeating-linear-gradient(45deg, rgba(255,255,255,.05) 0 2px, transparent 2px 4px), ${t.color}` }}>
+        <span className="absolute inset-[7px] left-[12%] rounded-sm border-2 border-[#f2c94c]/70" />
+        <span className="relative z-10 rounded bg-black/25 px-1.5 py-1 font-display font-bold leading-tight text-[#fff8e1]" style={{ fontSize: 10.5 * size }}>
+          {t.name.length > 40 ? t.name.slice(0, 39) + "…" : t.name}
+        </span>
+        <span className="relative z-10 mt-1.5 text-[#f2c94c]" style={{ fontSize: 12 * size }} aria-hidden>
+          ✦
+        </span>
+      </span>
+      {/* ribbon bookmark grows with progress */}
+      <span className="absolute bottom-[-10px] left-[58%] w-2.5 bg-[#e5484d] [clip-path:polygon(0_0,100%_0,100%_100%,50%_80%,0_100%)]" style={{ height: 12 + (pages / Math.max(1, total)) * 16 }} />
+    </button>
   );
 }
 

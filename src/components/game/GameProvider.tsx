@@ -236,7 +236,7 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
     },
     bookId,
     openBook: (id) => {
-      if (id) sound.play("open");
+      if (id) sound.play("page");
       setBookId(id);
     },
     logout: async () => {
