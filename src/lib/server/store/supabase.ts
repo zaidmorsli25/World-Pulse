@@ -130,11 +130,16 @@ export class SupabaseStore implements Store {
   async saveLiveNews(news: LiveNews, articles: StoredArticle[]) {
     const db = this.db;
     if (articles.length) {
-      const { error } = await db.from("news_articles").upsert(
-        articles.map((a) => ({ id: a.id, publication: a.publication, headline: a.headline, url: a.url, feed_summary: a.summary, published_at: a.publishedAt, feed: a.feed, event_id: a.eventId, fetched_at: a.fetchedAt })),
-        { onConflict: "url", ignoreDuplicates: true },
-      );
-      if (error) throw error;
+      const row = (a: StoredArticle) => ({ id: a.id, publication: a.publication, headline: a.headline, url: a.url, feed_summary: a.summary, published_at: a.publishedAt, feed: a.feed, event_id: a.eventId, fetched_at: a.fetchedAt });
+      const { error } = await db.from("news_articles").upsert(articles.map(row), { onConflict: "url", ignoreDuplicates: true });
+      if (error?.code === "23514") {
+        // The database still has the original six-outlet check (migration 0002 not run yet). The
+        // article archive is not needed to show the news, so keep the older outlets' rows and go on.
+        console.warn("[store] news_articles rejected a newer outlet; run supabase/migrations/0002_more_outlets.sql");
+        const legacy = new Set(["Bloomberg", "BBC News", "The Wall Street Journal", "Reuters", "NPR", "The New York Times"]);
+        const { error: retry } = await db.from("news_articles").upsert(articles.filter((a) => legacy.has(a.publication)).map(row), { onConflict: "url", ignoreDuplicates: true });
+        if (retry) throw retry;
+      } else if (error) throw error;
     }
     // Deactivate events that dropped out of the current set, then upsert the new set.
     await db.from("news_events").update({ active: false }).eq("is_demo", false);

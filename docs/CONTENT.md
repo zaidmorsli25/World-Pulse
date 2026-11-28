@@ -2,7 +2,7 @@
 
 ## News sources
 
-WorldPulse uses only six publications: **Bloomberg, BBC News, The Wall Street Journal, Reuters, NPR and The New York Times**. The allow-list is enforced in code (`src/lib/types.ts`, `src/lib/news/sources.ts`). Article links are accepted only when the URL is on that publication's own domain.
+WorldPulse uses only nine publications: **Bloomberg, BBC News, The Wall Street Journal, Reuters, NPR, The New York Times, the Associated Press, CBC News and UN News**. The allow-list is enforced in code (`src/lib/types.ts`, `src/lib/news/sources.ts`). Article links are accepted only when the URL is on that publication's own domain.
 
 | Publication | Default access | Notes |
 |---|---|---|
@@ -12,6 +12,9 @@ WorldPulse uses only six publications: **Bloomberg, BBC News, The Wall Street Jo
 | The Wall Street Journal | Public RSS (Dow Jones) | Articles are usually paywalled. WorldPulse links to them and never bypasses the paywall. |
 | Bloomberg | Public RSS | Articles are usually paywalled, as above. |
 | Reuters | **Off by default** | Reuters has no free public feed. Set `REUTERS_FEED_URL` only if you hold a licence. |
+| Associated Press | Free RSS from AP's verified Flipboard account (International, Politics) | apnews.com stopped serving RSS in 2024. The Flipboard feeds are AP's own picks and link to apnews.com; only apnews.com links are kept. |
+| CBC News | Public RSS (World, Politics) | CBC allows free personal headline use; check its commercial-use terms before commercial use. |
+| UN News | Public RSS (All news, Peace and security) | The United Nations' own news service. Briefings attribute it to the UN ("UN News reports..."), not to independent press. |
 
 Check each publisher's terms before commercial use. Some require a licence to display headlines in a product. Licensed APIs (NYT APIs, Dow Jones Factiva, Bloomberg Enterprise and others) can be added through `WP_FEEDS`.
 

@@ -22,8 +22,18 @@ export type Tier = (typeof TIERS)[number];
 export const REGIONS = ["Africa", "Americas", "Asia", "Europe", "Oceania", "Antarctic"] as const;
 export type Region = (typeof REGIONS)[number];
 
-/** The only six publications WorldPulse may use for current-events reporting. */
-export const APPROVED_PUBLICATIONS = ["Bloomberg", "BBC News", "The Wall Street Journal", "Reuters", "NPR", "The New York Times"] as const;
+/** The only publications WorldPulse may use for current-events reporting. */
+export const APPROVED_PUBLICATIONS = [
+  "Bloomberg",
+  "BBC News",
+  "The Wall Street Journal",
+  "Reuters",
+  "NPR",
+  "The New York Times",
+  "UN News",
+  "CBC News",
+  "Associated Press",
+] as const;
 export type Publication = (typeof APPROVED_PUBLICATIONS)[number];
 
 /** How certain a statement in a briefing is. Shown to players as a small label. */

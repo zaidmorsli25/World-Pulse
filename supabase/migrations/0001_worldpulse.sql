@@ -49,7 +49,7 @@ create table if not exists public.political_figures (
 -- ---------------------------------------------------------------- news
 create table if not exists public.news_articles (
   id text primary key,
-  publication text not null check (publication in ('Bloomberg','BBC News','The Wall Street Journal','Reuters','NPR','The New York Times')),
+  publication text not null check (publication in ('Bloomberg','BBC News','The Wall Street Journal','Reuters','NPR','The New York Times','UN News','CBC News','Associated Press')),
   headline text not null,
   url text not null unique,
   feed_summary text,
