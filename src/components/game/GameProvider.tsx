@@ -7,8 +7,8 @@ import { sound } from "@/lib/client/sound";
 import type { PublicTrend } from "@/lib/trends";
 import type { GameEvents, NewsEvent, PlayerState } from "@/lib/types";
 
-export type Section = "map" | "briefing" | "figures" | "hq" | "shop" | "achievements" | "profile" | "settings";
-export const SECTIONS: Section[] = ["map", "briefing", "figures", "hq", "shop", "achievements", "profile", "settings"];
+export type Section = "map" | "briefing" | "reading" | "figures" | "hq" | "shop" | "achievements" | "profile" | "settings";
+export const SECTIONS: Section[] = ["map", "briefing", "reading", "figures", "hq", "shop", "achievements", "profile", "settings"];
 
 export interface Toast {
   id: number;

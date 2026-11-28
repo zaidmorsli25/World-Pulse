@@ -15,6 +15,7 @@ import { DailyBriefingSection } from "../sections/DailyBriefing";
 import { FiguresSection } from "../sections/Figures";
 import { HeadquartersSection } from "../sections/Headquarters";
 import { ProfileSection } from "../sections/Profile";
+import { ReadingSection } from "../sections/Reading";
 import { SettingsSection } from "../sections/Settings";
 import { ShopSection } from "../sections/Shop";
 import { AvatarFigure } from "../ui/Avatar";
@@ -33,6 +34,7 @@ export interface Filters {
 const NAV: { id: Section; label: string; icon: keyof typeof NavIcon }[] = [
   { id: "map", label: "World Map", icon: "map" },
   { id: "briefing", label: "Daily Briefing", icon: "briefing" },
+  { id: "reading", label: "Reading Room", icon: "reading" },
   { id: "figures", label: "Political Figures", icon: "figures" },
   { id: "hq", label: "Headquarters", icon: "hq" },
   { id: "shop", label: "Shop", icon: "shop" },
@@ -167,6 +169,7 @@ export function GameShell() {
       {section !== "map" && (
         <div className="pointer-events-none absolute inset-0 z-20 px-2 pb-[76px] pt-[78px] sm:pb-4 sm:pl-24 sm:pr-4 sm:pt-[86px]">
           {section === "briefing" && <DailyBriefingSection />}
+          {section === "reading" && <ReadingSection />}
           {section === "figures" && <FiguresSection />}
           {section === "hq" && <HeadquartersSection />}
           {section === "shop" && <ShopSection />}
