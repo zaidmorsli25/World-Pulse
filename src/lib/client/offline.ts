@@ -1,0 +1,208 @@
+/**
+ * Offline play. When the server can't be reached, the game keeps working from what this device
+ * saved last time it was online: the briefings, the player's profile and the current quizzes
+ * (with answer keys, from /api/offline/pack). Quizzes are played with the same game engine the
+ * server uses, and each finished quiz is queued. When the connection comes back, the queue is
+ * replayed through the normal quiz routes, so the server grades it and pays the real rewards.
+ */
+import { answerQuestion, completeQuiz, startQuiz } from "@/lib/game/engine";
+import type { PlayerState, Quiz } from "@/lib/types";
+import { ApiError, type Backend, type Me, type NewsPayload } from "./backend";
+
+const K = { me: "wp-off-me", news: "wp-off-news", pack: "wp-off-pack", queue: "wp-off-queue" };
+const SW_CACHE = "wp-offline-v1";
+
+interface QueuedQuiz {
+  quizId: string;
+  answers: number[];
+  at: string;
+}
+
+function read<T>(key: string): T | null {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : null;
+  } catch {
+    return null;
+  }
+}
+function write(key: string, value: unknown) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* storage full or blocked: offline mode just has less to work with */
+  }
+}
+
+const isNetwork = (e: unknown) => e instanceof ApiError && e.code === "network";
+const offlineError = () => new ApiError("You're offline. This will work again once you're back online.", 0, "network");
+
+function packQuiz(quizId: string): Quiz | null {
+  return read<{ quizzes: Quiz[] }>(K.pack)?.quizzes.find((q) => q.id === quizId) ?? null;
+}
+function cachedPlayer(): PlayerState {
+  const me = read<Me>(K.me);
+  if (!me) throw offlineError();
+  return me.player;
+}
+function savePlayer(player: PlayerState) {
+  const me = read<Me>(K.me);
+  if (me) write(K.me, { ...me, player });
+}
+
+export function pendingOfflineQuizzes(): number {
+  return read<QueuedQuiz[]>(K.queue)?.length ?? 0;
+}
+
+async function refreshPack() {
+  try {
+    const res = await fetch("/api/offline/pack", { credentials: "same-origin" });
+    if (res.ok) write(K.pack, await res.json());
+  } catch {
+    /* try again next time */
+  }
+}
+
+let syncing = false;
+/** Replays quizzes finished offline. Returns how many were sent. */
+export async function syncOffline(http: Backend): Promise<number> {
+  if (syncing) return 0;
+  syncing = true;
+  let sent = 0;
+  try {
+    let queue = read<QueuedQuiz[]>(K.queue) ?? [];
+    while (queue.length) {
+      const item = queue[0];
+      try {
+        await http.startQuiz(item.quizId);
+        for (let i = 0; i < item.answers.length; i++) await http.answer(item.quizId, i, item.answers[i]);
+        await http.completeQuiz(item.quizId);
+        sent++;
+      } catch (e) {
+        if (isNetwork(e)) break; // still offline: keep the rest for later
+        // Anything else (quiz retired, session expired...) can't be replayed; drop it.
+        if (e instanceof ApiError && e.status === 401) break;
+      }
+      queue = (read<QueuedQuiz[]>(K.queue) ?? []).filter((q) => !(q.quizId === item.quizId && q.at === item.at));
+      write(K.queue, queue);
+    }
+  } finally {
+    syncing = false;
+  }
+  return sent;
+}
+
+/** Wraps the server backend so reading and quizzes keep working with no connection. */
+export function withOffline(http: Backend): Backend {
+  // Quizzes started while offline keep their local state here until they're finished.
+  const local = new Map<string, PlayerState>();
+
+  return {
+    ...http,
+    async me() {
+      try {
+        const me = await http.me();
+        if (me) {
+          write(K.me, me);
+          void refreshPack();
+        }
+        return me;
+      } catch (e) {
+        const cached = isNetwork(e) ? read<Me>(K.me) : null;
+        if (cached) return cached;
+        throw e;
+      }
+    },
+    async news() {
+      try {
+        const n = await http.news();
+        write(K.news, n);
+        return n;
+      } catch (e) {
+        const cached = isNetwork(e) ? read<NewsPayload>(K.news) : null;
+        if (cached) return cached;
+        throw e;
+      }
+    },
+    async startQuiz(quizId) {
+      try {
+        const r = await http.startQuiz(quizId);
+        local.delete(quizId);
+        return r;
+      } catch (e) {
+        const quiz = isNetwork(e) ? packQuiz(quizId) : null;
+        if (!quiz) throw isNetwork(e) ? new ApiError("This quiz wasn't saved for offline play. Open it once while online.", 0, "network") : e;
+        const p = local.get(quizId) ?? cachedPlayer();
+        const res = startQuiz(p, quiz, new Date());
+        local.set(quizId, res.state);
+        const pub = {
+          id: quiz.id,
+          eventId: quiz.eventId,
+          questions: quiz.questions.map(({ id, type, prompt, choices, countryIds, figureIds }) => ({ id, type, prompt, choices, countryIds, figureIds })),
+        };
+        return { quiz: pub, resumed: res.resumed, player: res.state, replay: !!res.state.quizRecords[quiz.id] };
+      }
+    },
+    async answer(quizId, index, choice) {
+      const p = local.get(quizId);
+      const quiz = p ? packQuiz(quizId) : null;
+      if (!p || !quiz) return http.answer(quizId, index, choice);
+      const r = answerQuestion(p, quiz, index, choice, new Date());
+      local.set(quizId, r.state);
+      return { correct: r.correct, answerIndex: r.answerIndex, explanation: r.explanation, context: r.context, locked: r.locked };
+    },
+    async completeQuiz(quizId) {
+      const p = local.get(quizId);
+      const quiz = p ? packQuiz(quizId) : null;
+      if (!p || !quiz) return http.completeQuiz(quizId);
+      const answers = (p.pendingQuiz?.answers ?? []) as number[];
+      const r = completeQuiz(p, quiz, quiz.category, new Date());
+      local.delete(quizId);
+      savePlayer(r.state);
+      write(K.queue, [...(read<QueuedQuiz[]>(K.queue) ?? []), { quizId, answers, at: new Date().toISOString() }]);
+      return {
+        player: r.state,
+        events: r.events,
+        correct: r.correct,
+        total: r.total,
+        perfect: r.perfect,
+        firstCompletion: r.firstCompletion,
+        coins: r.attempt.coins,
+        xp: r.attempt.xp,
+        results: r.results,
+      };
+    },
+  };
+}
+
+/** Registers the service worker, saves this page's files for offline use, and syncs on reconnect. */
+export function startOffline(http: Backend) {
+  if (typeof window === "undefined") return;
+  const sync = () =>
+    syncOffline(http).then((n) => {
+      if (n > 0) window.location.reload();
+    });
+  window.addEventListener("online", () => void sync());
+  if (navigator.onLine && pendingOfflineQuizzes() > 0) void sync();
+  if (!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker
+    .register("/sw.js")
+    .then(() => navigator.serviceWorker.ready)
+    .then(async () => {
+      if (!navigator.onLine || !("caches" in window)) return;
+      // Make sure every file this page loaded is in the offline cache, even ones fetched
+      // before the service worker took control.
+      const urls = new Set<string>(["/", "/geo/world-50m.json", "/favicon.svg"]);
+      for (const entry of performance.getEntriesByType("resource")) {
+        const u = new URL(entry.name, location.href);
+        if (u.origin === location.origin && !u.pathname.startsWith("/api/")) urls.add(u.pathname + u.search);
+      }
+      document.querySelectorAll<HTMLScriptElement | HTMLLinkElement>("script[src], link[href]").forEach((el) => {
+        const u = new URL((el as HTMLScriptElement).src || (el as HTMLLinkElement).href, location.href);
+        if (u.origin === location.origin && !u.pathname.startsWith("/api/")) urls.add(u.pathname + u.search);
+      });
+      const cache = await caches.open(SW_CACHE);
+      await Promise.all([...urls].map(async (u) => ((await cache.match(u)) ? null : cache.add(u).catch(() => null))));
+    })
+    .catch(() => {});
+}
