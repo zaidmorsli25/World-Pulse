@@ -126,6 +126,13 @@ export function CategoryIcon({ category, size = 24, className }: { category: Cat
 }
 
 export const NavIcon = {
+  academy: (p: P) => (
+    <S {...p}>
+      <path d="M3 12l13-6 13 6-13 6z" />
+      <path d="M9 15v6c0 2 3 4 7 4s7-2 7-4v-6" />
+      <path d="M27 13v7" />
+    </S>
+  ),
   map: (p: P) => (
     <S {...p}>
       <path d="M4 8l7-3 10 3 7-3v19l-7 3-10-3-7 3z" />

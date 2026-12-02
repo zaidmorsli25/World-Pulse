@@ -12,6 +12,7 @@ import type {
   GameEvents,
   LedgerEntry,
   LedgerKind,
+  NewsEvent,
   PlayerState,
   Quiz,
   QuizAttempt,
@@ -22,9 +23,12 @@ import { MISSIONS_BY_ID, pickMissions } from "./missions";
 import { levelFromXp } from "./progression";
 import countries from "@/data/generated/countries.json";
 import { connectQuiz, type PublicTrend } from "../trends";
+import { deskOf, masteryOf } from "./desks";
+import { addCard, addDeskXp, career, collectNewsCards } from "./career";
 
 const REGION_BY_ID = new Map((countries as { id: string; region: string | null }[]).map((c) => [c.id, c.region]));
 const COUNTRY_IDS = new Set(REGION_BY_ID.keys());
+const CAPITAL_BY_ID = new Map((countries as { id: string; capital: string | null; independent?: boolean }[]).filter((c) => c.independent !== false).map((c) => [c.id, c.capital]));
 
 export class GameError extends Error {
   constructor(
@@ -72,7 +76,7 @@ export function newPlayer(userId: string, username: string, now: Date): { state:
   return { state, ledger: [entry(userId, "signup", REWARDS.signupCoins, 0, null, "Welcome bonus", now)] };
 }
 
-function entry(userId: string, kind: LedgerKind, coins: number, xp: number, ref: string | null, note: string, now: Date): LedgerEntry {
+export function entry(userId: string, kind: LedgerKind, coins: number, xp: number, ref: string | null, note: string, now: Date): LedgerEntry {
   return { id: uid(), userId, kind, coins, xp, ref, note, at: now.toISOString() };
 }
 
@@ -85,7 +89,7 @@ export interface EngineResult {
 }
 
 /** Applies XP/coins, then rank rewards and achievements, collecting celebration events. */
-function settle(before: PlayerState, s: PlayerState, ledger: LedgerEntry[], now: Date): EngineResult {
+export function settle(before: PlayerState, s: PlayerState, ledger: LedgerEntry[], now: Date): EngineResult {
   const events: GameEvents = { achievements: [], coins: 0, xp: 0 };
   // Achievements can cascade (e.g. "Collector" after a rank reward), so loop until stable.
   // Starter items added after a player signed up (e.g. the potted fern) arrive once, already placed.
@@ -103,6 +107,12 @@ function settle(before: PlayerState, s: PlayerState, ledger: LedgerEntry[], now:
     for (const item of CATALOG) {
       if (item.rankReward && lvl.rankIndex >= item.minRank && !s.inventory.includes(item.id)) {
         s.inventory.push(item.id);
+        changed = true;
+      }
+      // desk mastery rewards
+      if (item.deskReward && !s.inventory.includes(item.id) && masteryOf(s.career?.deskXp[item.deskReward.desk] ?? 0).level >= item.deskReward.level) {
+        s.inventory.push(item.id);
+        events.items = [...(events.items ?? []), item.id];
         changed = true;
       }
     }
@@ -224,7 +234,7 @@ export function startQuiz(p: PlayerState, quiz: Quiz, now: Date): EngineResult &
  * practice (tracked for your best score) and can never be used to farm coins or XP.
  * Grading uses the answers locked in by answerQuestion(), never answers sent at submit time.
  */
-export function completeQuiz(p: PlayerState, quiz: Quiz, category: Category, now: Date): QuizOutcome {
+export function completeQuiz(p: PlayerState, quiz: Quiz, category: Category, now: Date, event?: Pick<NewsEvent, "category" | "briefing">): QuizOutcome {
   const pending = p.pendingQuiz;
   if (!pending || pending.quizId !== quiz.id || pending.answers.some((a) => a === null || a === undefined)) {
     throw new GameError("incomplete_quiz", "Answer every question before finishing the quiz.");
@@ -280,7 +290,15 @@ export function completeQuiz(p: PlayerState, quiz: Quiz, category: Category, now
     s.stats.perfectQuizzes += 1;
     if (firstCompletion) s.daily.perfectQuizzes += 1;
   }
-  if (firstCompletion) s.daily.correctAnswers += correct;
+  if (firstCompletion) {
+    s.daily.correctAnswers += correct;
+    // analyst career: the story's desk gains mastery, critical-thinking answers train tradecraft,
+    // and the briefing's key terms join the player's intel cards
+    addDeskXp(s, deskOf(category), xp, now);
+    const critical = results.filter((r, i) => r.correct && quiz.questions[i].skill === "critical").length;
+    if (critical) addDeskXp(s, "tradecraft", critical * 8, now);
+    if (event) collectNewsCards(s, event, now);
+  }
   const ledger: LedgerEntry[] = [];
   if (coins || xp) ledger.push(entry(s.userId, "quiz", coins, xp, quiz.id, `Quiz ${correct}/${total}${perfect ? " (perfect)" : ""}`, now));
   const settled = settle(p, s, ledger, now);
@@ -293,6 +311,8 @@ export function purchase(p: PlayerState, itemId: string, now: Date): EngineResul
   if (!item) throw new GameError("unknown_item", "That item does not exist.", 404);
   if (p.inventory.includes(itemId)) throw new GameError("owned", "You already own this item.");
   if (item.rankReward) throw new GameError("rank_reward", "This item is awarded automatically when you reach its rank.");
+  if (item.deskReward) throw new GameError("desk_reward", "This item is awarded for desk mastery. Level up that desk to earn it.");
+  if (item.chestOnly) throw new GameError("chest_only", "This collectible is only found in gold dossier chests.");
   const rank = levelFromXp(p.xp).rankIndex;
   if (rank < item.minRank) throw new GameError("rank_locked", `Reach the rank of ${RANKS[item.minRank].name} to unlock this item.`, 403);
   if (p.coins < item.price) throw new GameError("insufficient_funds", "Not enough coins yet. Complete more briefings to earn some!", 402);
@@ -341,6 +361,7 @@ export function exploreCountry(p: PlayerState, countryId: string, now: Date): En
   const region = REGION_BY_ID.get(countryId);
   if (region && !s.daily.continents.includes(region)) s.daily.continents.push(region);
   s.xp += REWARDS.exploreCountryXp;
+  if (CAPITAL_BY_ID.get(countryId)) addCard(career(s, now), `C:${countryId}`, now, { d: "diplomacy" });
   return settle(p, s, [entry(s.userId, "explore", 0, REWARDS.exploreCountryXp, countryId, "Explored a new country", now)], now);
 }
 
@@ -350,6 +371,7 @@ export function viewFigure(p: PlayerState, figureId: string, validIds: Set<strin
   const s = clone(p);
   s.figuresViewed.push(figureId);
   s.daily.figuresViewed += 1;
+  addCard(career(s, now), `F:${figureId}`, now, { d: "power" });
   return settle(p, s, [], now);
 }
 

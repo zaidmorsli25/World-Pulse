@@ -10,6 +10,8 @@ import { MapToolbar } from "../map/MapToolbar";
 import { WorldMap } from "../map/WorldMap";
 import { TrendBookModal } from "../trends/TrendBook";
 import { BigPictureModal, TrendCard } from "../trends/TrendPanels";
+import { AcademySection } from "../career/CareerHub";
+import { FieldReportModal } from "../career/Reports";
 import { AchievementsSection } from "../sections/Achievements";
 import { DailyBriefingSection } from "../sections/DailyBriefing";
 import { FiguresSection } from "../sections/Figures";
@@ -31,12 +33,14 @@ export interface Filters {
   status: "all" | "unread" | "completed";
 }
 
-const NAV: { id: Section; label: string; icon: keyof typeof NavIcon }[] = [
-  { id: "map", label: "World Map", icon: "map" },
-  { id: "briefing", label: "Daily Briefing", icon: "briefing" },
+/** `primary` items stay in the phone tab bar; the rest live behind "More". */
+const NAV: { id: Section; label: string; icon: keyof typeof NavIcon; primary?: boolean }[] = [
+  { id: "map", label: "World Map", icon: "map", primary: true },
+  { id: "briefing", label: "Daily Briefing", icon: "briefing", primary: true },
+  { id: "academy", label: "Academy", icon: "academy", primary: true },
   { id: "reading", label: "Reading Room", icon: "reading" },
   { id: "figures", label: "Political Figures", icon: "figures" },
-  { id: "hq", label: "Headquarters", icon: "hq" },
+  { id: "hq", label: "Headquarters", icon: "hq", primary: true },
   { id: "shop", label: "Shop", icon: "shop" },
   { id: "achievements", label: "Achievements", icon: "achievements" },
   { id: "profile", label: "Profile", icon: "profile" },
@@ -47,6 +51,7 @@ export function GameShell() {
   const g = useGame();
   const { player, news, section, go, settings } = g;
   const [filters, setFilters] = useState<Filters>({ categories: new Set(CATEGORIES), tiers: new Set(TIERS), regions: new Set(), status: "all" });
+  const [more, setMore] = useState(false);
   const [regionFocus, setRegionFocus] = useState<{ region: string; nonce: number } | null>(null);
   const info = levelFromXp(player.xp);
 
@@ -147,9 +152,12 @@ export function GameShell() {
           return (
             <button
               key={n.id}
-              onClick={() => go(n.id)}
+              onClick={() => {
+                setMore(false);
+                go(n.id);
+              }}
               aria-current={active ? "page" : undefined}
-              className={`group relative grid h-12 w-11 place-items-center rounded-2xl transition sm:h-12 sm:w-12 ${active ? "bg-gold-400 text-navy-900 shadow-pop" : "text-white/80 hover:bg-white/10 hover:text-white"}`}
+              className={`group relative h-12 w-12 place-items-center rounded-2xl transition ${n.primary ? "grid" : "hidden sm:grid"} ${active ? "bg-gold-400 text-navy-900 shadow-pop" : "text-white/80 hover:bg-white/10 hover:text-white"}`}
             >
               <Icon size={24} />
               <span className="sr-only">{n.label}</span>
@@ -158,7 +166,45 @@ export function GameShell() {
             </button>
           );
         })}
+        <button
+          onClick={() => setMore((m) => !m)}
+          aria-expanded={more}
+          className={`grid h-12 w-12 place-items-center rounded-2xl transition sm:hidden ${more || NAV.some((n) => !n.primary && n.id === section) ? "bg-white/15 text-white" : "text-white/80"}`}
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+            <circle cx="5" cy="12" r="2" />
+            <circle cx="12" cy="12" r="2" />
+            <circle cx="19" cy="12" r="2" />
+          </svg>
+          <span className="sr-only">More</span>
+        </button>
       </nav>
+
+      <AnimatePresence>
+        {more && (
+          <>
+            <motion.div key="more-bg" className="absolute inset-0 z-[31] bg-black/40 sm:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setMore(false)} />
+            <motion.div key="more" className="absolute bottom-[72px] left-2 right-2 z-[32] grid grid-cols-3 gap-2 rounded-3xl bg-navy-900/95 p-3 shadow-game ring-1 ring-white/10 backdrop-blur sm:hidden" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }}>
+              {NAV.filter((n) => !n.primary).map((n) => {
+                const Icon = NavIcon[n.icon];
+                return (
+                  <button
+                    key={n.id}
+                    onClick={() => {
+                      setMore(false);
+                      go(n.id);
+                    }}
+                    className={`flex flex-col items-center gap-1 rounded-2xl px-2 py-3 text-xs font-semibold ${section === n.id ? "bg-gold-400 text-navy-900" : "bg-white/5 text-white/85"}`}
+                  >
+                    <Icon size={22} />
+                    {n.label}
+                  </button>
+                );
+              })}
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       {/* ---------------- Section overlays ---------------- */}
       <AnimatePresence>
@@ -169,6 +215,7 @@ export function GameShell() {
       {section !== "map" && (
         <div className="pointer-events-none absolute inset-0 z-20 px-2 pb-[76px] pt-[78px] sm:pb-4 sm:pl-24 sm:pr-4 sm:pt-[86px]">
           {section === "briefing" && <DailyBriefingSection />}
+          {section === "academy" && <AcademySection />}
           {section === "reading" && <ReadingSection />}
           {section === "figures" && <FiguresSection />}
           {section === "hq" && <HeadquartersSection />}
@@ -185,6 +232,7 @@ export function GameShell() {
       <TrendBookModal />
       <BriefingModal />
       <FigureModal />
+      <FieldReportModal />
       <Toasts />
       <CelebrationOverlay />
       <WelcomeIntro />

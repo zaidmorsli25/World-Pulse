@@ -1,4 +1,5 @@
 import type { Rarity, Slot } from "../types";
+import type { DeskId } from "./desks";
 
 export interface ShopItem {
   id: string;
@@ -10,6 +11,10 @@ export interface ShopItem {
   minRank: number;
   /** Granted for free when the player reaches `minRank`. */
   rankReward?: boolean;
+  /** Granted when the player reaches this mastery level in a desk (never sold). */
+  deskReward?: { desk: DeskId; level: number };
+  /** Only found in gold dossier chests (never sold). */
+  chestOnly?: boolean;
   /** Owned by every new player. */
   starter?: boolean;
   description: string;
@@ -20,6 +25,29 @@ export interface ShopItem {
 }
 
 const i = (x: ShopItem) => x;
+
+/** One reward per desk at mastery levels 3, 6 and 10. Colours follow each desk's palette. */
+function deskRewards(): ShopItem[] {
+  type R = [Slot, string, string, string, string, string?];
+  const table: Record<DeskId, [R, R, R]> = {
+    security: [["accessory", "Sentinel Pin", "Worn by analysts who can read a military build-up.", "pin", "#e5484d"], ["display", "Attack Submarine Model", "A silent hunter for your shelf.", "sub", "#3a4450", "#e5484d"], ["outfit", "Joint Staff Regalia", "Dress uniform of the Security desk's top analysts.", "uniform", "#2a1418", "#ff8a8d"]],
+    diplomacy: [["accessory", "Envoy's Lapel Pin", "Small, blue and recognised in every foreign ministry.", "pin", "#3e8ed0"], ["globe", "Ambassador's Armillary", "A brass sphere for plotting grand strategy.", "armillary", "#3e8ed0", "#e7b93b"], ["accessory", "Plenipotentiary Sash", "Only for those trusted to sign on their country's behalf.", "sash", "#12325e", "#86c3ff"]],
+    economy: [["accessory", "Market Ticker Tie", "Gold silk patterned with tiny stock charts.", "tie", "#e0a526"], ["display", "Container Ship Model", "Carries the world's trade, one box at a time.", "ship", "#2f5d8a", "#e0a526"], ["outfit", "Central Banker's Suit", "Charcoal pinstripe for moving markets with a single sentence.", "suit", "#2b2a26", "#ffd76a"]],
+    energy: [["accessory", "Pipeline Pin", "A tiny valve wheel in burnished bronze.", "pin", "#a0662f"], ["display", "LNG Carrier Model", "Four spherical tanks of super-cooled gas.", "ship", "#e8e2d4", "#a0662f"], ["outfit", "Energy Envoy Field Jacket", "Rugged, oil-proof and fit for a Gulf negotiation.", "field", "#4a3220", "#e4a86b"]],
+    tech: [["headwear", "Secure Comms Headset", "Encrypted end to end. Probably.", "headset", "#241b3d", "#b9a3ff"], ["display", "Spy Satellite Model", "Watches the world from low orbit.", "satellite", "#cfd6dd", "#7c5cd6"], ["monitor", "Cyber Command Wall", "A wall of live threat feeds.", "wall", "#140f26", "#b9a3ff"]],
+    power: [["flag", "Campaign Pennant", "From a rally you correctly called.", "pennant", "#d6409f"], ["display", "Speaker's Gavel", "Order! Order!", "gavel", "#5a2a44", "#ff92cf"], ["headwear", "Statesman's Laurel", "For analysts who can read any election.", "laurel", "#e7b93b"]],
+    humanitarian: [["accessory", "Relief Worker Lanyard", "Access to the front line of the response.", "lanyard", "#12a594"], ["plant", "Olive Tree of Peace", "Slow-growing, deep-rooted and patient.", "olive", "#6e9a5a", "#12a594"], ["display", "Crystal Peace Dove", "A glass dove that catches the morning light.", "dove", "#d9fbf5", "#12a594"]],
+    tradecraft: [["accessory", "Analyst's Spectacles", "See the evidence, not the spin.", "glasses", "#5b6b82"], ["pet", "Night-Desk Owl", "Wise, patient and awake when the cables arrive.", "owl", "#7a6a55", "#b7c6dc"], ["headwear", "Spymaster's Fedora", "Worn by those who weigh every source.", "fedora", "#1b2230", "#b7c6dc"]],
+  };
+  const rarity: Rarity[] = ["rare", "epic", "legendary"];
+  const out: ShopItem[] = [];
+  for (const [desk, rows] of Object.entries(table) as [DeskId, [R, R, R]][])
+    rows.forEach(([slot, name, description, art, color, accent], k) => {
+      const level = [3, 6, 10][k];
+      out.push({ id: `desk-${desk}-${level}`, name, slot, rarity: rarity[k], price: 0, minRank: 0, deskReward: { desk, level }, description: `${description} Earned at ${desk === "tradecraft" ? "Tradecraft" : desk[0].toUpperCase() + desk.slice(1)} desk level ${level}.`, art, color, accent });
+    });
+  return out;
+}
 
 export const CATALOG: ShopItem[] = [
   // ---------------------------------------------------------------- outfits
@@ -148,6 +176,23 @@ export const CATALOG: ShopItem[] = [
   i({ id: "col-gavel", name: "Summit Gavel", slot: "display", rarity: "uncommon", price: 280, minRank: 1, description: "Calls any meeting to order.", art: "gavel", color: "#7a4f2a", accent: "#d4a73a" }),
   i({ id: "col-hourglass", name: "Negotiator's Hourglass", slot: "display", rarity: "rare", price: 620, minRank: 3, description: "For when the deadline really matters.", art: "hourglass", color: "#d4a73a", accent: "#f2d9a0" }),
   i({ id: "col-golden-globe", name: "Golden Globe Trophy", slot: "display", rarity: "legendary", price: 0, minRank: 8, rankReward: true, description: "Awarded on promotion to Geopolitical Expert.", art: "trophy", color: "#e7b93b" }),
+
+  // ---------------------------------------------------------------- desk mastery rewards (levels 3, 6 and 10)
+  ...deskRewards(),
+
+  // ---------------------------------------------------------------- gold-chest finds
+  i({ id: "chest-black-cat", name: "Midnight Cat", slot: "pet", rarity: "epic", price: 0, minRank: 0, chestOnly: true, description: "A sleek black cat that only naps on classified files.", art: "cat", color: "#1d1f26", accent: "#f7c552" }),
+  i({ id: "chest-aurora-globe", name: "Aurora Floating Globe", slot: "globe", rarity: "legendary", price: 0, minRank: 0, chestOnly: true, description: "A levitating globe that glows with polar lights.", art: "globe-float", color: "#3bd6b3", accent: "#a35ce6" }),
+  i({ id: "chest-gold-armillary", name: "Navigator's Gold Armillary", slot: "globe", rarity: "epic", price: 0, minRank: 0, chestOnly: true, description: "Brass rings tracing the heavens, as used by early ocean navigators.", art: "armillary", color: "#e7b93b", accent: "#7a4f2a" }),
+  i({ id: "chest-classic-airliner", name: "Classic Propliner Model", slot: "display", rarity: "epic", price: 0, minRank: 0, chestOnly: true, description: "A silver piston airliner from the golden age of air travel.", art: "airliner", color: "#d9dde3", accent: "#c8372d" }),
+  i({ id: "chest-lunar-rover", name: "Lunar Rover Model", slot: "display", rarity: "legendary", price: 0, minRank: 0, chestOnly: true, description: "A gold-foil rover ready for the far side of the Moon.", art: "rover", color: "#e7b93b", accent: "#cfd6dd" }),
+  i({ id: "chest-silk-road-rug", name: "Silk Road Map Rug", slot: "rug", rarity: "epic", price: 0, minRank: 0, chestOnly: true, description: "Hand-knotted with the caravan routes from Xi'an to Venice.", art: "rug-map", color: "#7a2633", accent: "#e7b93b" }),
+  i({ id: "chest-harbour-lantern", name: "Harbour Master's Lantern", slot: "lamp", rarity: "rare", price: 0, minRank: 0, chestOnly: true, description: "Once lit the quay of a busy trading port.", art: "lamp-lantern", color: "#2f3a45", accent: "#ffcf6a" }),
+  i({ id: "chest-crimson-banner", name: "Crimson Summit Banner", slot: "flag", rarity: "epic", price: 0, minRank: 0, chestOnly: true, description: "Hung over the hall at a summit that ran three days late.", art: "banner", color: "#9b1c2c", accent: "#e7b93b" }),
+  i({ id: "chest-moon-bonsai", name: "Moonlight Bonsai", slot: "plant", rarity: "epic", price: 0, minRank: 0, chestOnly: true, description: "A silver-leafed bonsai that seems to glow at night.", art: "bonsai", color: "#9fd3c7", accent: "#5a4632" }),
+  i({ id: "chest-macaw", name: "Scarlet Macaw", slot: "pet", rarity: "legendary", price: 0, minRank: 0, chestOnly: true, description: "Squawks 'Breaking news!' whenever a briefing lands.", art: "parrot", color: "#d8332f", accent: "#2f7fd8" }),
+  i({ id: "chest-icebreaker-gold", name: "Gilded Icebreaker Model", slot: "display", rarity: "legendary", price: 0, minRank: 0, chestOnly: true, description: "A gold-plated hull for the Arctic routes everyone is racing for.", art: "ship", color: "#d4a73a", accent: "#f2f2f2" }),
+  i({ id: "chest-cosmic-desk", name: "Starlight Command Desk", slot: "desk", rarity: "legendary", price: 0, minRank: 0, chestOnly: true, description: "A command desk inlaid with a map of the night sky.", art: "desk-command", color: "#1b1f4a", accent: "#ffd76a" }),
 ];
 
 export const CATALOG_BY_ID = new Map(CATALOG.map((x) => [x.id, x]));

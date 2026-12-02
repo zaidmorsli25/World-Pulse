@@ -30,6 +30,8 @@ import {
   type ConnectQuizOutcome,
 } from "@/lib/game/engine";
 import type { LedgerEntry, PlayerState, Quiz } from "@/lib/types";
+import { findLesson, toPublicCourses } from "@/data/academy";
+import { runCareer, type CareerResult } from "@/lib/game/careerActions";
 import { ApiError, type Backend, type PlayerUpdate } from "./backend";
 
 interface Account {
@@ -213,7 +215,7 @@ export const browserBackend: Backend = {
   completeQuiz: (quizId) =>
     guard(() => {
       const quiz = quizOf(quizId);
-      const r = mutate((p, now) => completeQuiz(p, quiz, quiz.category, now));
+      const r = mutate((p, now) => completeQuiz(p, quiz, quiz.category, now, content.events.find((e) => e.id === quiz.eventId)));
       return { player: r.state, events: r.events, correct: r.correct, total: r.total, perfect: r.perfect, firstCompletion: r.firstCompletion, coins: r.attempt.coins, xp: r.attempt.xp, results: r.results };
     }),
   buy: (itemId) => update((p, now) => purchase(p, itemId, now)),
@@ -231,6 +233,19 @@ export const browserBackend: Backend = {
   viewFigure: (figureId) => update((p, now) => viewFigure(p, figureId, FIGURE_IDS, now)),
   claimMission: (missionId) => update((p, now) => claimMission(p, missionId, now)),
   updateAvatar: (avatar) => update((p, now) => updateAvatar(p, avatar, now)),
+  async academy() {
+    return { courses: toPublicCourses() };
+  },
+  career: (a) =>
+    guard(() => {
+      let data: Record<string, unknown> = {};
+      const r = mutate((p, now) => {
+        const out: CareerResult = runCareer(p, a, { findLesson, findEvent: (id) => content.events.find((e) => e.id === id) ?? null }, now);
+        data = out.data;
+        return out;
+      });
+      return { player: r.state, events: r.events, data };
+    }),
   async ledger() {
     const db = load();
     const uid = requireUser();

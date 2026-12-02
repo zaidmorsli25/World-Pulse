@@ -1,6 +1,8 @@
 // Client-side API. The normal build talks to the Next.js API routes; the standalone demo build
 // swaps in an in-browser backend (same game engine, progress saved in this browser only).
 import type { PublicTrend } from "@/lib/trends";
+import type { CareerAction } from "@/lib/game/careerActions";
+import type { PublicCourse } from "@/lib/learn/types";
 import type { AvatarConfig, GameEvents, NewsEvent, PlayerState, PublicQuiz } from "@/lib/types";
 
 export interface Me {
@@ -74,6 +76,14 @@ export interface Backend {
   trendQuiz(trendId: string, answers: Record<string, string>): Promise<TrendQuizPayload>;
   predict(trendId: string, predictionId: string, choice: number): Promise<PlayerUpdate>;
   claimPrediction(trendId: string, predictionId: string): Promise<PlayerUpdate>;
+  /** Academy courses (lesson text and questions, no answer keys) */
+  academy(): Promise<{ courses: PublicCourse[] }>;
+  /** every analyst-career action: lessons, exercises, field reports, intel cards, drills, chests */
+  career(a: CareerAction): Promise<CareerPayload>;
+}
+
+export interface CareerPayload extends PlayerUpdate {
+  data: Record<string, unknown>;
 }
 
 export interface TrendQuizPayload extends PlayerUpdate {
@@ -151,6 +161,8 @@ export const httpBackend: Backend = {
   claimMission: (missionId) => call("/api/missions/claim", { missionId }),
   updateAvatar: (avatar) => call("/api/profile/avatar", { avatar }),
   ledger: async () => (await call<{ entries: LedgerRow[] }>("/api/ledger")).entries,
+  academy: () => call("/api/academy"),
+  career: (a) => call("/api/career", a),
 };
 
 let backendPromise: Promise<Backend> | null = null;

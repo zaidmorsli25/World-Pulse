@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { RANKS } from "@/lib/config";
 import { CATALOG, RARITY_STYLE, SLOT_LABEL, type ShopItem } from "@/lib/game/catalog";
+import { DESKS_BY_ID } from "@/lib/game/desks";
 import { levelFromXp } from "@/lib/game/progression";
 import { sound } from "@/lib/client/sound";
 import { RARITIES, type Slot } from "@/lib/types";
@@ -18,7 +19,7 @@ const TABS: { id: string; label: string; slots: Slot[] }[] = [
 ];
 
 export function ShopSection() {
-  const { player, backend, run, toast, go } = useGame();
+  const { player, backend, run, toast, go, openAcademy } = useGame();
   const [tab, setTab] = useState("style");
   const [busy, setBusy] = useState<string | null>(null);
   const rank = levelFromXp(player.xp).rankIndex;
@@ -95,6 +96,14 @@ export function ShopSection() {
                             {it.slot === "display" ? "Put on shelf" : "Equip"}
                           </button>
                         )
+                      ) : it.deskReward ? (
+                        <button className="mt-1 rounded-xl bg-parchment-100 px-2 py-1.5 text-center text-xs font-semibold text-navy-700 hover:bg-parchment-200" onClick={() => openAcademy("career")}>
+                          🎓 Desk reward: {DESKS_BY_ID.get(it.deskReward.desk)?.short} level {it.deskReward.level}
+                        </button>
+                      ) : it.chestOnly ? (
+                        <button className="mt-1 rounded-xl bg-parchment-100 px-2 py-1.5 text-center text-xs font-semibold text-navy-700 hover:bg-parchment-200" onClick={() => openAcademy("career")}>
+                          🎁 Found only in gold chests
+                        </button>
                       ) : it.rankReward ? (
                         <span className="mt-1 rounded-xl bg-parchment-100 px-2 py-1.5 text-center text-xs font-semibold text-navy-700">Rank reward: reach {RANKS[it.minRank].name}</span>
                       ) : (
