@@ -217,8 +217,8 @@ function BriefingBody({ e }: { e: NewsEvent }) {
                 ✅ Completed · best score {record.bestCorrect}/{record.total}. Replays are practice.
               </span>
             ) : (
-              <span className="flex items-center gap-1.5">
-                Earn up to <Coin size={16} /> <b>{maxCoins}</b> and <XpIcon size={16} /> XP
+              <span className="flex flex-wrap items-center gap-1.5">
+                Earn up to <Coin size={16} /> <b>{maxCoins}</b> coins, plus <XpIcon size={16} /> XP and desk mastery
               </span>
             )}
           </div>

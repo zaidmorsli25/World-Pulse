@@ -274,7 +274,7 @@ export const NavIcon = {
 
 export function Coin({ size = 20 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className="inline-block shrink-0 align-[-0.18em]">
       <circle cx="16" cy="17" r="13" fill="#b9801a" />
       <circle cx="16" cy="15" r="13" fill="#f7c552" />
       <circle cx="16" cy="15" r="9.5" fill="none" stroke="#d99a22" strokeWidth="2" />
@@ -287,7 +287,7 @@ export function Coin({ size = 20 }: { size?: number }) {
 /** XP badge: a gold-rimmed blue star gem with "XP" on it, the partner of the coin icon. */
 export function XpIcon({ size = 20 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden>
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden className="inline-block shrink-0 align-[-0.18em]">
       <path d="M16 3.2l3.6 5.2 6.1 1.2-1.5 6.1 2.6 5.7-5.9 2-2.9 5.6L16 26.4 13 29l-2.9-5.6-5.9-2 2.6-5.7-1.5-6.1 6.1-1.2z" fill="#1a4f86" transform="translate(0 1.4)" />
       <path d="M16 3.2l3.6 5.2 6.1 1.2-1.5 6.1 2.6 5.7-5.9 2-2.9 5.6L16 26.4 13 29l-2.9-5.6-5.9-2 2.6-5.7-1.5-6.1 6.1-1.2z" fill="#4da3e0" stroke="#f7c552" strokeWidth="1.6" strokeLinejoin="round" />
       <path d="M16 6.6l2.6 3.8 4.4.9-1.1 4.4" fill="none" stroke="#fff" strokeWidth="1.2" opacity=".55" strokeLinecap="round" />

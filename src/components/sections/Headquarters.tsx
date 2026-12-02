@@ -2,6 +2,7 @@
 // The HQ is a building: one floor per room. Office and Library are free; the rest are bought with coins.
 import { useEffect, useMemo, useState } from "react";
 import { useWorld } from "@/lib/client/world";
+import { readSetting } from "@/lib/client/settings";
 import dynamic from "next/dynamic";
 import { hasWebGL } from "../hq3d/support";
 import { AnimatePresence, motion } from "framer-motion";
@@ -46,7 +47,7 @@ export function HeadquartersSection() {
   const { world } = useWorld();
   const [three, setThree] = useState(false);
   useEffect(() => {
-    setThree(hasWebGL());
+    setThree(hasWebGL() && readSetting("rooms3d"));
     const off = () => setThree(false);
     window.addEventListener("wp-3d-failed", off);
     return () => window.removeEventListener("wp-3d-failed", off);

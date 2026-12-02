@@ -397,7 +397,7 @@ function DeskBoard() {
                     Specialisation
                   </span>
                 ) : (
-                  <button disabled={cooldown > 0} title={cooldown > 0 ? `You can switch in ${Math.ceil(cooldown)} day(s)` : undefined} className="rounded-xl bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/15 hover:bg-white/20 disabled:opacity-40" onClick={() => setConfirm(d.id)}>
+                  <button disabled={cooldown > 0} title={cooldown > 0 ? `You can switch in ${Math.ceil(cooldown)} ${Math.ceil(cooldown) === 1 ? "day" : "days"}` : undefined} className="rounded-xl bg-white/10 px-2.5 py-1 text-[11px] font-bold text-white ring-1 ring-white/15 hover:bg-white/20 disabled:opacity-40" onClick={() => setConfirm(d.id)}>
                     Specialise
                   </button>
                 )}

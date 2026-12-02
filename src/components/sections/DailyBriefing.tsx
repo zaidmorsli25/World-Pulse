@@ -22,24 +22,32 @@ export function MissionsCard() {
           const done = prog >= m.target;
           const claimed = player.missions.claimed.includes(id);
           return (
-            <li key={id} className="flex items-center gap-3 rounded-2xl bg-white/5 p-3 ring-1 ring-white/10">
-              <span className="text-2xl">{m.icon}</span>
+            <li key={id} className={`flex items-center gap-3 rounded-2xl p-3 ring-1 transition ${done && !claimed ? "bg-gold-400/15 ring-gold-400/60" : "bg-white/5 ring-white/10"}`}>
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-2xl">{m.icon}</span>
               <div className="min-w-0 flex-1">
-                <p className="font-semibold">{m.title}</p>
-                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/15">
-                  <motion.div className="h-full rounded-full bg-gold-400" initial={false} animate={{ width: `${(prog / m.target) * 100}%` }} />
+                <p className="text-sm font-semibold leading-snug">{m.title}</p>
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/15">
+                  <motion.div className={`h-full rounded-full ${claimed ? "bg-land-500" : "bg-gold-400"}`} initial={false} animate={{ width: `${(prog / m.target) * 100}%` }} />
                 </div>
-                <p className="mt-1 text-xs text-white/70">
-                  {prog}/{m.target} · reward <Coin size={12} /> {m.coins} + <XpIcon size={12} /> {m.xp} XP
-                </p>
+                <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-white/75">
+                  <span className="tabular-nums">
+                    {prog}/{m.target}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Coin size={13} /> {m.coins}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <XpIcon size={13} /> {m.xp} XP
+                  </span>
+                </div>
               </div>
               {claimed ? (
-                <span className="chip bg-land-500 text-white">Claimed</span>
-              ) : (
-                <button className="btn btn-primary !px-3 !py-1.5 text-sm" disabled={!done} onClick={() => run(backend.claimMission(id))}>
+                <span className="chip shrink-0 bg-land-500 text-white">✓ Claimed</span>
+              ) : done ? (
+                <button className="btn btn-primary shrink-0 animate-pulse !px-3 !py-1.5 text-sm" onClick={() => run(backend.claimMission(id))}>
                   Claim
                 </button>
-              )}
+              ) : null}
             </li>
           );
         })}
@@ -83,24 +91,24 @@ export function DailyBriefingSection() {
               return (
                 <motion.li key={e.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i * 0.04, 0.4) }}>
                   <button onClick={() => openEvent(e.id)} className="group flex w-full items-stretch overflow-hidden rounded-2xl border-2 border-parchment-200 bg-white text-left transition hover:-translate-y-0.5 hover:border-ocean-400 hover:shadow-md">
-                    <span className="grid w-16 shrink-0 place-items-center text-white" style={{ background: `linear-gradient(160deg, ${meta.color}, ${meta.dark})` }}>
-                      <CategoryIcon category={e.category} size={30} />
+                    <span className="grid w-11 shrink-0 place-items-center text-white sm:w-16" style={{ background: `linear-gradient(160deg, ${meta.color}, ${meta.dark})` }}>
+                      <CategoryIcon category={e.category} size={26} />
                     </span>
-                    <span className="flex-1 p-3">
+                    <span className="min-w-0 flex-1 p-3">
                       <span className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider">
                         <span style={{ color: meta.dark }}>{meta.label}</span>
                         <span className="text-navy-700/50">·</span>
                         <span className="text-navy-700/80">{TIER_LABEL[e.importance.tier]}</span>
-                        <span className="text-navy-700/50">·</span>
-                        <span className="text-navy-700/80">{e.region}</span>
+                        <span className="hidden text-navy-700/50 sm:inline">·</span>
+                        <span className="hidden text-navy-700/80 sm:inline">{e.region}</span>
                         {e.isDemo && <span className="chip bg-navy-900 text-gold-300">Demo</span>}
                       </span>
-                      <span className="mt-0.5 block font-display text-lg font-semibold leading-snug text-navy-900">{e.title}</span>
+                      <span className="mt-0.5 block font-display text-base font-semibold leading-snug text-navy-900 sm:text-lg">{e.title}</span>
                       <span className="mt-0.5 block text-xs text-navy-700/70">
                         {timeAgo(e.eventDate)} · {e.briefing.readingMinutes} min read · {e.sources.length} source{e.sources.length > 1 ? "s" : ""}
                       </span>
                     </span>
-                    <span className="flex w-24 shrink-0 flex-col items-center justify-center gap-1 border-l border-parchment-200 px-2 text-center text-xs">
+                    <span className="flex w-[4.5rem] shrink-0 flex-col items-center justify-center gap-1 border-l border-parchment-200 px-1.5 text-center text-xs sm:w-24 sm:px-2">
                       {isDone ? (
                         <>
                           <span className="grid h-8 w-8 place-items-center rounded-full bg-land-500 text-white">
@@ -132,7 +140,7 @@ export function DailyBriefingSection() {
               </span>
               {player.streak.count}-day streak
             </h2>
-            <p className="mt-1 text-sm text-navy-700">Best: {player.streak.best} days. Each day you return adds a small coin bonus.</p>
+            <p className="mt-1 text-sm text-navy-700">Best: {player.streak.best} {player.streak.best === 1 ? "day" : "days"}. Each day you return adds a small coin bonus.</p>
             <p className="mt-2 text-sm text-navy-700">
               🛡️ Streak shields: <b>{player.streak.shields}</b>. A shield covers 1 missed day automatically, and you earn 1 every 7 days. Missing days never costs you coins or progress.
             </p>
