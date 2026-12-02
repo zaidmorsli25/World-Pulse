@@ -140,6 +140,11 @@ export function Confetti({ count = 26 }: { count?: number }) {
 }
 
 export function SectionPanel({ title, subtitle, children, actions }: { title: string; subtitle?: string; children: React.ReactNode; actions?: React.ReactNode }) {
+  const body = useRef<HTMLDivElement>(null);
+  // a new page inside the same section (e.g. walking into an HQ room) starts at the top
+  useEffect(() => {
+    body.current?.scrollTo({ top: 0 });
+  }, [title]);
   return (
     <motion.section
       initial={{ opacity: 0, y: 24 }}
@@ -155,7 +160,7 @@ export function SectionPanel({ title, subtitle, children, actions }: { title: st
         </div>
         {actions}
       </header>
-      <div className="scroll-thin flex-1 overflow-y-auto px-5 py-5 sm:px-7">{children}</div>
+      <div ref={body} className="scroll-thin flex-1 overflow-y-auto px-5 py-5 sm:px-7">{children}</div>
     </motion.section>
   );
 }

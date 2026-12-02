@@ -1,6 +1,9 @@
 "use client";
 // The HQ is a building: one floor per room. Office and Library are free; the rest are bought with coins.
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useWorld } from "@/lib/client/world";
+import dynamic from "next/dynamic";
+import { hasWebGL } from "../hq3d/support";
 import { AnimatePresence, motion } from "framer-motion";
 import { CATALOG_BY_ID } from "@/lib/game/catalog";
 import { RANKS } from "@/lib/config";
@@ -12,6 +15,15 @@ import { BriefingRoom, LibraryRoom, OfficeRoom, ROOM_INFO, RooftopRoom, Situatio
 import { SectionPanel } from "../ui/bits";
 import { BriefingScene, LibraryScene, OfficeScene, RooftopScene, SituationScene } from "../hq/Scenes";
 import { Actor, RoomStage } from "../hq/Stage";
+
+// If the 3D code can't load (offline before it was ever cached), fall back to the drawn rooms.
+function Failed3D() {
+  useEffect(() => {
+    window.dispatchEvent(new Event("wp-3d-failed"));
+  }, []);
+  return null;
+}
+const Room3D = dynamic(() => import("../hq3d/Room3D").then((m) => m.Room3D).catch(() => Failed3D as unknown as typeof import("../hq3d/Room3D").Room3D), { ssr: false, loading: () => <div className="absolute inset-0 grid place-items-center bg-navy-950 text-sm font-semibold text-white/70">Opening the room…</div> });
 
 const ROOM_PANEL: Record<RoomId, string> = { office: "Decorate", library: "Your trend books", situation: "Story tracker", briefing: "Fact or opinion?", rooftop: "Capital spotter" };
 import { Coin } from "../ui/icons";
@@ -31,6 +43,16 @@ export function HeadquartersSection() {
   const [busy, setBusy] = useState(false);
   const [askN, setAsk] = useState(0);
   const rank = levelFromXp(player.xp).rankIndex;
+  const { world } = useWorld();
+  const [three, setThree] = useState(false);
+  useEffect(() => {
+    setThree(hasWebGL());
+    const off = () => setThree(false);
+    window.addEventListener("wp-3d-failed", off);
+    return () => window.removeEventListener("wp-3d-failed", off);
+  }, []);
+  const hour = new Date().getHours();
+  const now = useMemo(() => new Date(), [hour]); // eslint-disable-line react-hooks/exhaustive-deps
   const books = trends.filter((t) => player.trendBooks?.[t.id]?.following).map((t) => t.color);
 
   const state = (r: RoomId) => {
@@ -103,6 +125,26 @@ export function HeadquartersSection() {
           panelLabel={ROOM_PANEL[room]}
           sky={room === "rooftop" ? "#0b1430" : room === "situation" ? "#0b121c" : "#1b1410"}
           openPanel={askN}
+          stage3d={
+            three
+              ? (hints) => (
+                  <Room3D
+                    room={room}
+                    hints={hints}
+                    data={{ player, world, trends, events: news?.events ?? [], now }}
+                    onHot={(key, arg) => {
+                      if (key === "briefing") go("briefing");
+                      else if (key === "map") go("map");
+                      else if (key === "library") enter("library");
+                      else if (key === "profile") go("profile");
+                      else if (key === "book" && arg) openBook(arg);
+                      else if (key === "event" && arg) openEvent(arg);
+                      else if (key === "decorate" || key === "follow" || key === "panel") ask();
+                    }}
+                  />
+                )
+              : undefined
+          }
         />
       </SectionPanel>
     );
