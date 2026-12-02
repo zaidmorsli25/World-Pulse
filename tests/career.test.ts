@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildDemoContent } from "@/data/demo/events";
 import { COURSES, findLesson, toPublicCourses } from "@/data/academy";
+import { COURSE_TOTAL, LESSON_TOTAL } from "@/data/academy/count";
 import { BLOCS, CHOKEPOINTS, CLAIMS } from "@/data/drills";
 import { CATALOG } from "@/lib/game/catalog";
 import {
@@ -19,6 +20,7 @@ import {
 import { runCareer } from "@/lib/game/careerActions";
 import { answerQuestion, completeQuiz, GameError, newPlayer, purchase, startQuiz } from "@/lib/game/engine";
 import { masteryOf, MASTERY_XP } from "@/lib/game/desks";
+import { distanceAndBearing, guessMystery, MYSTERY_MAX_GUESSES, MYSTERY_REWARDS, mysteryClues, mysteryTarget } from "@/lib/game/mystery";
 import { gradeExercise, gradeFieldReport, looksLikeWriting } from "@/lib/learn/grade";
 import type { PlayerState } from "@/lib/types";
 
@@ -43,10 +45,10 @@ function finishNewsQuiz(p: PlayerState, idx = 0): PlayerState {
 }
 
 describe("academy content", () => {
-  it("has 8 courses and 37 well-formed lessons", () => {
-    expect(COURSES).toHaveLength(8);
+  it("has well-formed lessons and the browser-safe totals match", () => {
+    expect(COURSES).toHaveLength(COURSE_TOTAL);
     const lessons = COURSES.flatMap((c) => c.lessons);
-    expect(lessons).toHaveLength(37);
+    expect(lessons).toHaveLength(LESSON_TOTAL);
     expect(new Set(lessons.map((l) => l.id)).size).toBe(lessons.length);
     for (const l of lessons) {
       expect(l.questions.length).toBe(5);
@@ -232,5 +234,37 @@ describe("drill reference data", () => {
   it("has enough items for a full drill round", () => {
     expect(CHOKEPOINTS.length).toBeGreaterThanOrEqual(8);
     expect(CLAIMS.length).toBeGreaterThanOrEqual(10);
+  });
+});
+
+describe("mystery country", () => {
+  it("is the same for everyone on a day and changes the next day", () => {
+    expect(mysteryTarget("2026-12-02").id).toBe(mysteryTarget("2026-12-02").id);
+    const days = Array.from({ length: 30 }, (_, i) => mysteryTarget(new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10)).id);
+    expect(new Set(days).size).toBe(30);
+    expect(mysteryClues("2026-12-02")).toHaveLength(MYSTERY_MAX_GUESSES);
+  });
+
+  it("pays more for fewer guesses and ends after 6 misses", () => {
+    const day = T0.toISOString().slice(0, 10);
+    const target = mysteryTarget(day).id;
+    const first = guessMystery(fresh(), target, T0);
+    expect(first.correct).toBe(true);
+    expect(first.coins).toBe(MYSTERY_REWARDS[0].coins);
+    expect(() => guessMystery(first.state, target, T0)).toThrow(GameError);
+
+    const wrong = ["FRA", "BRA", "JPN", "AUS", "EGY", "CAN", "IND"].filter((x) => x !== target);
+    let p = fresh();
+    for (let i = 0; i < MYSTERY_MAX_GUESSES; i++) p = guessMystery(p, wrong[i], T0).state;
+    expect(p.career!.today.mystery!.done).toBe(true);
+    expect(p.career!.today.mystery!.solved).toBe(false);
+    expect(() => guessMystery(p, target, T0)).toThrow(GameError);
+  });
+
+  it("measures distance and direction", () => {
+    const d = distanceAndBearing("FRA", "DEU")!;
+    expect(d.km).toBeGreaterThan(300);
+    expect(d.km).toBeLessThan(1000);
+    expect(distanceAndBearing("FRA", "FRA")!.km).toBe(0);
   });
 });

@@ -13,6 +13,7 @@ import { useGame } from "../game/GameProvider";
 import { useLayer } from "../ui/Modal";
 import { Confetti } from "../ui/bits";
 import { Coin, XpIcon } from "../ui/icons";
+import { MysteryCard } from "./Mystery";
 import { DeskGlyph, GlassCard } from "./ui";
 
 type Drill = (typeof DRILLS)[number];
@@ -28,6 +29,8 @@ interface Question {
   choices: Choice[];
   answer: string;
   why?: string;
+  /** show the prompt very large (flags) */
+  big?: boolean;
   /** map-blitz: click the country; chokepoint: show a dot */
   map?: { kind: "pick" } | { kind: "dot"; lat: number; lng: number };
 }
@@ -39,6 +42,8 @@ const DRILL_ART: Record<DrillId, { emoji: string; time: number; how: string }> =
   "bloc-builder": { emoji: "🧩", time: 10, how: "Spot who is in (or out of) NATO, the EU, ASEAN, OPEC, BRICS and more." },
   "chokepoint-run": { emoji: "⚓", time: 12, how: "Read the clue, look at the map, and name the strait or canal." },
   "claim-check": { emoji: "🔎", time: 10, how: "Is it a fact, an allegation, an opinion or a prediction? Sort it fast." },
+  "flag-frenzy": { emoji: "🏳️", time: 7, how: "A flag appears. Pick the country it belongs to. 7 seconds a flag." },
+  "border-patrol": { emoji: "🛂", time: 10, how: "You'll see a country. Pick the only option that shares a land border with it." },
 };
 
 // ---------------------------------------------------------------- question builders
@@ -135,8 +140,32 @@ function mapBlitz(n: number): Question[] {
   return pick(FINDABLE, n).map((c) => ({ prompt: c.name, sub: "Tap it on the map", choices: [], answer: c.id, map: { kind: "pick" } }));
 }
 
+function flagFrenzy(n: number): Question[] {
+  return pick(SOVEREIGN, n).map((c) => {
+    const same = SOVEREIGN.filter((o) => o.id !== c.id && o.region === c.region);
+    const others = pick(same.length >= 3 ? same : SOVEREIGN.filter((o) => o.id !== c.id), 3);
+    return { prompt: c.flag, sub: "Whose flag is this?", choices: shuffle([c, ...others]).map((o) => ({ id: o.id, label: o.name })), answer: c.id, why: `${c.flag} ${c.name}: capital ${c.capital}.`, big: true };
+  });
+}
+
+function borderPatrol(n: number): Question[] {
+  const ids = new Set(SOVEREIGN.map((c) => c.id));
+  const pool = SOVEREIGN.filter((c) => c.borders.some((b) => ids.has(b)));
+  return pick(pool, n).map((c) => {
+    const yes = pick(c.borders.filter((b) => ids.has(b)), 1)[0];
+    const near = SOVEREIGN.filter((o) => o.id !== c.id && !c.borders.includes(o.id) && o.region === c.region);
+    const no = pick(near.length >= 3 ? near : SOVEREIGN.filter((o) => o.id !== c.id && !c.borders.includes(o.id)), 3);
+    const names = c.borders.map((b) => COUNTRY_BY_ID.get(b)?.name).filter(Boolean);
+    return { prompt: `${c.flag} ${c.name}`, sub: "Which of these shares a land border with it?", choices: shuffle([COUNTRY_BY_ID.get(yes)!, ...no]).map((o) => ({ id: o.id, label: `${o.flag} ${o.name}` })), answer: yes, why: `${c.name} borders ${names.length} ${names.length === 1 ? "country" : "countries"}: ${names.join(", ")}.` };
+  });
+}
+
 function build(id: DrillId, n: number): Question[] {
   switch (id) {
+    case "flag-frenzy":
+      return flagFrenzy(n);
+    case "border-patrol":
+      return borderPatrol(n);
     case "map-blitz":
       return mapBlitz(n);
     case "capital-rush":
@@ -174,6 +203,7 @@ export function DrillsTab() {
           </div>
         </div>
       </GlassCard>
+      <MysteryCard wide />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {DRILLS.map((d) => {
           const desk = DESKS_BY_ID.get(d.desk as DeskId)!;
@@ -381,7 +411,7 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
             <AnimatePresence mode="wait">
               <motion.div key={i} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.22 }}>
                 {q.sub && <div className="mt-5 text-center text-xs font-semibold uppercase tracking-[0.18em] text-white/50">{q.sub}</div>}
-                <h3 className={`mt-2 text-center font-display font-bold ${q.prompt.length > 90 ? "text-xl" : q.prompt.length > 40 ? "text-2xl" : "text-3xl sm:text-4xl"}`}>{q.prompt}</h3>
+                <h3 className={`mt-2 text-center font-display font-bold ${q.big ? "text-[96px] leading-none sm:text-[120px]" : q.prompt.length > 90 ? "text-xl" : q.prompt.length > 40 ? "text-2xl" : "text-3xl sm:text-4xl"}`}>{q.prompt}</h3>
 
                 {q.map?.kind === "pick" && <MapPick target={q.answer} picked={picked} onPick={answer} />}
                 {q.map?.kind === "dot" && <MapDot lat={q.map.lat} lng={q.map.lng} />}

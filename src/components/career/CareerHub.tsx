@@ -14,6 +14,7 @@ import { ItemThumb } from "../hq/HQScene";
 import { CoursesTab, LessonPlayer } from "./Courses";
 import { DrillsTab } from "./Drills";
 import { IntelCardsTab } from "./IntelCards";
+import { MysteryCard } from "./Mystery";
 import { ReportsTab } from "./Reports";
 import { Bar, DarkSection, DarkTabs, DeskGlyph, GlassCard, MasteryMedal } from "./ui";
 
@@ -67,6 +68,7 @@ function CareerTab() {
       <div className="space-y-5">
         <AnalystCard />
         <DossierCard />
+        <MysteryCard />
       </div>
       <div className="space-y-5">
         <DeskBoard />

@@ -13,7 +13,7 @@ import { scoreImportance } from "./importance";
 import { fetchFeed, stableId, type RawArticle } from "./rss";
 import { configuredFeeds } from "./sources";
 import { Summarizer, type GeneratedBriefing } from "./summarize";
-import { briefingText, COUNTRY_IDS, sanitizeClaims, sanitizeVisuals, validateQuiz } from "./validate";
+import { briefingText, COUNTRY_IDS, sanitizeAnalysis, sanitizeClaims, sanitizeVisuals, validateQuiz } from "./validate";
 
 type CountryRec = { id: string; region: string | null; latlng: number[] | null };
 const COUNTRY = new Map((countries as CountryRec[]).map((c) => [c.id, c]));
@@ -75,6 +75,9 @@ export function buildEvent(c: Cluster, g: GeneratedBriefing, now: Date): { event
     readingMinutes: 2,
   };
   Object.assign(briefing, sanitizeVisuals(briefing, g));
+  const analysis = sanitizeAnalysis(briefing, g, ids);
+  if (analysis.perspectives.length) briefing.perspectives = analysis.perspectives;
+  if (analysis.scenarios.length) briefing.scenarios = analysis.scenarios;
   const text = briefingText(briefing);
   const { valid, issues } = validateQuiz(
     g.questions.map((q) => ({

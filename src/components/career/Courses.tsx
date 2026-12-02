@@ -17,15 +17,26 @@ const LEVEL_STYLE: Record<PublicCourse["level"], string> = { Foundations: "bg-la
 
 export function CourseCover({ course, done, total }: { course: PublicCourse; done: number; total: number }) {
   const d = DESKS_BY_ID.get(course.desk as DeskId)!;
+  const globe = course.cover === "globe";
   return (
-    <div className="relative h-32 overflow-hidden rounded-2xl" style={{ background: `linear-gradient(135deg, ${d.glow} -20%, ${d.color} 45%, #0b1424 120%)` }}>
+    <div className="relative h-32 overflow-hidden rounded-2xl" style={{ background: globe ? "linear-gradient(135deg, #ff9a5a -20%, #b4233a 40%, #2a0f2f 85%, #0b1424 120%)" : `linear-gradient(135deg, ${d.glow} -20%, ${d.color} 45%, #0b1424 120%)` }}>
       <svg className="absolute inset-0 h-full w-full opacity-25" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden>
         {Array.from({ length: 9 }).map((_, i) => (
           <circle key={i} cx={160} cy={20} r={14 + i * 14} fill="none" stroke="#fff" strokeWidth="0.6" />
         ))}
       </svg>
       <div className="absolute -bottom-4 -right-2 text-white/90 drop-shadow-[0_6px_14px_rgba(0,0,0,.4)]">
-        <DeskGlyph desk={course.desk} size={104} color="rgba(255,255,255,.9)" />
+        {globe ? (
+          <svg width="112" height="112" viewBox="0 0 32 32" fill="none" stroke="rgba(255,255,255,.9)" strokeWidth="1.6" strokeLinecap="round" aria-hidden>
+            <circle cx="16" cy="16" r="12" />
+            <path d="M4 16h24M16 4c-4 4-4 20 0 24M16 4c4 4 4 20 0 24" />
+            <circle cx="21" cy="11" r="2.2" fill="#ffd76a" stroke="none" />
+            <circle cx="10" cy="19" r="1.6" fill="#ff6b6b" stroke="none" />
+            <circle cx="19" cy="21" r="1.3" fill="#ff6b6b" stroke="none" />
+          </svg>
+        ) : (
+          <DeskGlyph desk={course.desk} size={104} color="rgba(255,255,255,.9)" />
+        )}
       </div>
       <div className="absolute left-3 top-3 flex gap-1.5">
         <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide backdrop-blur ${LEVEL_STYLE[course.level]}`}>{course.level}</span>

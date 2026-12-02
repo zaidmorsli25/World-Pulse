@@ -4,13 +4,14 @@ import type { Course, Lesson, PublicCourse } from "@/lib/learn/types";
 import { DIPLOMACY } from "./diplomacy";
 import { ECONOMY } from "./economy";
 import { ENERGY } from "./energy";
+import { HOTSPOTS } from "./hotspots";
 import { HUMANITARIAN } from "./humanitarian";
 import { POWER } from "./power";
 import { SECURITY } from "./security";
 import { TECH } from "./tech";
 import { TRADECRAFT } from "./tradecraft";
 
-export const COURSES: Course[] = [TRADECRAFT, DIPLOMACY, POWER, SECURITY, ECONOMY, ENERGY, TECH, HUMANITARIAN];
+export const COURSES: Course[] = [TRADECRAFT, DIPLOMACY, POWER, SECURITY, ECONOMY, ENERGY, TECH, HUMANITARIAN, HOTSPOTS];
 
 const LESSONS = new Map<string, { course: Course; lesson: Lesson }>();
 for (const c of COURSES) for (const l of c.lessons) LESSONS.set(l.id, { course: c, lesson: l });

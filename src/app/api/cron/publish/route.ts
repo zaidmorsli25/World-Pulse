@@ -102,7 +102,7 @@ export const POST = handler({ limit: 10, body: Body }, async ({ req, body }) => 
     }
     // Claims may cite extra sources by their ref; map refs to the stored article ids.
     const g = parsed.data;
-    for (const list of [g.whatHappened, g.background, g.whyItMatters, g.whatNext]) for (const c of list) c.sources = c.sources.map((id) => refs.get(id) ?? id);
+    for (const list of [g.whatHappened, g.background, g.whyItMatters, g.whatNext, g.perspectives ?? []]) for (const c of list) c.sources = c.sources.map((id) => refs.get(id) ?? id);
     const story: PendingCluster = { ...p, articles: [...p.articles, ...extras] };
     const result = buildStory(story, g, now);
     if ("reason" in result) {
