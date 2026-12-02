@@ -102,7 +102,7 @@ export function GameShell() {
         </button>
 
         <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-2">
-          <span className={`hud-pill hidden !py-1 text-xs font-semibold min-[1440px]:flex ${news?.mode === "demo" ? "!bg-[#5a3d06]/85" : ""}`} title={news?.updatedAt ? `Last news update: ${new Date(news.updatedAt).toLocaleString()}` : undefined}>
+          <span className={`hud-pill hidden !py-1 text-xs font-semibold min-[1720px]:flex ${news?.mode === "demo" ? "!bg-[#5a3d06]/85" : ""}`} title={news?.updatedAt ? `Last news update: ${new Date(news.updatedAt).toLocaleString()}` : undefined}>
             <span className={`h-2 w-2 rounded-full ${news?.mode === "live" ? "bg-land-400" : "bg-gold-400"}`} />
             {news?.mode === "live" ? "Live news" : "Demo scenarios"} · updated {timeAgo(news?.updatedAt ?? null)}
           </span>
