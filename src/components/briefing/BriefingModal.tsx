@@ -11,7 +11,7 @@ import { CATEGORY_META, CategoryIcon, Coin, NavIcon, XpIcon } from "../ui/icons"
 import { Modal } from "../ui/Modal";
 import { EventTrends } from "../trends/TrendPanels";
 import { QuizView } from "./Quiz";
-import { ConnectionMap, KeyIdeas, StoryTimeline } from "./Visuals";
+import { ConnectionMap, KeyIdeas, Perspectives, Scenarios, StoryTimeline } from "./Visuals";
 
 export const CLAIM_KIND: Record<ClaimKind, { label: string; cls: string; tip: string }> = {
   fact: { label: "Confirmed", cls: "bg-land-500/15 text-land-600", tip: "Confirmed by the reporting" },
@@ -138,6 +138,7 @@ function BriefingBody({ e }: { e: NewsEvent }) {
               })}
             </div>
           </Section>
+          <Perspectives e={e} />
           <Section title="Why does it matter?" emoji="🌐">
             <Claims claims={e.briefing.whyItMatters} />
           </Section>
@@ -145,6 +146,7 @@ function BriefingBody({ e }: { e: NewsEvent }) {
             <Claims claims={e.briefing.whatNext} />
             <p className="mt-2 text-xs text-navy-700/70">Items marked &quot;Outlook&quot; are possibilities, not certainties.</p>
           </Section>
+          <Scenarios e={e} />
 
           <EventTrends eventId={e.id} />
 

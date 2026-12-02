@@ -361,6 +361,8 @@ export const DRILLS = [
   { id: "bloc-builder", name: "Bloc Builder", desk: "diplomacy", max: 12, blurb: "Sort countries into the alliances and blocs they belong to." },
   { id: "chokepoint-run", name: "Chokepoint Run", desk: "energy", max: 8, blurb: "Name the straits and canals the world's trade squeezes through." },
   { id: "claim-check", name: "Claim Check", desk: "tradecraft", max: 10, blurb: "Fact, allegation, opinion or prediction? Sort the statements fast." },
+  { id: "flag-frenzy", name: "Flag Frenzy", desk: "diplomacy", max: 12, blurb: "Name the country from its flag before the timer runs out." },
+  { id: "border-patrol", name: "Border Patrol", desk: "security", max: 10, blurb: "Who are a country's neighbours? Pick the one that shares a border." },
 ] as const;
 export type DrillId = (typeof DRILLS)[number]["id"];
 export const DRILL_PAID_RUNS = 3;

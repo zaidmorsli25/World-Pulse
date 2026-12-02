@@ -4,7 +4,7 @@
  */
 import countries from "@/data/generated/countries.json";
 import { FIGURE_IDS } from "@/data/figures";
-import type { Briefing, Claim, QuizQuestion } from "../types";
+import { LIKELIHOODS, type Briefing, type Claim, type Perspective, type QuizQuestion, type Scenario } from "../types";
 
 export const COUNTRY_IDS = new Set((countries as { id: string }[]).map((c) => c.id));
 
@@ -16,14 +16,43 @@ export const normalize = (s: string) =>
     .replace(/[^a-z0-9%]+/g, " ")
     .trim();
 
-export function briefingText(b: Pick<Briefing, "whatHappened" | "background" | "whyItMatters" | "whatNext" | "involved" | "timeline" | "keyTerms">): string {
+export function briefingText(b: Pick<Briefing, "whatHappened" | "background" | "whyItMatters" | "whatNext" | "involved" | "timeline" | "keyTerms" | "perspectives" | "scenarios">): string {
   return (
     [...b.whatHappened, ...b.background, ...b.whyItMatters, ...b.whatNext].map((c) => c.text).join(" ") +
     " " +
     b.involved.map((i) => `${i.name} ${i.role}`).join(" ") +
     (b.timeline?.length ? " " + b.timeline.map((t) => `${t.when} ${t.text}`).join(" ") : "") +
-    (b.keyTerms?.length ? " " + b.keyTerms.map((t) => `${t.term} ${t.meaning}`).join(" ") : "")
+    (b.keyTerms?.length ? " " + b.keyTerms.map((t) => `${t.term} ${t.meaning}`).join(" ") : "") +
+    (b.perspectives?.length ? " " + b.perspectives.map((p) => `${p.actor} ${p.view}`).join(" ") : "") +
+    (b.scenarios?.length ? " " + b.scenarios.map((x) => `${x.name} ${x.text} ${x.signpost}`).join(" ") : "")
   );
+}
+
+/**
+ * Keeps only well-formed analysis aids. A perspective must cite reporting from the story (a view
+ * nobody reported is never shown) and name someone in the briefing; scenarios need a valid
+ * likelihood and a signpost.
+ */
+export function sanitizeAnalysis(
+  b: Pick<Briefing, "involved">,
+  g: { perspectives?: { actor: string; view: string; sources: string[] }[]; scenarios?: { name: string; likelihood: string; text: string; signpost: string }[] },
+  sourceIds: Set<string>,
+): { perspectives: Perspective[]; scenarios: Scenario[] } {
+  const names = new Map(b.involved.map((i) => [normalize(i.name), i.name]));
+  const seen = new Set<string>();
+  const perspectives = (g.perspectives ?? [])
+    .map((p) => ({ actor: names.get(normalize(p.actor ?? "")) ?? "", view: (p.view ?? "").trim().slice(0, 320), sources: (p.sources ?? []).filter((s) => sourceIds.has(s)) }))
+    .filter((p) => {
+      if (!p.actor || p.view.length < 12 || !p.sources.length || seen.has(p.actor)) return false;
+      seen.add(p.actor);
+      return true;
+    })
+    .slice(0, 4);
+  const scenarios = (g.scenarios ?? [])
+    .map((x) => ({ name: (x.name ?? "").trim().slice(0, 60), likelihood: x.likelihood as Scenario["likelihood"], text: (x.text ?? "").trim().slice(0, 320), signpost: (x.signpost ?? "").trim().slice(0, 200) }))
+    .filter((x) => x.name && x.text && x.signpost && (LIKELIHOODS as readonly string[]).includes(x.likelihood))
+    .slice(0, 3);
+  return { perspectives: perspectives.length >= 2 ? perspectives : [], scenarios: scenarios.length >= 2 ? scenarios : [] };
 }
 
 /** Keeps only well-formed visual aids: connection ends must name someone in the briefing. */

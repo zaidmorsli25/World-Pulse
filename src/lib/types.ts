@@ -97,6 +97,28 @@ export interface Briefing {
   timeline?: { when: string; text: string }[];
   /** plain-language definitions of the key terms a reader needs */
   keyTerms?: { term: string; meaning: string }[];
+  /** how the main parties themselves see the story, attributed and sourced (added Dec 2026) */
+  perspectives?: Perspective[];
+  /** 2 or 3 ways the story could develop, each with an estimative likelihood and a signpost */
+  scenarios?: Scenario[];
+}
+
+/** The estimative-language scale used across WorldPulse (US intelligence community, ICD 203). */
+export const LIKELIHOODS = ["almost-certain", "very-likely", "likely", "even", "unlikely", "very-unlikely", "remote"] as const;
+export type Likelihood = (typeof LIKELIHOODS)[number];
+
+export interface Perspective {
+  actor: string;
+  view: string;
+  sources?: string[];
+}
+
+export interface Scenario {
+  name: string;
+  likelihood: Likelihood;
+  text: string;
+  /** an observable sign that this scenario is unfolding */
+  signpost: string;
 }
 
 export interface NewsEvent {
@@ -307,9 +329,9 @@ export interface CareerState {
   certs: Record<string, string>;
   reports: Record<string, ReportRecord>;
   cards: Record<string, CardState>;
-  today: { day: string; lessons: number; reviews: number; reviewPaid: number; reports: number; drills: number; drillRuns: Record<string, number>; chests: string[] };
+  today: { day: string; lessons: number; reviews: number; reviewPaid: number; reports: number; drills: number; drillRuns: Record<string, number>; chests: string[]; mystery?: { guesses: string[]; done: boolean; solved: boolean } };
   drillBest: Record<string, number>;
-  stats: { lessons: number; reports: number; reportPoints: number; bestReport: number; reviews: number; drills: number; chests: number; exercises: number };
+  stats: { lessons: number; reports: number; reportPoints: number; bestReport: number; reviews: number; drills: number; chests: number; exercises: number; mysteries?: number };
 }
 
 export interface LedgerEntry {

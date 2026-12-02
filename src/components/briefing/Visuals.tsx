@@ -281,3 +281,86 @@ export function StoryTimeline({ e }: { e: NewsEvent }) {
     </div>
   );
 }
+
+// ---------------------------------------------------------------- analysis aids (Dec 2026)
+
+const LIKELIHOOD_STYLE: Record<string, { label: string; pct: number; color: string }> = {
+  "almost-certain": { label: "Almost certain", pct: 97, color: "#15803d" },
+  "very-likely": { label: "Very likely", pct: 87, color: "#16a34a" },
+  likely: { label: "Likely", pct: 67, color: "#65a30d" },
+  even: { label: "Roughly even", pct: 50, color: "#ca8a04" },
+  unlikely: { label: "Unlikely", pct: 32, color: "#ea580c" },
+  "very-unlikely": { label: "Very unlikely", pct: 12, color: "#dc2626" },
+  remote: { label: "Almost no chance", pct: 3, color: "#991b1b" },
+};
+
+/** How each side describes its own position. */
+export function Perspectives({ e }: { e: NewsEvent }) {
+  const list = e.briefing.perspectives ?? [];
+  if (list.length < 2) return null;
+  const tints = ["#3e8ed0", "#d6409f", "#e0a526", "#12a594"];
+  return (
+    <section className="mb-6">
+      <h3 className="mb-1 flex items-center gap-2 font-display text-lg font-bold text-navy-900">
+        <span aria-hidden>🗣️</span> How each side sees it
+      </h3>
+      <p className="mb-3 text-xs text-navy-700/70">Each party in its own terms, as reported. Understanding a view is not the same as agreeing with it.</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {list.map((p, i) => {
+          const inv = e.briefing.involved.find((x) => x.name === p.actor);
+          const flag = inv?.kind === "country" && inv.ref ? COUNTRY_BY_ID.get(inv.ref)?.flag : undefined;
+          return (
+            <div key={p.actor} className="relative rounded-2xl border-2 bg-white p-4 pt-3 shadow-sm" style={{ borderColor: `${tints[i % 4]}55` }}>
+              <div className="mb-1.5 flex items-center gap-2 font-display text-sm font-bold" style={{ color: tints[i % 4] }}>
+                <span className="text-lg">{flag ?? (inv?.kind === "figure" ? "🧑‍💼" : inv?.kind === "organization" ? "🏛️" : "👥")}</span>
+                {p.actor}
+              </div>
+              <p className="text-[15px] leading-relaxed text-navy-800">
+                <span className="mr-1 font-serif text-2xl leading-none" style={{ color: tints[i % 4] }} aria-hidden>
+                  “
+                </span>
+                {p.view}
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/** Possible futures with estimative likelihoods and signposts to watch. */
+export function Scenarios({ e }: { e: NewsEvent }) {
+  const list = e.briefing.scenarios ?? [];
+  if (list.length < 2) return null;
+  return (
+    <section className="mb-6 rounded-2xl bg-gradient-to-br from-navy-900 to-[#1c2f55] p-5 text-white">
+      <h3 className="flex items-center gap-2 font-display text-lg font-bold">
+        <span aria-hidden>🧭</span> Scenarios to watch
+      </h3>
+      <p className="mt-0.5 text-xs text-white/60">WorldPulse analysis, not reporting. Likelihoods use the estimative scale intelligence analysts use.</p>
+      <div className="mt-4 space-y-3">
+        {list.map((s) => {
+          const st = LIKELIHOOD_STYLE[s.likelihood] ?? LIKELIHOOD_STYLE.even;
+          return (
+            <div key={s.name} className="rounded-xl bg-white/[0.06] p-4 ring-1 ring-white/10">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-display font-bold">{s.name}</div>
+                <span className="rounded-full px-2.5 py-0.5 text-xs font-bold" style={{ background: `${st.color}33`, color: "#fff", boxShadow: `inset 0 0 0 1px ${st.color}` }}>
+                  {st.label}
+                </span>
+              </div>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+                <div className="h-full rounded-full" style={{ width: `${st.pct}%`, background: st.color }} />
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-white/85">{s.text}</p>
+              <p className="mt-2 text-xs text-gold-300">
+                <span className="font-bold uppercase tracking-wider">Signpost:</span> <span className="text-white/80">{s.signpost}</span>
+              </p>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

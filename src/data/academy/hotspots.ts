@@ -1,0 +1,370 @@
+import type { Course, LessonQuestion } from "@/lib/learn/types";
+
+const q = (skill: LessonQuestion["skill"], prompt: string, choices: string[], answer: number, why: string): LessonQuestion => ({ skill, prompt, choices, answer, why });
+
+// Facts checked on 2026-12-02. Each lesson sticks to the long-running structure of a region and
+// dated milestones, so it stays useful as the daily news moves on.
+export const HOTSPOTS: Course = {
+  id: "world-hotspots",
+  desk: "security",
+  title: "World Hotspots",
+  tagline: "The 6 regions that dominate the headlines, and the history you need to read them.",
+  level: "Advanced",
+  cover: "globe",
+  lessons: [
+    {
+      id: "hs-middle-east",
+      title: "The Middle East's Fault Lines",
+      minutes: 10,
+      hook: "One region holds about half of the world's proven oil reserves, sacred sites of 3 world religions and several overlapping wars. Here is the map behind the headlines.",
+      sections: [
+        {
+          heading: "Israel and the Palestinians",
+          paras: [
+            "Israel declared independence in 1948; the war that followed displaced about 700,000 Palestinians, an event Palestinians call the Nakba (catastrophe). In the 1967 war Israel took the West Bank, East Jerusalem, Gaza, the Golan Heights and Sinai (Sinai was returned to Egypt after their 1979 peace treaty).",
+            "The 1993 Oslo Accords led to the creation of the Palestinian Authority and were meant to lead to a final deal, often called the two-state solution, which never came. Hamas took control of Gaza in 2007. On 7 October 2023 a Hamas-led attack killed about 1,200 people in Israel and took around 250 hostages, triggering a devastating war in Gaza.",
+          ],
+        },
+        {
+          heading: "Iran, Saudi Arabia and the regional contest",
+          paras: [
+            "Iran (mostly Shia, Persian) and Saudi Arabia (Sunni, Arab) have competed for regional influence for decades, often through local allies in places like Yemen, Lebanon, Syria and Iraq. In 2023 they restored diplomatic ties in a deal brokered by China.",
+            "Iran built a network of allied armed groups, which it calls the Axis of Resistance: Hezbollah in Lebanon, the Houthis in Yemen and militias in Iraq and Syria. That network was badly weakened in 2024 and 2025: Hezbollah lost much of its leadership, and Syria's Bashar al-Assad, Iran's key ally, fell in December 2024.",
+          ],
+        },
+        {
+          heading: "Normalisation and the nuclear file",
+          paras: [
+            "The 2020 Abraham Accords normalised relations between Israel and the UAE, Bahrain, Morocco and Sudan, shifting the old rule that Arab states would wait for a Palestinian state first.",
+            "Iran's nuclear programme is the other fault line. The 2015 nuclear deal (the JCPOA) limited it in exchange for sanctions relief; the US left the deal in 2018. In June 2025 Israel struck Iranian nuclear and military sites, the US bombed the Fordow, Natanz and Isfahan facilities, and a ceasefire followed after 12 days.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "The Red Sea shipping crisis",
+        paras: [
+          "From November 2023 Yemen's Houthis attacked commercial ships in the Red Sea, saying they acted in solidarity with Gaza. Many shipping lines rerouted around Africa's Cape of Good Hope, adding roughly 10 days to Asia–Europe voyages and cutting Egypt's Suez Canal revenue sharply.",
+          "The crisis showed how a non-state group with cheap drones and missiles can disrupt one of the world's main trade arteries, and how a local war can raise prices far away.",
+        ],
+      },
+      keyTerms: [
+        { term: "Two-state solution", meaning: "The long-proposed settlement of an independent Palestinian state alongside Israel." },
+        { term: "Axis of Resistance", meaning: "Iran's name for its network of allied armed groups and governments opposing Israel and the US." },
+        { term: "Abraham Accords", meaning: "The 2020 agreements normalising relations between Israel and several Arab states." },
+        { term: "JCPOA", meaning: "The 2015 nuclear deal that capped Iran's nuclear programme in exchange for sanctions relief." },
+      ],
+      takeaways: ["Many Middle East conflicts are linked through the Iran–Israel and Iran–Saudi rivalries.", "Non-state groups like Hezbollah and the Houthis are major actors in their own right.", "The region's wars move global energy and shipping prices."],
+      questions: [
+        q("recall", "Which agreements normalised ties between Israel and the UAE, Bahrain, Morocco and Sudan?", ["The Oslo Accords", "The Abraham Accords", "The Camp David Accords", "The JCPOA"], 1, "The 2020 Abraham Accords normalised those relationships."),
+        q("recall", "What happened to Bashar al-Assad's government in December 2024?", ["It won a new election", "It fell", "It joined the Abraham Accords", "It signed a nuclear deal"], 1, "Assad's government fell in December 2024, a major blow to Iran's network."),
+        q("inference", "Why did Houthi attacks in the Red Sea hurt Egypt's economy?", ["Egypt pays the Houthis", "Ships avoided the route that leads to the Suez Canal, cutting canal fees", "Egypt's oil fields were hit", "Egypt closed its ports"], 1, "Ships that avoid the Red Sea do not pay Suez tolls, so Egypt's canal revenue fell."),
+        q("inference", "Iran and Saudi Arabia restored ties in 2023. What does that suggest about the rivalry?", ["It has ended for good", "Rivals can manage tensions through diplomacy while still competing", "Saudi Arabia joined the Axis of Resistance", "China now controls both"], 1, "Restored ties lower the risk of direct clashes; competition through allies can continue."),
+        q("critical", "A headline says a strike 'ended Iran's nuclear programme'. What is the most careful response?", ["Accept it: governments know best", "Ask what independent evidence, such as inspectors' reports, shows about the damage", "Assume it is false", "Ignore nuclear stories"], 1, "Claims about damage from the parties involved need independent confirmation, for example from the IAEA."),
+      ],
+      exercise: {
+        prompt: "Pick 1 conflict in the Middle East and explain how an outside rivalry (Iran–Israel, Iran–Saudi or great powers) shapes it.",
+        concepts: [
+          { label: "an outside rival", stems: ["iran", "israel", "saudi", "united states", "russia", "china"] },
+          { label: "proxies or allies", stems: ["proxy", "proxies", "ally", "allies", "militia", "hezbollah", "houthi", "back"] },
+          { label: "effect on the conflict", stems: ["prolong", "escalat", "fuel", "arm", "weapon", "fund", "settle"] },
+        ],
+        minWords: 50,
+      },
+    },
+    {
+      id: "hs-taiwan",
+      title: "Taiwan and the Indo-Pacific",
+      minutes: 9,
+      hook: "An island of about 23 million people makes most of the world's most advanced chips and sits at the centre of the world's most dangerous great-power rivalry.",
+      sections: [
+        {
+          heading: "Two governments, one name",
+          paras: [
+            "When the Chinese Communist Party won the civil war in 1949, the defeated Republic of China government retreated to Taiwan. Beijing says Taiwan is part of China and has not ruled out using force to take it; Taiwan has governed itself ever since and became a democracy in the 1990s.",
+            "Few countries formally recognise Taiwan, because Beijing demands a choice. In 1971 the UN seat passed from the Republic of China to the People's Republic. Lai Ching-te of the Democratic Progressive Party, which Beijing distrusts, has been Taiwan's president since May 2024.",
+          ],
+        },
+        {
+          heading: "The US position: deliberately vague",
+          paras: [
+            "The US switched recognition to Beijing in 1979 under a One China policy: it acknowledges Beijing's position without endorsing it. The same year Congress passed the Taiwan Relations Act, which allows arms sales so Taiwan can defend itself.",
+            "Washington has long kept strategic ambiguity: it does not say for certain whether it would fight to defend Taiwan. The idea is to deter Beijing from attacking and Taipei from declaring formal independence at the same time.",
+          ],
+        },
+        {
+          heading: "Why the whole world watches",
+          paras: [
+            "Taiwan's TSMC makes the large majority of the world's most advanced chips. A blockade or war would hit phones, cars and data centres everywhere.",
+            "China's navy is now the world's largest by number of ships, and its military regularly holds large drills around Taiwan, such as the Joint Sword exercises of 2024 and Strait Thunder in 2025. US allies in the region, Japan, the Philippines and Australia among them, have been strengthening defence ties in response.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "The 1995–96 Taiwan Strait crisis",
+        paras: [
+          "After Taiwan's president visited the US in 1995, and ahead of Taiwan's first direct presidential election in 1996, China fired missiles into waters near the island. The US sent 2 aircraft carrier groups to the area.",
+          "Beijing backed down, but drew a lesson: it then spent decades building the navy and missiles to keep US carriers at a distance next time. Analysts call this anti-access/area denial.",
+        ],
+      },
+      keyTerms: [
+        { term: "One China policy", meaning: "The US position of acknowledging, without endorsing, Beijing's claim that Taiwan is part of China." },
+        { term: "Strategic ambiguity", meaning: "Deliberately not saying whether you would intervene militarily, to deter both sides." },
+        { term: "Taiwan Relations Act", meaning: "The 1979 US law that allows arms sales to Taiwan for its self-defence." },
+        { term: "Anti-access/area denial", meaning: "Military capabilities designed to keep an enemy's forces from approaching or operating in a region." },
+      ],
+      takeaways: ["Taiwan's status was left unresolved by the Chinese civil war in 1949.", "US strategic ambiguity aims to deter both an attack and a declaration of independence.", "Taiwan's chip industry makes any conflict a global economic shock."],
+      questions: [
+        q("recall", "When did the Republic of China government retreat to Taiwan?", ["1911", "1949", "1979", "1996"], 1, "It retreated after losing the civil war in 1949."),
+        q("recall", "What does the 1979 Taiwan Relations Act allow?", ["A US military base on Taiwan", "Arms sales for Taiwan's self-defence", "Taiwan's UN membership", "A free-trade area"], 1, "It provides for arms sales so Taiwan can defend itself."),
+        q("inference", "Why might the US prefer ambiguity over a clear promise to defend Taiwan?", ["It has no navy in Asia", "A clear promise might embolden Taipei to declare independence and provoke Beijing", "Congress banned any statement", "Taiwan asked it to say nothing"], 1, "Ambiguity aims to restrain both sides at once."),
+        q("inference", "Why did China invest heavily in missiles and a navy after 1996?", ["To join NATO", "To make it harder for US carriers to intervene near Taiwan in a future crisis", "To protect fishing boats only", "Because the US asked it to"], 1, "The 1996 carrier deployment showed China it could not keep US forces away; it built the means to do so."),
+        q("critical", "A report says war over Taiwan is 'inevitable by 2027'. What is the best analytic response?", ["Treat it as fact", "Ask what evidence supports the timeline and use estimative language instead of certainty", "Ignore all reports about Taiwan", "Assume the opposite is certain"], 1, "Few future events are certain; good analysts ask for the evidence and state likelihoods."),
+      ],
+      exercise: {
+        prompt: "Explain why a crisis over Taiwan would matter to someone who has never followed Asian politics.",
+        concepts: [
+          { label: "chips and the economy", stems: ["chip", "semiconductor", "tsmc", "econom", "supply"] },
+          { label: "the great powers", stems: ["china", "united states", "us ", "beijing", "washington"] },
+          { label: "risk or escalation", stems: ["war", "blockade", "escalat", "conflict", "risk"] },
+        ],
+        minWords: 45,
+      },
+    },
+    {
+      id: "hs-europe",
+      title: "Russia, Ukraine and Europe's Security",
+      minutes: 9,
+      hook: "Europe spent 30 years assuming large wars on the continent were over. 2022 ended that assumption.",
+      sections: [
+        {
+          heading: "From the Cold War to 2014",
+          paras: [
+            "When the Soviet Union collapsed in 1991, Ukraine became independent. In the 1994 Budapest Memorandum it gave up the Soviet nuclear weapons on its soil in exchange for assurances, from Russia, the US and the UK, that its borders would be respected.",
+            "NATO expanded east in waves from 1999, which Moscow describes as a betrayal and NATO describes as the free choice of sovereign states. In 2014, after protests toppled Ukraine's pro-Russian president, Russia annexed Crimea and backed separatists in the eastern Donbas region.",
+          ],
+        },
+        {
+          heading: "The full-scale war",
+          paras: [
+            "On 24 February 2022 Russia launched a full-scale invasion. Ukraine defended Kyiv, and the war became the largest in Europe since 1945, fought along a long front line with artillery, trenches and, increasingly, drones.",
+            "The West responded with waves of sanctions, military aid to Ukraine and the freezing of Russian central bank assets, most of them held in Europe. Several rounds of peace talks have been attempted without a final settlement.",
+          ],
+        },
+        {
+          heading: "Europe rearms",
+          paras: [
+            "The war pushed Finland (2023) and Sweden (2024) to drop long traditions of military non-alignment and join NATO, which now has 32 members. At their June 2025 summit in The Hague, NATO allies pledged to raise defence and security spending to 5% of GDP by 2035.",
+            "Energy was a second front: Europe cut its dependence on Russian pipeline gas sharply after 2022, replacing much of it with liquefied natural gas shipped from the US, Qatar and others.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "The Budapest Memorandum",
+        paras: [
+          "Ukraine's 1994 decision to give up nuclear weapons was a landmark of non-proliferation. The assurances it received were political promises, not a defence treaty with an obligation to fight.",
+          "After 2014 and 2022, many governments drew a hard lesson: assurances without enforcement are weak. That lesson shapes how countries like Iran and North Korea think about their own programmes.",
+        ],
+      },
+      keyTerms: [
+        { term: "Annexation", meaning: "One state declaring another state's territory to be its own, usually by force; Russia's 2014 annexation of Crimea is not recognised by most countries." },
+        { term: "Non-alignment", meaning: "A policy of staying outside military alliances." },
+        { term: "Frozen assets", meaning: "Money and property a government has blocked its owner from using, without seizing it outright." },
+        { term: "Security assurances", meaning: "Political promises about another country's safety, weaker than a binding defence guarantee." },
+      ],
+      takeaways: ["The war's roots run through 1991, 1994 and 2014, not just 2022.", "The war expanded NATO rather than shrinking it.", "Energy, sanctions and frozen assets are part of the battlefield."],
+      questions: [
+        q("recall", "What did Ukraine give up in the 1994 Budapest Memorandum?", ["Crimea", "The nuclear weapons on its soil", "Its seat at the UN", "Its gas pipelines"], 1, "Ukraine gave up the Soviet nuclear arsenal on its territory in exchange for assurances."),
+        q("recall", "Which 2 countries joined NATO after Russia's full-scale invasion?", ["Austria and Ireland", "Finland and Sweden", "Ukraine and Georgia", "Switzerland and Serbia"], 1, "Finland joined in 2023 and Sweden in 2024."),
+        q("inference", "Why might the Budapest Memorandum make other states reluctant to give up nuclear weapons?", ["It banned nuclear energy", "Ukraine's assurances did not prevent invasion, so promises may seem unreliable", "It gave Russia Ukraine's weapons", "It required joining NATO"], 1, "If assurances failed to protect Ukraine, others may judge weapons safer than promises."),
+        q("inference", "Russia's goal included stopping NATO's spread. Judged by that goal, what was an unintended result of the 2022 invasion?", ["NATO dissolved", "NATO gained 2 new members with a long border with Russia", "Ukraine joined NATO in 2022", "Europe bought more Russian gas"], 1, "Finland's accession more than doubled NATO's land border with Russia."),
+        q("critical", "Moscow calls NATO expansion a betrayal; NATO calls it the free choice of sovereign states. How should an analyst treat these claims?", ["Pick the side you like", "Report both framings, attribute each, and examine the evidence behind them", "Ignore both", "Treat the newer claim as true"], 1, "Competing framings should be attributed and weighed, not adopted wholesale."),
+      ],
+      exercise: {
+        prompt: "How has the war in Ukraine changed Europe? Name 2 changes and explain why each happened.",
+        concepts: [
+          { label: "defence or NATO", stems: ["nato", "defen", "military", "spending", "rearm"] },
+          { label: "energy or sanctions", stems: ["gas", "energy", "sanction", "oil", "lng"] },
+          { label: "causal reasoning", stems: ["because", "so ", "therefore", "led to", "as a result", "caused"] },
+        ],
+        minWords: 45,
+      },
+    },
+    {
+      id: "hs-africa",
+      title: "The Sahel and the Horn of Africa",
+      minutes: 9,
+      hook: "Between 2020 and 2023 a belt of countries south of the Sahara saw a wave of military coups. Old partners left; new ones arrived.",
+      sections: [
+        {
+          heading: "The coup belt",
+          paras: [
+            "The Sahel is the semi-arid strip below the Sahara. Mali had coups in 2020 and 2021, Burkina Faso 2 in 2022, and Niger in July 2023. The juntas blamed elected governments and French troops for failing to defeat jihadist insurgencies linked to al-Qaeda and the Islamic State.",
+            "France withdrew its forces from all 3 countries. Russian military contractors, first the Wagner Group and later the state-run Africa Corps, arrived to support the juntas in Mali and elsewhere.",
+          ],
+        },
+        {
+          heading: "A new bloc",
+          paras: [
+            "In 2023 Mali, Burkina Faso and Niger formed the Alliance of Sahel States (AES), a mutual-defence pact, and announced they were leaving ECOWAS, the West African regional bloc that had threatened to intervene after Niger's coup. Their exit took effect in January 2025.",
+            "The split weakened one of Africa's most active regional organisations and showed how quickly old alignments can shift when governments change by force.",
+          ],
+        },
+        {
+          heading: "The Horn of Africa",
+          paras: [
+            "Across the continent, Ethiopia fought a brutal war in its Tigray region from 2020 until the Pretoria peace agreement of November 2022. Sudan has been at war since April 2023, between its army and the Rapid Support Forces, producing one of the world's largest displacement crises.",
+            "The Horn sits beside the Bab el-Mandeb strait, so outside powers compete there: tiny Djibouti hosts military bases of the US, France, Japan and others, and China opened its first overseas military base there in 2017. Ethiopia's giant dam on the Blue Nile, completed in 2025, remains a source of tension with Egypt, which depends on the Nile for almost all its fresh water.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "Niger, 2023: the threat that wasn't carried out",
+        paras: [
+          "After soldiers seized power in Niger in July 2023, ECOWAS imposed sanctions and threatened military force to restore the elected president. Mali and Burkina Faso said an attack on Niger would be an attack on them.",
+          "No intervention came. The episode showed the limits of a regional bloc's threats when its members are divided and the target has allies, a classic lesson in credibility.",
+        ],
+      },
+      keyTerms: [
+        { term: "Junta", meaning: "A military group that rules a country after seizing power by force." },
+        { term: "Jihadist insurgency", meaning: "An armed uprising by groups claiming to fight a religious war, such as affiliates of al-Qaeda or the Islamic State." },
+        { term: "ECOWAS", meaning: "The Economic Community of West African States, a regional bloc for trade and security." },
+        { term: "Private military company", meaning: "A firm that provides armed forces or training for hire, such as the former Wagner Group." },
+      ],
+      takeaways: ["Insecurity and frustration with elected governments helped fuel the Sahel coups.", "Russia replaced France as the main security partner for several juntas.", "The Horn's location next to the Red Sea draws in outside powers."],
+      questions: [
+        q("recall", "Which 3 countries formed the Alliance of Sahel States?", ["Nigeria, Ghana and Senegal", "Mali, Burkina Faso and Niger", "Chad, Sudan and Libya", "Ethiopia, Eritrea and Djibouti"], 1, "Mali, Burkina Faso and Niger formed the AES in 2023."),
+        q("recall", "Where did China open its first overseas military base in 2017?", ["Sudan", "Djibouti", "Kenya", "Egypt"], 1, "China's first overseas base is in Djibouti."),
+        q("inference", "Why would ECOWAS's threat to intervene in Niger lose credibility when Mali and Burkina Faso backed Niger?", ["They are richer than ECOWAS", "An intervention would risk a wider regional war, raising its cost", "They control ECOWAS", "ECOWAS has no members"], 1, "A threat that would trigger a much bigger war is less believable."),
+        q("inference", "Why does a dam on the Blue Nile alarm Egypt?", ["Egypt wants to build it", "Egypt depends on the Nile for almost all its fresh water, so upstream control is a vital concern", "The dam blocks ships to Suez", "It will flood Cairo"], 1, "Control of water upstream can affect a downstream country's survival."),
+        q("critical", "A junta says it seized power because the elected government failed on security. How should you treat that?", ["As a proven fact", "As a self-serving justification to weigh against evidence like attack data", "As irrelevant", "As an opinion from ECOWAS"], 1, "Those who seized power have strong motives; weigh their claims against independent evidence."),
+      ],
+      exercise: {
+        prompt: "Why did several Sahel countries turn from France to Russia for security help? Give at least 2 reasons and 1 risk.",
+        concepts: [
+          { label: "insecurity or failure", stems: ["insurgen", "jihad", "attack", "fail", "insecur"] },
+          { label: "sovereignty or resentment", stems: ["sovereign", "colonial", "resent", "france", "french"] },
+          { label: "a risk", stems: ["risk", "abuse", "wagner", "depend", "isolat", "danger"] },
+        ],
+        minWords: 45,
+      },
+    },
+    {
+      id: "hs-korea",
+      title: "The Korean Peninsula",
+      minutes: 8,
+      hook: "The Korean War never formally ended. More than 70 years later, one Korea is a tech superpower and the other has nuclear weapons.",
+      sections: [
+        {
+          heading: "A war paused, not ended",
+          paras: [
+            "Korea was divided after the Second World War. North Korea invaded the South in 1950; the war drew in a US-led UN force and Chinese troops, and stopped with an armistice in 1953, a ceasefire rather than a peace treaty. The Demilitarized Zone (DMZ) still divides the peninsula.",
+            "South Korea became a wealthy democracy. North Korea, ruled by the Kim family across 3 generations, is one of the world's most closed states; Kim Jong Un has led it since 2011.",
+          ],
+        },
+        {
+          heading: "The bomb",
+          paras: [
+            "North Korea announced its withdrawal from the Non-Proliferation Treaty in 2003 and carried out 6 nuclear tests between 2006 and 2017. It has tested missiles that can reach the United States and now describes its nuclear status as permanent.",
+            "In 2018 and 2019 Kim met Donald Trump in Singapore and Hanoi. The Hanoi summit broke up without a deal over how much sanctions relief should match how much disarmament.",
+          ],
+        },
+        {
+          heading: "New alignments",
+          paras: [
+            "In June 2024 North Korea and Russia signed a treaty that includes a mutual-defence clause. North Korea has supplied Russia with artillery shells and missiles and sent troops to fight against Ukraine's incursion into Russia's Kursk region.",
+            "In the South, President Yoon Suk Yeol's brief declaration of martial law in December 2024 led to his impeachment and removal; Lee Jae-myung won the June 2025 snap election.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "Hanoi, February 2019",
+        paras: [
+          "Expectations were high for the second Trump–Kim summit. North Korea offered to dismantle its main nuclear complex at Yongbyon in exchange for lifting most sanctions; the US wanted more facilities included.",
+          "The summit ended early. It is a textbook case of sequencing problems in arms control: each side wanted the other to give the most valuable thing first.",
+        ],
+      },
+      keyTerms: [
+        { term: "Armistice", meaning: "An agreement to stop fighting that does not formally end a war." },
+        { term: "DMZ", meaning: "The Demilitarized Zone, a buffer strip about 4 km wide dividing North and South Korea." },
+        { term: "Denuclearisation", meaning: "Removing nuclear weapons; the 2 Koreas and the US have long disagreed on what it would require." },
+        { term: "Sequencing", meaning: "The order in which each side makes its concessions in a deal." },
+      ],
+      takeaways: ["The Korean War ended in an armistice, not peace.", "North Korea's nuclear weapons are central to its regime's security.", "Its alignment with Russia ties the Korean peninsula to the war in Europe."],
+      questions: [
+        q("recall", "How did the fighting in the Korean War stop in 1953?", ["A peace treaty", "An armistice", "A UN vote", "North Korea's surrender"], 1, "An armistice stopped the fighting; no peace treaty was signed."),
+        q("recall", "What did North Korea and Russia sign in June 2024?", ["A trade ban", "A treaty with a mutual-defence clause", "A nuclear disarmament deal", "An agreement to reunify Korea"], 1, "The 2024 treaty includes mutual defence."),
+        q("inference", "Why is North Korea unlikely to give up nuclear weapons for sanctions relief alone?", ["It doesn't need money", "Its leaders see the weapons as the ultimate guarantee of the regime's survival", "China forbids it", "It has already given them up"], 1, "When weapons are seen as existential insurance, economic offers are rarely enough."),
+        q("inference", "How does North Korea benefit from supplying Russia's war?", ["It joins NATO", "It can gain money, technology or diplomatic cover from a permanent UN Security Council member", "It loses all sanctions automatically", "It ends the Korean War"], 1, "A powerful partner with a Security Council veto is valuable to an isolated state."),
+        q("critical", "After Hanoi, each side blamed the other for the collapse. What would help you judge?", ["Only the US statement", "Comparing both sides' accounts of the offers and any independent reporting on them", "Only North Korean state media", "Neither: it doesn't matter"], 1, "Compare competing accounts and look for independent detail on what was offered."),
+      ],
+      exercise: {
+        prompt: "Why have talks to remove North Korea's nuclear weapons failed? Use the idea of sequencing in your answer.",
+        concepts: [
+          { label: "sequencing or who goes first", stems: ["sequenc", "first", "order", "step"] },
+          { label: "sanctions", stems: ["sanction", "relief", "econom"] },
+          { label: "regime security", stems: ["surviv", "regime", "security", "guarantee", "insurance"] },
+        ],
+        minWords: 45,
+      },
+    },
+    {
+      id: "hs-south-asia",
+      title: "India, Pakistan and China",
+      minutes: 9,
+      hook: "3 nuclear-armed neighbours, 2 disputed borders high in the Himalayas, and a river treaty that survived 3 wars until 2025.",
+      sections: [
+        {
+          heading: "Partition and Kashmir",
+          paras: [
+            "British India was partitioned in 1947 into India and Pakistan, amid violence that killed hundreds of thousands and displaced around 15 million people. Both claim the region of Kashmir, divided by a Line of Control; they fought over it in 1947, 1965 and 1999 (the Kargil conflict), and also went to war in 1971.",
+            "India first tested a nuclear device in 1974; both countries tested weapons in 1998. Since then, crises have followed a pattern: a militant attack in India, Indian retaliation, then outside pressure to step back from the brink.",
+          ],
+        },
+        {
+          heading: "2025: the latest crisis",
+          paras: [
+            "In April 2025 militants killed 26 people, mostly tourists, at Pahalgam in Indian-administered Kashmir. India blamed Pakistan-based groups, which Pakistan denied. India put the 1960 Indus Waters Treaty \"in abeyance\" and in May launched strikes on Pakistan; days of missile, drone and air clashes followed before a ceasefire on 10 May.",
+            "The crisis showed how quickly 2 nuclear powers can climb the escalation ladder, and how each side tells the story differently afterwards.",
+          ],
+        },
+        {
+          heading: "The China factor",
+          paras: [
+            "India and China share a long, disputed Himalayan border, the Line of Actual Control. In June 2020 a clash in the Galwan Valley killed 20 Indian soldiers and at least 4 Chinese soldiers by China's own count, the deadliest clash there in decades. The 2 sides agreed on patrolling arrangements in late 2024 to ease tension.",
+            "China is Pakistan's closest partner and main arms supplier, and the China–Pakistan Economic Corridor is a flagship of its Belt and Road Initiative. India, meanwhile, has deepened ties with the US, Japan and Australia through the Quad.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "The Indus Waters Treaty",
+        paras: [
+          "Signed in 1960 with the World Bank's help, the treaty divided the rivers of the Indus basin: the eastern rivers to India, the western rivers mostly to Pakistan, whose farms depend heavily on them. It survived the wars of 1965, 1971 and 1999.",
+          "India's 2025 decision to hold the treaty in abeyance alarmed Pakistan, which said any attempt to stop its water would be treated as an act of war. Water, like energy, can become a weapon.",
+        ],
+      },
+      keyTerms: [
+        { term: "Partition", meaning: "The 1947 division of British India into India and Pakistan." },
+        { term: "Line of Control", meaning: "The ceasefire line dividing Indian- and Pakistani-administered Kashmir." },
+        { term: "Line of Actual Control", meaning: "The loosely defined, disputed border between India and China." },
+        { term: "Escalation ladder", meaning: "The steps by which a conflict can intensify, from threats to limited strikes to full war." },
+      ],
+      takeaways: ["Kashmir has driven 3 wars and many crises between India and Pakistan.", "Nuclear weapons raise the stakes of every India–Pakistan crisis.", "China ties the two rivalries together as Pakistan's partner and India's rival."],
+      questions: [
+        q("recall", "In what year did India and Pakistan both test nuclear weapons?", ["1947", "1974", "1998", "2025"], 2, "Both tested in 1998 (India's first test of a device was in 1974)."),
+        q("recall", "What did India do to the Indus Waters Treaty in 2025?", ["Signed it for the first time", "Put it in abeyance", "Gave it to China", "Expanded it"], 1, "India put the treaty in abeyance after the Pahalgam attack."),
+        q("inference", "Why do outside powers rush to mediate India–Pakistan crises?", ["To sell weapons", "Because escalation between 2 nuclear powers could be catastrophic", "Because both are in NATO", "Because Kashmir is a UN territory"], 1, "Nuclear risk makes even limited fighting a global concern."),
+        q("inference", "How does China's partnership with Pakistan affect India's strategy?", ["India must prepare for pressure on 2 fronts and looks for partners like the Quad", "India joins the Belt and Road", "It has no effect", "India leaves the UN"], 0, "Facing 2 rivals that cooperate pushes India toward partners of its own."),
+        q("critical", "After the May 2025 clashes, both governments claimed victory. What is the most careful reading?", ["Both are right", "Treat both claims as self-serving and look for independent evidence like satellite imagery", "Believe the larger country", "Believe whoever spoke first"], 1, "Victory claims after a short war are political messaging until independently checked."),
+      ],
+      exercise: {
+        prompt: "Explain how water, nuclear weapons and China each make the India–Pakistan rivalry more dangerous or harder to solve.",
+        concepts: [
+          { label: "water", stems: ["water", "indus", "river", "treaty"] },
+          { label: "nuclear risk", stems: ["nuclear", "escalat", "deterr"] },
+          { label: "the China factor", stems: ["china", "chinese", "beijing", "belt and road", "cpec"] },
+        ],
+        minWords: 50,
+      },
+    },
+  ],
+};

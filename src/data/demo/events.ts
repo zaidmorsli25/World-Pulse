@@ -543,6 +543,77 @@ const SPECS: DemoSpec[] = [
   },
 ];
 
+/** Demo analysis aids: how each side sees the story, and scenarios to watch. */
+const ANALYSIS: Record<string, Pick<Briefing, "perspectives" | "scenarios">> = {
+  "demo-ukraine-exchange": {
+    perspectives: [
+      { actor: "Ukraine", view: "Kyiv presents each exchange as bringing its defenders home and says it wants an all-for-all swap of every prisoner." },
+      { actor: "Russia", view: "Moscow presents the swaps as humanitarian gestures and says it is open to more, while blaming Kyiv for delays." },
+      { actor: "United Arab Emirates", view: "The UAE describes its role as a neutral humanitarian channel that keeps working when other talks stall." },
+    ],
+    scenarios: [
+      { name: "Swaps keep coming", likelihood: "likely", text: "Both sides gain from exchanges and lists for the next one are already being prepared, so further swaps are the default path.", signpost: "Officials announce the date or size of the next exchange." },
+      { name: "Swaps open wider talks", likelihood: "unlikely", text: "Exchanges build some trust, but the briefing shows they have continued for years without leading to a wider deal.", signpost: "The mediator hosts talks on topics beyond prisoners." },
+      { name: "Exchanges pause", likelihood: "unlikely", text: "Accusations of delays could stall the next round, especially if fighting escalates.", signpost: "Either side publicly suspends work on the next list." },
+    ],
+  },
+  "demo-sudan-aid": {
+    perspectives: [
+      { actor: "UN humanitarian agencies", view: "Aid agencies say the famine response can only reach people if both armies guarantee safe passage for convoys." },
+      { actor: "Sudanese Armed Forces", view: "The army says it supports aid deliveries and blames the RSF for blocking routes and looting supplies." },
+      { actor: "Rapid Support Forces", view: "The RSF says it backs relief efforts and accuses the army of using control of crossings to restrict aid." },
+    ],
+    scenarios: [
+      { name: "Patchy but rising aid", likelihood: "likely", text: "The Adre crossing gives agencies a route in, but deliveries still depend on day-to-day guarantees from both sides.", signpost: "Agencies report the number of trucks crossing each week going up." },
+      { name: "Rains choke access", likelihood: "even", text: "Without a ceasefire, the rainy season makes roads impassable and access unpredictable.", signpost: "Agencies warn that convoys are stuck or roads are cut." },
+      { name: "Humanitarian truce", likelihood: "very-unlikely", text: "A truce would transform access, but nothing in the briefing suggests either side is ready for one.", signpost: "Both armies announce a pause in fighting around Darfur." },
+    ],
+  },
+  "demo-opec-meeting": {
+    perspectives: [
+      { actor: "Saudi Arabia", view: "Riyadh argues that steady output keeps the market balanced and protects producers from a price slump." },
+      { actor: "Russia", view: "Moscow backs the group's caution, since oil revenue is central to its budget." },
+      { actor: "United Arab Emirates", view: "The UAE has pushed in the past for a higher production baseline that reflects its expanded capacity." },
+    ],
+    scenarios: [
+      { name: "Targets hold", likelihood: "likely", text: "Prices barely moved, which suggests the market expected the decision and members see no need to change course.", signpost: "Prices stay in a narrow range until the next meeting." },
+      { name: "Output rises", likelihood: "unlikely", text: "Members with spare capacity may press to pump more if prices rise.", signpost: "A big member starts producing above its target." },
+    ],
+  },
+  "demo-scs-standoff": {
+    perspectives: [
+      { actor: "Philippines", view: "Manila says the shoal lies inside its exclusive economic zone, as a 2016 international tribunal ruled, and that its resupply missions are lawful." },
+      { actor: "China", view: "Beijing says the shoal is Chinese territory, rejects the 2016 ruling, and calls Philippine missions provocations." },
+      { actor: "United States", view: "Washington says its defence treaty with the Philippines covers attacks on Philippine coast guard ships anywhere in the South China Sea." },
+    ],
+    scenarios: [
+      { name: "Repeated standoffs", likelihood: "very-likely", text: "Resupply missions continue and so do confrontations, but both sides avoid deadly force.", signpost: "Another water-cannon or blocking incident is reported within weeks." },
+      { name: "Quiet arrangement", likelihood: "unlikely", text: "The two sides could agree informal rules for resupply runs to lower the temperature.", signpost: "Both governments describe a resupply mission as 'smooth' or 'uneventful'." },
+      { name: "Serious escalation", likelihood: "very-unlikely", text: "An injury or death at sea could trigger treaty talk, but both sides have strong reasons to avoid it.", signpost: "The US formally invokes its treaty commitments." },
+    ],
+  },
+  "demo-panama-water": {
+    perspectives: [
+      { actor: "Panama Canal Authority", view: "The authority says the reservoir is essential to keep the canal running through droughts and to supply cities with water." },
+      { actor: "Affected local communities", view: "Some residents say the compensation offered does not reflect the land, homes and livelihoods they would lose." },
+    ],
+    scenarios: [
+      { name: "Project goes ahead", likelihood: "likely", text: "The authority has approved the next phase and frames it as a national priority.", signpost: "Construction contracts are signed." },
+      { name: "Delays over compensation", likelihood: "even", text: "Disputes over land and payments could slow the timetable.", signpost: "Protests or court challenges by affected communities." },
+    ],
+  },
+  "demo-unsc-reform": {
+    perspectives: [
+      { actor: "African Union members", view: "African states argue it is unjust that a continent with 54 UN members has no permanent seat on the Security Council." },
+      { actor: "United Nations", view: "UN leaders say the Council should reflect today's world rather than 1945, while reform is up to member states." },
+    ],
+    scenarios: [
+      { name: "Talk, no change", likelihood: "very-likely", text: "Any Charter change needs two-thirds of UN members plus all 5 permanent members, a bar no reform plan has cleared.", signpost: "The debate ends without a text put to a vote." },
+      { name: "Charter amended", likelihood: "remote", text: "A breakthrough would require every permanent member to give up exclusivity, which none has signalled.", signpost: "A draft amendment is formally tabled with P5 backing." },
+    ],
+  },
+};
+
 const demoSource = (id: string, publishedAt: string): SourceRef => ({
   id: `${id}-src`,
   publication: "Demo",
@@ -590,6 +661,7 @@ export function buildDemoContent(now: Date): { events: NewsEvent[]; quizzes: Qui
         connections: s.connections,
         timeline: s.timeline,
         keyTerms: s.keyTerms,
+        ...ANALYSIS[s.id],
       },
       sources: [demoSource(s.id, when.toISOString())],
       quizId,

@@ -14,7 +14,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { z } from "zod";
 import countries from "@/data/generated/countries.json";
 import { FIGURES } from "@/data/figures";
-import { CATEGORIES } from "../types";
+import { CATEGORIES, LIKELIHOODS } from "../types";
 import type { RawArticle } from "./rss";
 
 const ClaimSchema = z.object({
@@ -55,6 +55,9 @@ export const BriefingSchema = z.object({
   connections: z.array(z.object({ from: z.string(), to: z.string(), label: z.string() })).optional(),
   timeline: z.array(z.object({ when: z.string(), text: z.string() })).optional(),
   keyTerms: z.array(z.object({ term: z.string(), meaning: z.string() })).optional(),
+  /** analysis aids (Dec 2026); optional so older writers still validate */
+  perspectives: z.array(z.object({ actor: z.string(), view: z.string(), sources: z.array(z.string()) })).optional(),
+  scenarios: z.array(z.object({ name: z.string(), likelihood: z.enum(LIKELIHOODS), text: z.string(), signpost: z.string() })).optional(),
 });
 export type GeneratedBriefing = z.infer<typeof BriefingSchema>;
 
@@ -83,6 +86,9 @@ Rules:
   * "connections": 3 to 7 links for a connection map. "from" and "to" are names exactly as written in "involved"; "label" is 1 to 4 words describing the relationship (e.g. "sanctions", "mediates talks", "buys oil from").
   * "timeline": 3 to 6 key moments, oldest first, with "when" as a short date ("2014", "Feb 2022", "Nov 24") and one short sentence.
   * "keyTerms": 1 to 3 terms a newcomer may not know (e.g. "ceasefire", "tariff", "quorum"), each with a one-sentence plain definition.
+- Analysis aids (these teach players to think like analysts; include them whenever the reporting allows):
+  * "perspectives": 2 to 4 entries, one per main party, saying in 1 or 2 neutral sentences how that party itself describes or justifies its position ("Russia says...", "The opposition argues..."). "actor" is a name exactly as written in "involved". Only use positions the reporting attributes to them, cite the article ids in "sources", and never invent or caricature a view. Give each side's case in its strongest fair form, without endorsing it.
+  * "scenarios": 2 or 3 distinct ways the story could plausibly develop over the coming weeks or months. "name" is 2 to 5 words; "text" is 1 or 2 sentences of reasoning grounded in the briefing; "likelihood" uses the estimative scale (almost-certain, very-likely, likely, even, unlikely, very-unlikely, remote) and should be modest unless the reporting is clear; "signpost" is one observable event that would show this scenario is unfolding (e.g. "a date is set for a second round of talks"). Scenarios are WorldPulse analysis, not facts, and the game labels them that way.
 - Set relevant=false for celebrity, entertainment, sport or purely domestic stories with no international significance.
 - consequences and significance are numbers between 0 and 1 that estimate the international consequences and the economic/humanitarian/diplomatic/political significance, independent of how much coverage the story received.`;
 
