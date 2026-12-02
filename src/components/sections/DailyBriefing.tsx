@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { MISSIONS_BY_ID } from "@/lib/game/missions";
 import { useGame } from "../game/GameProvider";
 import { TIER_LABEL } from "../map/Markers";
-import { fmtDate, SectionPanel, timeAgo } from "../ui/bits";
+import { fmtDate, resetTimeLocal, SectionPanel, timeAgo } from "../ui/bits";
 import { CATEGORY_META, CategoryIcon, Coin, NavIcon, XpIcon } from "../ui/icons";
 
 export function MissionsCard() {
@@ -12,7 +12,7 @@ export function MissionsCard() {
     <div className="rounded-3xl bg-gradient-to-br from-navy-800 to-navy-700 p-5 text-white shadow-game">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="font-display text-xl font-bold">Daily missions</h2>
-        <span className="text-xs text-white/70">Optional · reset at midnight UTC</span>
+        <span className="text-xs text-white/70">Optional · new set at {resetTimeLocal()}</span>
       </div>
       <ul className="space-y-2.5">
         {player.missions.ids.map((id) => {

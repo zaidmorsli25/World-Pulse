@@ -176,3 +176,19 @@ export function timeAgo(iso: string | null): string {
 
 export const fmtDate = (iso: string) => new Date(iso).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 export const fmtDay = (iso: string) => new Date(iso).toLocaleDateString(undefined, { dateStyle: "medium" });
+
+/** The daily reset happens at 00:00 UTC; show it in the player's own clock, e.g. "7 PM". */
+export function resetTimeLocal(): string {
+  const d = new Date();
+  const next = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + 1));
+  return next.toLocaleTimeString(undefined, { hour: "numeric", minute: next.getMinutes() ? "2-digit" : undefined });
+}
+
+/** "5h 12m" until the next daily reset. */
+export function untilReset(): string {
+  const now = new Date();
+  const ms = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) - now.getTime();
+  const h = Math.floor(ms / 3600000);
+  const m = Math.floor((ms % 3600000) / 60000);
+  return h ? `${h}h ${m}m` : `${m}m`;
+}

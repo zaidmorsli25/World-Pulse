@@ -1342,7 +1342,7 @@ function buildRooftop(d: RoomData): Built {
     const t = winTex.clone();
     t.repeat.set(Math.round(w / 2), Math.round(h / 4));
     t.needsUpdate = true;
-    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, dpt), new THREE.MeshStandardMaterial({ map: t, emissive: night ? new THREE.Color("#ffffff") : undefined, emissiveMap: night ? t : null, emissiveIntensity: night ? 0.7 : 0, roughness: 0.8 }));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, dpt), new THREE.MeshStandardMaterial({ map: t, emissive: new THREE.Color(night ? "#ffffff" : "#000000"), emissiveMap: night ? t : null, emissiveIntensity: night ? 0.7 : 0, roughness: 0.8 }));
     const ang = -1.25 + (i / 70) * 2.5 + (r() - 0.5) * 0.05;
     const dist = 34 + r() * 30;
     m.position.set(Math.sin(ang) * dist, h / 2 - 24, -Math.cos(ang) * dist);

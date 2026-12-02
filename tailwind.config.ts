@@ -5,8 +5,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ["'Fredoka Variable'", "Fredoka", "system-ui", "sans-serif"],
-        sans: ["'Inter Variable'", "Inter", "system-ui", "sans-serif"],
+        display: ["'Twemoji Country Flags'", "'Fredoka Variable'", "Fredoka", "system-ui", "sans-serif"],
+        sans: ["'Twemoji Country Flags'", "'Inter Variable'", "Inter", "system-ui", "sans-serif"],
       },
       colors: {
         navy: { 950: "#08111f", 900: "#0d1a2e", 800: "#132440", 700: "#1b3157", 600: "#24406f" },

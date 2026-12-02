@@ -7,7 +7,7 @@ import { dayKey } from "@/lib/game/engine";
 import { useWorld } from "@/lib/client/world";
 import { sound } from "@/lib/client/sound";
 import { useGame } from "../game/GameProvider";
-import { Confetti } from "../ui/bits";
+import { Confetti, resetTimeLocal, untilReset } from "../ui/bits";
 import { Coin, XpIcon } from "../ui/icons";
 import { GlassCard } from "./ui";
 
@@ -25,14 +25,6 @@ function heat(km: number) {
   if (km < 4000) return "#eab308";
   if (km < 8000) return "#38bdf8";
   return "#6366f1";
-}
-
-function untilMidnightUtc() {
-  const now = new Date();
-  const ms = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1) - now.getTime();
-  const h = Math.floor(ms / 3600000);
-  const m = Math.floor((ms % 3600000) / 60000);
-  return `${h}h ${m}m`;
 }
 
 export function MysteryCard({ wide = false }: { wide?: boolean }) {
@@ -83,7 +75,7 @@ export function MysteryCard({ wide = false }: { wide?: boolean }) {
         </div>
         <div className="flex items-center gap-2 rounded-2xl bg-black/25 px-3 py-2 text-sm">
           {m.done ? (
-            <span className="text-white/70">Next in {untilMidnightUtc()}</span>
+            <span className="text-white/70">Next in {untilReset()}</span>
           ) : (
             <>
               <span className="text-white/60">Solve now:</span>
@@ -166,7 +158,7 @@ export function MysteryCard({ wide = false }: { wide?: boolean }) {
                 {target.flag} {m.solved ? `Solved in ${m.guesses.length}!` : `It was ${target.name}.`}
               </div>
               <p className="mt-1 text-sm text-white/75">
-                {target.name}: capital {target.capital}, {target.subregion ?? target.region}. {m.solved ? "Come back tomorrow for a new country." : "You still earned a little XP. A new country arrives at midnight UTC."}
+                {target.name}: capital {target.capital}, {target.subregion ?? target.region}. {m.solved ? `A new country arrives at ${resetTimeLocal()}.` : `You still earned a little XP. A new country arrives at ${resetTimeLocal()}.`}
               </p>
               <button
                 className="mt-3 rounded-xl bg-white/10 px-3 py-1.5 text-sm font-semibold hover:bg-white/20"

@@ -275,6 +275,9 @@ function QuizResults({ eventId, result, xpBefore, replay, onDone, onReview, skil
   const bySkill = (["recall", "inference", "critical"] as const).map((k) => ({ k, total: skills.filter((s) => s.skill === k).length, right: skills.filter((s) => s.skill === k && s.correct).length })).filter((x) => x.total > 0);
   const info = levelFromXp(xpBefore + result.xp);
   const stars = result.perfect ? 3 : result.correct / result.total >= 0.6 ? 2 : result.correct > 0 ? 1 : 0;
+  const { news, openEvent } = useGame();
+  // keep the reading streak going: the most important story you haven't quizzed yet
+  const next = [...(news?.events ?? [])].sort((a, b) => b.importance.score - a.importance.score).find((e) => e.id !== eventId && !result.player.quizRecords[e.quizId]);
   return (
     <div className="relative flex-1 overflow-y-auto px-6 py-8 text-center sm:px-8">
       {result.perfect && <Confetti count={40} />}
@@ -329,9 +332,14 @@ function QuizResults({ eventId, result, xpBefore, replay, onDone, onReview, skil
         <button className="btn btn-ghost" onClick={onReview}>
           Review briefing
         </button>
-        <button className="btn btn-primary" onClick={onDone} autoFocus>
+        <button className={next ? "btn btn-ghost" : "btn btn-primary"} onClick={onDone} autoFocus={!next}>
           Back to the map
         </button>
+        {next && (
+          <button className="btn btn-primary" onClick={() => openEvent(next.id)} autoFocus title={next.title}>
+            Next briefing →
+          </button>
+        )}
       </div>
     </div>
   );

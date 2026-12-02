@@ -269,7 +269,7 @@ function ReportForm({ e, onClose }: { e: NewsEvent; onClose: () => void }) {
         <div className="mx-auto max-w-3xl space-y-6 px-5 py-6 sm:px-8">
           {!quizDone && <div className="rounded-2xl bg-[#e5484d]/15 p-3 text-sm ring-1 ring-[#e5484d]/40">Pass this story&apos;s quiz first. You can draft now; it saves on this device.</div>}
           <Step n={1} title="Bottom line up front" hint="1 sentence: your main judgment. Name the key actor and say why it matters.">
-            <input value={r.bluf} onChange={(x) => set("bluf", x.target.value.slice(0, 300))} className="w-full rounded-2xl bg-white/[0.06] px-4 py-3 text-white outline-none ring-1 ring-white/15 placeholder:text-white/35 focus:ring-gold-400" placeholder="e.g. The ceasefire is likely to collapse within weeks because neither side has given up its core demand." />
+            <textarea rows={2} value={r.bluf} onChange={(x) => set("bluf", x.target.value.slice(0, 300))} className="w-full resize-none rounded-2xl bg-white/[0.06] px-4 py-3 text-white outline-none ring-1 ring-white/15 placeholder:text-white/35 focus:ring-gold-400" placeholder="e.g. The ceasefire is likely to collapse within weeks because neither side has given up its core demand." />
             <div className="mt-1 text-right text-xs text-white/50">{words(r.bluf)} words (8 to 35)</div>
           </Step>
           <Step n={2} title="Pick your 3 strongest pieces of evidence" hint="Confirmed facts are strong evidence. Allegations are weak. Opinions and outlooks are not evidence at all.">
@@ -308,7 +308,7 @@ function ReportForm({ e, onClose }: { e: NewsEvent; onClose: () => void }) {
             {(e.briefing.keyTerms ?? []).length > 0 && <div className="mt-2 text-xs text-white/50">Key terms: {(e.briefing.keyTerms ?? []).map((k) => k.term).join(", ")}</div>}
           </Step>
           <Step n={4} title="Forecast" hint="What happens next, and by when? Then say how confident you are, and what would prove you wrong.">
-            <input value={r.outlook} onChange={(x) => set("outlook", x.target.value.slice(0, 300))} className="w-full rounded-2xl bg-white/[0.06] px-4 py-3 text-white outline-none ring-1 ring-white/15 placeholder:text-white/35 focus:ring-gold-400" placeholder="e.g. Talks will resume before the end of the month, but no deal will be signed." />
+            <textarea rows={2} value={r.outlook} onChange={(x) => set("outlook", x.target.value.slice(0, 300))} className="w-full resize-none rounded-2xl bg-white/[0.06] px-4 py-3 text-white outline-none ring-1 ring-white/15 placeholder:text-white/35 focus:ring-gold-400" placeholder="e.g. Talks will resume before the end of the month, but no deal will be signed." />
             <div className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
               {CONFIDENCE.map((c) => (
                 <button key={c.id} onClick={() => set("confidence", c.id as ConfidenceId)} className={`rounded-xl px-2 py-2 text-left ring-1 ${r.confidence === c.id ? "bg-ocean-500/30 ring-ocean-400" : "bg-white/[0.04] ring-white/10 hover:bg-white/[0.08]"}`}>

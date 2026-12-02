@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { RANKS } from "@/lib/config";
-import { CATALOG, RARITY_STYLE, SLOT_LABEL, type ShopItem } from "@/lib/game/catalog";
+import { CATALOG, MAX_DISPLAY, RARITY_STYLE, SLOT_LABEL, type ShopItem } from "@/lib/game/catalog";
 import { DESKS_BY_ID } from "@/lib/game/desks";
 import { levelFromXp } from "@/lib/game/progression";
 import { sound } from "@/lib/client/sound";
@@ -31,7 +31,15 @@ export function ShopSection() {
     const r = await run(backend.buy(it.id));
     if (r) {
       sound.play("purchase");
-      toast({ kind: "coins", title: `Purchased ${it.name}`, body: it.slot === "display" ? "Put it on your display shelf in Headquarters." : it.slot === "room" ? "A new floor is open in your Headquarters." : "Equip it from Headquarters.", icon: "🛍️" });
+      // Buying something to wear or place almost always means using it now, so equip it straight away.
+      const shelfRoom = it.slot === "display" && (r.player.equipped.display ?? []).length < MAX_DISPLAY;
+      const wear = it.slot !== "room" && (it.slot !== "display" || shelfRoom) && !!(await run(backend.equip(it.slot, it.id)));
+      toast({
+        kind: "coins",
+        title: `Purchased ${it.name}`,
+        body: it.slot === "display" ? (wear ? "It's on your display shelf in Headquarters." : "Your shelf is full. Swap it in from Headquarters.") : it.slot === "room" ? "A new floor is open in your Headquarters." : wear ? (["outfit", "headwear", "accessory"].includes(it.slot) ? "You're wearing it now." : "It's in place in your office now.") : "Equip it from this page or Headquarters.",
+        icon: "🛍️",
+      });
     }
     setBusy(null);
   };
