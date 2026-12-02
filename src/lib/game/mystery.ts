@@ -115,7 +115,7 @@ export function guessMystery(p: PlayerState, guess: string, now: Date): EngineRe
   const s = JSON.parse(JSON.stringify(p)) as PlayerState;
   const c = career(s, now);
   const m: MysteryState = c.today.mystery ?? { guesses: [], done: false, solved: false };
-  if (m.done) throw new GameError("mystery_done", "You've finished today's Mystery Country. A new one arrives at midnight UTC.");
+  if (m.done) throw new GameError("mystery_done", "You've finished today's Mystery Country. A new one arrives in a few hours.");
   if (m.guesses.includes(guess)) throw new GameError("mystery_repeat", "You already guessed that country.");
   const target = mysteryTarget(c.today.day);
   m.guesses.push(guess);

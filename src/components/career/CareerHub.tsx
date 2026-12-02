@@ -8,7 +8,7 @@ import { levelFromXp } from "@/lib/game/progression";
 import { sound } from "@/lib/client/sound";
 import { useGame, type AcademyTab } from "../game/GameProvider";
 import { AvatarFigure } from "../ui/Avatar";
-import { Confetti } from "../ui/bits";
+import { Confetti, resetTimeLocal } from "../ui/bits";
 import { Coin, XpIcon } from "../ui/icons";
 import { ItemThumb } from "../hq/HQScene";
 import { CoursesTab, LessonPlayer } from "./Courses";
@@ -205,7 +205,7 @@ export function DossierCard({ compact }: { compact?: boolean }) {
         <div>
           <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-300">Today&apos;s dossier</div>
           <h3 className="font-display text-xl font-bold">{done === 5 ? "Dossier complete" : `${done} of 5 tasks done`}</h3>
-          <p className="text-xs text-white/60">Resets at midnight UTC. Streak bonus on chests: +{Math.round((mult - 1) * 100)}%</p>
+          <p className="text-xs text-white/60">Resets at {resetTimeLocal()} your time.{mult > 1 ? ` Streak bonus on chests: +${Math.round((mult - 1) * 100)}%` : " Keep a daily streak to boost chest rewards."}</p>
         </div>
         <div className="flex gap-2">
           {(Object.keys(CHESTS) as ChestId[]).map((id) => {

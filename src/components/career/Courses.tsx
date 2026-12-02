@@ -412,12 +412,13 @@ function LessonQuiz({ lesson, color, onDone }: { lesson: PublicLesson; color: st
         {q.choices.map((c, i) => {
           const isPicked = picked[idx] === i;
           const isAnswer = f && f.answer === i;
-          const cls = f ? (isAnswer ? "bg-land-500/25 ring-land-400" : isPicked ? "bg-[#e5484d]/20 ring-[#e5484d]" : "bg-white/[0.03] ring-white/10 opacity-60") : "bg-white/[0.06] ring-white/15 hover:bg-white/10 hover:ring-white/30";
+          const cls = f ? (isAnswer ? "bg-land-500/25 ring-2 ring-land-400" : isPicked ? "bg-[#e5484d]/20 ring-2 ring-[#e5484d]" : "bg-white/[0.03] ring-white/10 opacity-60") : "bg-white/[0.06] ring-white/15 hover:bg-white/10 hover:ring-white/30";
           return (
             <button key={i} disabled={!!f || busy} onClick={() => choose(i)} className={`flex w-full items-center gap-3 rounded-2xl px-4 py-3.5 text-left ring-1 transition ${cls}`}>
               <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-white/10 font-display font-bold">{"ABCDE"[i]}</span>
               <span className="text-[15px]">{c}</span>
-              {f && isAnswer && <span className="ml-auto text-land-300">✓</span>}
+              {f && isAnswer && <span className="ml-auto font-bold text-land-300">✓</span>}
+              {f && isPicked && !isAnswer && <span className="ml-auto font-bold text-[#ff8a8d]">✗ Your answer</span>}
             </button>
           );
         })}
@@ -567,7 +568,7 @@ function ExerciseView({ lesson, onClose, onNext }: { lesson: PublicLesson; onClo
                 </span>
               )}
             </div>
-            {!passed && <p className="text-sm text-white/65">Score 50 or more to pass. {MAX_EXERCISE_TRIES - tries} attempt(s) left.</p>}
+            {!passed && <p className="text-sm text-white/65">Score 50 or more to pass. {MAX_EXERCISE_TRIES - tries === 1 ? "1 attempt left." : `${MAX_EXERCISE_TRIES - tries} attempts left.`}</p>}
           </div>
         </div>
         <RubricList grade={grade.grade} />

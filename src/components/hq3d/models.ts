@@ -18,7 +18,7 @@ export function mat(color: string, o: MatOpts = {}) {
       color: new THREE.Color(color),
       roughness: o.rough ?? 0.7,
       metalness: o.metal ?? 0,
-      emissive: o.emissive ? new THREE.Color(o.emissive) : undefined,
+      emissive: new THREE.Color(o.emissive ?? "#000000"),
       emissiveIntensity: o.emissiveIntensity ?? 1,
       map: o.map ?? null,
       transparent: o.transparent ?? (o.opacity ?? 1) < 1,
@@ -220,7 +220,7 @@ export function globe(world: World | null, item?: ShopItem) {
   const g = new THREE.Group();
   const brass = metal(a, 0.28);
   const map = worldTexture(world, art === "globe-float" ? "night" : "parchment");
-  const ball = sphere(0.22, new THREE.MeshStandardMaterial({ map, roughness: 0.45, emissive: art === "globe-float" ? new THREE.Color(item?.color ?? "#3bd6b3") : undefined, emissiveIntensity: art === "globe-float" ? 0.35 : 0, emissiveMap: art === "globe-float" ? map : null }), 48);
+  const ball = sphere(0.22, new THREE.MeshStandardMaterial({ map, roughness: 0.45, emissive: new THREE.Color(art === "globe-float" ? (item?.color ?? "#3bd6b3") : "#000000"), emissiveIntensity: art === "globe-float" ? 0.35 : 0, emissiveMap: art === "globe-float" ? map : null }), 48);
   ball.name = "spin";
   if (art === "armillary") {
     g.add(at(cyl(0.12, 0.16, 0.04, brass), 0, 0.02, 0), at(cyl(0.015, 0.015, 0.3, brass), 0, 0.17, 0));
