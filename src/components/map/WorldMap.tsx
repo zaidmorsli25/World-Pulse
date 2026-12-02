@@ -363,7 +363,6 @@ function WorldMapInner(p: MapProps) {
               <g>
                 {shapes.countries.map((c) => {
                   const sel = p.selectedCountry === c.id;
-                  const hov = hover?.id === c.id;
                   return (
                     <path
                       key={c.id}
