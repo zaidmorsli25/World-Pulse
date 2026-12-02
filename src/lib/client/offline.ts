@@ -9,7 +9,7 @@ import { answerQuestion, completeQuiz, startQuiz } from "@/lib/game/engine";
 import type { PlayerState, Quiz } from "@/lib/types";
 import { ApiError, type Backend, type Me, type NewsPayload } from "./backend";
 
-const K = { me: "wp-off-me", news: "wp-off-news", pack: "wp-off-pack", queue: "wp-off-queue" };
+const K = { me: "wp-off-me", news: "wp-off-news", pack: "wp-off-pack", queue: "wp-off-queue", academy: "wp-off-academy" };
 const SW_CACHE = "wp-offline-v1";
 
 interface QueuedQuiz {
@@ -109,6 +109,17 @@ export function withOffline(http: Backend): Backend {
         return me;
       } catch (e) {
         const cached = isNetwork(e) ? read<Me>(K.me) : null;
+        if (cached) return cached;
+        throw e;
+      }
+    },
+    async academy() {
+      try {
+        const a = await http.academy();
+        write(K.academy, a);
+        return a;
+      } catch (e) {
+        const cached = isNetwork(e) ? read<Awaited<ReturnType<Backend["academy"]>>>(K.academy) : null;
         if (cached) return cached;
         throw e;
       }

@@ -1,14 +1,18 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { ACHIEVEMENTS_BY_ID } from "@/lib/game/achievements";
-import { getBackend, type Backend, type Me, type NewsPayload, type PlayerUpdate } from "@/lib/client/backend";
+import { getBackend, type Backend, type CareerPayload, type Me, type NewsPayload, type PlayerUpdate } from "@/lib/client/backend";
+import { CATALOG_BY_ID } from "@/lib/game/catalog";
+import type { CareerAction } from "@/lib/game/careerActions";
+import type { PublicCourse } from "@/lib/learn/types";
 import { useSettings, type Settings } from "@/lib/client/settings";
 import { sound } from "@/lib/client/sound";
 import type { PublicTrend } from "@/lib/trends";
 import type { GameEvents, NewsEvent, PlayerState } from "@/lib/types";
 
-export type Section = "map" | "briefing" | "reading" | "figures" | "hq" | "shop" | "achievements" | "profile" | "settings";
-export const SECTIONS: Section[] = ["map", "briefing", "reading", "figures", "hq", "shop", "achievements", "profile", "settings"];
+export type Section = "map" | "briefing" | "academy" | "reading" | "figures" | "hq" | "shop" | "achievements" | "profile" | "settings";
+export const SECTIONS: Section[] = ["map", "briefing", "academy", "reading", "figures", "hq", "shop", "achievements", "profile", "settings"];
+export type AcademyTab = "career" | "courses" | "cards" | "drills" | "reports";
 
 export interface Toast {
   id: number;
@@ -63,6 +67,19 @@ interface Ctx {
   openBook: (id: string | null) => void;
   logout: () => Promise<void>;
   reloadNews: () => void;
+  /** Academy navigation */
+  academyTab: AcademyTab;
+  openAcademy: (tab: AcademyTab, lessonId?: string | null) => void;
+  lessonId: string | null;
+  openLesson: (id: string | null) => void;
+  /** Academy courses, loaded on first use */
+  courses: PublicCourse[] | null;
+  loadCourses: () => void;
+  /** the story whose field report form is open */
+  reportEventId: string | null;
+  openReport: (id: string | null) => void;
+  /** runs a career action; applies the player update and reports errors as toasts */
+  career: (a: CareerAction) => Promise<CareerPayload | null>;
 }
 
 const GameCtx = createContext<Ctx | null>(null);
@@ -92,6 +109,11 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
   const [bigPictureId, setBigPictureId] = useState<string | null>(null);
   const [bookId, setBookId] = useState<string | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
+  const [academyTab, setAcademyTab] = useState<AcademyTab>("career");
+  const [lessonId, setLessonId] = useState<string | null>(null);
+  const [courses, setCourses] = useState<PublicCourse[] | null>(null);
+  const [reportEventId, setReportEventId] = useState<string | null>(null);
+  const coursesLoading = useRef(false);
   const [celebration, setCelebration] = useState<Celebration | null>(null);
   const toastId = useRef(0);
 
@@ -127,6 +149,13 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
         const a = ACHIEVEMENTS_BY_ID.get(id);
         if (a) {
           toast({ kind: "achievement", title: `Achievement unlocked: ${a.name}`, body: `+${a.coins} coins · +${a.xp} XP`, icon: a.icon });
+          sound.play("achievement");
+        }
+      }
+      for (const id of ev.items ?? []) {
+        const it = CATALOG_BY_ID.get(id);
+        if (it) {
+          toast({ kind: "achievement", title: `Desk reward unlocked: ${it.name}`, body: "Mastery pays. Find it in your HQ.", icon: "🏅" });
           sound.play("achievement");
         }
       }
@@ -244,6 +273,35 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
       onLogout();
     },
     reloadNews,
+    academyTab,
+    openAcademy: (tab, lid) => {
+      setAcademyTab(tab);
+      if (lid !== undefined) setLessonId(lid);
+      if (section !== "academy") go("academy");
+    },
+    lessonId,
+    openLesson: (id) => {
+      if (id) sound.play("open");
+      setLessonId(id);
+    },
+    courses,
+    loadCourses: () => {
+      if (courses || coursesLoading.current) return;
+      coursesLoading.current = true;
+      backend
+        .academy()
+        .then((r) => setCourses(r.courses))
+        .catch((e) => toast({ kind: "error", title: (e as Error).message ?? "Could not load the Academy." }))
+        .finally(() => {
+          coursesLoading.current = false;
+        });
+    },
+    reportEventId,
+    openReport: (id) => {
+      if (id) sound.play("open");
+      setReportEventId(id);
+    },
+    career: (a) => run(backend.career(a)),
   };
   return <GameCtx.Provider value={value}>{children}</GameCtx.Provider>;
 }

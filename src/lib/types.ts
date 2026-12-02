@@ -262,11 +262,55 @@ export interface PlayerState {
   pendingQuiz?: { quizId: string; answers: (number | null)[] } | null;
   /** followed trends and their books in the HQ library */
   trendBooks?: Record<string, TrendBook>;
+  /** analyst career (Dec 2026); missing on older saves until their first career action */
+  career?: CareerState;
   createdAt: string;
   version: number;
 }
 
-export type LedgerKind = "quiz" | "explore" | "purchase" | "mission" | "achievement" | "streak" | "signup" | "trend";
+export type LedgerKind = "quiz" | "explore" | "purchase" | "mission" | "achievement" | "streak" | "signup" | "trend" | "lesson" | "report" | "review" | "drill" | "dossier" | "course";
+
+/** A spaced-repetition intel card. Static cards (lessons, figures, capitals) keep only progress; news cards carry their text. */
+export interface CardState {
+  /** Leitner box 1..6; 5 and up counts as mastered */
+  box: number;
+  /** YYYY-MM-DD the card is next due */
+  due: string;
+  seen: number;
+  right: number;
+  /** term and meaning, for cards collected from news briefings */
+  t?: string;
+  m?: string;
+  /** desk the card belongs to */
+  d?: string;
+}
+
+export interface ReportRecord {
+  at: string;
+  title: string;
+  desk: string;
+  score: number;
+  letter: string;
+  coins: number;
+  xp: number;
+  bluf: string;
+  outlook: string;
+  confidence: string;
+}
+
+/** Analyst career: specialisation desks, Academy progress, written work, intel cards, drills and the daily dossier. */
+export interface CareerState {
+  major?: { desk: string; since: string };
+  deskXp: Record<string, number>;
+  lessons: Record<string, { at: string; correct: number; total: number; coins: number; xp: number; exercise?: number; exerciseTries?: number }>;
+  pendingLesson?: { id: string; answers: (number | null)[] } | null;
+  certs: Record<string, string>;
+  reports: Record<string, ReportRecord>;
+  cards: Record<string, CardState>;
+  today: { day: string; lessons: number; reviews: number; reviewPaid: number; reports: number; drills: number; drillRuns: Record<string, number>; chests: string[] };
+  drillBest: Record<string, number>;
+  stats: { lessons: number; reports: number; reportPoints: number; bestReport: number; reviews: number; drills: number; chests: number; exercises: number };
+}
 
 export interface LedgerEntry {
   id: string;
@@ -299,4 +343,6 @@ export interface GameEvents {
   achievements: string[];
   coins: number;
   xp: number;
+  /** items granted by this action (desk mastery rewards) */
+  items?: string[];
 }

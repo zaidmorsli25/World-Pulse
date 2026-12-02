@@ -152,7 +152,7 @@ export function QuizView({ event, onExit, onDone }: { event: NewsEvent; onExit: 
       </div>
     );
   if (!quiz) return <div className="grid flex-1 place-items-center p-10 font-display text-navy-700">Preparing your quiz…</div>;
-  if (result) return <QuizResults result={result} xpBefore={xpBefore} replay={replay} onDone={onDone} onReview={onExit} skills={quiz.questions.map((x, i) => ({ skill: x.skill ?? "recall", correct: !!feedback[i]?.correct }))} />;
+  if (result) return <QuizResults eventId={event.id} result={result} xpBefore={xpBefore} replay={replay} onDone={onDone} onReview={onExit} skills={quiz.questions.map((x, i) => ({ skill: x.skill ?? "recall", correct: !!feedback[i]?.correct }))} />;
 
   const q = quiz.questions[idx];
   const fb = feedback[idx];
@@ -271,7 +271,7 @@ export function QuizView({ event, onExit, onDone }: { event: NewsEvent; onExit: 
   );
 }
 
-function QuizResults({ result, xpBefore, replay, onDone, onReview, skills }: { result: CompletePayload; xpBefore: number; replay: boolean; onDone: () => void; onReview: () => void; skills: { skill: QuestionSkill; correct: boolean }[] }) {
+function QuizResults({ eventId, result, xpBefore, replay, onDone, onReview, skills }: { eventId: string; result: CompletePayload; xpBefore: number; replay: boolean; onDone: () => void; onReview: () => void; skills: { skill: QuestionSkill; correct: boolean }[] }) {
   const bySkill = (["recall", "inference", "critical"] as const).map((k) => ({ k, total: skills.filter((s) => s.skill === k).length, right: skills.filter((s) => s.skill === k && s.correct).length })).filter((x) => x.total > 0);
   const info = levelFromXp(xpBefore + result.xp);
   const stars = result.perfect ? 3 : result.correct / result.total >= 0.6 ? 2 : result.correct > 0 ? 1 : 0;
@@ -323,6 +323,8 @@ function QuizResults({ result, xpBefore, replay, onDone, onReview, skills }: { r
         </p>
       </div>
 
+      <ReportPrompt eventId={eventId} />
+
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <button className="btn btn-ghost" onClick={onReview}>
           Review briefing
@@ -331,6 +333,22 @@ function QuizResults({ result, xpBefore, replay, onDone, onReview, skills }: { r
           Back to the map
         </button>
       </div>
+    </div>
+  );
+}
+
+/** After a quiz: invite the player to write their own analysis of the story for big rewards. */
+function ReportPrompt({ eventId }: { eventId: string }) {
+  const { player, openReport } = useGame();
+  if (player.career?.reports[eventId]) return null;
+  return (
+    <div className="mx-auto mt-6 max-w-md rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 p-4 text-left text-white shadow-game ring-2 ring-gold-400/60">
+      <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-300">Analyst assignment</div>
+      <div className="mt-0.5 font-display text-lg font-semibold">File a field report on this story</div>
+      <p className="mt-1 text-sm text-white/75">Write your own bottom line, pick the evidence, forecast what happens next. Graded instantly: up to 120 coins and 90 XP.</p>
+      <button className="btn btn-primary mt-3 w-full" onClick={() => openReport(eventId)}>
+        ✍️ Write field report
+      </button>
     </div>
   );
 }

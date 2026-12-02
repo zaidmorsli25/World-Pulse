@@ -13,6 +13,7 @@ function mergeEvents(a: GameEvents, b: GameEvents): GameEvents {
     coins: a.coins + b.coins,
     xp: a.xp + b.xp,
     levelUp: a.levelUp && b.levelUp ? { from: a.levelUp.from, to: b.levelUp.to } : (b.levelUp ?? a.levelUp),
+    items: [...(a.items ?? []), ...(b.items ?? [])],
     rankUp: a.rankUp && b.rankUp ? { from: a.rankUp.from, to: b.rankUp.to } : (b.rankUp ?? a.rankUp),
   };
 }
