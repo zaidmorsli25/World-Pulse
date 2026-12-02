@@ -106,7 +106,7 @@ export function GameShell() {
             <span className={`h-2 w-2 rounded-full ${news?.mode === "live" ? "bg-land-400" : "bg-gold-400"}`} />
             {news?.mode === "live" ? "Live news" : "Demo scenarios"} · updated {timeAgo(news?.updatedAt ?? null)}
           </span>
-          <span className="hud-pill" title={`Daily streak: ${player.streak.count} days (best ${player.streak.best}). Streak shields: ${player.streak.shields}`}>
+          <span className="hud-pill" title={`Daily streak: ${player.streak.count} ${player.streak.count === 1 ? "day" : "days"} (best ${player.streak.best}). Streak shields: ${player.streak.shields}`}>
             <span className="text-[#ff8a3d]">
               <NavIcon.flame size={18} />
             </span>

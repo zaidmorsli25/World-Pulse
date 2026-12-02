@@ -16,9 +16,11 @@ export interface Settings {
   showGraticule: boolean;
   /** keep trend lines on the map without hovering a marker */
   trendLinesAlways: boolean;
+  /** draw Headquarters rooms in real-time 3D (off = the lighter illustrated rooms) */
+  rooms3d: boolean;
 }
 
-export const DEFAULT_SETTINGS: Settings = { sfxOn: true, musicOn: false, sfxVolume: 0.6, musicVolume: 0.35, musicTrack: "strategy", ambience: "room", ambienceVolume: 0.5, motion: "system", showLabels: true, showGraticule: true, trendLinesAlways: false };
+export const DEFAULT_SETTINGS: Settings = { sfxOn: true, musicOn: false, sfxVolume: 0.6, musicVolume: 0.35, musicTrack: "strategy", ambience: "room", ambienceVolume: 0.5, motion: "system", showLabels: true, showGraticule: true, trendLinesAlways: false, rooms3d: true };
 const KEY = "worldpulse-settings";
 
 /** Per-device preferences (audio, motion, map display). Stored in localStorage when available. */
@@ -43,6 +45,20 @@ export function useSettings() {
     document.documentElement.classList.toggle("reduce-motion", !!reduce);
   }, [settings]);
   return [settings, (patch: Partial<Settings>) => setSettings((s) => ({ ...s, ...patch }))] as const;
+}
+
+/** Read one saved setting without subscribing to changes. */
+export function readSetting<K extends keyof Settings>(k: K): Settings[K] {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const v = (JSON.parse(raw) as Partial<Settings>)[k];
+      if (v !== undefined) return v as Settings[K];
+    }
+  } catch {
+    /* storage unavailable */
+  }
+  return DEFAULT_SETTINGS[k];
 }
 
 export function prefersReducedMotion(): boolean {

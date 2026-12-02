@@ -252,14 +252,39 @@ function GuideView({ g }: { g: Guide }) {
   );
 }
 
+const COVERS = [
+  ["#7a1f2b", "#e5484d"],
+  ["#13315c", "#2d86cc"],
+  ["#5b3a0d", "#e8a31c"],
+  ["#123d36", "#12a594"],
+  ["#3a1f5c", "#8e4ec6"],
+];
+
 function GuideCard({ g, open }: { g: Guide; open?: boolean }) {
+  const [a, b] = COVERS[[...g.id].reduce((h, c) => h + c.charCodeAt(0), 0) % COVERS.length];
   return (
-    <details open={open} className="group rounded-3xl bg-white/85 ring-1 ring-parchment-200">
-      <summary className="flex cursor-pointer list-none items-start gap-3 p-5">
-        <span className="mt-1 text-navy-500 transition group-open:rotate-90">▶</span>
-        <span className="min-w-0 flex-1">
-          <span className="block font-display text-xl font-bold text-navy-900">In depth: {g.title}</span>
-          <span className="block text-sm text-navy-700">{g.minutes} min read</span>
+    <details open={open} className="group overflow-hidden rounded-3xl bg-white/90 shadow-sm ring-1 ring-parchment-200 transition hover:shadow-md">
+      <summary className="flex cursor-pointer list-none items-stretch gap-0">
+        <span className="relative hidden w-28 shrink-0 overflow-hidden sm:block" style={{ background: `linear-gradient(160deg, ${a}, ${b})` }} aria-hidden>
+          <span className="absolute inset-0 opacity-25" style={{ backgroundImage: "repeating-linear-gradient(135deg, #fff 0 1px, transparent 1px 10px)" }} />
+          <span className="absolute bottom-3 left-3 font-display text-3xl font-bold text-white/90">{g.minutes}′</span>
+        </span>
+        <span className="flex min-w-0 flex-1 items-start gap-3 p-5">
+          <span className="min-w-0 flex-1">
+            <span className="block text-[11px] font-bold uppercase tracking-[0.16em]" style={{ color: a }}>
+              In-depth guide
+            </span>
+            <span className="block font-display text-xl font-bold leading-tight text-navy-900">{g.title}</span>
+            <span className="mt-1 line-clamp-2 block text-sm text-navy-700 group-open:hidden">{g.dek}</span>
+            <span className="mt-2 flex flex-wrap gap-1.5 text-xs font-semibold text-navy-700">
+              <span className="chip bg-parchment-100">{g.minutes} min read</span>
+              <span className="chip bg-parchment-100">{g.chapters.length} chapters</span>
+              <span className="chip bg-parchment-100">{g.terms.length} key terms</span>
+            </span>
+          </span>
+          <span className="mt-1 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-parchment-100 text-navy-700 transition group-open:rotate-90" aria-hidden>
+            ▶
+          </span>
         </span>
       </summary>
       <div className="px-5 pb-6 sm:px-10">
