@@ -7,6 +7,7 @@ import type { AvatarConfig, PlayerState } from "@/lib/types";
 import { AvatarFigure } from "../ui/Avatar";
 import { ItemArt, RoomView } from "./ItemArt";
 import { RoomDiorama, type RoomId } from "./Building";
+import { Thumb3D, THUMB_SLOTS } from "../hq3d/Thumb";
 
 const get = (id: string | undefined): ShopItem | undefined => (id ? CATALOG_BY_ID.get(id) : undefined);
 
@@ -158,9 +159,11 @@ export function ItemThumb({ item, size = 88, avatar }: { item: ShopItem; size?: 
         </g>
       </svg>
     );
-  return (
+  const flat = (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden>
       <ItemArt item={item} />
     </svg>
   );
+  if (THUMB_SLOTS.has(item.slot)) return <Thumb3D item={item} size={size} fallback={flat} />;
+  return flat;
 }

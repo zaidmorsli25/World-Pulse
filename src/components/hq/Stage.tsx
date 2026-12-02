@@ -125,6 +125,7 @@ export function RoomStage({
   panelLabel,
   sky,
   openPanel,
+  stage3d,
 }: {
   room: string;
   name: string;
@@ -138,6 +139,8 @@ export function RoomStage({
   sky?: string;
   /** a scene hotspot asked for the activity panel (e.g. clicking the telescope) */
   openPanel?: number;
+  /** a real-time 3D version of the room; replaces `scene` and `overlay` when given */
+  stage3d?: (hints: boolean) => React.ReactNode;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -223,13 +226,21 @@ export function RoomStage({
   const stage = (
       <div ref={box} className={full ? "fixed inset-0 z-[35] flex items-center justify-center bg-navy-950" : "relative"} style={full ? { background: sky ?? "#0b1526" } : undefined}>
         <div className={`relative w-full overflow-hidden ${full ? "max-h-full" : "rounded-3xl shadow-game ring-4 ring-white/70"}`} style={full ? { aspectRatio: "16 / 10", maxWidth: "calc(100dvh * 1.6)" } : { aspectRatio: "16 / 10" }}>
-          <TipCtx.Provider value={{ setTip, hints }}>
-            <svg viewBox={`0 0 ${SW} ${SH}`} className="absolute inset-0 h-full w-full select-none" role="group" aria-label={`${name}: click the highlighted things to interact`}>
-              {scene}
-              {tip && <TipBubble tip={tip} />}
-            </svg>
-          </TipCtx.Provider>
-          {overlay}
+          {stage3d ? (
+            <div className="absolute inset-0" role="group" aria-label={`${name}: click the glowing things to interact, drag to look around`}>
+              {stage3d(hints)}
+            </div>
+          ) : (
+            <>
+              <TipCtx.Provider value={{ setTip, hints }}>
+                <svg viewBox={`0 0 ${SW} ${SH}`} className="absolute inset-0 h-full w-full select-none" role="group" aria-label={`${name}: click the highlighted things to interact`}>
+                  {scene}
+                  {tip && <TipBubble tip={tip} />}
+                </svg>
+              </TipCtx.Provider>
+              {overlay}
+            </>
+          )}
 
           {/* controls */}
           <div className="absolute left-2 top-2 flex items-center gap-1.5 sm:left-3 sm:top-3">
