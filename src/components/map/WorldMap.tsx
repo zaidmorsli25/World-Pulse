@@ -10,9 +10,14 @@ import { NavIcon } from "../ui/icons";
 import type { PublicTrend } from "@/lib/trends";
 import { MarkerLayer, positionMarkers } from "./Markers";
 import { leadStory, TrendLines, visibleLinks, type Thread } from "./TrendLines";
+import { CATEGORY_META } from "../ui/icons";
+import { landTone, nightCircles, OCEAN_LABELS } from "./style";
 
-const LAND_TONES = ["#7dba67", "#86c06e", "#74b161", "#8fc677", "#7ab565", "#93c97c"];
-const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+/** Static star field around the globe. */
+const STARS = Array.from({ length: 140 }, (_, i) => {
+  const r = (n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
+  return { x: r(1) * 100, y: r(2) * 100, s: r(3) < 0.85 ? 1 : 2, o: 0.25 + r(4) * 0.6 };
+});
 
 export interface MapProps {
   events: NewsEvent[];
@@ -28,6 +33,8 @@ export interface MapProps {
   /** the trend picked in the lens */
   lensTrendId: string | null;
   trendLinesAlways: boolean;
+  /** shade the half of the world where it is currently night */
+  showNight?: boolean;
 }
 
 const REGION_BOXES: Record<string, [[number, number], [number, number]]> = {
@@ -94,7 +101,7 @@ function WorldMapInner(p: MapProps) {
           d: path(f) ?? "",
           area: path.area(f),
           centroid: path.centroid(f),
-          fill: id === "ATA" ? "#e7f0f3" : LAND_TONES[hash(id) % LAND_TONES.length],
+          fill: landTone(id, geoCentroid(f)[1]),
           disputed: !!info?.disputed,
           name: info?.name ?? f.properties.name,
         };
@@ -207,6 +214,15 @@ function WorldMapInner(p: MapProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.regionFocus?.nonce]);
 
+  // live day/night terminator, refreshed every 5 minutes
+  const [clock, setClock] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setClock(Date.now()), 5 * 60_000);
+    return () => clearInterval(id);
+  }, []);
+  const night = useMemo(() => (p.showNight === false ? [] : nightCircles(new Date(clock)).map((c) => path(c) ?? "")), [clock, path, p.showNight]);
+  const oceans = useMemo(() => OCEAN_LABELS.map((o) => ({ ...o, xy: projection(o.at) })).filter((o) => o.xy), [projection]);
+
   const k = t.k;
   const labels = useMemo(() => {
     if (!shapes || !p.showLabels) return [];
@@ -285,43 +301,65 @@ function WorldMapInner(p: MapProps) {
   armedRef.current = armed;
 
   const eventCountries = useMemo(() => new Set(p.events.flatMap((e) => e.countries.slice(0, 1))), [p.events]);
+  /** each story's main country glows in its category colour (the most important story wins) */
+  const hotspots = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const e of [...p.events].sort((a, b) => a.importance.score - b.importance.score)) if (e.countries[0]) m.set(e.countries[0], CATEGORY_META[e.category]?.color ?? "#f7c552");
+    return m;
+  }, [p.events]);
   const hovered = hover ? COUNTRY_BY_ID.get(hover.id) : null;
 
   return (
-    <div ref={wrapRef} className="absolute inset-0 touch-none overflow-hidden" style={{ background: "radial-gradient(ellipse at 50% 40%, #2a7fc4 0%, #1d63a3 55%, #154c82 100%)" }}>
+    <div ref={wrapRef} className="absolute inset-0 touch-none overflow-hidden" style={{ background: "radial-gradient(ellipse at 50% 45%, #10274a 0%, #08142a 55%, #040a17 100%)" }}>
+      <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+        {STARS.map((st, i) => (
+          <circle key={i} cx={`${st.x}%`} cy={`${st.y}%`} r={st.s * 0.6} fill="#fff" opacity={st.o} />
+        ))}
+      </svg>
       <svg ref={svgRef} width={size.w} height={size.h} className="block touch-none select-none" role="img" aria-label="Interactive world map. Use the search box to find countries, or the zoom buttons to zoom.">
         <defs>
-          <radialGradient id="ocean" cx="50%" cy="45%" r="70%">
-            <stop offset="0%" stopColor="#3b95d6" />
-            <stop offset="60%" stopColor="#2b7cc0" />
-            <stop offset="100%" stopColor="#1f67a8" />
+          <radialGradient id="ocean" cx="50%" cy="42%" r="72%">
+            <stop offset="0%" stopColor="#1f5f99" />
+            <stop offset="55%" stopColor="#164a80" />
+            <stop offset="100%" stopColor="#0c2f58" />
+          </radialGradient>
+          <radialGradient id="oceanShine" cx="38%" cy="28%" r="60%">
+            <stop offset="0%" stopColor="#7fd3ff" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#7fd3ff" stopOpacity="0" />
           </radialGradient>
           <pattern id="waves" width="46" height="24" patternUnits="userSpaceOnUse">
-            <path d="M2 14 q 6 -6 12 0 t 12 0" fill="none" stroke="#ffffff" strokeOpacity="0.07" strokeWidth="1.4" />
+            <path d="M2 14 q 6 -6 12 0 t 12 0" fill="none" stroke="#bfe6ff" strokeOpacity="0.05" strokeWidth="1.2" />
           </pattern>
+
           <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <line x1="0" y1="0" x2="0" y2="5" stroke="#3b5a2f" strokeOpacity="0.35" strokeWidth="1.6" />
           </pattern>
           <filter id="landShadow" x="-5%" y="-5%" width="110%" height="110%">
             <feGaussianBlur stdDeviation="2.2" />
           </filter>
-          <filter id="relief" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise" />
-            <feDiffuseLighting in="noise" lightingColor="#ffffff" surfaceScale="1.4" result="light">
-              <feDistantLight azimuth="225" elevation="55" />
-            </feDiffuseLighting>
-            <feComposite in="light" in2="SourceGraphic" operator="in" />
-          </filter>
         </defs>
         <g ref={gRef}>
           {shapes && (
             <>
+              {/* atmosphere halo around the globe */}
+              <path d={shapes.sphere} fill="none" stroke="#5cc8ff" strokeOpacity={0.08} strokeWidth={26} vectorEffect="non-scaling-stroke" />
+              <path d={shapes.sphere} fill="none" stroke="#7fd6ff" strokeOpacity={0.16} strokeWidth={10} vectorEffect="non-scaling-stroke" />
               <path d={shapes.sphere} fill="url(#ocean)" />
               <path d={shapes.sphere} fill="url(#waves)" />
-              {p.showGraticule && <path d={shapes.graticule} fill="none" stroke="#ffffff" strokeOpacity={0.1} strokeWidth={0.8} vectorEffect="non-scaling-stroke" />}
-              {/* shallow-water glow and drop shadow give the landmasses depth */}
-              <path d={shapes.land} fill="none" stroke="#8fd3f4" strokeOpacity={0.35} strokeWidth={6} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
-              <path d={shapes.land} fill="#0b2f57" opacity={0.45} transform="translate(1.4 2.4)" filter="url(#landShadow)" />
+              <path d={shapes.sphere} fill="url(#oceanShine)" />
+              {p.showGraticule && <path d={shapes.graticule} fill="none" stroke="#9fd8ff" strokeOpacity={0.09} strokeWidth={0.7} vectorEffect="non-scaling-stroke" />}
+              {oceans.map((o) =>
+                k < 3.5 ? (
+                  <text key={o.name + o.at[0]} x={o.xy![0]} y={o.xy![1]} textAnchor="middle" fontSize={(12 * o.size) / k} letterSpacing={`${(0.42 * o.size * 12) / k}px`} fontStyle="italic" fontWeight={500} fill="#a8d8ff" fillOpacity={0.32} pointerEvents="none" fontFamily="Georgia, 'Times New Roman', serif">
+                    {o.name}
+                  </text>
+                ) : null,
+              )}
+              {/* continental shelf: layered glows step the water from deep to shallow */}
+              <path d={shapes.land} fill="none" stroke="#2c86c9" strokeOpacity={0.18} strokeWidth={16} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+              <path d={shapes.land} fill="none" stroke="#49a9e3" strokeOpacity={0.22} strokeWidth={8} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+              <path d={shapes.land} fill="none" stroke="#9fe1ff" strokeOpacity={0.45} strokeWidth={2.6} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+              <path d={shapes.land} fill="#03142b" opacity={0.5} transform="translate(1.2 2.2)" filter="url(#landShadow)" />
               <g>
                 {shapes.countries.map((c) => {
                   const sel = p.selectedCountry === c.id;
@@ -331,7 +369,7 @@ function WorldMapInner(p: MapProps) {
                       key={c.id}
                       d={c.d}
                       className="country"
-                      fill={sel ? "#f7c552" : hov ? "#a9db8d" : c.fill}
+                      fill={sel ? "#f7c552" : c.fill}
                       onPointerMove={(e) => setHover({ id: c.id, x: e.clientX, y: e.clientY })}
                       onPointerLeave={() => setHover((h) => (h?.id === c.id ? null : h))}
                       onClick={() => {
@@ -343,8 +381,15 @@ function WorldMapInner(p: MapProps) {
                   );
                 })}
               </g>
-              {/* subtle relief texture */}
-              <path d={shapes.land} fill="#000" opacity={0.08} filter="url(#relief)" pointerEvents="none" style={{ mixBlendMode: "multiply" }} />
+              {/* story hotspots glow in their category colour */}
+              {shapes.countries
+                .filter((c) => hotspots.has(c.id) && c.id !== p.selectedCountry)
+                .map((c) => (
+                  <path key={`h-${c.id}`} d={c.d} fill={hotspots.get(c.id)} fillOpacity={0.2} stroke={hotspots.get(c.id)} strokeOpacity={0.75} strokeWidth={1.3} vectorEffect="non-scaling-stroke" pointerEvents="none" />
+                ))}
+              {hover && hover.id !== p.selectedCountry && (
+                <path d={shapes.countries.find((c) => c.id === hover.id)?.d} fill="#ffffff" fillOpacity={0.2} stroke="#fff" strokeOpacity={0.9} strokeWidth={1.2} vectorEffect="non-scaling-stroke" pointerEvents="none" />
+              )}
               {shapes.countries
                 .filter((c) => c.disputed)
                 .map((c) => (
@@ -360,8 +405,12 @@ function WorldMapInner(p: MapProps) {
                     ))}
                 </g>
               )}
-              <path d={shapes.borders} fill="none" stroke="#3f7334" strokeOpacity={0.55} strokeWidth={0.7} vectorEffect="non-scaling-stroke" pointerEvents="none" />
-              <path d={shapes.land} fill="none" stroke="#2f5f28" strokeOpacity={0.6} strokeWidth={0.9} vectorEffect="non-scaling-stroke" pointerEvents="none" />
+              <path d={shapes.borders} fill="none" stroke="#fbf6e6" strokeOpacity={0.5} strokeWidth={0.7} vectorEffect="non-scaling-stroke" pointerEvents="none" />
+              <path d={shapes.land} fill="none" stroke="#1d3b2a" strokeOpacity={0.55} strokeWidth={0.8} vectorEffect="non-scaling-stroke" pointerEvents="none" />
+              {/* night side of the planet, right now */}
+              {night.map((d, i) => (
+                <path key={`n-${i}`} d={d} fill="#020a1a" fillOpacity={0.055} pointerEvents="none" />
+              ))}
               {p.selectedCountry && (
                 <path d={shapes.countries.find((c) => c.id === p.selectedCountry)?.d} fill="none" stroke="#fff" strokeWidth={2.4} vectorEffect="non-scaling-stroke" pointerEvents="none" />
               )}
@@ -375,10 +424,10 @@ function WorldMapInner(p: MapProps) {
                   fontSize={labelSize(c.area, k) / k}
                   fontFamily="'Fredoka Variable', system-ui"
                   fontWeight={600}
-                  fill={eventCountries.has(c.id) ? "#173a1a" : "#24502a"}
-                  fillOpacity={0.78}
-                  stroke="#e7f5dc"
-                  strokeOpacity={0.6}
+                  fill={eventCountries.has(c.id) ? "#141d14" : "#23301f"}
+                  fillOpacity={0.82}
+                  stroke="#f7f3e6"
+                  strokeOpacity={0.65}
                   strokeWidth={2.2 / k}
                   paintOrder="stroke"
                   pointerEvents="none"
