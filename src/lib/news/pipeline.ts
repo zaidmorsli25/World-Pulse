@@ -237,50 +237,95 @@ export function buildStory(p: PendingCluster, g: GeneratedBriefing, now: Date): 
   return "reason" in built ? built : { clusterId: p.id, ...built };
 }
 
-/** Second half of a run: merge kept, new and still-recent earlier stories, and save. */
-export async function finalizeIngestion(store: Store, run: PreparedRun, built: BuiltStory[], opts: { now?: Date; log?: (msg: string) => void } = {}): Promise<IngestReport> {
+export interface FinalizeOptions {
+  now?: Date;
+  log?: (msg: string) => void;
+  /** live story ids that the new briefings explicitly replace (same event, different reporting) */
+  replaces?: Map<string, string[]>;
+}
+
+/**
+ * Second half of a run: merge the new briefings into the stories live NOW, and save.
+ *
+ * Several runs can overlap (scheduled runs that resume late, retries). So this never rebuilds the
+ * map from the snapshot taken when the run started: it holds the news write lock, re-reads the live
+ * set, and only ever (1) adds or refreshes this run's stories, (2) retires a live story that a new
+ * briefing replaces (shared source URL, or named in `replaces`), and (3) drops stories whose
+ * reporting is older than WP_NEWS_MAX_AGE_HOURS (plus the WP_NEWS_MAX_EVENTS cap). A story another
+ * run published in the meantime is kept.
+ */
+export async function finalizeIngestion(store: Store, run: PreparedRun, built: BuiltStory[], opts: FinalizeOptions = {}): Promise<IngestReport> {
+  const locked = store.withNewsLock ? store.withNewsLock.bind(store) : <T,>(fn: () => Promise<T>) => fn();
+  return locked(() => finalizeLocked(store, run, built, opts));
+}
+
+const sourceUrls = (e: NewsEvent) => e.sources.map((s) => s.url).filter((u): u is string => !!u);
+const latestReporting = (e: NewsEvent) => Math.max(...e.sources.map((src) => Date.parse(src.publishedAt)).filter(Number.isFinite), Date.parse(e.eventDate));
+
+async function finalizeLocked(store: Store, run: PreparedRun, built: BuiltStory[], opts: FinalizeOptions): Promise<IngestReport> {
   const now = opts.now ?? new Date();
   const log = opts.log ?? (() => {});
   const report = run.report;
   const cutoff = now.getTime() - NEWS.maxArticleAgeHours * 3600_000;
   const previous = (await store.getLiveNews()) ?? { events: [], quizzes: [], updatedAt: null };
-  const prevQuiz = new Map(previous.quizzes.map((q) => [q.id, q]));
-  const prevByUrl = new Map<string, NewsEvent>();
-  for (const e of previous.events) for (const src of e.sources) if (src.url) prevByUrl.set(src.url, e);
+  const liveQuiz = new Map(previous.quizzes.map((q) => [q.id, q]));
+  const liveById = new Map(previous.events.map((e) => [e.id, e]));
+  const liveByUrl = new Map<string, NewsEvent>();
+  for (const e of previous.events) for (const u of sourceUrls(e)) liveByUrl.set(u, e);
 
   const events: NewsEvent[] = [];
   const quizzes: Quiz[] = [];
   const articleEvent = new Map(run.articleEvent);
-  const usedPrev = new Set(run.reusedEvents.map((e) => e.id));
   const add = (event: NewsEvent, quiz: Quiz) => {
     if (events.some((e) => e.id === event.id)) return false;
     events.push(event);
     quizzes.push(quiz);
     return true;
   };
-  run.reusedEvents.forEach((e) => {
-    const q = run.reusedQuizzes.find((x) => x.id === e.quizId);
-    if (q) add(e, q);
-  });
+
+  // 1. New briefings. Each retires the live stories it shares reporting with, or explicitly replaces.
+  const replaced = new Set<string>();
+  const newUrls = new Set<string>();
   for (const b of built) {
     const p = run.todo.find((t) => t.id === b.clusterId);
     if (!p || !add(b.event, b.quiz)) continue;
     for (const a of p.articles) {
       articleEvent.set(a.id, b.event.id);
-      const old = prevByUrl.get(a.url);
-      if (old) usedPrev.add(old.id);
+      newUrls.add(a.url);
+      const old = liveByUrl.get(a.url);
+      if (old && old.id !== b.event.id) replaced.add(old.id);
     }
+    for (const id of opts.replaces?.get(b.clusterId) ?? []) if (liveById.has(id) && id !== b.event.id) replaced.add(id);
     report.published++;
     log(`[ingest] published: ${b.event.title} (${b.event.importance.tier} ${b.event.importance.score})`);
   }
-  // Keep earlier stories that are still recent and were not replaced by a newer briefing.
+
+  // 2. Everything live now stays unless replaced or aged out. Stories this run kept with their
+  //    existing briefing get their refreshed importance and sources.
+  const refreshed = new Map(run.reusedEvents.map((e) => [e.id, e]));
   for (const e of previous.events) {
-    if (usedPrev.has(e.id) || events.some((x) => x.id === e.id)) continue;
-    const latest = Math.max(...e.sources.map((src) => Date.parse(src.publishedAt)).filter(Number.isFinite), Date.parse(e.eventDate));
-    if (latest < cutoff) continue;
-    const quiz = prevQuiz.get(e.quizId);
-    if (quiz) add(e, quiz);
+    if (replaced.has(e.id) || events.some((x) => x.id === e.id)) continue;
+    if (latestReporting(e) < cutoff) continue;
+    const quiz = liveQuiz.get(e.quizId);
+    if (!quiz) continue;
+    const r = refreshed.get(e.id);
+    if (r) {
+      const known = new Set(sourceUrls(e));
+      const sources = [...e.sources, ...r.sources.filter((s) => !s.url || !known.has(s.url))].sort((x, y) => Date.parse(y.publishedAt) - Date.parse(x.publishedAt));
+      add({ ...e, importance: r.importance, sources }, quiz);
+    } else add(e, quiz);
   }
+
+  // 3. A story this run kept but that is no longer live (an overlapping run's save lost it) comes
+  //    back, unless a live or new story now covers the same reporting.
+  const covered = new Set([...newUrls, ...events.flatMap(sourceUrls)]);
+  for (const e of run.reusedEvents) {
+    if (liveById.has(e.id) || events.some((x) => x.id === e.id)) continue;
+    if (sourceUrls(e).some((u) => covered.has(u)) || latestReporting(e) < cutoff) continue;
+    const quiz = run.reusedQuizzes.find((q) => q.id === e.quizId);
+    if (quiz && add(e, quiz)) log(`[ingest] restored: ${e.title}`);
+  }
+
   events.sort((a, b) => b.importance.score - a.importance.score);
   const kept = events.slice(0, run.maxEvents);
   const keptIds = new Set(kept.map((e) => e.id));

@@ -8,7 +8,8 @@ import { describeError, requireCronSecret } from "@/lib/server/cronAuth";
 import { handler, HttpError, json } from "@/lib/server/http";
 import { getStore } from "@/lib/server/store";
 import { APPROVED_PUBLICATIONS } from "@/lib/types";
-import { PENDING_RUN_KEY } from "@/lib/server/newsRun";
+import { PENDING_RUN_KEY, pendingRunKey } from "@/lib/server/newsRun";
+import type { NewsEvent } from "@/lib/types";
 
 export const maxDuration = 120;
 
@@ -35,6 +36,8 @@ const Body = z.object({
         briefing: z.unknown(),
         /** further reporting on the same event from the approved publications only */
         extraSources: z.array(z.unknown()).max(10).default([]),
+        /** live story ids (ev-...) that this briefing supersedes: the same event, reported in other articles */
+        replaces: z.array(z.string().max(80)).max(5).default([]),
       }),
     )
     .max(20),
@@ -49,12 +52,19 @@ const Body = z.object({
 export const POST = handler({ limit: 10, body: Body }, async ({ req, body }) => {
   requireCronSecret(req);
   const store = getStore();
-  const run = await store.getMeta<PreparedRun>(PENDING_RUN_KEY);
+  // Runs are stored per runId; the single legacy slot is still read for a run started before this change.
+  const runKey = pendingRunKey(body.runId);
+  let run = await store.getMeta<PreparedRun>(runKey);
+  if (!run) {
+    const legacy = await store.getMeta<PreparedRun>(PENDING_RUN_KEY);
+    if (legacy?.createdAt === body.runId) run = legacy;
+  }
   if (!run || run.createdAt !== body.runId) throw new HttpError(409, "No matching news run. Fetch /api/cron/candidates again.", "stale_run");
   const now = new Date();
   if (now.getTime() - Date.parse(run.createdAt) > MAX_RUN_AGE_HOURS * 3600_000) throw new HttpError(409, "This news run is too old. Fetch /api/cron/candidates again.", "stale_run");
 
   const built: BuiltStory[] = [];
+  const replaces = new Map<string, string[]>();
   const handled = new Set<string>();
   const notes: { id: string; title: string; result: string }[] = [];
   for (const b of body.briefings) {
@@ -113,16 +123,41 @@ export const POST = handler({ limit: 10, body: Body }, async ({ req, body }) => 
     // Keep the added sources with the run so finalize links them to the event.
     run.todo = run.todo.map((t) => (t.id === p.id ? story : t));
     built.push(result);
+    if (b.replaces.length) replaces.set(p.id, b.replaces);
     notes.push({ id: p.id, title: result.event.title, result: `published${skipped.length ? ` (ignored sources outside the approved list: ${skipped.join(", ")})` : ""}` });
   }
   run.report.deferred = run.todo.filter((t) => !handled.has(t.id)).length;
   try {
-    const report = await finalizeIngestion(store, run, built, { now, log: console.info });
-    await store.setMeta(PENDING_RUN_KEY, null);
+    const report = await finalizeIngestion(store, run, built, { now, log: console.info, replaces });
+    await store.setMeta(runKey, null);
+    if ((await store.getMeta<PreparedRun>(PENDING_RUN_KEY))?.createdAt === run.createdAt) await store.setMeta(PENDING_RUN_KEY, null);
     invalidateContent();
-    return json({ ...report, stories: notes });
+    const live = (await store.getLiveNews())?.events ?? [];
+    return json({ ...report, stories: notes, possibleDuplicates: possibleDuplicates(built.map((b) => b.event), live) });
   } catch (e) {
     console.error("[publish] failed", e);
     return json({ error: "Publishing failed.", cause: describeError(e) }, 500);
   }
 });
+
+const STOP = new Set(["after", "with", "from", "into", "over", "says", "said", "amid", "that", "their", "this", "will", "more", "than", "have", "been", "were", "what", "when"]);
+const words = (t: string) => new Set(t.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter((w) => w.length > 3 && !STOP.has(w)));
+
+/**
+ * Live stories that look like the same event as a newly published one (shared country and most of
+ * the title's key words) but share no article, so they were not replaced automatically. Reported
+ * so the run can republish with "replaces" if they really are the same event.
+ */
+function possibleDuplicates(published: NewsEvent[], live: NewsEvent[]) {
+  const out: { published: string; live: string; title: string }[] = [];
+  for (const p of published) {
+    const pw = words(p.title);
+    for (const l of live) {
+      if (l.id === p.id || !l.countries.some((c) => p.countries.includes(c))) continue;
+      const lw = words(l.title);
+      const shared = [...pw].filter((w) => lw.has(w)).length;
+      if (shared >= 3 && shared / Math.min(pw.size, lw.size) >= 0.4) out.push({ published: p.id, live: l.id, title: l.title });
+    }
+  }
+  return out;
+}

@@ -122,6 +122,22 @@ export class LocalStore implements Store {
     db.articles = db.articles.slice(-5000);
     await this.persist();
   }
+  private newsLock: Promise<unknown> = Promise.resolve();
+  async withNewsLock<T>(fn: () => Promise<T>): Promise<T> {
+    const run = this.newsLock.then(fn, fn);
+    this.newsLock = run.catch(() => {});
+    return run;
+  }
+  async deleteMetaOlderThan(prefix: string, beforeIso: string) {
+    const db = this.load();
+    const meta = { ...(db.meta ?? {}) };
+    for (const [k, v] of Object.entries(meta)) {
+      const at = typeof v === "object" && v && "createdAt" in v ? Date.parse(String((v as { createdAt: unknown }).createdAt)) : NaN;
+      if (k.startsWith(prefix) && Number.isFinite(at) && at < Date.parse(beforeIso)) delete meta[k];
+    }
+    db.meta = meta;
+    await this.persist();
+  }
   async getMeta<T = unknown>(key: string): Promise<T | null> {
     return ((this.load().meta ?? {})[key] as T) ?? null;
   }

@@ -135,4 +135,92 @@ describe("incremental ingestion", () => {
     } as GeneratedBriefing;
     expect("reason" in buildStory(run.todo[0], g, NOW)).toBe(true);
   });
+
+  describe("overlapping runs", () => {
+    /** A store whose live set is whatever was saved last, like the real database. */
+    function liveStore(initial: LiveNews) {
+      let current: LiveNews | null = initial;
+      const store = {
+        kind: "local",
+        getLiveNews: async () => current,
+        saveLiveNews: async (news: LiveNews) => {
+          current = news;
+        },
+      } as unknown as Store;
+      return { store, live: () => current, set: (n: LiveNews) => (current = n) };
+    }
+    const other = { ...prevEvent, id: "ev-other", title: "Another run's story", sources: [{ ...prevEvent.sources[0], id: "o1", url: "https://www.npr.org/other" }], quizId: "q-other" } as NewsEvent;
+    const otherQuiz = { ...prevQuiz, id: "q-other", eventId: "ev-other" } as Quiz;
+
+    it("keeps a story another run published after this run started", async () => {
+      const s = liveStore({ events: [prevEvent], quizzes: [prevQuiz], updatedAt: null });
+      const run = await prepareIngestion(s.store, { now: NOW });
+      // Meanwhile an overlapping run publishes a new story.
+      s.set({ events: [prevEvent, other], quizzes: [prevQuiz, otherQuiz], updatedAt: null });
+      await finalizeIngestion(s.store, run, [], { now: NOW });
+      expect(s.live()?.events.map((e) => e.id).sort()).toEqual(["ev-other", "ev-prev"]);
+    });
+
+    it("puts back a still-current story that an overlapping save lost", async () => {
+      const s = liveStore({ events: [prevEvent], quizzes: [prevQuiz], updatedAt: null });
+      const run = await prepareIngestion(s.store, { now: NOW });
+      expect(run.reusedEvents.map((e) => e.id)).toEqual(["ev-prev"]);
+      s.set({ events: [other], quizzes: [otherQuiz], updatedAt: null });
+      await finalizeIngestion(s.store, run, [], { now: NOW });
+      expect(s.live()?.events.map((e) => e.id).sort()).toEqual(["ev-other", "ev-prev"]);
+    });
+
+    it("still drops stories whose reporting is older than the news window", async () => {
+      const stale = { ...other, eventDate: new Date(NOW.getTime() - 200 * 3600_000).toISOString(), sources: [{ ...other.sources[0], publishedAt: new Date(NOW.getTime() - 200 * 3600_000).toISOString() }] };
+      const s = liveStore({ events: [prevEvent, stale], quizzes: [prevQuiz, otherQuiz], updatedAt: null });
+      const run = await prepareIngestion(s.store, { now: NOW });
+      await finalizeIngestion(s.store, run, [], { now: NOW });
+      expect(s.live()?.events.map((e) => e.id)).toEqual(["ev-prev"]);
+    });
+
+    it("waits for the news lock, so two saves never interleave", async () => {
+      const order: string[] = [];
+      let chain: Promise<unknown> = Promise.resolve();
+      const s = liveStore({ events: [prevEvent], quizzes: [prevQuiz], updatedAt: null });
+      const store = {
+        ...s.store,
+        withNewsLock: <T,>(fn: () => Promise<T>) => {
+          const r = chain.then(fn);
+          chain = r.catch(() => {});
+          return r;
+        },
+        saveLiveNews: async (news: LiveNews) => {
+          order.push("save-start");
+          await new Promise((r) => setTimeout(r, 5));
+          await s.store.saveLiveNews(news, []);
+          order.push("save-end");
+        },
+      } as unknown as Store;
+      const run1 = await prepareIngestion(store, { now: NOW });
+      const run2 = await prepareIngestion(store, { now: NOW });
+      await Promise.all([finalizeIngestion(store, run1, [], { now: NOW }), finalizeIngestion(store, run2, [], { now: NOW })]);
+      expect(order).toEqual(["save-start", "save-end", "save-start", "save-end"]);
+    });
+
+    it("lets a new briefing replace a live story about the same event that shares no article", async () => {
+      const s = liveStore({ events: [other], quizzes: [otherQuiz], updatedAt: null });
+      const run = await prepareIngestion(s.store, { now: NOW });
+      const p = run.todo[0];
+      const aid = p.articles[0].id;
+      const g = {
+        relevant: true, title: "France and Germany sign a defence treaty", category: "diplomacy", primaryCountry: "FRA", countries: ["FRA", "DEU"], figures: [], consequences: 0.6, significance: 0.6,
+        whatHappened: [{ text: "France and Germany signed a new defence pact at a summit in Paris.", kind: "fact", sources: [aid] }],
+        background: [], involved: [], whyItMatters: [{ text: "The pact deepens military cooperation between the two countries.", kind: "fact", sources: [] }], whatNext: [],
+        questions: [
+          { type: "multiple_choice", prompt: "Where was the pact signed?", choices: ["Paris", "Berlin", "Rome"], answerIndex: 0, explanation: "In Paris.", context: "", countryIds: [], figureIds: [], evidence: "summit in Paris" },
+          { type: "true_false", prompt: "The pact is about defence.", choices: ["True", "False"], answerIndex: 0, explanation: "A defence pact.", context: "", countryIds: [], figureIds: [], evidence: "new defence pact" },
+          { type: "cause_effect", prompt: "What does the pact deepen?", choices: ["Military cooperation", "Trade tariffs", "Football rivalry"], answerIndex: 0, explanation: "Cooperation.", context: "", countryIds: [], figureIds: [], evidence: "deepens military cooperation" },
+        ],
+      } as GeneratedBriefing;
+      const story = buildStory(p, g, NOW);
+      if ("reason" in story) throw new Error(story.reason);
+      await finalizeIngestion(s.store, run, [story], { now: NOW, replaces: new Map([[p.id, ["ev-other"]]]) });
+      expect(s.live()?.events.map((e) => e.id)).toEqual([story.event.id]);
+    });
+  });
 });
