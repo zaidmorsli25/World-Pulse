@@ -99,7 +99,10 @@ export function buildEvent(c: Cluster, g: GeneratedBriefing, now: Date): { event
   const importance = scoreImportance({ ...signals, consequences: g.consequences, significance: g.significance, category: g.category as Category });
   const id = `ev-${stableId([...c.articles.map((a) => a.url)].sort().join("|"))}`;
   const quizId = `${id}-q${stableId(JSON.stringify(valid))}`;
-  const eventDate = new Date(Math.min(...c.articles.map((a) => Date.parse(a.publishedAt)))).toISOString();
+  // The story's date comes from the feed reporting that formed it, not from older background
+  // articles a writer added as extra sources (those can be months old).
+  const feedArticles = c.articles.filter((a) => a.feed !== "research");
+  const eventDate = new Date(Math.min(...(feedArticles.length ? feedArticles : c.articles).map((a) => Date.parse(a.publishedAt)))).toISOString();
   const event: NewsEvent = {
     id,
     title: g.title.slice(0, 160),

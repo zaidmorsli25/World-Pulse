@@ -221,6 +221,12 @@ describe("incremental ingestion", () => {
       if ("reason" in story) throw new Error(story.reason);
       await finalizeIngestion(s.store, run, [story], { now: NOW, replaces: new Map([[p.id, ["ev-other"]]]) });
       expect(s.live()?.events.map((e) => e.id)).toEqual([story.event.id]);
+
+      // An old background article added as an extra source does not move the story's date back.
+      const extra = { ...p.articles[0], id: "bg1", url: "https://www.bbc.co.uk/news/old-background", publishedAt: "2026-05-05T10:00:00.000Z", feed: "research" };
+      const withBg = buildStory({ ...p, articles: [...p.articles, extra] }, g, NOW);
+      if ("reason" in withBg) throw new Error(withBg.reason);
+      expect(withBg.event.eventDate).toBe(p.articles[0].publishedAt);
     });
   });
 });
