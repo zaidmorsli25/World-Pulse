@@ -52,8 +52,18 @@ export interface Store {
 
   getLiveNews(): Promise<LiveNews | null>;
   saveLiveNews(news: LiveNews, articles: StoredArticle[]): Promise<void>;
+  /**
+   * Runs `fn` while holding the news write lock, so two news runs never read-merge-save the live
+   * set at the same time (one would otherwise overwrite the other's stories). Optional: stores
+   * without it run `fn` directly.
+   */
+  withNewsLock?<T>(fn: () => Promise<T>): Promise<T>;
+  /** Stories taken off the map whose briefing was written after `sinceIso` (for restoring wrongly dropped ones). */
+  getDroppedNews?(sinceIso: string): Promise<LiveNews>;
 
   /** Small server-side key/value state (e.g. a news run waiting for briefings). null deletes. */
   getMeta<T = unknown>(key: string): Promise<T | null>;
   setMeta(key: string, value: unknown): Promise<void>;
+  /** Deletes key/value entries whose key starts with `prefix` and that were last written before `beforeIso`. */
+  deleteMetaOlderThan?(prefix: string, beforeIso: string): Promise<void>;
 }

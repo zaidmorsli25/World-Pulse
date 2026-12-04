@@ -8,8 +8,9 @@ import { handler, json } from "@/lib/server/http";
 import { getStore } from "@/lib/server/store";
 import { APPROVED_PUBLICATIONS } from "@/lib/types";
 
+import { PENDING_RUN_KEY, pendingRunKey } from "@/lib/server/newsRun";
+
 export const maxDuration = 120;
-import { PENDING_RUN_KEY } from "@/lib/server/newsRun";
 
 const COUNTRY_NAME = new Map((countries as { id: string; name: string }[]).map((c) => [c.id, c.name]));
 
@@ -24,7 +25,10 @@ export const GET = handler({ limit: 10 }, async ({ req }) => {
   try {
     const store = getStore();
     const run: PreparedRun = await prepareIngestion(store, { log: console.info });
-    await store.setMeta(PENDING_RUN_KEY, run);
+    // Each run gets its own slot, so a second (overlapping or retried) run does not invalidate this one.
+    await store.setMeta(pendingRunKey(run.createdAt), run);
+    await store.deleteMetaOlderThan?.(`${PENDING_RUN_KEY}:`, new Date(Date.now() - 6 * 3600_000).toISOString()).catch(() => {});
+    const live = (await store.getLiveNews())?.events ?? [];
     return json({
       runId: run.createdAt,
       summary: {
@@ -35,6 +39,11 @@ export const GET = handler({ limit: 10 }, async ({ req }) => {
         needingBriefing: run.todo.length,
       },
       rules: BRIEFING_RULES,
+      // Stories on the map now. If a story below is the same event as one of these but shares no
+      // article with it, put that live id in the briefing's "replaces" list when publishing, so the
+      // map does not show the same event twice.
+      liveStories: live.map((e) => ({ id: e.id, title: e.title, countries: e.countries, updatedAt: e.updatedAt })),
+      publishNote: 'POST /api/cron/publish with this runId. Each briefing may carry "replaces": [live story ids] for live stories describing the same event. Overlapping runs are safe: a publish only adds or replaces stories, never removes other runs\' stories.',
       approvedPublications: APPROVED_PUBLICATIONS,
       briefingJsonSchema: z.toJSONSchema(BriefingSchema),
       figureDirectory: FIGURES.map((f) => ({ id: f.id, name: f.name, position: f.position })),

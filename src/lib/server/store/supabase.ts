@@ -83,11 +83,22 @@ export class SupabaseStore implements Store {
     const { data: events, error } = await this.db.from("news_events").select("*, event_sources(*)").eq("active", true).eq("is_demo", false).order("importance_score", { ascending: false }).limit(200);
     if (error) throw error;
     if (!events?.length) return null;
-    const quizIds = events.map((e) => e.quiz_id).filter(Boolean);
-    const { data: qs } = await this.db.from("quizzes").select("*, quiz_questions(*)").in("id", quizIds);
     const { data: meta } = await this.db.from("app_meta").select("value").eq("key", "news_updated_at").maybeSingle();
+    return this.toNews(events, (meta?.value as string) ?? null);
+  }
+
+  async getDroppedNews(sinceIso: string): Promise<LiveNews> {
+    const { data: events, error } = await this.db.from("news_events").select("*, event_sources(*)").eq("active", false).eq("is_demo", false).gte("updated_at", sinceIso).order("updated_at", { ascending: false }).limit(200);
+    if (error) throw error;
+    return this.toNews(events ?? [], null);
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  private async toNews(events: any[], updatedAt: string | null): Promise<LiveNews> {
+    const quizIds = events.map((e) => e.quiz_id).filter(Boolean);
+    const { data: qs } = quizIds.length ? await this.db.from("quizzes").select("*, quiz_questions(*)").in("id", quizIds) : { data: [] };
     return {
-      updatedAt: (meta?.value as string) ?? null,
+      updatedAt,
       events: events.map(
         (e): NewsEvent => ({
           id: e.id,
@@ -144,8 +155,9 @@ export class SupabaseStore implements Store {
         if (retry) throw retry;
       } else if (error) throw error;
     }
-    // Deactivate events that dropped out of the current set, then upsert the new set.
-    await db.from("news_events").update({ active: false }).eq("is_demo", false);
+    // Write the new set first and only then take off the stories that left it, so a reader (or an
+    // overlapping news run) never sees a half-empty map in between. Sources and quiz questions are
+    // upserted by id and stale rows removed afterwards, for the same reason.
     for (const e of news.events) {
       const { error } = await db.from("news_events").upsert({
         id: e.id, title: e.title, category: e.category, countries: e.countries, figures: e.figures, lat: e.location.lat, lng: e.location.lng,
@@ -153,19 +165,29 @@ export class SupabaseStore implements Store {
         importance_breakdown: e.importance.breakdown, briefing: e.briefing, is_demo: false, quiz_id: e.quizId, active: true,
       });
       if (error) throw error;
-      await db.from("event_sources").delete().eq("event_id", e.id);
-      await db.from("event_sources").insert(e.sources.map((s) => ({ id: `${e.id}:${s.id}`, event_id: e.id, publication: s.publication, headline: s.headline, url: s.url, published_at: s.publishedAt })));
+      const sourceRows = e.sources.map((s) => ({ id: `${e.id}:${s.id}`, event_id: e.id, publication: s.publication, headline: s.headline, url: s.url, published_at: s.publishedAt }));
+      if (sourceRows.length) {
+        const { error: se } = await db.from("event_sources").upsert(sourceRows);
+        if (se) throw se;
+      }
+      await db.from("event_sources").delete().eq("event_id", e.id).not("id", "in", inList(sourceRows.map((r) => r.id)));
     }
     for (const q of news.quizzes) {
-      await db.from("quizzes").upsert({ id: q.id, event_id: q.eventId, category: q.category, validated_at: new Date().toISOString() });
-      await db.from("quiz_questions").delete().eq("quiz_id", q.id);
-      await db.from("quiz_questions").insert(
-        q.questions.map((x, i) => ({
-          id: x.id, quiz_id: q.id, position: i, type: x.type, prompt: x.prompt, choices: x.choices, answer_index: x.answerIndex,
-          explanation: x.explanation, context: x.context ?? null, country_ids: x.countryIds ?? null, figure_ids: x.figureIds ?? null, evidence: x.evidence,
-        })),
-      );
+      const { error } = await db.from("quizzes").upsert({ id: q.id, event_id: q.eventId, category: q.category, validated_at: new Date().toISOString() });
+      if (error) throw error;
+      const rows = q.questions.map((x, i) => ({
+        id: x.id, quiz_id: q.id, position: i, type: x.type, prompt: x.prompt, choices: x.choices, answer_index: x.answerIndex,
+        explanation: x.explanation, context: x.context ?? null, country_ids: x.countryIds ?? null, figure_ids: x.figureIds ?? null, evidence: x.evidence,
+      }));
+      if (rows.length) {
+        const { error: qe } = await db.from("quiz_questions").upsert(rows);
+        if (qe) throw qe;
+      }
+      await db.from("quiz_questions").delete().eq("quiz_id", q.id).not("id", "in", inList(rows.map((r) => r.id)));
     }
+    const liveIds = news.events.map((e) => e.id);
+    const { error: off } = await db.from("news_events").update({ active: false }).eq("is_demo", false).eq("active", true).not("id", "in", inList(liveIds));
+    if (off) throw off;
     await db.from("app_meta").upsert({ key: "news_updated_at", value: news.updatedAt, updated_at: new Date().toISOString() });
   }
 
@@ -180,4 +202,37 @@ export class SupabaseStore implements Store {
       : await this.db.from("app_meta").upsert({ key, value, updated_at: new Date().toISOString() });
     if (error) throw error;
   }
+
+  async deleteMetaOlderThan(prefix: string, beforeIso: string) {
+    const { error } = await this.db.from("app_meta").delete().like("key", `${prefix}%`).lt("updated_at", beforeIso);
+    if (error) throw error;
+  }
+
+  async withNewsLock<T>(fn: () => Promise<T>): Promise<T> {
+    const key = "news_write_lock";
+    const token = crypto.randomUUID();
+    const deadline = Date.now() + LOCK_WAIT_MS;
+    for (;;) {
+      // A lock left behind by a run that crashed expires after LOCK_TTL_MS.
+      await this.db.from("app_meta").delete().eq("key", key).lt("updated_at", new Date(Date.now() - LOCK_TTL_MS).toISOString());
+      const { error } = await this.db.from("app_meta").insert({ key, value: { token }, updated_at: new Date().toISOString() });
+      if (!error) break;
+      if (error.code !== "23505") throw error;
+      if (Date.now() > deadline) throw new Error("Another news run is still saving. Try again in a minute.");
+      await new Promise((r) => setTimeout(r, 1000 + Math.random() * 1000));
+    }
+    try {
+      return await fn();
+    } finally {
+      await this.db.from("app_meta").delete().eq("key", key).eq("value->>token", token);
+    }
+  }
 }
+
+/** How long a news save may hold the write lock before others may take it over. */
+const LOCK_TTL_MS = 150_000;
+/** How long a run waits for another run's save to finish. */
+const LOCK_WAIT_MS = 60_000;
+
+/** PostgREST `in` list for `.not("id", "in", ...)`; ids are our own ev-/quiz ids (no quotes or commas). */
+const inList = (ids: string[]) => `(${(ids.length ? ids : ["__none__"]).map((id) => `"${id.replace(/"/g, "")}"`).join(",")})`;
