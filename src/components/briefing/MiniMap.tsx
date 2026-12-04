@@ -4,6 +4,7 @@ import type { Feature, FeatureCollection, Geometry } from "geojson";
 import { useMemo } from "react";
 import { placeBadges } from "@/lib/client/quizBadges";
 import { useWorld } from "@/lib/client/world";
+import { labelPoint, mainPart } from "@/lib/client/labelPoint";
 
 const LETTERS = ["A", "B", "C", "D", "E"];
 const HIGHLIGHT = ["#f2b134", "#4da3e0", "#e5484d", "#8e4ec6", "#12a594"];
@@ -16,7 +17,8 @@ export function QuizRegionMap({ countryIds, selected, correct, onPick, disabled 
   const data = useMemo(() => {
     if (!world) return null;
     const feats = countryIds.map((id) => world.byId.get(id)).filter(Boolean) as Feature<Geometry, { name: string }>[];
-    const fc: FeatureCollection = { type: "FeatureCollection", features: feats };
+    // Frame the main piece of each country, so France's quiz map is not zoomed out to show French Guiana.
+    const fc: FeatureCollection = { type: "FeatureCollection", features: feats.map((f) => mainPart(f)) };
     const proj = geoNaturalEarth1().fitExtent(
       [
         [30, 24],
@@ -30,7 +32,7 @@ export function QuizRegionMap({ countryIds, selected, correct, onPick, disabled 
       cand: placeBadges(
         countryIds.map((id) => {
           const f = world.byId.get(id);
-          return f ? { id, d: path(f) ?? "", c: path.centroid(f), b: path.bounds(f) } : null;
+          return f ? { id, d: path(f) ?? "", c: labelPoint(f, path, proj), b: path.bounds(mainPart(f)) } : null;
         }),
         W,
         H,
