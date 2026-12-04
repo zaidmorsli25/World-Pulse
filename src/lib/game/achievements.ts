@@ -63,6 +63,11 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   { id: "desk-5", name: "Specialist", description: "Reach level 5 on any desk.", icon: "🎖️", coins: 120, xp: 90, target: 5, progress: (p) => Math.max(0, ...Object.values(p.career?.deskXp ?? {}).map((x) => masteryOf(x).level)) },
   { id: "desk-10", name: "World Authority", description: "Reach level 10 on any desk.", icon: "👑", coins: 600, xp: 500, target: 10, progress: (p) => Math.max(0, ...Object.values(p.career?.deskXp ?? {}).map((x) => masteryOf(x).level)) },
   { id: "all-desks-3", name: "Renaissance Analyst", description: "Reach level 3 on all 8 desks.", icon: "🌐", coins: 300, xp: 250, target: 8, progress: (p) => Object.values(p.career?.deskXp ?? {}).filter((x) => masteryOf(x).level >= 3).length },
+  // ------------------------------------------------ story mode
+  { id: "story-1", name: "In the Chair", description: "Handle your first Story Mode crisis.", icon: "🪑", coins: 40, xp: 30, target: 1, progress: (p) => Object.keys(p.career?.story?.chapters ?? {}).length },
+  { id: "story-sides", name: "Both Sides of the Table", description: "Play a crisis from the other side.", icon: "🔄", coins: 80, xp: 60, target: 1, progress: (p) => ["supplier", "swing"].filter((id) => p.career?.story?.chapters[id]).length },
+  { id: "story-all", name: "Principal Adviser", description: "Finish all 9 Story Mode crises.", icon: "🏛️", coins: 300, xp: 250, target: 9, progress: (p) => Object.keys(p.career?.story?.chapters ?? {}).length },
+  { id: "story-concepts", name: "Pattern Spotter", description: "Master 6 concepts on the Story Mode concept map.", icon: "🧩", coins: 150, xp: 120, target: 6, progress: (p) => Object.values(p.career?.story?.concepts ?? {}).filter((n) => n >= 3).length },
 ];
 
 export const ACHIEVEMENTS_BY_ID = new Map(ACHIEVEMENTS.map((a) => [a.id, a]));

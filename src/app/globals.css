@@ -146,3 +146,9 @@ html {
 .reduce-motion .wp-tail, .reduce-motion .wp-blink, .reduce-motion .wp-flame, .reduce-motion .wp-drift, .reduce-motion .wp-twinkle, .reduce-motion .wp-spin, .reduce-motion .wp-glow, .reduce-motion .wp-rain, .reduce-motion .wp-ticker, .reduce-motion .wp-sway, .reduce-motion .wp-steam { animation: none; }
 .hq-hot { cursor: pointer; transition: filter 160ms ease; }
 .hq-hot:hover, .hq-hot:focus-visible { filter: drop-shadow(0 0 6px #ffd76a) drop-shadow(0 0 2px #ffd76a) brightness(1.08); outline: none; }
+/* Story Mode: moving ships along routes, pulsing pins */
+@keyframes wp-route { to { stroke-dashoffset: -40; } }
+.wp-route { animation: wp-route 1.6s linear infinite; }
+@keyframes wp-pulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
+.wp-pulse { transform-box: fill-box; transform-origin: center; animation: wp-pulse 1.6s ease-out infinite; }
+.reduce-motion .wp-route, .reduce-motion .wp-pulse { animation: none; }

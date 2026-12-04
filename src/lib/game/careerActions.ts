@@ -6,6 +6,7 @@ import type { Course, Lesson } from "../learn/types";
 import { answerLesson, chooseMajor, completeLesson, finishDrill, openChest, reviewCard, startLesson, submitExercise, submitReport } from "./career";
 import { GameError, type EngineResult } from "./engine";
 import { guessMystery } from "./mystery";
+import { playChapter, type StoryInput } from "./story";
 
 export type CareerAction =
   | { action: "major"; desk: string }
@@ -17,7 +18,8 @@ export type CareerAction =
   | { action: "review"; cardId: string; choiceId: string }
   | { action: "drill"; drillId: string; score: number }
   | { action: "chest"; chest: string }
-  | { action: "mystery"; guess: string };
+  | { action: "mystery"; guess: string }
+  | ({ action: "story" } & StoryInput);
 
 export interface CareerContext {
   findLesson: (id: string) => { course: Course; lesson: Lesson } | null;
@@ -75,6 +77,10 @@ export function runCareer(p: PlayerState, a: CareerAction, ctx: CareerContext, n
     case "mystery": {
       const r = guessMystery(p, a.guess, now);
       return { ...r, data: { correct: r.correct, done: r.done, coins: r.coins, xp: r.xp, target: r.target } };
+    }
+    case "story": {
+      const r = playChapter(p, { chapterId: a.chapterId, choices: a.choices, intel: a.intel, warmup: a.warmup, reflection: a.reflection }, now);
+      return { state: r.state, ledger: r.ledger, events: r.events, data: { ...r.outcome } };
     }
   }
 }

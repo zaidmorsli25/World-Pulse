@@ -12,6 +12,7 @@ import { USFocusButton, USFocusView, usMapEvents } from "../map/USFocus";
 import { TrendBookModal } from "../trends/TrendBook";
 import { BigPictureModal, TrendCard } from "../trends/TrendPanels";
 import { AcademySection } from "../career/CareerHub";
+import { StorySection } from "../story/StorySection";
 import { FieldReportModal } from "../career/Reports";
 import { AchievementsSection } from "../sections/Achievements";
 import { DailyBriefingSection } from "../sections/DailyBriefing";
@@ -38,6 +39,7 @@ export interface Filters {
 const NAV: { id: Section; label: string; icon: keyof typeof NavIcon; primary?: boolean }[] = [
   { id: "map", label: "World Map", icon: "map", primary: true },
   { id: "briefing", label: "Daily Briefing", icon: "briefing", primary: true },
+  { id: "story", label: "Story Mode", icon: "story", primary: true },
   { id: "academy", label: "Academy", icon: "academy", primary: true },
   { id: "reading", label: "Reading Room", icon: "reading" },
   { id: "figures", label: "Political Figures", icon: "figures" },
@@ -229,6 +231,7 @@ export function GameShell() {
       {section !== "map" && (
         <div className="pointer-events-none absolute inset-0 z-20 px-2 pb-[76px] pt-[78px] sm:pb-4 sm:pl-24 sm:pr-4 sm:pt-[86px]">
           {section === "briefing" && <DailyBriefingSection />}
+          {section === "story" && <StorySection />}
           {section === "academy" && <AcademySection />}
           {section === "reading" && <ReadingSection />}
           {section === "figures" && <FiguresSection />}
