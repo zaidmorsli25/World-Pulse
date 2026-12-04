@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { findLesson } from "@/data/academy";
 import { runCareer, type CareerAction } from "@/lib/game/careerActions";
-import { getContent } from "@/lib/server/content";
+import { findEvent, getContent } from "@/lib/server/content";
 import { handler, json } from "@/lib/server/http";
 import { withPlayer } from "@/lib/server/players";
 
@@ -36,7 +36,7 @@ const Body = z.discriminatedUnion("action", [
 export const POST = handler({ auth: true, body: Body, limit: 120 }, async ({ userId, body }) => {
   const a = body as CareerAction;
   const content = a.action === "report" ? await getContent() : null;
-  const ctx = { findLesson, findEvent: (eid: string) => content?.events.find((e) => e.id === eid) ?? null };
+  const ctx = { findLesson, findEvent: (eid: string) => (content && findEvent(content, eid)) ?? null };
   const { state, events, result } = await withPlayer(userId!, (p, now) => runCareer(p, a, ctx, now));
   return json({ player: state, events, data: result?.data ?? {} });
 });

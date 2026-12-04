@@ -203,7 +203,7 @@ export function startOffline(http: Backend) {
       if (!navigator.onLine || !("caches" in window)) return;
       // Make sure every file this page loaded is in the offline cache, even ones fetched
       // before the service worker took control.
-      const urls = new Set<string>(["/", "/geo/world-50m.json", "/favicon.svg"]);
+      const urls = new Set<string>(["/", "/geo/world-50m.json", "/geo/us-states-10m.json", "/favicon.svg"]);
       for (const entry of performance.getEntriesByType("resource")) {
         const u = new URL(entry.name, location.href);
         if (u.origin === location.origin && !u.pathname.startsWith("/api/")) urls.add(u.pathname + u.search);

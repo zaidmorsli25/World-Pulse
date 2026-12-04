@@ -8,6 +8,6 @@ import { handler, json } from "@/lib/server/http";
  */
 export const GET = handler({ auth: true, limit: 30 }, async () => {
   const c = await getContent();
-  const quizzes = c.events.map((e) => c.quizzes.get(e.quizId)).filter((q) => !!q);
+  const quizzes = [...c.events, ...c.usEvents].map((e) => c.quizzes.get(e.quizId)).filter((q) => !!q);
   return json({ updatedAt: c.updatedAt, quizzes });
 });

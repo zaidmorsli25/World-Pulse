@@ -45,6 +45,9 @@ interface Ctx {
   figureId: string | null;
   openFigure: (id: string | null) => void;
   focusCountry: { id: string; nonce: number } | null;
+  /** U.S. Focus mode: the map shows only the United States and its U.S. stories */
+  usMode: boolean;
+  setUsMode: (on: boolean) => void;
   flyToCountry: (id: string) => void;
   apply: (u: PlayerUpdate) => void;
   run: <T extends PlayerUpdate>(p: Promise<T>) => Promise<T | null>;
@@ -105,6 +108,7 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
   const [countryId, setCountryId] = useState<string | null>(null);
   const [figureId, setFigureId] = useState<string | null>(null);
   const [focusCountry, setFocusCountry] = useState<{ id: string; nonce: number } | null>(null);
+  const [usMode, setUsModeState] = useState(false);
   const [lensTrendId, setLensTrendId] = useState<string | null>(null);
   const [bigPictureId, setBigPictureId] = useState<string | null>(null);
   const [bookId, setBookId] = useState<string | null>(null);
@@ -205,7 +209,7 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
     setSection(s);
   }, []);
 
-  const eventsById = useMemo(() => new Map((news?.events ?? []).map((e) => [e.id, e])), [news]);
+  const eventsById = useMemo(() => new Map([...(news?.events ?? []), ...(news?.usEvents ?? [])].map((e) => [e.id, e])), [news]);
   const trends = useMemo(() => news?.trends ?? [], [news]);
 
   const value: Ctx = {
@@ -240,7 +244,18 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
       }
     },
     focusCountry,
+    usMode,
+    setUsMode: (on) => {
+      sound.play(on ? "open" : "click");
+      setUsModeState(on);
+      if (on) {
+        setCountryId(null);
+        setLensTrendId(null);
+        if (section !== "map") go("map");
+      }
+    },
     flyToCountry: (id) => {
+      setUsModeState(false);
       setFocusCountry({ id, nonce: Date.now() });
       if (section !== "map") go("map");
     },

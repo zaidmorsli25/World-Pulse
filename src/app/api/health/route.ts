@@ -18,7 +18,7 @@ export const GET = handler({}, async () => {
     ok: databaseStatus === "ok",
     database: supabaseConfigured() ? "supabase" : "local-file",
     databaseStatus,
-    news: { mode: c.mode, events: c.events.length, updatedAt: c.updatedAt },
+    news: { mode: c.mode, events: c.events.length, usEvents: c.usEvents.length, updatedAt: c.updatedAt },
     summarizer: serverEnv.anthropicKey ? "configured" : "not configured",
   });
 });

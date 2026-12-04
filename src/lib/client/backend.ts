@@ -15,6 +15,8 @@ export interface NewsPayload {
   mode: "live" | "demo";
   updatedAt: string | null;
   events: NewsEvent[];
+  /** U.S. Focus stories, shown only on the U.S. map (missing in demo builds) */
+  usEvents?: NewsEvent[];
   /** Coins a perfect first attempt pays, per event id (computed server-side from the quiz). */
   maxCoins?: Record<string, number>;
   /** approved trends linking several stories (demo trends in demo mode) */
