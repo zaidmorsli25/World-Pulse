@@ -299,7 +299,7 @@ export interface PlayerState {
   version: number;
 }
 
-export type LedgerKind = "quiz" | "explore" | "purchase" | "mission" | "achievement" | "streak" | "signup" | "trend" | "lesson" | "report" | "review" | "drill" | "dossier" | "course";
+export type LedgerKind = "quiz" | "explore" | "purchase" | "mission" | "achievement" | "streak" | "signup" | "trend" | "lesson" | "report" | "review" | "drill" | "dossier" | "course" | "story";
 
 /** A spaced-repetition intel card. Static cards (lessons, figures, capitals) keep only progress; news cards carry their text. */
 export interface CardState {
@@ -341,6 +341,37 @@ export interface CareerState {
   today: { day: string; lessons: number; reviews: number; reviewPaid: number; reports: number; drills: number; drillRuns: Record<string, number>; chests: string[]; mystery?: { guesses: string[]; done: boolean; solved: boolean } };
   drillBest: Record<string, number>;
   stats: { lessons: number; reports: number; reportPoints: number; bestReport: number; reviews: number; drills: number; chests: number; exercises: number; mysteries?: number };
+  /** Story Mode ("The Advisor's Chair", Dec 2026); missing until the first crisis is played */
+  story?: StoryState;
+}
+
+/** One played Story Mode crisis. */
+export interface StoryChapterRecord {
+  /** first completion */
+  at: string;
+  runs: number;
+  /** choice ids of the latest run, one per round */
+  last: string[];
+  /** every choice id ever picked here (replays reward new paths) */
+  paths: string[];
+  /** every intel brief ever requested here */
+  intel: string[];
+  /** meter values at the end of the latest run */
+  meters: Record<string, number>;
+  warmup: boolean;
+  reflection?: string;
+}
+
+export interface StoryState {
+  chapters: Record<string, StoryChapterRecord>;
+  /** concept id -> points (1 met, 2 practised, 3+ mastered) */
+  concepts: Record<string, number>;
+  /** "chapter:concept" pairs already credited for spotting a pattern */
+  spotted: string[];
+  /** statecraft tools used at least once */
+  tools: string[];
+  /** highest clearance level reached (bonus paid once per level) */
+  clearance: number;
 }
 
 export interface LedgerEntry {

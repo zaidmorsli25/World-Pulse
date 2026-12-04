@@ -31,6 +31,7 @@ const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("drill"), drillId: id, score: z.number().int().min(0).max(100) }),
   z.object({ action: z.literal("chest"), chest: id }),
   z.object({ action: z.literal("mystery"), guess: z.string().length(3) }),
+  z.object({ action: z.literal("story"), chapterId: id, choices: z.array(id).min(1).max(4), intel: id.nullable(), warmup: z.boolean(), reflection: z.string().max(120).nullable() }),
 ]);
 
 export const POST = handler({ auth: true, body: Body, limit: 120 }, async ({ userId, body }) => {

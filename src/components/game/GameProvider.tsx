@@ -10,8 +10,8 @@ import { sound } from "@/lib/client/sound";
 import type { PublicTrend } from "@/lib/trends";
 import type { GameEvents, NewsEvent, PlayerState } from "@/lib/types";
 
-export type Section = "map" | "briefing" | "academy" | "reading" | "figures" | "hq" | "shop" | "achievements" | "profile" | "settings";
-export const SECTIONS: Section[] = ["map", "briefing", "academy", "reading", "figures", "hq", "shop", "achievements", "profile", "settings"];
+export type Section = "map" | "briefing" | "story" | "academy" | "reading" | "figures" | "hq" | "shop" | "achievements" | "profile" | "settings";
+export const SECTIONS: Section[] = ["map", "briefing", "story", "academy", "reading", "figures", "hq", "shop", "achievements", "profile", "settings"];
 export type AcademyTab = "career" | "courses" | "cards" | "drills" | "reports";
 
 export interface Toast {
