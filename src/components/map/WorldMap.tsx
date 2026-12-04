@@ -5,6 +5,7 @@ import "d3-transition";
 import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from "d3-zoom";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { COUNTRY_BY_ID, useWorld } from "@/lib/client/world";
+import { labelPoint } from "@/lib/client/labelPoint";
 import type { NewsEvent } from "@/lib/types";
 import { NavIcon } from "../ui/icons";
 import type { PublicTrend } from "@/lib/trends";
@@ -100,7 +101,7 @@ function WorldMapInner(p: MapProps) {
           id,
           d: path(f) ?? "",
           area: path.area(f),
-          centroid: path.centroid(f),
+          centroid: labelPoint(f, path, projection),
           fill: landTone(id, geoCentroid(f)[1]),
           disputed: !!info?.disputed,
           name: info?.name ?? f.properties.name,
@@ -111,7 +112,7 @@ function WorldMapInner(p: MapProps) {
       sphere: path({ type: "Sphere" }) ?? "",
       graticule: path(geoGraticule10()) ?? "",
     };
-  }, [world, path]);
+  }, [world, path, projection]);
 
   // d3-zoom: pan + zoom with mouse, wheel, touch and trackpad. It listens on the whole map area,
   // markers included, so scrolling or pinching over a marker still zooms the map.
