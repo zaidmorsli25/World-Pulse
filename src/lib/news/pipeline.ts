@@ -263,6 +263,11 @@ export async function finalizeIngestion(store: Store, run: PreparedRun, built: B
 }
 
 const sourceUrls = (e: NewsEvent) => e.sources.map((s) => s.url).filter((u): u is string => !!u);
+/** True when at least half of a story's source URLs are among `urls` (the story is the same event). */
+export const coversMostOf = (e: NewsEvent, urls: Set<string>) => {
+  const own = sourceUrls(e);
+  return own.length > 0 && own.filter((u) => urls.has(u)).length / own.length >= 0.5;
+};
 const latestReporting = (e: NewsEvent) => Math.max(...e.sources.map((src) => Date.parse(src.publishedAt)).filter(Number.isFinite), Date.parse(e.eventDate));
 
 async function finalizeLocked(store: Store, run: PreparedRun, built: BuiltStory[], opts: FinalizeOptions): Promise<IngestReport> {
@@ -292,11 +297,14 @@ async function finalizeLocked(store: Store, run: PreparedRun, built: BuiltStory[
   for (const b of built) {
     const p = run.todo.find((t) => t.id === b.clusterId);
     if (!p || !add(b.event, b.quiz)) continue;
+    const clusterUrls = new Set(p.articles.map((a) => a.url));
     for (const a of p.articles) {
       articleEvent.set(a.id, b.event.id);
       newUrls.add(a.url);
       const old = liveByUrl.get(a.url);
-      if (old && old.id !== b.event.id) replaced.add(old.id);
+      // One shared round-up article is not enough: a live story is replaced only when the new
+      // briefing covers most of its reporting (or the writer named it in "replaces").
+      if (old && old.id !== b.event.id && coversMostOf(old, clusterUrls)) replaced.add(old.id);
     }
     for (const id of opts.replaces?.get(b.clusterId) ?? []) if (liveById.has(id) && id !== b.event.id) replaced.add(id);
     report.published++;
@@ -324,7 +332,7 @@ async function finalizeLocked(store: Store, run: PreparedRun, built: BuiltStory[
   const covered = new Set([...newUrls, ...events.flatMap(sourceUrls)]);
   for (const e of run.reusedEvents) {
     if (liveById.has(e.id) || events.some((x) => x.id === e.id)) continue;
-    if (sourceUrls(e).some((u) => covered.has(u)) || latestReporting(e) < cutoff) continue;
+    if (coversMostOf(e, covered) || latestReporting(e) < cutoff) continue;
     const quiz = run.reusedQuizzes.find((q) => q.id === e.quizId);
     if (quiz && add(e, quiz)) log(`[ingest] restored: ${e.title}`);
   }

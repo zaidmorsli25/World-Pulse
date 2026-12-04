@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { NEWS } from "@/lib/config";
+import { coversMostOf } from "@/lib/news/pipeline";
 import { invalidateContent } from "@/lib/server/content";
 import { describeError, requireCronSecret } from "@/lib/server/cronAuth";
 import { handler, HttpError, json } from "@/lib/server/http";
@@ -45,13 +46,18 @@ export const POST = handler({ limit: 10, body: Body }, async ({ req, body }) => 
 
       const candidates = dropped.events
         .filter((e) => !liveIds.has(e.id) && latest(e) >= cutoff && quizOf.has(e.quizId))
-        .map((e) => ({ e, coveredBy: [...new Set(urls(e).map((u) => liveUrls.get(u)).filter(Boolean))] as string[] }));
+        .map((e) => {
+          const sharing = [...new Set(urls(e).map((u) => liveUrls.get(u)).filter(Boolean))] as string[];
+          // Covered = a live story carries most of this story's reporting (the same event).
+          const coveredBy = sharing.filter((id) => coversMostOf(e, new Set(urls(live.events.find((x) => x.id === id)!))));
+          return { e, coveredBy, sharesArticlesWith: sharing };
+        });
 
       const restore = candidates.filter((c) => body.restore.includes(c.e.id) && !c.coveredBy.length).map((c) => c.e);
       const remove = live.events.filter((e) => body.remove.includes(e.id));
       const result = {
         dryRun: body.dryRun,
-        droppedWithinWindow: candidates.map((c) => ({ id: c.e.id, title: c.e.title, briefedAt: c.e.updatedAt, latestReporting: new Date(latest(c.e)).toISOString(), coveredByLive: c.coveredBy })),
+        droppedWithinWindow: candidates.map((c) => ({ id: c.e.id, title: c.e.title, briefedAt: c.e.updatedAt, latestReporting: new Date(latest(c.e)).toISOString(), coveredByLive: c.coveredBy, sharesArticlesWith: c.sharesArticlesWith })),
         restored: restore.map((e) => ({ id: e.id, title: e.title })),
         removed: remove.map((e) => ({ id: e.id, title: e.title })),
         notRestored: body.restore.filter((id) => !restore.some((e) => e.id === id)),

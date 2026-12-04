@@ -202,6 +202,34 @@ describe("incremental ingestion", () => {
       expect(order).toEqual(["save-start", "save-end", "save-start", "save-end"]);
     });
 
+    it("does not retire a different live story that shares just one round-up article", async () => {
+      const unrelated = { ...other, id: "ev-unrelated", sources: [
+        { ...other.sources[0], id: "u1", url: URL1 },
+        { ...other.sources[0], id: "u2", url: "https://www.npr.org/u2" },
+        { ...other.sources[0], id: "u3", url: "https://www.npr.org/u3" },
+      ], quizId: "q-other" } as NewsEvent;
+      const s = liveStore({ events: [], quizzes: [], updatedAt: null });
+      const run = await prepareIngestion(s.store, { now: NOW });
+      // Another run publishes an unrelated story that happens to cite the same round-up article.
+      s.set({ events: [unrelated], quizzes: [otherQuiz], updatedAt: null });
+      const p = run.todo[0];
+      const aid = p.articles[0].id;
+      const g = {
+        relevant: true, title: "France and Germany sign a defence treaty", category: "diplomacy", primaryCountry: "FRA", countries: ["FRA", "DEU"], figures: [], consequences: 0.6, significance: 0.6,
+        whatHappened: [{ text: "France and Germany signed a new defence pact at a summit in Paris.", kind: "fact", sources: [aid] }],
+        background: [], involved: [], whyItMatters: [{ text: "The pact deepens military cooperation between the two countries.", kind: "fact", sources: [] }], whatNext: [],
+        questions: [
+          { type: "multiple_choice", prompt: "Where was the pact signed?", choices: ["Paris", "Berlin", "Rome"], answerIndex: 0, explanation: "In Paris.", context: "", countryIds: [], figureIds: [], evidence: "summit in Paris" },
+          { type: "true_false", prompt: "The pact is about defence.", choices: ["True", "False"], answerIndex: 0, explanation: "A defence pact.", context: "", countryIds: [], figureIds: [], evidence: "new defence pact" },
+          { type: "cause_effect", prompt: "What does the pact deepen?", choices: ["Military cooperation", "Trade tariffs", "Football rivalry"], answerIndex: 0, explanation: "Cooperation.", context: "", countryIds: [], figureIds: [], evidence: "deepens military cooperation" },
+        ],
+      } as GeneratedBriefing;
+      const story = buildStory(p, g, NOW);
+      if ("reason" in story) throw new Error(story.reason);
+      await finalizeIngestion(s.store, run, [story], { now: NOW });
+      expect(s.live()?.events.map((e) => e.id).sort()).toEqual([story.event.id, "ev-unrelated"].sort());
+    });
+
     it("lets a new briefing replace a live story about the same event that shares no article", async () => {
       const s = liveStore({ events: [other], quizzes: [otherQuiz], updatedAt: null });
       const run = await prepareIngestion(s.store, { now: NOW });
