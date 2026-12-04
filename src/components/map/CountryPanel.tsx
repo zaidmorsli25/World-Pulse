@@ -21,9 +21,10 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 }
 
 export function CountryPanel() {
-  const { countryId, openCountry, news, openEvent, openFigure, flyToCountry, player } = useGame();
+  const { countryId, openCountry, news, openEvent, openFigure, flyToCountry, player, setUsMode } = useGame();
   const c = countryId ? COUNTRY_BY_ID.get(countryId) : undefined;
   const profile = c ? COUNTRY_PROFILES[c.id] : undefined;
+  const usCount = (news?.usEvents?.length ?? 0) + (news?.events ?? []).filter((e) => e.countries[0] === "USA").length;
   const events = c ? (news?.events ?? []).filter((e) => e.countries.includes(c.id)).sort((a, b) => b.importance.score - a.importance.score) : [];
   // Head of state and government first, then everyone else from this country in the directory.
   const leaders = c
@@ -60,6 +61,23 @@ export function CountryPanel() {
             </div>
           </header>
           <div className="scroll-thin flex-1 overflow-y-auto px-5 py-4">
+            {c.id === "USA" && (
+              <button
+                onClick={() => setUsMode(true)}
+                className="mb-4 flex w-full items-center gap-3 rounded-2xl bg-gradient-to-br from-[#2b4fb3] to-[#1b2f6e] p-3 text-left text-white shadow-game ring-2 ring-white/60 transition hover:brightness-110"
+              >
+                <span className="text-3xl leading-none">🇺🇸</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block font-display text-lg font-bold leading-tight">Enter U.S. Focus</span>
+                  <span className="block text-xs text-white/85">
+                    A state-by-state map with {usCount ? `${usCount} U.S. ${usCount === 1 ? "story" : "stories"}` : "U.S. stories"}: Congress, the courts, the economy and more.
+                  </span>
+                </span>
+                <span className="text-xl" aria-hidden>
+                  →
+                </span>
+              </button>
+            )}
             {c.note && (
               <p className={`mb-3 rounded-xl px-3 py-2 text-sm ${c.disputed ? "bg-gold-300/30 text-navy-900" : "bg-parchment-100 text-navy-800"}`}>
                 {c.disputed && <b>Status disputed. </b>}

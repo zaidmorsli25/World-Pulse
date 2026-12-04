@@ -1,4 +1,5 @@
 // Shared domain types for WorldPulse. Used by the client, the server and the news pipeline.
+import type { UsTopic } from "./us";
 
 export const CATEGORIES = [
   "conflict",
@@ -136,6 +137,14 @@ export interface NewsEvent {
   briefing: Briefing;
   sources: SourceRef[];
   quizId: string;
+  /** "us" marks a U.S. Focus story: it appears only on the U.S. map, never on the world map (Dec 2026) */
+  focus?: "us";
+  /** U.S. Focus: the state (USPS code, "DC" for federal Washington) the marker sits in */
+  usState?: string;
+  /** U.S. Focus: the topic filter the story is filed under */
+  usTopic?: UsTopic;
+  /** U.S. Focus: the place named on the marker, e.g. "Washington, DC" */
+  place?: string;
 }
 
 export type QuestionType = "multiple_choice" | "true_false" | "country_id" | "figure_id" | "cause_effect" | "map";

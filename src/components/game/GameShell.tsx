@@ -8,6 +8,7 @@ import { FigureModal } from "../figures/FigureModal";
 import { CountryPanel } from "../map/CountryPanel";
 import { MapToolbar } from "../map/MapToolbar";
 import { WorldMap } from "../map/WorldMap";
+import { USFocusButton, USFocusView, usMapEvents } from "../map/USFocus";
 import { TrendBookModal } from "../trends/TrendBook";
 import { BigPictureModal, TrendCard } from "../trends/TrendPanels";
 import { AcademySection } from "../career/CareerHub";
@@ -68,23 +69,35 @@ export function GameShell() {
     [news, filters, completed],
   );
   const unread = (news?.events ?? []).filter((e) => !completed.has(e.quizId)).length;
+  const usEvents = useMemo(() => usMapEvents(news?.usEvents ?? [], news?.events ?? []), [news]);
+  const usMode = g.usMode;
 
   return (
     <div className="relative h-dvh w-full overflow-hidden">
-      <WorldMap
-        events={events}
-        completed={completed}
-        selectedCountry={g.countryId}
-        onCountry={(id) => g.openCountry(id)}
-        onEvent={(id) => g.openEvent(id)}
-        focus={g.focusCountry}
-        regionFocus={regionFocus}
-        showLabels={settings.showLabels}
-        showGraticule={settings.showGraticule}
-        trends={g.trends}
-        lensTrendId={section === "map" ? g.lensTrendId : null}
-        trendLinesAlways={settings.trendLinesAlways}
-      />
+      <AnimatePresence initial={false}>
+        {usMode ? (
+          <motion.div key="us" className="absolute inset-0" initial={{ opacity: 0, scale: 0.55 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
+            <USFocusView events={usEvents} completed={completed} showUi={section === "map"} onExit={() => g.setUsMode(false)} />
+          </motion.div>
+        ) : (
+          <motion.div key="world" className="absolute inset-0" initial={{ opacity: 0, scale: 1.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.8 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
+            <WorldMap
+              events={events}
+              completed={completed}
+              selectedCountry={g.countryId}
+              onCountry={(id) => g.openCountry(id)}
+              onEvent={(id) => g.openEvent(id)}
+              focus={g.focusCountry}
+              regionFocus={regionFocus}
+              showLabels={settings.showLabels}
+              showGraticule={settings.showGraticule}
+              trends={g.trends}
+              lensTrendId={section === "map" ? g.lensTrendId : null}
+              trendLinesAlways={settings.trendLinesAlways}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ---------------- HUD ---------------- */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 p-2 sm:p-3">
@@ -121,7 +134,8 @@ export function GameShell() {
         </div>
       </div>
 
-      {section === "map" && (
+      {section === "map" && !usMode && <USFocusButton count={usEvents.length} onClick={() => g.setUsMode(true)} />}
+      {section === "map" && !usMode && (
         <MapToolbar
           filters={filters}
           setFilters={setFilters}
@@ -131,7 +145,7 @@ export function GameShell() {
         />
       )}
 
-      {news?.mode === "demo" && section === "map" && (
+      {news?.mode === "demo" && section === "map" && !usMode && (
         <div className="pointer-events-none absolute bottom-24 left-1/2 z-10 -translate-x-1/2 sm:bottom-5">
           <div className="rounded-full bg-navy-950/80 px-4 py-1.5 text-center text-xs font-semibold text-gold-300 shadow-game">Demo mode: markers show fictional, illustrative scenarios, not real news.</div>
         </div>
@@ -226,8 +240,8 @@ export function GameShell() {
         </div>
       )}
 
-      {section === "map" && <CountryPanel />}
-      {section === "map" && <TrendCard />}
+      {section === "map" && !usMode && <CountryPanel />}
+      {section === "map" && !usMode && <TrendCard />}
       <BigPictureModal />
       <TrendBookModal />
       <BriefingModal />

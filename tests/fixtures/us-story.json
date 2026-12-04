@@ -1,0 +1,276 @@
+{
+ "usState": "NY",
+ "usTopic": "states",
+ "place": "New York City",
+ "articles": [
+  {
+   "ref": "a1",
+   "publication": "BBC News",
+   "headline": "New York City to ban fast e-bikes after fatal crashes",
+   "url": "https://www.bbc.co.uk/news/articles/c3rrgnj48p05o",
+   "publishedAt": "2026-12-04T00:19:25Z",
+   "summary": "The City Council voted to ban the sale, rental and eventually the use of e-bikes that reach 25mph; it goes to Mayor Zohran Mamdani; delivery workers protested."
+  }
+ ],
+ "briefing": {
+  "relevant": true,
+  "title": "New York City Council votes to ban the fastest e-bikes",
+  "category": "security",
+  "primaryCountry": "USA",
+  "countries": [
+   "USA"
+  ],
+  "figures": [],
+  "consequences": 0.15,
+  "significance": 0.35,
+  "whatHappened": [
+   {
+    "text": "New York City Council voted on Thursday, 3 December, to restrict high-speed e-bikes after a series of fatal crashes; the bill now goes to Mayor Zohran Mamdani to sign.",
+    "kind": "fact",
+    "sources": [
+     "a1"
+    ]
+   },
+   {
+    "text": "It bans the sale and rental of the fastest e-bikes, known as Class 3 and able to reach 25mph, after 1 year, and phases them out completely over 3 years.",
+    "kind": "fact",
+    "sources": [
+     "a1"
+    ]
+   },
+   {
+    "text": "The law includes a trade-in programme for delivery workers, who protested against the measures on Thursday and say it threatens their livelihoods.",
+    "kind": "fact",
+    "sources": [
+     "a1"
+    ]
+   },
+   {
+    "text": "Police say 19 people have died in e-bike incidents this year, and collisions rose to 1,023 through November from 867 in the same period of 2025.",
+    "kind": "fact",
+    "sources": [
+     "a1"
+    ]
+   }
+  ],
+  "background": [
+   {
+    "text": "E-bikes are bicycles with an electric motor. They are popular for app-based food delivery in big cities, which makes speed rules a jobs issue as well as a safety issue.",
+    "kind": "fact",
+    "sources": [
+     "a1"
+    ]
+   },
+   {
+    "text": "In the U.S., cities and states set most traffic rules, so e-bike laws vary from place to place.",
+    "kind": "fact",
+    "sources": []
+   }
+  ],
+  "involved": [
+   {
+    "name": "New York City Council",
+    "kind": "organization",
+    "ref": "",
+    "role": "Passed the restrictions"
+   },
+   {
+    "name": "Zohran Mamdani",
+    "kind": "group",
+    "ref": "",
+    "role": "Mayor of New York City; must sign the bill"
+   },
+   {
+    "name": "Delivery workers",
+    "kind": "group",
+    "ref": "",
+    "role": "Rely on fast e-bikes; protested the ban"
+   },
+   {
+    "name": "Julie Menin",
+    "kind": "group",
+    "ref": "",
+    "role": "Council speaker who backed the measure"
+   }
+  ],
+  "whyItMatters": [
+   {
+    "text": "Cities across the U.S. and Canada are tightening e-bike rules: New Jersey now requires registration and licences, and Salt Lake City has limited high-speed e-bikes on trails.",
+    "kind": "fact",
+    "sources": [
+     "a1"
+    ]
+   },
+   {
+    "text": "The measure tests how cities balance pedestrian safety against the livelihoods of thousands of delivery workers.",
+    "kind": "fact",
+    "sources": [
+     "a1"
+    ]
+   }
+  ],
+  "whatNext": [
+   {
+    "text": "New York is set to consider further restrictions next year.",
+    "kind": "prediction",
+    "sources": [
+     "a1"
+    ]
+   }
+  ],
+  "questions": [
+   {
+    "type": "multiple_choice",
+    "skill": "recall",
+    "prompt": "Which e-bikes does the New York bill target?",
+    "choices": [
+     "The fastest ones, which can reach 25mph",
+     "All bicycles",
+     "Only electric scooters",
+     "Only bikes used by tourists"
+    ],
+    "answerIndex": 0,
+    "explanation": "It bans Class 3 e-bikes that can reach 25mph.",
+    "context": "",
+    "countryIds": [],
+    "figureIds": [],
+    "evidence": "able to reach 25mph"
+   },
+   {
+    "type": "true_false",
+    "skill": "recall",
+    "prompt": "The ban takes full effect immediately.",
+    "choices": [
+     "True",
+     "False"
+    ],
+    "answerIndex": 1,
+    "explanation": "False. Sales end after 1 year and the bikes are phased out over 3 years.",
+    "context": "",
+    "countryIds": [],
+    "figureIds": [],
+    "evidence": "phases them out completely over 3 years"
+   },
+   {
+    "type": "multiple_choice",
+    "skill": "recall",
+    "prompt": "Who must sign the bill for it to become law?",
+    "choices": [
+     "Mayor Zohran Mamdani",
+     "The governor of New Jersey",
+     "The U.S. Congress",
+     "The police commissioner"
+    ],
+    "answerIndex": 0,
+    "explanation": "It now goes to Mayor Zohran Mamdani.",
+    "context": "",
+    "countryIds": [],
+    "figureIds": [],
+    "evidence": "the bill now goes to Mayor Zohran Mamdani to sign"
+   },
+   {
+    "type": "cause_effect",
+    "skill": "inference",
+    "prompt": "Why does the law include a trade-in programme?",
+    "choices": [
+     "To soften the hit on delivery workers who depend on fast e-bikes",
+     "To raise money for the city",
+     "To reward people for crashing",
+     "To bring back gas-powered mopeds"
+    ],
+    "answerIndex": 0,
+    "explanation": "Delivery workers say the ban threatens their livelihoods, so a trade-in helps them switch bikes.",
+    "context": "",
+    "countryIds": [],
+    "figureIds": [],
+    "evidence": "a trade-in programme for delivery workers"
+   },
+   {
+    "type": "multiple_choice",
+    "skill": "critical",
+    "prompt": "Which number best supports the council's safety argument?",
+    "choices": [
+     "Collisions rose to 1,023 from 867 a year earlier",
+     "The ban phases in over 3 years",
+     "Class 3 bikes reach 25mph",
+     "Salt Lake City limits trail speeds"
+    ],
+    "answerIndex": 0,
+    "explanation": "A rise in collisions is direct evidence of a growing safety problem; the others describe the rules.",
+    "context": "",
+    "countryIds": [],
+    "figureIds": [],
+    "evidence": "collisions rose to 1,023 through November from 867"
+   }
+  ],
+  "connections": [
+   {
+    "from": "New York City Council",
+    "to": "Zohran Mamdani",
+    "label": "sends bill to"
+   },
+   {
+    "from": "Delivery workers",
+    "to": "New York City Council",
+    "label": "protested"
+   },
+   {
+    "from": "Julie Menin",
+    "to": "New York City Council",
+    "label": "leads"
+   }
+  ],
+  "timeline": [
+   {
+    "when": "2025",
+    "text": "867 e-bike collisions in New York by the end of November."
+   },
+   {
+    "when": "2026",
+    "text": "Collisions rise to 1,023 and 19 people die."
+   },
+   {
+    "when": "3 Dec 2026",
+    "text": "The council votes to ban the fastest e-bikes."
+   }
+  ],
+  "keyTerms": [
+   {
+    "term": "Class 3 e-bike",
+    "meaning": "An electric bicycle whose motor can help it reach about 25mph."
+   }
+  ],
+  "perspectives": [
+   {
+    "actor": "Julie Menin",
+    "view": "The council speaker says more riders have brought more crashes and the measures will make streets safer.",
+    "sources": [
+     "a1"
+    ]
+   },
+   {
+    "actor": "Delivery workers",
+    "view": "Delivery workers say the ban could threaten the jobs they do on fast e-bikes.",
+    "sources": [
+     "a1"
+    ]
+   }
+  ],
+  "scenarios": [
+   {
+    "name": "Mayor signs",
+    "likelihood": "likely",
+    "text": "The council passed it and it includes help for delivery workers.",
+    "signpost": "Mamdani signs the bill"
+   },
+   {
+    "name": "More limits next year",
+    "likelihood": "even",
+    "text": "The city plans to consider further restrictions.",
+    "signpost": "the council introduces new micromobility rules"
+   }
+  ]
+ },
+ "lat": 40.7128,
+ "lng": -74.006
+}
