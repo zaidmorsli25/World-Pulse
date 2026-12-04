@@ -2,13 +2,13 @@ import type { Course, LessonQuestion } from "@/lib/learn/types";
 
 const q = (skill: LessonQuestion["skill"], prompt: string, choices: string[], answer: number, why: string): LessonQuestion => ({ skill, prompt, choices, answer, why });
 
-// Facts checked on 2026-12-02. Each lesson sticks to the long-running structure of a region and
+// Facts checked on 2026-12-02 (Venezuela lesson: 2026-12-04, from BBC News reporting). Each lesson sticks to the long-running structure of a region and
 // dated milestones, so it stays useful as the daily news moves on.
 export const HOTSPOTS: Course = {
   id: "world-hotspots",
   desk: "security",
   title: "World Hotspots",
-  tagline: "The 6 regions that dominate the headlines, and the history you need to read them.",
+  tagline: "The 7 regions that dominate the headlines, and the history you need to read them.",
   level: "Advanced",
   cover: "globe",
   lessons: [
@@ -305,6 +305,69 @@ export const HOTSPOTS: Course = {
           { label: "regime security", stems: ["surviv", "regime", "security", "guarantee", "insurance"] },
         ],
         minWords: 45,
+      },
+    },
+    {
+      id: "hs-venezuela",
+      title: "Venezuela and the Americas",
+      minutes: 10,
+      hook: "The country with the world's largest proven oil reserves lost its president to a US raid in January 2026. Here is how it got there, and what a transition could look like.",
+      sections: [
+        {
+          heading: "An oil state in crisis",
+          paras: [
+            "Venezuela sits on the largest proven oil reserves of any country, and for decades oil paid for almost everything the state did. Hugo Chávez, elected in 1998, used oil money for social programmes under his \"Bolivarian revolution\" and drew the country closer to Cuba, Russia and China.",
+            "After Chávez died in 2013, his chosen successor Nicolás Maduro took over just as oil prices fell. Output collapsed, hyperinflation wiped out savings and US sanctions tightened. More than 7 million Venezuelans left the country, one of the largest displacement crises in the world.",
+          ],
+        },
+        {
+          heading: "The disputed 2024 election",
+          paras: [
+            "María Corina Machado won the opposition's primary with 93% of the vote but was barred from running, so a retired diplomat, Edmundo González, stood in her place in July 2024. The electoral authority, closely aligned with the government, declared Maduro the winner without publishing detailed voting tallies.",
+            "The opposition uploaded copies of tallies that it said showed González had won comfortably. The US, the European Parliament and many Latin American governments recognised González as the winner, while Russia, China and Iran backed Maduro. Facing an arrest warrant, González fled to Spain in September 2024. Machado received the Nobel Peace Prize in 2025.",
+          ],
+        },
+        {
+          heading: "January 2026 and the interim government",
+          paras: [
+            "On 3 January 2026, after months of US military build-up in the Caribbean and strikes on boats the US accused of carrying drugs, US forces seized Maduro in Caracas and flew him to New York, where he faces drug-trafficking and narco-terrorism charges. He has pleaded not guilty. Brazil's President Lula called the raid an \"extremely dangerous precedent\".",
+            "Maduro's vice president, Delcy Rodríguez, became interim president. Her government has worked closely with Washington, including an oil deal on terms favourable to the US, and has held talks with parts of the opposition on a \"route map\" toward democracy. Machado returned from exile in October 2026 and González in December 2026; no election date has been set.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "Panama, 1989: a precedent",
+        paras: [
+          "In December 1989 the US invaded Panama and captured its military ruler, Manuel Noriega, who had been indicted in Florida on drug charges. He was flown to Miami, tried and convicted in 1992. Supporters called it justice; critics, including most Latin American governments, called it a violation of sovereignty.",
+          "The comparison helps explain why the 2026 raid on Venezuela divided the region. Behind both sits the long history of the 1823 Monroe Doctrine, the US claim that the Western Hemisphere is its sphere of influence.",
+        ],
+      },
+      keyTerms: [
+        { term: "Proven oil reserves", meaning: "Oil that is known to exist and can be extracted profitably with today's technology." },
+        { term: "Monroe Doctrine", meaning: "The 1823 US policy declaring the Western Hemisphere off-limits to outside powers, later used to justify US interventions in the region." },
+        { term: "Interim government", meaning: "A temporary government meant to run a country until a new one is chosen, often through elections." },
+        { term: "Voting tallies", meaning: "Polling-station result sheets; publishing them lets anyone check an official election result." },
+      ],
+      takeaways: [
+        "Venezuela's crisis grew from oil dependence, economic collapse and an election most of the region did not accept.",
+        "The 2026 US raid removed Maduro but left his former vice president running an interim government.",
+        "The big open question is whether, when and how free elections will be held.",
+      ],
+      questions: [
+        q("recall", "Who ran as the opposition's candidate in Venezuela's July 2024 election after María Corina Machado was barred?", ["Delcy Rodríguez", "Edmundo González", "Hugo Chávez", "Jorge Rodríguez"], 1, "Edmundo González stood in Machado's place after she was barred from running."),
+        q("recall", "Who became Venezuela's interim president after US forces seized Nicolás Maduro in January 2026?", ["María Corina Machado", "Edmundo González", "Delcy Rodríguez, Maduro's vice president", "Lula da Silva"], 2, "Delcy Rodríguez, Maduro's vice president, took over as interim president."),
+        q("inference", "Why did the opposition's decision to upload voting tallies matter so much in 2024?", ["Tallies let outsiders check the result the government declared without publishing its own", "Tallies decide who gets oil contracts", "Uploading them was required by the UN", "Tallies replace the need for an election"], 0, "Without published tallies, the official result could not be checked; the opposition's copies were the main evidence for its claim."),
+        q("inference", "Why might many Latin American governments criticise the 2026 raid even if they did not support Maduro?", ["They wanted Venezuela's oil for themselves", "They fear a precedent of a powerful neighbour removing leaders by force, with a long regional history behind it", "They were all allied with Russia", "The raid broke a trade agreement"], 1, "Sovereignty and the memory of past US interventions, such as Panama in 1989, shape how the region sees such actions."),
+        q("critical", "A post says Venezuela \"is now a democracy\" because Maduro is gone. What is the most careful response?", ["Agree: removing a leader is the same as democracy", "Ask whether a date has been set for free elections and whether the electoral body has been reformed", "Assume nothing has changed at all", "Wait for the Nobel committee to decide"], 1, "A change of leader is not the same as a democratic transition; look for concrete steps like an election date and a trusted electoral authority."),
+      ],
+      exercise: {
+        prompt: "Imagine you advise a Latin American government. Explain the main argument for and against welcoming the US removal of Maduro, and say what you would watch for next in Venezuela.",
+        concepts: [
+          { label: "an argument for", stems: ["fraud", "stolen", "democra", "repress", "dictator", "free"] },
+          { label: "an argument against", stems: ["sovereign", "precedent", "interven", "international law", "monroe", "force"] },
+          { label: "what to watch", stems: ["election", "vote", "tall", "machado", "gonzález", "gonzalez", "rodríguez", "rodriguez", "oil"] },
+        ],
+        minWords: 50,
       },
     },
     {

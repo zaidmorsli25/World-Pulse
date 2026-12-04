@@ -76,7 +76,7 @@ export function CoursesTab() {
   return (
     <div className="space-y-5">
       <GlassCard className="flex flex-wrap items-center gap-4 p-4" glow="#4da3e0">
-        <div className="min-w-0 flex-1">
+        <div className="min-w-[min(100%,16rem)] flex-1">
           <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/50">Curriculum progress</div>
           <div className="font-display text-xl font-bold">
             {doneLessons} of {totalLessons} lessons · {Object.keys(c.certs).length} of {courses.length} certificates

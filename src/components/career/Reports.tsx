@@ -27,7 +27,7 @@ export function ReportsTab() {
     <div className="space-y-5">
       <GlassCard className="p-5" glow="#f7c552">
         <div className="flex flex-wrap items-center gap-4">
-          <div className="min-w-0 flex-1">
+          <div className="min-w-[min(100%,16rem)] flex-1">
             <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-300">How field reports work</div>
             <h3 className="font-display text-xl font-bold">Write like an intelligence analyst</h3>
             <p className="mt-1 text-sm text-white/70">
