@@ -20,4 +20,25 @@ describe("quiz map letters", () => {
     for (let i = 0; i < out.length; i++)
       for (let j = i + 1; j < out.length; j++) expect(Math.hypot(out[i]!.badge[0] - out[j]!.badge[0], out[i]!.badge[1] - out[j]!.badge[1])).toBeGreaterThanOrEqual(20);
   });
+
+  it("keeps letters apart in tight clusters of small and medium countries (like Europe)", () => {
+    let seed = 1;
+    const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let t = 0; t < 2000; t++) {
+      const cx = 60 + r() * 400;
+      const cy = 40 + r() * 220;
+      const cands = Array.from({ length: 4 }, (_, i) => {
+        const x = cx + (r() - 0.5) * 60;
+        const y = cy + (r() - 0.5) * 60;
+        const s = 4 + r() * 40;
+        return { id: `X${i}`, d: "", c: [x, y] as [number, number], b: [[x - s, y - s * 0.7], [x + s, y + s * 0.7]] as [[number, number], [number, number]] };
+      });
+      const out = placeBadges(cands, 520, 300);
+      for (let i = 0; i < out.length; i++) {
+        const [x, y] = out[i]!.badge;
+        expect(x >= 14 && x <= 506 && y >= 14 && y <= 286).toBe(true);
+        for (let j = i + 1; j < out.length; j++) expect(Math.hypot(x - out[j]!.badge[0], y - out[j]!.badge[1])).toBeGreaterThanOrEqual(26);
+      }
+    }
+  });
 });
