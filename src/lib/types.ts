@@ -334,7 +334,8 @@ export interface CareerState {
   major?: { desk: string; since: string };
   deskXp: Record<string, number>;
   lessons: Record<string, { at: string; correct: number; total: number; coins: number; xp: number; exercise?: number; exerciseTries?: number }>;
-  pendingLesson?: { id: string; answers: (number | null)[] } | null;
+  /** layout: which choice order the saved answers refer to (see LESSON_LAYOUT in game/career.ts) */
+  pendingLesson?: { id: string; answers: (number | null)[]; layout?: number } | null;
   certs: Record<string, string>;
   reports: Record<string, ReportRecord>;
   cards: Record<string, CardState>;

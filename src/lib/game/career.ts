@@ -110,13 +110,25 @@ export function lessonOpen(p: PlayerState, course: Pick<Course, "lessons">, less
   return !!p.career?.lessons[course.lessons[i - 1].id];
 }
 
+/**
+ * Version of the Academy's answer layout. Bumped when lesson choices were reordered (2026-12-05),
+ * so a half-finished lesson saved under the old order starts fresh instead of showing answers
+ * against the wrong choices.
+ */
+export const LESSON_LAYOUT = 2;
+
+function pendingFor(p: PlayerState, lesson: Lesson) {
+  const pend = p.career?.pendingLesson;
+  return pend && pend.id === lesson.id && pend.layout === LESSON_LAYOUT && pend.answers.length === lesson.questions.length ? pend : null;
+}
+
 export function startLesson(p: PlayerState, course: Course, lesson: Lesson, now: Date): EngineResult & { resumed: (number | null)[] | null; replay: boolean } {
   if (!lessonOpen(p, course, lesson.id)) throw new GameError("lesson_locked", "Finish the previous lesson in this course first.");
   const replay = !!p.career?.lessons[lesson.id];
-  const pend = p.career?.pendingLesson;
-  if (pend && pend.id === lesson.id && pend.answers.length === lesson.questions.length && !replay) return { state: p, ledger: [], events: noEvents(), resumed: pend.answers, replay };
+  const pend = pendingFor(p, lesson);
+  if (pend && !replay) return { state: p, ledger: [], events: noEvents(), resumed: pend.answers, replay };
   const s = clone(p);
-  career(s, now).pendingLesson = { id: lesson.id, answers: lesson.questions.map(() => null) };
+  career(s, now).pendingLesson = { id: lesson.id, answers: lesson.questions.map(() => null), layout: LESSON_LAYOUT };
   return { ...settle(p, s, [], now), resumed: null, replay };
 }
 
@@ -126,10 +138,10 @@ export function answerLesson(p: PlayerState, lesson: Lesson, index: number, choi
   if (!Number.isInteger(choice) || choice < 0 || choice >= q.choices.length) throw new GameError("bad_choice", "Invalid choice.");
   const s = clone(p);
   const c = career(s, now);
-  if (!c.pendingLesson || c.pendingLesson.id !== lesson.id || c.pendingLesson.answers.length !== lesson.questions.length) c.pendingLesson = { id: lesson.id, answers: lesson.questions.map(() => null) };
-  const prev = c.pendingLesson.answers[index];
+  const pend = pendingFor(s, lesson) ?? (c.pendingLesson = { id: lesson.id, answers: lesson.questions.map(() => null), layout: LESSON_LAYOUT });
+  const prev = pend.answers[index];
   const final = prev ?? choice;
-  c.pendingLesson.answers[index] = final;
+  pend.answers[index] = final;
   const res = prev !== null && prev !== undefined ? { state: p, ledger: [], events: noEvents() } : settle(p, s, [], now);
   return { ...res, correct: final === q.answer, answer: q.answer, why: q.why };
 }
@@ -145,8 +157,8 @@ export interface LessonOutcome extends EngineResult {
 }
 
 export function completeLesson(p: PlayerState, course: Course, lesson: Lesson, now: Date): LessonOutcome {
-  const pend = p.career?.pendingLesson;
-  if (!pend || pend.id !== lesson.id || pend.answers.some((a) => a === null || a === undefined)) throw new GameError("incomplete", "Answer every question first.");
+  const pend = pendingFor(p, lesson);
+  if (!pend || pend.answers.some((a) => a === null || a === undefined)) throw new GameError("incomplete", "Answer every question first.");
   const s = clone(p);
   const c = career(s, now);
   const answers = pend.answers as number[];

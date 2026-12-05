@@ -244,5 +244,65 @@ export const POWER: Course = {
         minWords: 45,
       },
     },
+    {
+      id: "pow-forming",
+      title: "After the Vote: How Governments Get Formed",
+      minutes: 10,
+      hook: "Election night picks a parliament, not always a government. In late 2026 both Israel and Spain voted, and both were still bargaining weeks later. Here is how that bargaining works.",
+      sections: [
+        {
+          heading: "Hung parliaments and the magic number",
+          paras: [
+            "In a parliamentary system the government needs the support of a majority of lawmakers. When no party wins that majority alone, the result is a hung parliament, and parties must strike deals. The first thing an analyst does is find the magic number: 61 of 120 seats in Israel's Knesset, 176 of 350 in Spain's Congress of Deputies.",
+            "Parties usually campaign in loose blocs, but a bloc is not a government. Each partner has red lines, and the smallest partner needed to reach the magic number often has the most leverage. Politicians call it a kingmaker.",
+          ],
+        },
+        {
+          heading: "Who gets the first try",
+          paras: [
+            "In many parliamentary democracies the head of state, often a ceremonial president or monarch, consults the parties and then asks one leader to try to form a government. In Israel the president gives that leader 28 days, which can be extended by up to 14 more. In Spain the king proposes a candidate, who must win an investiture vote in parliament: an absolute majority on the first vote, or more yes than no votes on a second vote.",
+            "If every attempt fails, voters go back to the polls. Israel held 5 elections between 2019 and 2022 because no leader could build a stable majority.",
+          ],
+        },
+        {
+          heading: "Minority governments and caretakers",
+          paras: [
+            "A government does not always need a majority of seats in its own coalition. A minority government governs with fewer than half the seats and relies on other parties to support it, or simply not to vote against it, from outside the cabinet. These outside deals are sometimes called confidence and supply: help on confidence votes and the budget, in exchange for policy wins.",
+            "While talks drag on, the old government stays as a caretaker. It keeps the country running but usually avoids big new decisions. Belgium once went 541 days without a new government, in 2010 and 2011.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "Israel and Spain, late 2026",
+        paras: [
+          "Israel's October 2026 election left Benjamin Netanyahu's Likud and its allies with 53 seats, short of 61, while Arab-led parties won an unprecedented 19. President Isaac Herzog asked former army chief Gadi Eisenkot to form a government. Eisenkot aimed for a minority government with outside backing from Arab-led and ultra-Orthodox parties, but in early December his ally Naftali Bennett refused to join a government that relied on the Joint List, as BBC News reported. Netanyahu stayed on as caretaker prime minister during the talks.",
+          "In Spain's late-November 2026 election, the conservative People's Party won the most votes, about 32.5%, and Prime Minister Pedro Sánchez conceded. The People's Party's leader, Alberto Núñez Feijóo, can only reach a majority with the far-right Vox party, which won 16% and more than 50 seats, according to BBC News. The 2 parties already govern together in 4 regions, but disagree on issues such as migration and climate policy.",
+        ],
+      },
+      keyTerms: [
+        { term: "Hung parliament", meaning: "A parliament where no single party has a majority of seats." },
+        { term: "Kingmaker", meaning: "A smaller party whose support decides which side can form a government." },
+        { term: "Minority government", meaning: "A government with fewer than half the seats in parliament, relying on outside support to survive." },
+        { term: "Caretaker government", meaning: "An outgoing government that keeps running the country until a new one takes office." },
+        { term: "Investiture vote", meaning: "A parliamentary vote to approve a new prime minister, used in countries such as Spain." },
+      ],
+      takeaways: ["Count to the magic number: a government needs a majority, or partners willing not to block it.", "The smallest party needed for a majority often holds the most leverage.", "Until a new government is approved, the old one stays on as caretaker."],
+      questions: [
+        q("recall", "How many seats does a majority need in Israel's 120-seat Knesset?", ["60", "61", "53", "80"], 1, "A majority of 120 is 61 seats."),
+        q("recall", "What is a caretaker government?", ["A government made of civil servants", "The outgoing government that keeps running the country until a new one takes office", "A government chosen by the courts", "A coalition of every party in parliament"], 1, "The outgoing government stays on, usually avoiding big new decisions, until a successor is approved."),
+        q("inference", "A bloc has 55 of 120 seats. A party with 6 seats says it will back the bloc from outside the cabinet. What can the bloc now form?", ["Nothing: it needs 61 seats in the cabinet", "A minority government that survives with the 6-seat party's outside support", "A single-party majority", "A caretaker government"], 1, "55 cabinet seats plus 6 outside supporters gives 61 votes: a minority government with outside backing."),
+        q("inference", "Why can a small party hold huge leverage after an election?", ["Small parties get extra votes in parliament", "If its seats are the ones needed to reach a majority, every bigger side has to win it over", "The head of state must choose it", "Small parties write the budget"], 1, "Being the deciding votes, a kingmaker, lets a small party demand policies or posts."),
+        q("critical", "A headline the day after an election says a party \"won\" because it came first. What should an analyst check before saying who will govern?", ["Nothing: first place always governs", "Whether that party, with willing partners, can reach a majority of seats", "Only the turnout", "Whether the party leader gave a victory speech"], 1, "Coming first does not guarantee power; seat math and partners' red lines decide who governs."),
+      ],
+      exercise: {
+        prompt: "Pick Israel or Spain in late 2026 and explain what the leading candidate needs to form a government, and which party's choice could decide it.",
+        concepts: [
+          { label: "seat math", stems: ["seat", "majority", "61", "176", "number"] },
+          { label: "a partner or kingmaker", stems: ["vox", "bennett", "joint list", "arab", "orthodox", "partner", "kingmaker", "ally", "allies"] },
+          { label: "the type of government", stems: ["coalition", "minority", "caretaker", "investiture", "confidence", "support"] },
+        ],
+        minWords: 45,
+      },
+    },
   ],
 };

@@ -11,7 +11,7 @@ export function placeBadges(cands: Cand[], W: number, H: number) {
   const ok = cands.filter(Boolean) as NonNullable<Cand>[];
   const mid = ok.length ? [ok.reduce((a, c) => a + c.c[0], 0) / ok.length, ok.reduce((a, c) => a + c.c[1], 0) / ok.length] : [W / 2, H / 2];
   const placed: [number, number][] = [];
-  return cands.map((c) => {
+  const out = cands.map((c) => {
     if (!c) return null;
     const w = c.b[1][0] - c.b[0][0];
     const h = c.b[1][1] - c.b[0][1];
@@ -41,15 +41,48 @@ export function placeBadges(cands: Cand[], W: number, H: number) {
         }
       }
     }
-    // keep clear of the edges and of letters already placed
-    for (let tries = 0; tries < 8; tries++) {
-      badge = [Math.min(W - 14, Math.max(14, badge[0])), Math.min(H - 14, Math.max(14, badge[1]))];
-      const hit = placed.find((q) => Math.hypot(q[0] - badge[0], q[1] - badge[1]) < 26);
-      if (!hit) break;
-      badge = [badge[0] + (badge[0] >= hit[0] ? 16 : -16), badge[1] + (badge[1] >= hit[1] ? 16 : -16)];
-    }
+    badge = clamp(badge, W, H);
     placed.push(badge);
     return { ...c, small, badge };
   });
+  separate(placed, W, H);
+  return out;
+}
+
+const GAP = 28; // letters are about 22px wide; keep a little air between them
+
+function clamp(p: [number, number], W: number, H: number): [number, number] {
+  return [Math.min(W - 14, Math.max(14, p[0])), Math.min(H - 14, Math.max(14, p[1]))];
+}
+
+/**
+ * Push letters that sit too close apart until none overlap (in place). Clusters of small
+ * neighbours, like the Low Countries, used to end up with letters stacked on each other.
+ */
+function separate(pts: [number, number][], W: number, H: number) {
+  for (let round = 0; round < 60; round++) {
+    let moved = false;
+    for (let i = 0; i < pts.length; i++)
+      for (let j = i + 1; j < pts.length; j++) {
+        const a = pts[i]!;
+        const b = pts[j]!;
+        let dx = b[0] - a[0];
+        let dy = b[1] - a[1];
+        let d = Math.hypot(dx, dy);
+        if (d >= GAP) continue;
+        if (d < 0.01) [dx, dy, d] = [Math.cos(i + j), Math.sin(i + j), 1];
+        const push = (GAP - d) / 2 + 0.5;
+        const ux = dx / d;
+        const uy = dy / d;
+        const na = clamp([a[0] - ux * push, a[1] - uy * push], W, H);
+        const nb = clamp([b[0] + ux * push, b[1] + uy * push], W, H);
+        a[0] = na[0];
+        a[1] = na[1];
+        b[0] = nb[0];
+        b[1] = nb[1];
+        moved = true;
+      }
+    if (!moved) break;
+  }
 }
 
