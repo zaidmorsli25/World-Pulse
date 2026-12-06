@@ -6,6 +6,7 @@
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { LedgerEntry, NewsEvent, PlayerState, Quiz, QuizAttempt } from "@/lib/types";
+import { makeRetryingFetch } from "./retryFetch";
 import { ConflictError, type LiveNews, type Store, type StoredArticle, type UserRecord } from "./types";
 
 export class SupabaseStore implements Store {
@@ -13,7 +14,10 @@ export class SupabaseStore implements Store {
   readonly db: SupabaseClient;
 
   constructor(url: string, serviceKey: string) {
-    this.db = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    this.db = createClient(url, serviceKey, {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: { fetch: makeRetryingFetch() },
+    });
   }
 
   private async userFromProfile(row: { id: string; username: string; created_at: string } | null): Promise<UserRecord | null> {
@@ -113,7 +117,7 @@ export class SupabaseStore implements Store {
           importance: { score: e.importance_score, tier: e.importance_tier, breakdown: e.importance_breakdown },
           isDemo: false,
           briefing: e.briefing,
-          sources: (e.event_sources ?? []).map((s: Record<string, string>) => ({ id: s.id, publication: s.publication, headline: s.headline, url: s.url, publishedAt: s.published_at })),
+          sources: (e.event_sources ?? []).map((s: Record<string, string>) => ({ id: baseSourceId(s.id), publication: s.publication, headline: s.headline, url: s.url, publishedAt: s.published_at })),
           quizId: e.quiz_id,
         }),
       ),
@@ -143,52 +147,70 @@ export class SupabaseStore implements Store {
 
   async saveLiveNews(news: LiveNews, articles: StoredArticle[]) {
     const db = this.db;
+    // Writes go out in a handful of batched requests rather than several per story: a save used to
+    // send ~250 requests over one HTTP/2 session, and Supabase's edge closed it (GOAWAY) partway.
     if (articles.length) {
       const row = (a: StoredArticle) => ({ id: a.id, publication: a.publication, headline: a.headline, url: a.url, feed_summary: a.summary, published_at: a.publishedAt, feed: a.feed, event_id: a.eventId, fetched_at: a.fetchedAt });
-      const { error } = await db.from("news_articles").upsert(articles.map(row), { onConflict: "url", ignoreDuplicates: true });
-      if (error?.code === "23514") {
-        // The database still has the original six-outlet check (migration 0002 not run yet). The
-        // article archive is not needed to show the news, so keep the older outlets' rows and go on.
-        console.warn("[store] news_articles rejected a newer outlet; run supabase/migrations/0002_more_outlets.sql");
-        const legacy = new Set(["Bloomberg", "BBC News", "The Wall Street Journal", "Reuters", "NPR", "The New York Times"]);
-        const { error: retry } = await db.from("news_articles").upsert(articles.filter((a) => legacy.has(a.publication)).map(row), { onConflict: "url", ignoreDuplicates: true });
-        if (retry) throw retry;
-      } else if (error) throw error;
+      for (const part of chunks(articles, ROW_BATCH)) {
+        const { error } = await db.from("news_articles").upsert(part.map(row), { onConflict: "url", ignoreDuplicates: true });
+        if (error?.code === "23514") {
+          // The database still has the original six-outlet check (migration 0002 not run yet). The
+          // article archive is not needed to show the news, so keep the older outlets' rows and go on.
+          console.warn("[store] news_articles rejected a newer outlet; run supabase/migrations/0002_more_outlets.sql");
+          const legacy = part.filter((a) => LEGACY_OUTLETS.has(a.publication));
+          if (!legacy.length) continue;
+          const { error: retry } = await db.from("news_articles").upsert(legacy.map(row), { onConflict: "url", ignoreDuplicates: true });
+          if (retry) throw retry;
+        } else if (error) throw error;
+      }
     }
     // Write the new set first and only then take off the stories that left it, so a reader (or an
     // overlapping news run) never sees a half-empty map in between. Sources and quiz questions are
     // upserted by id and stale rows removed afterwards, for the same reason.
-    for (const e of news.events) {
-      const { error } = await db.from("news_events").upsert({
-        id: e.id, title: e.title, category: e.category, countries: e.countries, figures: e.figures, lat: e.location.lat, lng: e.location.lng,
-        region: e.region, event_date: e.eventDate, updated_at: e.updatedAt, importance_score: e.importance.score, importance_tier: e.importance.tier,
-        importance_breakdown: e.importance.breakdown, briefing: e.briefing, is_demo: false, quiz_id: e.quizId, active: true,
-      });
+    const eventRows = news.events.map((e) => ({
+      id: e.id, title: e.title, category: e.category, countries: e.countries, figures: e.figures, lat: e.location.lat, lng: e.location.lng,
+      region: e.region, event_date: e.eventDate, updated_at: e.updatedAt, importance_score: e.importance.score, importance_tier: e.importance.tier,
+      importance_breakdown: e.importance.breakdown, briefing: e.briefing, is_demo: false, quiz_id: e.quizId, active: true,
+    }));
+    for (const part of chunks(uniqueById(eventRows), ROW_BATCH)) {
+      const { error } = await db.from("news_events").upsert(part);
       if (error) throw error;
-      const sourceRows = e.sources.map((s) => ({ id: `${e.id}:${s.id}`, event_id: e.id, publication: s.publication, headline: s.headline, url: s.url, published_at: s.publishedAt }));
-      if (sourceRows.length) {
-        const { error: se } = await db.from("event_sources").upsert(sourceRows);
-        if (se) throw se;
-      }
-      await db.from("event_sources").delete().eq("event_id", e.id).not("id", "in", inList(sourceRows.map((r) => r.id)));
     }
-    for (const q of news.quizzes) {
-      const { error } = await db.from("quizzes").upsert({ id: q.id, event_id: q.eventId, category: q.category, validated_at: new Date().toISOString() });
+    const sourceRows = news.events.flatMap((e) => e.sources.map((s) => ({ id: sourceRowId(e.id, s.id), event_id: e.id, publication: s.publication, headline: s.headline, url: s.url, published_at: s.publishedAt })));
+    for (const part of chunks(uniqueById(sourceRows), ROW_BATCH)) {
+      const { error } = await db.from("event_sources").upsert(part);
       if (error) throw error;
-      const rows = q.questions.map((x, i) => ({
-        id: x.id, quiz_id: q.id, position: i, type: x.type, prompt: x.prompt, choices: x.choices, answer_index: x.answerIndex,
-        explanation: x.explanation, context: x.context ?? null, country_ids: x.countryIds ?? null, figure_ids: x.figureIds ?? null, evidence: x.evidence,
-      }));
-      if (rows.length) {
-        const { error: qe } = await db.from("quiz_questions").upsert(rows);
-        if (qe) throw qe;
-      }
-      await db.from("quiz_questions").delete().eq("quiz_id", q.id).not("id", "in", inList(rows.map((r) => r.id)));
     }
+    await this.deleteStale("event_sources", "event_id", news.events.map((e) => ({ parent: e.id, ids: e.sources.map((s) => sourceRowId(e.id, s.id)) })));
+
+    const now = new Date().toISOString();
+    for (const part of chunks(uniqueById(news.quizzes), ROW_BATCH)) {
+      const { error } = await db.from("quizzes").upsert(part.map((q) => ({ id: q.id, event_id: q.eventId, category: q.category, validated_at: now })));
+      if (error) throw error;
+    }
+    const questionRows = news.quizzes.flatMap((q) => q.questions.map((x, i) => ({
+      id: x.id, quiz_id: q.id, position: i, type: x.type, prompt: x.prompt, choices: x.choices, answer_index: x.answerIndex,
+      explanation: x.explanation, context: x.context ?? null, country_ids: x.countryIds ?? null, figure_ids: x.figureIds ?? null, evidence: x.evidence,
+    })));
+    for (const part of chunks(uniqueById(questionRows), ROW_BATCH)) {
+      const { error } = await db.from("quiz_questions").upsert(part);
+      if (error) throw error;
+    }
+    await this.deleteStale("quiz_questions", "quiz_id", news.quizzes.map((q) => ({ parent: q.id, ids: q.questions.map((x) => x.id) })));
+
     const liveIds = news.events.map((e) => e.id);
     const { error: off } = await db.from("news_events").update({ active: false }).eq("is_demo", false).eq("active", true).not("id", "in", inList(liveIds));
     if (off) throw off;
-    await db.from("app_meta").upsert({ key: "news_updated_at", value: news.updatedAt, updated_at: new Date().toISOString() });
+    const { error: meta } = await db.from("app_meta").upsert({ key: "news_updated_at", value: news.updatedAt, updated_at: new Date().toISOString() });
+    if (meta) throw meta;
+  }
+
+  /** Removes child rows (sources, questions) of the given parents that are not in their new id lists, a few parents per request. */
+  private async deleteStale(table: string, parentCol: string, groups: { parent: string; ids: string[] }[]) {
+    for (const part of urlSizedChunks(groups)) {
+      const { error } = await this.db.from(table).delete().in(parentCol, part.map((g) => g.parent)).not("id", "in", inList(part.flatMap((g) => g.ids)));
+      if (error) throw error;
+    }
   }
 
   async getMeta<T = unknown>(key: string): Promise<T | null> {
@@ -213,26 +235,78 @@ export class SupabaseStore implements Store {
     const token = crypto.randomUUID();
     const deadline = Date.now() + LOCK_WAIT_MS;
     for (;;) {
-      // A lock left behind by a run that crashed expires after LOCK_TTL_MS.
+      // A lock left behind by a run that was killed before it could release it expires after LOCK_TTL_MS.
       await this.db.from("app_meta").delete().eq("key", key).lt("updated_at", new Date(Date.now() - LOCK_TTL_MS).toISOString());
       const { error } = await this.db.from("app_meta").insert({ key, value: { token }, updated_at: new Date().toISOString() });
       if (!error) break;
       if (error.code !== "23505") throw error;
+      // The insert may have landed and only its answer been lost; a retry then hits our own row.
+      const held = await this.getMeta<{ token?: string }>(key).catch(() => null);
+      if (held?.token === token) break;
       if (Date.now() > deadline) throw new Error("Another news run is still saving. Try again in a minute.");
       await new Promise((r) => setTimeout(r, 1000 + Math.random() * 1000));
     }
     try {
       return await fn();
     } finally {
-      await this.db.from("app_meta").delete().eq("key", key).eq("value->>token", token);
+      // supabase-js reports a failed request as a returned error, not a throw, so check it: a lock
+      // that silently stays behind blocks every run until it expires.
+      for (let i = 0; i < 3; i++) {
+        const { error } = await this.db.from("app_meta").delete().eq("key", key).eq("value->>token", token);
+        if (!error) break;
+        console.error(`[store] could not release the news lock (try ${i + 1}/3)`, error.message);
+        await new Promise((r) => setTimeout(r, 1000));
+      }
     }
   }
 }
 
-/** How long a news save may hold the write lock before others may take it over. */
-const LOCK_TTL_MS = 150_000;
+/** How long a news save may hold the write lock before others may take it over. A save takes a few
+ *  seconds; this only matters when a run is killed mid-save (publish has a 120s limit). */
+const LOCK_TTL_MS = 90_000;
 /** How long a run waits for another run's save to finish. */
 const LOCK_WAIT_MS = 60_000;
+/** Rows per upsert request. */
+const ROW_BATCH = 200;
+/** Most parents per stale-child delete, and most characters of ids in its URL. */
+const DELETE_BATCH = 10;
+const DELETE_URL_CHARS = 4000;
+const LEGACY_OUTLETS = new Set(["Bloomberg", "BBC News", "The Wall Street Journal", "Reuters", "NPR", "The New York Times"]);
+
+const chunks = <T,>(items: T[], size: number): T[][] => {
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
+};
+/** Groups parents so each delete's id list stays well under URL length limits. */
+const urlSizedChunks = (groups: { parent: string; ids: string[] }[]) => {
+  const out: { parent: string; ids: string[] }[][] = [];
+  let cur: typeof groups = [];
+  let size = 0;
+  for (const g of groups) {
+    const n = g.parent.length + g.ids.reduce((t, id) => t + id.length + 3, 0);
+    if (cur.length && (cur.length >= DELETE_BATCH || size + n > DELETE_URL_CHARS)) {
+      out.push(cur);
+      cur = [];
+      size = 0;
+    }
+    cur.push(g);
+    size += n;
+  }
+  if (cur.length) out.push(cur);
+  return out;
+};
+
+/**
+ * Source rows are stored as `${eventId}:${sourceId}`. Reads used to hand that row id back as the
+ * source id, so each save prefixed it again (ids reached ~1,500 characters). Source ids never
+ * contain ":", so the part after the last ":" is the real one, on read and on write.
+ */
+const baseSourceId = (id: string) => id.slice(id.lastIndexOf(":") + 1) || id;
+const sourceRowId = (eventId: string, sourceId: string) => `${eventId}:${baseSourceId(sourceId)}`;
+
+/** One upsert may not touch the same row twice, so keep the last row for each id. */
+const uniqueById = <T extends { id: string }>(rows: T[]): T[] => [...new Map(rows.map((r) => [r.id, r])).values()];
 
 /** PostgREST `in` list for `.not("id", "in", ...)`; ids are our own ev-/quiz ids (no quotes or commas). */
 const inList = (ids: string[]) => `(${(ids.length ? ids : ["__none__"]).map((id) => `"${id.replace(/"/g, "")}"`).join(",")})`;
