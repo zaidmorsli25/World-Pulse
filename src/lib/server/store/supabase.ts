@@ -117,7 +117,7 @@ export class SupabaseStore implements Store {
           importance: { score: e.importance_score, tier: e.importance_tier, breakdown: e.importance_breakdown },
           isDemo: false,
           briefing: e.briefing,
-          sources: (e.event_sources ?? []).map((s: Record<string, string>) => ({ id: s.id, publication: s.publication, headline: s.headline, url: s.url, publishedAt: s.published_at })),
+          sources: (e.event_sources ?? []).map((s: Record<string, string>) => ({ id: baseSourceId(s.id), publication: s.publication, headline: s.headline, url: s.url, publishedAt: s.published_at })),
           quizId: e.quiz_id,
         }),
       ),
@@ -176,12 +176,12 @@ export class SupabaseStore implements Store {
       const { error } = await db.from("news_events").upsert(part);
       if (error) throw error;
     }
-    const sourceRows = news.events.flatMap((e) => e.sources.map((s) => ({ id: `${e.id}:${s.id}`, event_id: e.id, publication: s.publication, headline: s.headline, url: s.url, published_at: s.publishedAt })));
+    const sourceRows = news.events.flatMap((e) => e.sources.map((s) => ({ id: sourceRowId(e.id, s.id), event_id: e.id, publication: s.publication, headline: s.headline, url: s.url, published_at: s.publishedAt })));
     for (const part of chunks(uniqueById(sourceRows), ROW_BATCH)) {
       const { error } = await db.from("event_sources").upsert(part);
       if (error) throw error;
     }
-    await this.deleteStale("event_sources", "event_id", news.events.map((e) => ({ parent: e.id, ids: e.sources.map((s) => `${e.id}:${s.id}`) })));
+    await this.deleteStale("event_sources", "event_id", news.events.map((e) => ({ parent: e.id, ids: e.sources.map((s) => sourceRowId(e.id, s.id)) })));
 
     const now = new Date().toISOString();
     for (const part of chunks(uniqueById(news.quizzes), ROW_BATCH)) {
@@ -207,7 +207,7 @@ export class SupabaseStore implements Store {
 
   /** Removes child rows (sources, questions) of the given parents that are not in their new id lists, a few parents per request. */
   private async deleteStale(table: string, parentCol: string, groups: { parent: string; ids: string[] }[]) {
-    for (const part of chunks(groups, DELETE_BATCH)) {
+    for (const part of urlSizedChunks(groups)) {
       const { error } = await this.db.from(table).delete().in(parentCol, part.map((g) => g.parent)).not("id", "in", inList(part.flatMap((g) => g.ids)));
       if (error) throw error;
     }
@@ -268,8 +268,9 @@ const LOCK_TTL_MS = 90_000;
 const LOCK_WAIT_MS = 60_000;
 /** Rows per upsert request. */
 const ROW_BATCH = 200;
-/** Parent rows (stories, quizzes) per stale-child delete; keeps the request URL short. */
+/** Most parents per stale-child delete, and most characters of ids in its URL. */
 const DELETE_BATCH = 10;
+const DELETE_URL_CHARS = 4000;
 const LEGACY_OUTLETS = new Set(["Bloomberg", "BBC News", "The Wall Street Journal", "Reuters", "NPR", "The New York Times"]);
 
 const chunks = <T,>(items: T[], size: number): T[][] => {
@@ -277,6 +278,33 @@ const chunks = <T,>(items: T[], size: number): T[][] => {
   for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
   return out;
 };
+/** Groups parents so each delete's id list stays well under URL length limits. */
+const urlSizedChunks = (groups: { parent: string; ids: string[] }[]) => {
+  const out: { parent: string; ids: string[] }[][] = [];
+  let cur: typeof groups = [];
+  let size = 0;
+  for (const g of groups) {
+    const n = g.parent.length + g.ids.reduce((t, id) => t + id.length + 3, 0);
+    if (cur.length && (cur.length >= DELETE_BATCH || size + n > DELETE_URL_CHARS)) {
+      out.push(cur);
+      cur = [];
+      size = 0;
+    }
+    cur.push(g);
+    size += n;
+  }
+  if (cur.length) out.push(cur);
+  return out;
+};
+
+/**
+ * Source rows are stored as `${eventId}:${sourceId}`. Reads used to hand that row id back as the
+ * source id, so each save prefixed it again (ids reached ~1,500 characters). Source ids never
+ * contain ":", so the part after the last ":" is the real one, on read and on write.
+ */
+const baseSourceId = (id: string) => id.slice(id.lastIndexOf(":") + 1) || id;
+const sourceRowId = (eventId: string, sourceId: string) => `${eventId}:${baseSourceId(sourceId)}`;
+
 /** One upsert may not touch the same row twice, so keep the last row for each id. */
 const uniqueById = <T extends { id: string }>(rows: T[]): T[] => [...new Map(rows.map((r) => [r.id, r])).values()];
 

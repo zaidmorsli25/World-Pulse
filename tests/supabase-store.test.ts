@@ -126,4 +126,15 @@ describe("SupabaseStore news save", () => {
       vi.useRealTimers();
     }
   });
+  it("stores short source row ids even when given ids that already carry event prefixes", async () => {
+    const { calls } = fakeSupabase();
+    const n = news(12);
+    const long = Array.from({ length: 60 }, () => "ev-0").join(":");
+    n.events[0].sources = n.events[0].sources.map((s) => ({ ...s, id: `${long}:${s.id}` }));
+    await new SupabaseStore("https://x.supabase.co", "key").saveLiveNews(n, []);
+    const deletes = calls.filter((c) => c.method === "DELETE" && c.url.includes("/event_sources"));
+    expect(deletes.length).toBeGreaterThan(0);
+    for (const d of deletes) expect(d.url.length).toBeLessThan(6000);
+    expect(deletes.some((d) => d.url.includes("ev-0%3Aev-0") || d.url.includes("ev-0:ev-0"))).toBe(false);
+  });
 });
