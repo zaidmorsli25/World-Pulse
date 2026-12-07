@@ -228,7 +228,11 @@ describe("drill reference data", () => {
     expect(BLOCS.find((b) => b.id === "nato")!.members).toHaveLength(32);
     expect(BLOCS.find((b) => b.id === "eu")!.members).toHaveLength(27);
     expect(BLOCS.find((b) => b.id === "asean")!.members).toHaveLength(11);
-    expect(BLOCS.find((b) => b.id === "opec")!.members).toHaveLength(12);
+    expect(BLOCS.find((b) => b.id === "opec")!.members).toHaveLength(11);
+    // the UAE quit OPEC and OPEC+ in May 2026 (BBC, 2026-04-28)
+    expect(BLOCS.find((b) => b.id === "opec")!.members).not.toContain("ARE");
+    expect(BLOCS.find((b) => b.id === "ecowas")!.members).toHaveLength(12);
+    expect(BLOCS.find((b) => b.id === "arab-league")!.members).toHaveLength(22);
   });
 
   it("has enough items for a full drill round", () => {
