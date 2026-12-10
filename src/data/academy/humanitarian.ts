@@ -71,7 +71,7 @@ export const HUMANITARIAN: Course = {
     {
       id: "hum-famine",
       title: "Famine: How It's Measured and Why It Happens",
-      minutes: 8,
+      minutes: 9,
       hook: "\"Famine\" is not a figure of speech. It's a technical declaration with strict thresholds, and it was confirmed in Sudan in 2024 and in Gaza in 2025.",
       sections: [
         {
@@ -96,12 +96,21 @@ export const HUMANITARIAN: Course = {
           heading: "Early warning",
           paras: ["Systems such as FEWS NET and IPC analyses aim to warn months ahead. The problem is rarely the lack of warning but the lack of access and funding to act on it."],
         },
+        {
+          heading: "Famine can be reversed",
+          paras: [
+            "A famine classification is not permanent. The IPC re-checks areas every few months, and when aid and commercial food reach people again, an area can move back down the scale. The reverse is also true: when access is cut, an area can slide from Emergency into Famine within weeks.",
+            "Watch for the word \"projected\". IPC reports describe both the current situation and what is expected in the coming months, and the 2 are easy to confuse in headlines.",
+          ],
+        },
       ],
       caseStudy: {
-        title: "Zamzam camp, 2024",
+        title: "Sudan and Gaza, 2024 to 2026",
         paras: [
-          "In August 2024 the IPC's Famine Review Committee confirmed famine conditions in Zamzam camp near El Fasher in Sudan's Darfur region, where hundreds of thousands of displaced people had sheltered from the war between Sudan's army and the paramilitary Rapid Support Forces. Fighting and restrictions blocked aid convoys for months.",
-          "A year later, in August 2025, the IPC confirmed famine in Gaza Governorate. Both cases fit Sen's insight: food existed in the wider world; access did not.",
+          "In August 2024 the IPC's Famine Review Committee confirmed famine conditions in Zamzam camp near El Fasher in Sudan's Darfur region, where hundreds of thousands of displaced people had sheltered from the war between Sudan's army and the paramilitary Rapid Support Forces (RSF). By December 2024, experts said famine had spread to 5 areas in Darfur and South Kordofan.",
+          "Sieges kept famine going. The RSF captured El Fasher in October 2025 after an 18-month siege, and UN-backed food monitors said the long sieges of Kadugli and Dilling in South Kordofan had also created famine conditions. By 2026 Sudan was described as the world's worst humanitarian crisis, with about 25 million people facing acute food shortages and 12 million displaced.",
+          "In August 2025 the IPC confirmed famine in Gaza Governorate, affecting about half a million people. After the October 2025 ceasefire let more food in, its December 2025 analysis found no area of Gaza still in famine, though more than 100,000 people remained in catastrophic conditions. Israel rejected the IPC's findings and criticised its methods. In October 2026 the WFP said funding shortages were forcing it to cut aid to Gaza.",
+          "Both cases fit Sen's insight: food existed in the wider world; access did not. Gaza also shows the other side of the scale: when access improved, the classification came down.",
         ],
       },
       keyTerms: [
@@ -109,14 +118,15 @@ export const HUMANITARIAN: Course = {
         { term: "Famine (IPC Phase 5)", meaning: "Declared when extreme food lack, child malnutrition and death rates all pass set thresholds." },
         { term: "Acute malnutrition", meaning: "Rapid weight loss or failure to gain weight, often measured in children under 5." },
         { term: "Starvation as a weapon", meaning: "Deliberately depriving civilians of food, prohibited under international humanitarian law." },
+        { term: "Siege", meaning: "Surrounding a place to cut off supplies; in Sudan, sieges of El Fasher, Kadugli and Dilling helped cause famine." },
       ],
-      takeaways: ["Famine is a technical declaration with 3 thresholds.", "Famines come from lost access to food, not just lack of food.", "Today's famines are mostly driven by conflict."],
+      takeaways: ["Famine is a technical declaration with 3 thresholds.", "Famines come from lost access to food, not just lack of food.", "Today's famines are mostly driven by conflict.", "A famine classification can be lifted when access returns, and reimposed when it is cut."],
       questions: [
         q("recall", "How many phases does the IPC scale have?", ["3", "5", "7", "10"], 1, "From Phase 1 Minimal to Phase 5 Catastrophe/Famine."),
         q("recall", "What did Amartya Sen observe about famines and democracies?", ["Democracies have more famines", "Functioning democracies with a free press have rarely suffered major famines", "Famines only happen in democracies", "There's no connection"], 1, "Accountability and a free press push governments to act."),
         q("inference", "An area has severe hunger, but deaths are below 2 per 10,000 a day. Can famine be declared?", ["Yes", "No, all 3 thresholds must be met", "Only by the UN Secretary-General", "Only if the government agrees"], 1, "All 3 thresholds are required for a Phase 5 Famine classification."),
         q("inference", "Food prices in a besieged city triple while warehouses outside are full. What does Sen's idea say about the cause?", ["A global food shortage", "Loss of access to food, not lack of food", "Bad weather only", "Overpopulation"], 1, "It's an entitlement and access failure."),
-        q("critical", "Early warnings predicted a famine months ahead, but it still happened. What's the most likely explanation?", ["The warnings were wrong", "Lack of access and funding to act on the warnings", "Famines can't be prevented", "The IPC caused it"], 1, "The failure is usually response, not prediction."),
+        q("critical", "A headline says \"famine is over\" in an area after the IPC stops classifying it as Phase 5. What is the most careful reading?", ["Nobody there is hungry any more", "Conditions improved below the famine thresholds, but many people may still face catastrophic hunger, and it could return if access is cut", "The IPC was wrong the first time", "Aid can now stop"], 1, "In Gaza in December 2025, no area was in famine, yet more than 100,000 people were still in catastrophic conditions."),
       ],
       exercise: {
         prompt: "Pick a hunger or humanitarian story. Explain what's driving food insecurity there and what would most improve access.",
