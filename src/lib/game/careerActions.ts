@@ -20,7 +20,7 @@ export type CareerAction =
   | { action: "exercise"; lessonId: string; text: string }
   | { action: "report"; eventId: string; report: FieldReportInput }
   | { action: "review"; cardId: string; choiceId: string; confidence?: Confidence }
-  | { action: "drill"; drillId: string; score: number }
+  | { action: "drill"; drillId: string; score: number; missed?: string[] }
   | { action: "chest"; chest: string }
   | { action: "mystery"; guess: string }
   | ({ action: "story" } & StoryInput)
@@ -90,8 +90,8 @@ export function runCareer(p: PlayerState, a: CareerAction, ctx: CareerContext, n
       return { ...r, data: { correct: r.correct, box: r.box, mastered: r.mastered, nextDays: r.nextDays, fromBox: r.fromBox } };
     }
     case "drill": {
-      const r = finishDrill(p, a.drillId, a.score, now);
-      return { ...r, data: { coins: r.coins, xp: r.xp, best: r.best } };
+      const r = finishDrill(p, a.drillId, a.score, now, a.missed);
+      return { ...r, data: { coins: r.coins, xp: r.xp, best: r.best, added: r.added } };
     }
     case "chest": {
       const r = openChest(p, a.chest, now);

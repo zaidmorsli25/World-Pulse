@@ -40,6 +40,8 @@ interface Question {
   chart?: { title: string; unit: string; bars: { label: string; value: number; text: string }[] };
   /** a short passage shown above the prompt (headline detective) */
   lead?: string;
+  /** the leader this question is about: a miss adds them to the review cards */
+  figure?: string;
 }
 
 const DRILL_ART: Record<DrillId, { icon: keyof typeof NavIcon; time: number; how: string }> = {
@@ -57,6 +59,7 @@ const DRILL_ART: Record<DrillId, { icon: keyof typeof NavIcon; time: number; how
   "before-after": { icon: "reading", time: 10, how: "Two events appear. Pick the one that happened first." },
   "odd-one-out": { icon: "users", time: 12, how: "4 countries appear. 3 of them share something. Pick the one that does not." },
   "chart-room": { icon: "scale", time: 20, how: "A chart appears with a question about it. Read the bars, not your memory." },
+  "leader-lineup": { icon: "figures", time: 12, how: "4 kinds of question: who leads a country, where a leader is from, who runs an organization, and how a country is governed." },
   "news-recap": { icon: "briefing", time: 20, how: "Questions come from the stories on the map this week: their facts and their key terms." },
 };
 
@@ -105,8 +108,8 @@ function whosWho(n: number): Question[] {
       3,
     );
     if (i % 2 === 0)
-      return { prompt: f.name, sub: "Which office do they hold?", choices: shuffle([f, ...others]).map((o) => ({ id: o.id, label: office(o) })), answer: f.id, why: f.relevance };
-    return { prompt: office(f), sub: "Who holds this office?", choices: shuffle([f, ...others]).map((o) => ({ id: o.id, label: o.name })), answer: f.id, why: f.relevance };
+      return { figure: f.id, prompt: f.name, sub: "Which office do they hold?", choices: shuffle([f, ...others]).map((o) => ({ id: o.id, label: office(o) })), answer: f.id, why: f.relevance };
+    return { figure: f.id, prompt: office(f), sub: "Who holds this office?", choices: shuffle([f, ...others]).map((o) => ({ id: o.id, label: o.name })), answer: f.id, why: f.relevance };
   });
 }
 
@@ -198,6 +201,49 @@ function sizeUp(n: number): Question[] {
   }
   return out;
 }
+
+/** Mixed leader practice: country to leader, leader to country, organization to leader, country to system of government. */
+function leaderLineup(n: number): Question[] {
+  const heads = FIGURES.filter((f) => f.country && ["head_of_state", "head_of_government", "head_of_state_and_government", "monarch"].includes(f.role));
+  const orgs = FIGURES.filter((f) => f.role === "org_leader" && f.organization);
+  const systems = SOVEREIGN.filter((c) => COUNTRY_PROFILES[c.id]?.government);
+  const out: Question[] = [];
+  const used = new Set<string>();
+  for (let i = 0, guard = 0; out.length < n && guard < n * 20; i++, guard++) {
+    const kind = i % 4;
+    if (kind === 0 || kind === 1) {
+      const f = pick(heads.filter((x) => !used.has(x.id)), 1)[0];
+      if (!f) continue;
+      used.add(f.id);
+      const home = COUNTRY_BY_ID.get(f.country!)!;
+      const others = pick(heads.filter((o) => o.country !== f.country), 12);
+      if (kind === 0) {
+        const wrong = [...new Map(others.map((o) => [o.country, o])).values()].slice(0, 3);
+        out.push({ figure: f.id, prompt: f.name, sub: "Which country?", choices: shuffle([f, ...wrong]).map((o) => ({ id: o.country!, label: cname(o.country!) })), answer: f.country!, why: `${f.name}: ${f.position}.` });
+      } else {
+        const wrong = others.filter((o) => o.name !== f.name).slice(0, 3);
+        out.push({ figure: f.id, prompt: `${home.flag} ${home.name}`, sub: `Who is its ${ROLE_NOUN[f.role] ?? "leader"}?`, choices: shuffle([f, ...wrong]).map((o) => ({ id: o.id, label: o.name })), answer: f.id, why: `${f.name}: ${f.position}.` });
+      }
+    } else if (kind === 2 && orgs.length >= 4) {
+      const f = pick(orgs.filter((x) => !used.has(x.id)), 1)[0];
+      if (!f) continue;
+      used.add(f.id);
+      out.push({ figure: f.id, prompt: f.organization!, sub: "Who leads it?", choices: shuffle([f, ...pick(orgs.filter((o) => o.id !== f.id && o.organization !== f.organization), 3)]).map((o) => ({ id: o.id, label: o.name })), answer: f.id, why: `${f.name}: ${f.position}.` });
+    } else {
+      const c = pick(systems.filter((x) => !used.has(x.id)), 1)[0];
+      if (!c) continue;
+      used.add(c.id);
+      const gov = COUNTRY_PROFILES[c.id].government;
+      const wrong = [...new Set(pick(systems, 30).map((o) => COUNTRY_PROFILES[o.id].government))].filter((g) => g !== gov && family(g) !== family(gov)).slice(0, 3);
+      if (wrong.length < 3) continue;
+      out.push({ prompt: `${c.flag} ${c.name}`, sub: "How is it governed?", choices: shuffle([gov, ...wrong]).map((g) => ({ id: g, label: g })), answer: gov, why: `${c.name}: ${gov}.` });
+    }
+  }
+  return out;
+}
+const ROLE_NOUN: Record<string, string> = { head_of_state: "head of state", head_of_government: "head of government", head_of_state_and_government: "head of state and government", monarch: "monarch" };
+/** A coarse family for a government type, so wrong options are not near-duplicates of the answer. */
+const family = (g: string) => (/monarch|kingdom|emirate|sultanate/i.test(g) ? "monarchy" : /one-party|military|junta|theocra|islamic republic/i.test(g) ? "closed" : /parliament/i.test(g) ? "parliamentary" : /presidential/i.test(g) ? "presidential" : "other");
 
 function tradeRoutes(n: number): Question[] {
   return pick(RESOURCES, n).map((r) => ({
@@ -313,6 +359,8 @@ function newsRecap(n: number, events: NewsEvent[]): Question[] {
 
 function build(id: DrillId, n: number, events: NewsEvent[]): Question[] {
   switch (id) {
+    case "leader-lineup":
+      return leaderLineup(n);
     case "trade-routes":
       return tradeRoutes(n);
     case "headline-detective":
@@ -448,14 +496,16 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
   const [combo, setCombo] = useState(0);
   const [bestCombo, setBestCombo] = useState(0);
   const [picked, setPicked] = useState<string | null | undefined>(undefined);
-  const [result, setResult] = useState<{ coins: number; xp: number; best: boolean } | null>(null);
+  const [result, setResult] = useState<{ coins: number; xp: number; best: boolean; added: number } | null>(null);
   const [saving, setSaving] = useState(false);
   const [timed, setTimed] = useState(true);
+  const missed = useRef<string[]>([]);
   const events = useMemo(() => g.news?.events ?? [], [g.news]);
   const q = qs[i];
 
   const start = () => {
     setQs(build(drill.id, drill.max, events));
+    missed.current = [];
     setI(0);
     setScore(0);
     setCombo(0);
@@ -470,10 +520,10 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
     async (final: number) => {
       setStage("done");
       setSaving(true);
-      const r = await g.career({ action: "drill", drillId: drill.id, score: final });
+      const r = await g.career({ action: "drill", drillId: drill.id, score: final, missed: missed.current.slice(0, 20) });
       setSaving(false);
       if (r) {
-        setResult({ coins: r.events.coins, xp: r.events.xp, best: !!r.data.best });
+        setResult({ coins: r.events.coins, xp: r.events.xp, best: !!r.data.best, added: Number(r.data.added ?? 0) });
         if (final >= drill.max * 0.8) sound.play("levelup");
       }
     },
@@ -501,7 +551,10 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
           setBestCombo((b) => Math.max(b, c + 1));
           return c + 1;
         });
-      } else setCombo(0);
+      } else {
+        setCombo(0);
+        if (q.figure) missed.current.push(q.figure);
+      }
     },
     [picked, q],
   );
@@ -667,6 +720,11 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
                 result && <span className="text-sm text-white/60">Practice run: today&apos;s rewarded runs are used up. Your best score still counts.</span>
               )}
             </div>
+            {!!result?.added && (
+              <p className="mt-3 flex items-center gap-1.5 text-sm text-white/75">
+                <NavIcon.cards size={15} /> {result.added} leader{result.added === 1 ? "" : "s"} you missed {result.added === 1 ? "was" : "were"} added to your review cards.
+              </p>
+            )}
             {result?.best && <div className="mt-3 rounded-full bg-gold-400 px-4 py-1 font-display text-sm font-bold text-navy-900">New personal best!</div>}
             <div className="mt-8 flex gap-3">
               <button onClick={start} className="btn-gold px-6 py-2.5">
