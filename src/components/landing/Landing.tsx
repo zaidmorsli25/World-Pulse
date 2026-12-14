@@ -5,6 +5,7 @@ import type { Backend } from "@/lib/client/backend";
 import { sound } from "@/lib/client/sound";
 import { CategoryIcon, NavIcon } from "../ui/icons";
 import { Globe } from "./Globe";
+import { TryLesson } from "./TryLesson";
 
 type Mode = "login" | "signup" | "forgot" | "reset";
 
@@ -104,6 +105,7 @@ export function Landing({ backend, onAuthed, initialMode, notice }: { backend: B
   }
 
   const standalone = backend.kind === "browser";
+  const [trying, setTrying] = useState(false);
 
   return (
     <div className="relative h-dvh overflow-y-auto overflow-x-hidden bg-[radial-gradient(ellipse_at_30%_20%,#24406f_0%,#0d1a2e_55%,#08111f_100%)] text-white">
@@ -125,6 +127,11 @@ export function Landing({ backend, onAuthed, initialMode, notice }: { backend: B
           <p className="mt-3 max-w-lg text-white/75">
             Explore a living world map, open mission briefings on real events from trusted newsrooms, answer quick quizzes, earn coins and climb from Recruit to Global Strategist.
           </p>
+          {mode === "signup" && !waitingFor && (
+            <button type="button" onClick={() => setTrying(true)} data-testid="try-lesson" className="mt-5 flex items-center gap-2 rounded-2xl bg-gold-400 px-5 py-3 font-display text-lg font-bold text-navy-900 shadow-lg transition hover:bg-gold-300 active:translate-y-px">
+              <NavIcon.play size={20} /> Try a 1-minute lesson first
+            </button>
+          )}
           <div className="mt-6 hidden lg:block">
             <Globe size={globeSize} />
           </div>
@@ -133,7 +140,7 @@ export function Landing({ backend, onAuthed, initialMode, notice }: { backend: B
           </div>
           <ul className="mt-6 grid max-w-xl grid-cols-1 gap-3 text-left sm:grid-cols-3">
             {[
-              { c: "diplomacy" as const, t: "Briefings", d: "2 to 4 minute explainers with sources." },
+              { c: "diplomacy" as const, t: "Lessons", d: "1, 3 or 8 minutes a story, with sources." },
               { c: "organizations" as const, t: "World map", d: "Every country, leader and live event." },
               { c: "economy" as const, t: "Progress", d: "Coins, ranks, streaks and your own HQ." },
             ].map((f) => (
@@ -280,6 +287,16 @@ export function Landing({ backend, onAuthed, initialMode, notice }: { backend: B
           </AnimatePresence>
         </motion.div>
       </div>
+      <TryLesson
+        backend={backend}
+        open={trying}
+        onClose={() => setTrying(false)}
+        onSignup={() => {
+          setTrying(false);
+          switchMode("signup");
+          setTimeout(() => document.querySelector<HTMLInputElement>("input[type=email]")?.focus(), 250);
+        }}
+      />
     </div>
   );
 }
