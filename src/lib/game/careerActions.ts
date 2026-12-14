@@ -36,7 +36,7 @@ export type CareerAction =
   | { action: "league" }
   | { action: "league_claim" }
   | { action: "challenge"; id: string; choice: number; confidence?: Confidence }
-  | { action: "prefs"; interests?: string[]; familiarity?: number; minutes?: number; onboarded?: boolean };
+  | { action: "prefs"; interests?: string[]; familiarity?: number; minutes?: number; onboarded?: boolean; social?: "open" | "off"; textSize?: number };
 
 export interface CareerContext {
   findLesson: (id: string) => { course: Course; lesson: Lesson } | null;
@@ -46,7 +46,7 @@ export interface CareerContext {
   /** everything today's mission is built from */
   mission?: MissionContext;
   /** the player's place in last week's league, read from shared storage by the caller */
-  league?: { lastWeek: { week: string; place: number } | null };
+  league?: { lastWeek: { week: string; place: number; total?: number } | null };
 }
 
 export type CareerResult = EngineResult & { data: Record<string, unknown> };
@@ -144,8 +144,8 @@ export function runCareer(p: PlayerState, a: CareerAction, ctx: CareerContext, n
       if (a.action === "league") return { state: p, ledger: [], events: { achievements: [], coins: 0, xp: 0 }, data: {} };
       const last = ctx.league.lastWeek;
       if (!last) throw new GameError("no_result", "You did not take part in last week's league.");
-      const r = claimLeague(p, last.week, last.place, now);
-      return { ...r, data: { coins: r.coins, place: last.place } };
+      const r = claimLeague(p, last.week, last.place, now, last.total ?? 0);
+      return { ...r, data: { coins: r.coins, place: last.place, promoted: r.promoted, tier: r.tier } };
     }
     case "mission_skip":
       return { ...skipMissionReview(p, now), data: {} };

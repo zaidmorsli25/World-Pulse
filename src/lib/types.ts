@@ -318,7 +318,7 @@ export interface PlayerState {
   version: number;
 }
 
-export type LedgerKind = "quiz" | "explore" | "purchase" | "mission" | "achievement" | "streak" | "signup" | "trend" | "lesson" | "report" | "review" | "drill" | "dossier" | "course" | "story" | "practice" | "expedition" | "challenge" | "daily" | "league";
+export type LedgerKind = "quiz" | "explore" | "purchase" | "mission" | "achievement" | "streak" | "signup" | "trend" | "lesson" | "report" | "review" | "drill" | "dossier" | "course" | "story" | "practice" | "expedition" | "challenge" | "daily" | "league" | "duel";
 
 /** One step of today's mission (the guided daily session). */
 export type MissionStep =
@@ -349,6 +349,10 @@ export interface LearnerPrefs {
   minutes?: number;
   /** onboarding finished */
   onboarded?: string;
+  /** "off" hides the player from friend search, friend lists and challenges (default: open) */
+  social?: "open" | "off";
+  /** text size step for reading: 0 normal, 1 large, 2 larger */
+  textSize?: number;
 }
 
 /** Right/total tallies. */
@@ -414,6 +418,14 @@ export interface CareerState {
   dailies?: Record<string, string>;
   /** the last week ("2026-W50") whose league reward was collected */
   leagueClaimed?: string;
+  /** league tier 0..6 (Bronze to Global Elite): moves up after a week finished near the top */
+  leagueTier?: number;
+  /** players followed as friends (ids stay on the server; the client is sent names only) */
+  friends?: { id: string; n: string }[];
+  /** private groups joined, by invite code */
+  groups?: { code: string; name: string }[];
+  /** duel rewards already paid: "<day>|<duel id>:f" (finished) or ":w" (won or tied) */
+  duelPaid?: string[];
   /** country mastery: ISO3 -> tallies by aspect */
   countries?: Record<string, CountryMastery>;
 }

@@ -274,6 +274,32 @@ export const browserBackend: Backend = {
       }
       return { player: r.state, events: r.events, data };
     }),
+  async social() {
+    throw new ApiError("Friends, duels and groups need the online game. This demo runs on your device only.", 400, "unsupported");
+  },
+  async exportData() {
+    const db = load();
+    const uid = requireUser();
+    const acct = db.accounts.find((a) => a.id === uid);
+    return {
+      exportedAt: new Date().toISOString(),
+      about: "This is everything the demo stores for your account. It is kept only in this browser.",
+      account: acct ? { email: acct.email, username: acct.username, createdAt: acct.createdAt } : null,
+      progress: db.players[uid] ?? null,
+      history: db.ledger.filter((l) => l.userId === uid).map(({ kind, coins, xp, note, at }) => ({ kind, coins, xp, note, at })),
+    };
+  },
+  async deleteAccount(password) {
+    const db = load();
+    const uid = requireUser();
+    const acct = db.accounts.find((a) => a.id === uid);
+    if (!acct || (await pbkdf2(password, acct.salt)) !== acct.hash) throw new ApiError("That password is not correct, so nothing was deleted.", 401, "bad_credentials");
+    db.accounts = db.accounts.filter((a) => a.id !== uid);
+    delete db.players[uid];
+    db.ledger = db.ledger.filter((l) => l.userId !== uid);
+    db.session = null;
+    save();
+  },
   async ledger() {
     const db = load();
     const uid = requireUser();

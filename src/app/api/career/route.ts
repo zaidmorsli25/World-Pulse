@@ -6,7 +6,7 @@ import { runCareer, type CareerAction } from "@/lib/game/careerActions";
 import { findEvent, getContent } from "@/lib/server/content";
 import { handler, json } from "@/lib/server/http";
 import { requestClock, withPlayer } from "@/lib/server/players";
-import { bumpMetric, lastWeekKey, pushLeague, readDailyStats, readLeague, recordDaily } from "@/lib/server/social";
+import { bumpMetric, lastWeekKey, pushCard, pushLeague, readDailyStats, readLeague, recordDaily } from "@/lib/server/social";
 import { weekKey } from "@/lib/game/career";
 import { leagueReward, standings } from "@/lib/game/daily";
 import { dayKey } from "@/lib/game/engine";
@@ -49,7 +49,7 @@ const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("league") }),
   z.object({ action: z.literal("league_claim") }),
   z.object({ action: z.literal("challenge"), id, choice: z.number().int().min(0).max(10), confidence: conf.optional() }),
-  z.object({ action: z.literal("prefs"), interests: z.array(z.string().max(30)).max(12).optional(), familiarity: z.number().int().min(0).max(3).optional(), minutes: z.number().int().min(1).max(60).optional(), onboarded: z.boolean().optional() }),
+  z.object({ action: z.literal("prefs"), interests: z.array(z.string().max(30)).max(12).optional(), familiarity: z.number().int().min(0).max(3).optional(), minutes: z.number().int().min(1).max(60).optional(), onboarded: z.boolean().optional(), social: z.enum(["open", "off"]).optional(), textSize: z.number().int().min(0).max(2).optional() }),
 ]);
 
 /** Actions that need the current news (the others skip the extra load). */
@@ -71,7 +71,7 @@ export const POST = handler({ auth: true, body: Body, limit: 120 }, async ({ use
     findQuiz: (qid: string) => content?.quizzes.get(qid) ?? null,
     findChallenge: (cid: string) => CHALLENGES_BY_ID.get(cid) ?? null,
     mission: content ? { events: content.events, challenges: CHALLENGES, nextLesson: nextLessonFor } : undefined,
-    league: isLeague ? { lastWeek: lastMine ? { week: lastKey, place: lastMine.place } : null } : undefined,
+    league: isLeague ? { lastWeek: lastMine ? { week: lastKey, place: lastMine.place, total: lastStandings.length } : null } : undefined,
   };
   const { state, events, result } = await withPlayer(userId!, (p, now) => runCareer(p, a, ctx, now));
   let data: Record<string, unknown> = result?.data ?? {};
@@ -93,7 +93,7 @@ export const POST = handler({ auth: true, body: Body, limit: 120 }, async ({ use
         ...data,
         week: weekKey(clock),
         // names and XP only: ids stay on the server, apart from marking the player's own row
-        board: st.slice(0, 30).map((x) => ({ name: x.name, xp: x.xp, rank: x.rank, place: x.place, me: x.id === userId })),
+        board: st.slice(0, 30).map((x) => ({ name: x.name, xp: x.xp, rank: x.rank, tier: x.tier, place: x.place, me: x.id === userId })),
         me: me ? { place: me.place, xp: me.xp } : null,
         total: st.length,
         last: unclaimed ? { week: lastKey, place: lastMine.place, total: lastStandings.length, reward: leagueReward(lastMine.place) } : null,
@@ -103,5 +103,7 @@ export const POST = handler({ auth: true, body: Body, limit: 120 }, async ({ use
   // usage counters are written after the response, so they never slow a player down
   const metric = a.action === "mission_claim" ? "mission_done" : a.action === "news_bank" ? `lesson_${a.depth}` : finishedDaily ? "daily5_done" : a.action === "prefs" && a.onboarded ? "onboarded" : a.action === "mission_map" ? "map_check" : a.action === "challenge" ? "challenge" : null;
   if (metric) after(() => bumpMetric(metric));
+  // the card friends and group tables read: kept current after anything that changes it
+  if (LEAGUE_PUSH.has(a.action) || finishedDaily || a.action === "prefs" || a.action === "review") after(() => pushCard(state, clock));
   return json({ player: state, events, data });
 });
