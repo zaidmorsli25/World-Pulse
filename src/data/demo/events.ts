@@ -5,6 +5,7 @@
  * facts. Never present these as verified live reporting.
  */
 import type { Briefing, Category, Claim, Involved, NewsEvent, Quiz, QuizQuestion, Region, SourceRef } from "@/lib/types";
+import { shuffleChoices } from "@/lib/news/shuffleChoices";
 import { scoreImportance } from "@/lib/news/importance";
 
 interface DemoSpec {
@@ -666,7 +667,7 @@ export function buildDemoContent(now: Date): { events: NewsEvent[]; quizzes: Qui
       sources: [demoSource(s.id, when.toISOString())],
       quizId,
     });
-    quizzes.push({ id: quizId, eventId: s.id, category: s.category, questions: s.questions.map((q, i) => ({ ...q, id: `${quizId}-q${i + 1}` })) });
+    quizzes.push({ id: quizId, eventId: s.id, category: s.category, questions: s.questions.map((q, i) => ({ ...shuffleChoices(q, `${quizId}-q${i + 1}`), id: `${quizId}-q${i + 1}` })) });
   }
   return { events, quizzes };
 }
