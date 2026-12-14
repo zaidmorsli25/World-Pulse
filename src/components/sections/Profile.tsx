@@ -231,6 +231,68 @@ function Countries() {
   );
 }
 
+/** Stars a country needs before its stamp goes in the passport. */
+const STAMP_STARS = 2;
+const STAMP_INK = ["#2f6f9f", "#b4532a", "#3d7d4b", "#7a4a9e", "#a0782a", "#2a7f86"];
+
+function Passport() {
+  const { player, go, flyToCountry, openCountry } = useGame();
+  const c = careerOf(player);
+  const regions = new Map<string, { total: number; got: { id: string; name: string; flag: string; full: boolean }[] }>();
+  for (const info of COUNTRY_BY_ID.values()) {
+    if (!info.unMember || !info.region) continue;
+    const r = regions.get(info.region) ?? { total: 0, got: [] };
+    r.total += 1;
+    const stars = countryStars(c.countries?.[info.id]);
+    if (stars >= STAMP_STARS) r.got.push({ id: info.id, name: info.name, flag: info.flag, full: stars === MASTERY_ASPECTS.length });
+    regions.set(info.region, r);
+  }
+  const rows = [...regions.entries()].sort((a, b) => b[1].got.length - a[1].got.length || a[0].localeCompare(b[0]));
+  const total = rows.reduce((n, [, r]) => n + r.got.length, 0);
+  return (
+    <Card title={`Passport (${total} ${total === 1 ? "stamp" : "stamps"})`} hint={`A country stamps your passport once you hold ${STAMP_STARS} of its ${MASTERY_ASPECTS.length} knowledge stars. A gold ring means all ${MASTERY_ASPECTS.length}.`}>
+      <div className="space-y-3" data-testid="passport">
+        {rows.map(([region, r], ri) => (
+          <div key={region}>
+            <p className="flex items-baseline justify-between text-sm font-bold text-navy-900">
+              {region}
+              <span className="text-xs font-semibold tabular-nums text-navy-700">
+                {r.got.length} of {r.total}
+              </span>
+            </p>
+            <Meter value={(r.got.length / r.total) * 100} color={STAMP_INK[ri % STAMP_INK.length]} />
+            {r.got.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-2">
+                {r.got
+                  .sort((a, b) => a.name.localeCompare(b.name))
+                  .map((g, i) => (
+                    <button
+                      key={g.id}
+                      title={g.name}
+                      aria-label={`${g.name} stamp${g.full ? ", fully known" : ""}`}
+                      className="flex h-14 w-14 flex-col items-center justify-center rounded-full border-2 border-dashed bg-parchment-100 text-lg leading-none hover:bg-white"
+                      style={{ borderColor: g.full ? "#e0a520" : STAMP_INK[ri % STAMP_INK.length], transform: `rotate(${((i * 7 + ri * 3) % 13) - 6}deg)` }}
+                      onClick={() => {
+                        go("map");
+                        flyToCountry(g.id);
+                        openCountry(g.id);
+                      }}
+                    >
+                      <span aria-hidden>{g.flag}</span>
+                      <span className="mt-0.5 max-w-[3rem] truncate text-[8px] font-bold uppercase tracking-wide" style={{ color: STAMP_INK[ri % STAMP_INK.length] }}>
+                        {g.name}
+                      </span>
+                    </button>
+                  ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
 export function ProfileSection() {
   const { player, me, backend, go } = useGame();
   const info = levelFromXp(player.xp);
@@ -317,6 +379,7 @@ export function ProfileSection() {
           <Strengths />
           <Calibration />
           <Countries />
+          <Passport />
           <Card title="Reward history">
             {ledger === null ? (
               <p className="text-sm text-navy-700/70">Loading…</p>
