@@ -16,6 +16,20 @@ export function validatePassword(pw: string) {
   if (!/[A-Za-z]/.test(pw) || !/[0-9]/.test(pw)) throw new HttpError(400, "Use at least one letter and one number.", "weak_password");
 }
 
+/**
+ * True when Supabase itself could not be reached (project paused, outage, network failure), as
+ * opposed to Supabase answering "wrong password". Without this, an outage looks to players like
+ * their password stopped working.
+ */
+export function isAuthServiceDown(error: { status?: number; name?: string } | null | undefined): boolean {
+  if (!error) return false;
+  if (error.name === "AuthRetryableFetchError") return true;
+  return typeof error.status === "number" && (error.status === 0 || error.status >= 500);
+}
+
+const serviceDown = () =>
+  new HttpError(503, "The game's account server isn't responding right now, so nobody can log in. Your account is safe. Please try again a little later.", "auth_unavailable");
+
 const anonClient = () => createClient(serverEnv.supabaseUrl, serverEnv.supabaseAnonKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
 /** Returns the new user id, or null when the account needs email confirmation first. */
@@ -35,6 +49,7 @@ export async function signUp(email: string, username: string, password: string, 
       password,
       options: { data: { username }, ...(site ? { emailRedirectTo: `${site.replace(/\/$/, "")}/?confirmed=1` } : {}) },
     });
+    if (isAuthServiceDown(error)) throw serviceDown();
     if (error || !data.user) throw new HttpError(400, error?.message ?? "Could not create the account.", "signup_failed");
     // Supabase returns an obfuscated user (no identities) when the email already exists.
     if (data.user.identities && data.user.identities.length === 0) throw new HttpError(409, "An account with this email already exists.", "email_taken");
@@ -60,7 +75,9 @@ export async function signIn(identifier: string, password: string): Promise<stri
   const fail = () => new HttpError(401, "Email/username or password is incorrect.", "bad_credentials");
   let email = identifier.trim().toLowerCase();
   if (!email.includes("@")) {
-    const u = await store.findUserByUsername(identifier.trim());
+    const u = await store.findUserByUsername(identifier.trim()).catch(() => {
+      throw serviceDown();
+    });
     if (!u) {
       await hashPassword(password); // equalize timing
       throw fail();
@@ -68,7 +85,8 @@ export async function signIn(identifier: string, password: string): Promise<stri
     email = u.email;
   }
   if (supabaseConfigured()) {
-    const { data, error } = await anonClient().auth.signInWithPassword({ email, password });
+    const { data, error } = await anonClient().auth.signInWithPassword({ email, password }).catch(() => ({ data: { user: null }, error: { name: "AuthRetryableFetchError", status: 0, message: "" } }));
+    if (isAuthServiceDown(error)) throw serviceDown();
     if (error || !data.user) {
       if (error?.message?.toLowerCase().includes("confirm")) throw new HttpError(403, "Please confirm your email address first.", "unconfirmed");
       throw fail();
@@ -86,7 +104,9 @@ export async function requestPasswordReset(email: string, origin: string): Promi
   email = email.trim().toLowerCase();
   const site = process.env.NEXT_PUBLIC_SITE_URL || origin;
   if (supabaseConfigured()) {
-    await anonClient().auth.resetPasswordForEmail(email, { redirectTo: `${site}/` });
+    const { error } = await anonClient().auth.resetPasswordForEmail(email, { redirectTo: `${site}/` });
+    // Don't claim a reset email is on its way when the account server is down.
+    if (isAuthServiceDown(error)) throw serviceDown();
     return {};
   }
   const user = await getStore().findUserByEmail(email);
