@@ -28,9 +28,12 @@ import {
   answerPrediction,
   claimPrediction,
   type ConnectQuizOutcome,
+  isReplay,
+  localNow,
 } from "@/lib/game/engine";
 import type { LedgerEntry, PlayerState, Quiz } from "@/lib/types";
-import { findLesson, toPublicCourses } from "@/data/academy";
+import { findLesson, nextLessonFor, toPublicCourses } from "@/data/academy";
+import { CHALLENGES, CHALLENGES_BY_ID } from "@/data/challenges";
 import { runCareer, type CareerResult } from "@/lib/game/careerActions";
 import { ApiError, type Backend, type PlayerUpdate } from "./backend";
 
@@ -92,7 +95,7 @@ function requireUser(): string {
 function mutate<T extends EngineResult>(fn: (p: PlayerState, now: Date) => T): T & { state: PlayerState } {
   const db = load();
   const uid = requireUser();
-  const now = new Date();
+  const now = localNow();
   const daily = touchDaily(db.players[uid], now);
   const r = fn(daily.state, now);
   db.players[uid] = r.state;
@@ -203,7 +206,7 @@ export const browserBackend: Backend = {
         quiz: { id: quiz.id, eventId: quiz.eventId, questions: quiz.questions.map(({ id, type, skill, prompt, choices, countryIds, figureIds }) => ({ id, type, skill: skill ?? "recall", prompt, choices, countryIds, figureIds })) },
         resumed: r.resumed,
         player: r.state,
-        replay: !!r.state.quizRecords[quiz.id],
+        replay: isReplay(r.state, quiz.id),
       };
     }),
   answer: (quizId, index, choice) =>
@@ -240,7 +243,18 @@ export const browserBackend: Backend = {
     guard(() => {
       let data: Record<string, unknown> = {};
       const r = mutate((p, now) => {
-        const out: CareerResult = runCareer(p, a, { findLesson, findEvent: (id) => content.events.find((e) => e.id === id) ?? null }, now);
+        const out: CareerResult = runCareer(
+          p,
+          a,
+          {
+            findLesson,
+            findEvent: (id) => content.events.find((e) => e.id === id) ?? null,
+            findQuiz: (id) => QUIZZES.get(id) ?? null,
+            findChallenge: (id) => CHALLENGES_BY_ID.get(id) ?? null,
+            mission: { events: content.events, challenges: CHALLENGES, nextLesson: nextLessonFor },
+          },
+          now,
+        );
         data = out.data;
         return out;
       });

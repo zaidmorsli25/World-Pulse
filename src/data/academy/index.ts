@@ -57,3 +57,18 @@ export function toPublicCourses(): PublicCourse[] {
     lessons: c.lessons.map((l) => ({ ...l, courseId: c.id, questions: l.questions.map(({ skill, prompt, choices }) => ({ skill, prompt, choices })) })),
   }));
 }
+
+/**
+ * The next Academy lesson a player can take: in their specialisation or interests first, then
+ * the first course with an unfinished lesson. Used by today's mission.
+ */
+export function nextLessonFor(p: { career?: { major?: { desk: string }; prefs?: { interests?: string[] }; lessons: Record<string, unknown> } }): { id: string; title: string } | null {
+  const done = p.career?.lessons ?? {};
+  const liked = [p.career?.major?.desk, ...(p.career?.prefs?.interests ?? [])].filter(Boolean) as string[];
+  const ordered = [...COURSES].sort((a, b) => (liked.includes(b.desk) ? 1 : 0) - (liked.includes(a.desk) ? 1 : 0));
+  for (const c of ordered) {
+    const l = c.lessons.find((x) => !done[x.id]);
+    if (l) return { id: l.id, title: l.title };
+  }
+  return null;
+}

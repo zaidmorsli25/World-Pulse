@@ -251,7 +251,26 @@ export interface QuizRecord {
   xpAwarded: number;
   firstCompletedAt: string;
   lastAttemptAt: string;
+  /**
+   * Set while only some of the questions have been banked (a Quick or Standard lesson). The
+   * banked answers are locked and already paid; the rest still pay when they are answered.
+   */
+  partial?: boolean;
+  /** first answer per question while `partial` (null = not answered yet) */
+  answers?: (number | null)[];
+  /** deepest lesson finished on this story */
+  depth?: LessonDepth;
+  /** ids of the lesson's practice exercises already credited */
+  ex?: string[];
 }
+
+/** How much of a story a lesson covers: Quick (1 question), Standard (3) or Deep (all of them). */
+export const LESSON_DEPTHS = ["quick", "standard", "deep"] as const;
+export type LessonDepth = (typeof LESSON_DEPTHS)[number];
+
+/** How sure the player said they were before seeing the answer. */
+export const CONFIDENCES = ["sure", "think", "guess"] as const;
+export type Confidence = (typeof CONFIDENCES)[number];
 
 export interface DailyCounters {
   day: string; // YYYY-MM-DD (UTC)
@@ -299,7 +318,41 @@ export interface PlayerState {
   version: number;
 }
 
-export type LedgerKind = "quiz" | "explore" | "purchase" | "mission" | "achievement" | "streak" | "signup" | "trend" | "lesson" | "report" | "review" | "drill" | "dossier" | "course" | "story";
+export type LedgerKind = "quiz" | "explore" | "purchase" | "mission" | "achievement" | "streak" | "signup" | "trend" | "lesson" | "report" | "review" | "drill" | "dossier" | "course" | "story" | "practice" | "expedition" | "challenge" | "daily";
+
+/** One step of today's mission (the guided daily session). */
+export type MissionStep =
+  | { kind: "review"; cards: string[]; done: boolean }
+  | { kind: "story"; eventId: string; quizId: string; title: string; depth: LessonDepth; done: boolean }
+  | { kind: "map"; countries: string[]; done: boolean; score?: number }
+  | { kind: "challenge"; id: string; done: boolean; correct?: boolean }
+  | { kind: "lesson"; lessonId: string; title: string; done: boolean }
+  | { kind: "drill"; drillId: string; done: boolean };
+
+export interface DailyMission {
+  day: string;
+  /** the commitment the plan was built for */
+  minutes: number;
+  steps: MissionStep[];
+  startedAt: string;
+  /** set when the finish reward was collected */
+  claimed?: { at: string; coins: number; xp: number };
+}
+
+/** What the player told us about themselves in onboarding (all optional, changeable in Settings). */
+export interface LearnerPrefs {
+  /** topics picked in onboarding (desk ids) */
+  interests?: string[];
+  /** 0 rarely follows news .. 3 studies international affairs */
+  familiarity?: number;
+  /** daily commitment in minutes: 3, 5, 10, 15 or 20 */
+  minutes?: number;
+  /** onboarding finished */
+  onboarded?: string;
+}
+
+/** Right/total tallies. */
+export type Tally = { r: number; t: number };
 
 /** A spaced-repetition intel card. Static cards (lessons, figures, capitals) keep only progress; news cards carry their text. */
 export interface CardState {
@@ -344,6 +397,50 @@ export interface CareerState {
   stats: { lessons: number; reports: number; reportPoints: number; bestReport: number; reviews: number; drills: number; chests: number; exercises: number; mysteries?: number };
   /** Story Mode ("The Advisor's Chair", Dec 2026); missing until the first crisis is played */
   story?: StoryState;
+  /** today's mission: the guided daily session (2.0) */
+  mission?: DailyMission;
+  prefs?: LearnerPrefs;
+  /** demonstrated accuracy by desk id and by skill ("recall", "inference", "critical", "geo") */
+  acc?: Record<string, Tally>;
+  /** how often the player is right at each confidence level */
+  calib?: Partial<Record<Confidence, Tally>>;
+  /** analyst challenges answered: id -> right (1) or wrong (0) on the first try */
+  challenges?: Record<string, 0 | 1>;
+  /** lifetime mission tallies */
+  missionStats?: { done: number; lastDay?: string };
+  /** XP earned per ISO week ("2026-W51"), kept for the last 6 weeks (leagues, weekly report) */
+  weeks?: Record<string, WeekLog>;
+  /** the daily challenge: day -> result string such as "10110" */
+  dailies?: Record<string, string>;
+  /** country mastery: ISO3 -> tallies by aspect */
+  countries?: Record<string, CountryMastery>;
+}
+
+/** What a player did in one week (for the weekly report and leagues). */
+export interface WeekLog {
+  xp: number;
+  stories: number;
+  lessons: number;
+  reviews: number;
+  /** review answers that were right (delayed recall) */
+  recall: number;
+  right: number;
+  answered: number;
+  missions: number;
+  minutes: number;
+  days: string[];
+}
+
+/** Demonstrated knowledge of one country, by aspect. Each aspect is right/total answers. */
+export interface CountryMastery {
+  /** found on the map / silhouette / neighbours */
+  geo?: Tally;
+  /** capital and flag */
+  facts?: Tally;
+  /** leaders */
+  people?: Tally;
+  /** news stories about it: questions answered */
+  news?: Tally;
 }
 
 /** One played Story Mode crisis. */

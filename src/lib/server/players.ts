@@ -1,5 +1,6 @@
 import "server-only";
-import { newPlayer, touchDaily, type EngineResult } from "@/lib/game/engine";
+import { headers } from "next/headers";
+import { GameClock, newPlayer, touchDaily, type EngineResult } from "@/lib/game/engine";
 import type { GameEvents, PlayerState, QuizAttempt } from "@/lib/types";
 import { getStore } from "./store";
 import { ConflictError } from "./store/types";
@@ -28,8 +29,10 @@ export async function withPlayer<T extends EngineResult & { attempt?: QuizAttemp
   mutate?: (p: PlayerState, now: Date) => T,
 ): Promise<{ state: PlayerState; events: GameEvents; result?: T }> {
   const store = getStore();
+  // the browser sends its UTC offset in minutes, so the player's day rolls over at their own midnight
+  const tz = Number((await headers().catch(() => null))?.get("x-wp-tz") ?? 0);
   for (let attempt = 0; attempt < 3; attempt++) {
-    const now = new Date();
+    const now = new GameClock(Date.now(), tz);
     let loaded = await store.loadPlayer(userId);
     let expected = loaded?.version ?? -1;
     let ledger = [] as EngineResult["ledger"];

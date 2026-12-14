@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildDemoContent } from "@/data/demo/events";
 import { quizMaxCoins, REWARDS, SKILL_REWARDS } from "@/lib/config";
 import { CATALOG, MAX_DISPLAY } from "@/lib/game/catalog";
-import { answerQuestion, completeQuiz, equip, exploreCountry, GameError, newPlayer, purchase, startQuiz, touchDaily, updateAvatar } from "@/lib/game/engine";
+import { answerQuestion, completeQuiz, equip, exploreCountry, GameClock, GameError, LESSON_FINISH_XP, markActive, newPlayer, purchase, startQuiz, streakView, touchDaily, updateAvatar } from "@/lib/game/engine";
 import { levelFromXp, rankIndexForLevel } from "@/lib/game/progression";
 import type { PlayerState, Quiz } from "@/lib/types";
 
@@ -30,7 +30,7 @@ describe("quiz rewards", () => {
     // Achievements (e.g. First Briefing) may add more on top; the quiz ledger entry is exact.
     const quizEntry = r.ledger.find((l) => l.kind === "quiz")!;
     expect(quizEntry.coins).toBe(base);
-    expect(quizEntry.xp).toBe(quiz.questions.reduce((a, q) => a + SKILL_REWARDS[q.skill ?? "recall"].xp, 0) + REWARDS.perfectBonusXp);
+    expect(quizEntry.xp).toBe(quiz.questions.reduce((a, q) => a + SKILL_REWARDS[q.skill ?? "recall"].xp, 0) + REWARDS.perfectBonusXp + LESSON_FINISH_XP);
     expect(r.state.coins).toBeGreaterThanOrEqual(p.coins + base);
   });
 
@@ -123,19 +123,57 @@ describe("progression", () => {
 
 describe("streaks", () => {
   const day = (d: number) => new Date(T0.getTime() + d * 86400000);
-  it("increments on consecutive days and pays the daily bonus", () => {
-    const r = touchDaily(fresh(), day(1));
-    expect(r.state.streak.count).toBe(2);
-    expect(r.ledger.some((l) => l.kind === "streak")).toBe(true);
+  const active = (p: PlayerState, d: Date) => {
+    const s = structuredClone(p);
+    const ledger = markActive(s, d);
+    return { state: s, ledger };
+  };
+  it("does not move when the player only opens the game", () => {
+    const p = active(fresh(), T0).state;
+    const r = touchDaily(p, day(1));
+    expect(r.state.streak.count).toBe(1);
+    expect(streakView(r.state, day(1)).doneToday).toBe(false);
+  });
+  it("starts at 1 on the first finished lesson and grows on consecutive days with a bonus", () => {
+    const d0 = active(fresh(), T0);
+    expect(d0.state.streak.count).toBe(1);
+    expect(d0.ledger.length).toBe(0);
+    const d1 = active(d0.state, day(1));
+    expect(d1.state.streak.count).toBe(2);
+    expect(d1.ledger.some((l) => l.kind === "streak")).toBe(true);
+    // a second lesson the same day changes nothing
+    expect(active(d1.state, day(1)).state.streak.count).toBe(2);
+  });
+  it("finishing a quiz counts as the day's activity", () => {
+    const s = answerAll(fresh(), quiz, () => 0);
+    const r = completeQuiz(s, quiz, quiz.category, T0);
+    expect(r.state.streak.count).toBe(1);
+    expect(r.state.streak.lastActiveDay).toBe("2026-06-10");
   });
   it("uses a shield for a single missed day, then resets on a longer break without taking coins", () => {
-    const p = fresh();
-    const shielded = touchDaily(p, day(2)).state;
+    const p = active(fresh(), T0).state;
+    expect(streakView(p, day(2)).shieldsNeeded).toBe(1);
+    const shielded = active(p, day(2)).state;
     expect(shielded.streak.count).toBe(2);
     expect(shielded.streak.shields).toBe(0);
-    const broken = touchDaily(shielded, day(6)).state;
+    expect(streakView(shielded, day(6)).lapsed).toBe(true);
+    expect(streakView(shielded, day(6)).count).toBe(0);
+    const broken = active(shielded, day(6)).state;
     expect(broken.streak.count).toBe(1);
     expect(broken.coins).toBeGreaterThanOrEqual(shielded.coins);
+  });
+  it("rolls the day over at the player's own midnight", () => {
+    // 01:30 UTC on 11 June is still the evening of 10 June in New York (UTC-4)
+    const ny = (iso: string) => new GameClock(Date.parse(iso), -240);
+    const p = active(fresh(), ny("2026-06-10T23:00:00Z")).state;
+    expect(p.streak.lastActiveDay).toBe("2026-06-10");
+    const sameEvening = active(p, ny("2026-06-11T01:30:00Z")).state;
+    expect(sameEvening.streak.count).toBe(1);
+    const nextEvening = active(sameEvening, ny("2026-06-11T22:00:00Z")).state;
+    expect(nextEvening.streak.count).toBe(2);
+    // a save last written on a UTC day that is "tomorrow" locally is treated as already active
+    const ahead = { ...p, streak: { ...p.streak, lastActiveDay: "2026-06-11" } };
+    expect(streakView(ahead, ny("2026-06-11T01:30:00Z")).doneToday).toBe(true);
   });
   it("is idempotent within a day", () => {
     const p = fresh();
