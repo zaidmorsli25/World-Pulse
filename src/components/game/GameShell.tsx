@@ -148,8 +148,8 @@ export function GameShell() {
       )}
 
       {news?.mode === "demo" && section === "map" && !usMode && (
-        <div className="pointer-events-none absolute bottom-24 left-1/2 z-10 -translate-x-1/2 sm:bottom-5">
-          <div className="rounded-full bg-navy-950/80 px-4 py-1.5 text-center text-xs font-semibold text-gold-300 shadow-game">Demo mode: markers show fictional, illustrative scenarios, not real news.</div>
+        <div data-testid="demo-caption" className="pointer-events-none absolute bottom-[146px] left-2 z-10 max-w-[calc(100%-80px)] sm:bottom-5 sm:left-1/2 sm:max-w-none sm:-translate-x-1/2">
+          <div className="rounded-2xl bg-navy-950/80 px-3 py-1.5 text-xs font-semibold text-gold-300 shadow-game sm:rounded-full sm:px-4 sm:text-center">Demo mode: markers show fictional, illustrative scenarios, not real news.</div>
         </div>
       )}
       {g.newsError && (

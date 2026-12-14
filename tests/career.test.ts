@@ -62,6 +62,30 @@ describe("academy content", () => {
     }
   });
 
+  it("spreads right answers across all choice positions, so always picking B can't pass", () => {
+    const counts = [0, 0, 0, 0];
+    for (const l of COURSES.flatMap((c) => c.lessons)) for (const q of l.questions) counts[q.answer]!++;
+    const total = counts.reduce((a, b) => a + b, 0);
+    for (const n of counts) expect(n / total).toBeLessThan(0.35);
+    for (const n of counts) expect(n / total).toBeGreaterThan(0.15);
+  });
+
+  it("keeps each answer key pointing at the same text after the choices are reordered", () => {
+    const { lesson } = findLesson("pow-reading")!;
+    expect(lesson.questions[0]!.choices[lesson.questions[0]!.answer]).toBe("About plus or minus 3 points");
+    expect(toPublicCourses().find((c) => c.id === "power-and-elections")!.lessons.find((l) => l.id === "pow-reading")!.questions[0]!.choices).toEqual(lesson.questions[0]!.choices);
+  });
+
+  it("starts a half-finished lesson saved under the old choice order afresh", () => {
+    const { course, lesson } = findLesson("tc-bluf")!;
+    const p = fresh();
+    p.career = { ...startLesson(p, course, lesson, T0).state.career!, pendingLesson: { id: lesson.id, answers: lesson.questions.map(() => 1) } };
+    const r = startLesson(p, course, lesson, T0);
+    expect(r.resumed).toBeNull();
+    expect(r.state.career!.pendingLesson!.answers.every((a) => a === null)).toBe(true);
+    expect(() => completeLesson(p, course, lesson, T0)).toThrow();
+  });
+
   it("never sends answer keys to the browser", () => {
     const json = JSON.stringify(toPublicCourses());
     expect(json).not.toContain('"answer"');
