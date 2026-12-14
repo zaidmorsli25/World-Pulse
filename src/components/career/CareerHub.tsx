@@ -13,6 +13,7 @@ import { Coin, XpIcon } from "../ui/icons";
 import { ItemThumb } from "../hq/HQScene";
 import { CoursesTab } from "./Courses";
 import { DrillsTab } from "./Drills";
+import { RankBadge } from "../ui/RankBadge";
 import { IntelCardsTab } from "./IntelCards";
 import { MysteryCard } from "./Mystery";
 import { ReportsTab } from "./Reports";
@@ -113,8 +114,8 @@ function AnalystCard() {
         <div className="min-w-0">
           <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/50">Analyst file</div>
           <div className="truncate font-display text-2xl font-bold">{player.username}</div>
-          <div className="text-sm font-semibold text-gold-300">
-            {info.rank.icon} {info.rank.name} · Level {info.level}
+          <div className="flex items-center gap-1.5 text-sm font-semibold text-gold-300">
+            <RankBadge index={info.rankIndex} size={16} /> {info.rank.name} · Level {info.level}
           </div>
           <div className="mt-1 text-sm text-white/75">{careerTitle(player) ?? "No specialisation yet"}</div>
         </div>

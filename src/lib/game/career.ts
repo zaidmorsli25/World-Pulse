@@ -10,6 +10,7 @@ import { dayKey, entry, GameError, localNow, settle, type EngineResult } from ".
 import { gradeExercise, gradeFieldReport, reportRewards, exerciseRewards, type FieldReportInput, type Grade } from "../learn/grade";
 import type { Course, Lesson } from "../learn/types";
 import { CATALOG } from "./catalog";
+import { FIGURES_BY_ID } from "@/data/figures";
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
 const noEvents = () => ({ achievements: [] as string[], coins: 0, xp: 0 });
@@ -73,6 +74,18 @@ export function countryTally(c: CareerState, id: string, aspect: keyof CountryMa
   const t = (m[aspect] ??= { r: 0, t: 0 });
   t.t += 1;
   if (right) t.r += 1;
+}
+
+/** The 4 things a player can show they know about a country, in the order they are usually learned. */
+export const MASTERY_ASPECTS: { id: keyof CountryMastery; label: string; how: string }[] = [
+  { id: "geo", label: "Location", how: "Name it in a map check" },
+  { id: "facts", label: "Capital", how: "Recall its capital on a review card" },
+  { id: "news", label: "Current events", how: "Answer questions on a story about it" },
+  { id: "people", label: "Leaders", how: "Recall one of its leaders on a review card" },
+];
+/** 0 to 4 stars: one for each aspect answered right at least once. */
+export function countryStars(m: CountryMastery | undefined): number {
+  return MASTERY_ASPECTS.filter((a) => (m?.[a.id]?.r ?? 0) > 0).length;
 }
 
 /**
@@ -434,6 +447,10 @@ export function reviewCard(p: PlayerState, cardId: string, choiceId: string, now
   tally(c, desk, correct);
   if (confidence) calibrate(c, confidence, correct);
   if (cardId.startsWith("C:")) countryTally(c, cardId.slice(2), "facts", correct);
+  if (cardId.startsWith("F:")) {
+    const home = FIGURES_BY_ID.get(cardId.slice(2))?.country;
+    if (home) countryTally(c, home, "people", correct);
+  }
   let coins = 0;
   let xp = 0;
   if (correct && c.today.reviewPaid < REVIEW_PAID_PER_DAY) {

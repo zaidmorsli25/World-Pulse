@@ -27,6 +27,8 @@ export interface Celebration {
   kind: "level" | "rank";
   title: string;
   body: string;
+  /** for a promotion: the new rank's name */
+  rank?: string;
 }
 
 interface Ctx {
@@ -186,7 +188,7 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
         }
       }
       if (ev.rankUp) {
-        setCelebration({ kind: "rank", title: `Promoted to ${ev.rankUp.to}!`, body: "New cosmetics and headquarters upgrades are now available." });
+        setCelebration({ kind: "rank", title: `Promoted to ${ev.rankUp.to}`, body: "Your work has been noticed.", rank: ev.rankUp.to });
         sound.play("levelup");
       } else if (ev.levelUp) {
         setCelebration({ kind: "level", title: `Level ${ev.levelUp.to}!`, body: "Your expertise in world affairs is growing." });

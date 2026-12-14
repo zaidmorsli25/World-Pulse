@@ -2,10 +2,12 @@
 import { animate, AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { levelFromXp } from "@/lib/game/progression";
-import { RARITY_STYLE } from "@/lib/game/catalog";
+import { RANKS } from "@/lib/config";
+import { CATALOG, RARITY_STYLE } from "@/lib/game/catalog";
 import type { Rarity } from "@/lib/types";
 import { useGame } from "../game/GameProvider";
-import { Coin, XpIcon } from "./icons";
+import { Coin, NavIcon, XpIcon } from "./icons";
+import { RankBadge } from "./RankBadge";
 
 /** Number that counts up/down smoothly when it changes. */
 export function AnimatedNumber({ value, className }: { value: number; className?: string }) {
@@ -101,19 +103,96 @@ export function Toasts() {
 }
 
 export function CelebrationOverlay() {
-  const { celebration, clearCelebration } = useGame();
+  const { celebration, clearCelebration, player, go } = useGame();
+  const info = levelFromXp(player.xp);
+  const idx = celebration?.rank ? RANKS.findIndex((r) => r.name === celebration.rank) : -1;
+  const promo = celebration?.kind === "rank" && idx >= 0;
+  const gifts = promo ? CATALOG.filter((i) => i.minRank === idx && i.rankReward) : [];
+  const opened = promo ? CATALOG.filter((i) => i.minRank === idx && !i.rankReward).length : 0;
+  const next = promo ? RANKS[idx + 1] : null;
   return (
     <AnimatePresence>
       {celebration && (
-        <motion.div className="fixed inset-0 z-[60] grid place-items-center bg-navy-950/60 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={clearCelebration} role="alertdialog" aria-label={celebration.title}>
-          <motion.div initial={{ scale: 0.5, rotate: -6 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: "spring", stiffness: 260, damping: 14 }} className="panel relative w-full max-w-sm overflow-hidden p-8 text-center">
+        <motion.div className="fixed inset-0 z-[80] grid place-items-center bg-navy-950/70 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={clearCelebration} role="alertdialog" aria-label={celebration.title}>
+          <motion.div initial={{ scale: 0.6, y: 20 }} animate={{ scale: 1, y: 0 }} transition={{ type: "spring", stiffness: 240, damping: 16 }} className="panel relative w-full max-w-sm overflow-hidden p-7 text-center" onClick={(e) => e.stopPropagation()}>
             <Confetti />
-            <div className="mx-auto mb-3 grid h-24 w-24 place-items-center rounded-3xl bg-gradient-to-b from-gold-300 to-gold-500 text-5xl shadow-pop">{celebration.kind === "rank" ? "🎖️" : "⭐"}</div>
-            <h2 className="font-display text-3xl font-bold text-navy-900">{celebration.title}</h2>
-            <p className="mt-2 text-navy-700">{celebration.body}</p>
-            <button className="btn btn-primary mt-6" onClick={clearCelebration} autoFocus>
-              Continue
-            </button>
+            {promo ? (
+              <>
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#b7791f]">Promotion</p>
+                <div className="mt-3 flex items-center justify-center gap-3">
+                  <RankBadge index={idx - 1} size={44} className="opacity-50" />
+                  <span className="text-navy-700/50">
+                    <NavIcon.arrowRight size={22} />
+                  </span>
+                  <motion.span initial={{ scale: 0.3, rotate: -20 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 0.25, type: "spring", stiffness: 220, damping: 10 }}>
+                    <RankBadge index={idx} size={92} />
+                  </motion.span>
+                </div>
+                <h2 className="mt-3 font-display text-3xl font-bold text-navy-900">{celebration.rank}</h2>
+                <p className="mt-1 text-navy-700">
+                  {celebration.body} You are now level {info.level}.
+                </p>
+                {(gifts.length > 0 || opened > 0) && (
+                  <ul className="mt-4 space-y-1.5 rounded-2xl bg-parchment-100 p-3 text-left text-sm text-navy-800">
+                    {gifts.map((g) => (
+                      <li key={g.id} className="flex gap-2">
+                        <span className="mt-0.5 shrink-0 text-land-600">
+                          <NavIcon.check size={16} />
+                        </span>
+                        <span>
+                          Awarded: <b>{g.name}</b>
+                        </span>
+                      </li>
+                    ))}
+                    {opened > 0 && (
+                      <li className="flex gap-2">
+                        <span className="mt-0.5 shrink-0 text-land-600">
+                          <NavIcon.check size={16} />
+                        </span>
+                        <span>
+                          {opened} new {opened === 1 ? "item" : "items"} in the shop
+                        </span>
+                      </li>
+                    )}
+                  </ul>
+                )}
+                {next && (
+                  <p className="mt-3 text-xs font-semibold text-navy-700/70">
+                    Next: {next.name} at level {next.level}
+                  </p>
+                )}
+                <div className="mt-5 flex gap-2">
+                  <button
+                    className="btn btn-ghost flex-1 ring-1 ring-navy-900/10"
+                    onClick={() => {
+                      clearCelebration();
+                      go("profile");
+                    }}
+                  >
+                    See career
+                  </button>
+                  <button className="btn btn-primary flex-1" onClick={clearCelebration} autoFocus>
+                    Continue
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="mx-auto mb-3 grid h-24 w-24 place-items-center rounded-3xl bg-gradient-to-b from-gold-300 to-gold-500 text-navy-900 shadow-pop">
+                  <NavIcon.star size={52} />
+                </div>
+                <h2 className="font-display text-3xl font-bold text-navy-900">{celebration.title}</h2>
+                <p className="mt-2 text-navy-700">{celebration.body}</p>
+                {info.nextRank && (
+                  <p className="mt-2 text-xs font-semibold text-navy-700/70">
+                    {info.nextRank.name} at level {info.nextRank.level}
+                  </p>
+                )}
+                <button className="btn btn-primary mt-6" onClick={clearCelebration} autoFocus>
+                  Continue
+                </button>
+              </>
+            )}
           </motion.div>
         </motion.div>
       )}

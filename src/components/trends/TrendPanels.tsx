@@ -57,7 +57,7 @@ export function TrendCard() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 30, opacity: 0 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          className="panel pointer-events-auto absolute inset-x-2 bottom-[78px] z-20 max-h-[40dvh] overflow-hidden sm:inset-x-auto sm:bottom-5 sm:left-24 sm:max-h-[min(34rem,calc(100dvh-12rem))] sm:w-[22rem]"
+          className="panel pointer-events-auto absolute inset-x-2 bottom-[78px] z-20 max-h-[40dvh] overflow-hidden sm:inset-x-auto sm:bottom-5 sm:left-[128px] sm:max-h-[min(34rem,calc(100dvh-12rem))] sm:w-[22rem]"
           aria-label={`Trend: ${t.name}`}
         >
           <div className="flex h-full max-h-[inherit] flex-col">
