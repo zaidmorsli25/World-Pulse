@@ -381,6 +381,16 @@ function NewsLessonHost() {
         g.closeNewsLesson();
         g.openEvent(event.id);
       }}
+      // not in the middle of today's mission, which has its own next step
+      onApply={
+        req.onContinue
+          ? undefined
+          : (id) => {
+              g.closeNewsLesson();
+              g.openEvent(null);
+              g.playChapter(id);
+            }
+      }
     />
   );
 }

@@ -52,6 +52,7 @@ export function LessonPlayer({
   continueLabel,
   onFullBriefing,
   onDeeper,
+  onApply,
 }: {
   event: NewsEvent;
   depth: LessonDepth;
@@ -63,13 +64,15 @@ export function LessonPlayer({
   onFullBriefing?: () => void;
   /** offered on the finish screen when there is more of the story to learn */
   onDeeper?: (d: LessonDepth) => void;
+  /** opens a Story Mode crisis that applies the lesson; leave out to hide the suggestion */
+  onApply?: (chapterId: string) => void;
 }) {
   return (
-    <LessonShell key={`${event.id}:${depth}:${open ? 1 : 0}`} event={event} depth={depth} open={open} onClose={onClose} onContinue={onContinue} continueLabel={continueLabel} onFullBriefing={onFullBriefing} onDeeper={onDeeper} />
+    <LessonShell key={`${event.id}:${depth}:${open ? 1 : 0}`} event={event} depth={depth} open={open} onClose={onClose} onContinue={onContinue} continueLabel={continueLabel} onFullBriefing={onFullBriefing} onDeeper={onDeeper} onApply={onApply} />
   );
 }
 
-function LessonShell({ event: e, depth, open, onClose, onContinue, continueLabel, onFullBriefing, onDeeper }: Parameters<typeof LessonPlayer>[0]) {
+function LessonShell({ event: e, depth, open, onClose, onContinue, continueLabel, onFullBriefing, onDeeper, onApply }: Parameters<typeof LessonPlayer>[0]) {
   const g = useGame();
   const { backend, toast } = g;
   const [quiz, setQuiz] = useState<PublicQuiz | null>(null);
@@ -224,7 +227,7 @@ function LessonShell({ event: e, depth, open, onClose, onContinue, continueLabel
       ) : !cards || !quiz ? (
         <div className="grid place-items-center py-24 font-display text-navy-700/70">Preparing your lesson…</div>
       ) : result ? (
-        <LessonDone e={e} depth={depth} result={result} practice={practice} sensitive={sensitive} streakGrew={g.player.streak.lastActiveDay !== activeBefore.current && g.player.streak.count > 0} streakWas={streakBefore.current} onContinue={onContinue ?? onClose} continueLabel={continueLabel ?? "Done"} onFullBriefing={onFullBriefing} onDeeper={onDeeper} />
+        <LessonDone e={e} depth={depth} result={result} practice={practice} sensitive={sensitive} streakGrew={g.player.streak.lastActiveDay !== activeBefore.current && g.player.streak.count > 0} streakWas={streakBefore.current} onContinue={onContinue ?? onClose} continueLabel={continueLabel ?? "Done"} onFullBriefing={onFullBriefing} onDeeper={onDeeper} onApply={onApply} />
       ) : (
         <Slide id={pos}>
           {card!.kind === "headline" && (
@@ -343,6 +346,7 @@ function LessonDone({
   continueLabel,
   onFullBriefing,
   onDeeper,
+  onApply,
 }: {
   e: NewsEvent;
   depth: LessonDepth;
@@ -355,15 +359,12 @@ function LessonDone({
   continueLabel: string;
   onFullBriefing?: () => void;
   onDeeper?: (d: LessonDepth) => void;
+  onApply?: (chapterId: string) => void;
 }) {
-  const { player, news, playChapter, openEvent } = useGame();
+  const { player, news } = useGame();
   const desk = DESKS_BY_ID.get(deskOf(e.category))!;
   // not after a tragedy: a game about it would strike the wrong note
-  const apply = sensitive || e.focus === "us" ? null : chapterFor(player, e.category);
-  const onLeave = () => {
-    onContinue();
-    openEvent(null);
-  };
+  const apply = !onApply || sensitive || e.focus === "us" ? null : chapterFor(player, e.category);
   const terms = (e.briefing.keyTerms ?? []).filter((k) => k.term && k.meaning).slice(0, 4);
   const practiceRight = Object.values(practice).filter(Boolean).length;
   const practiceTotal = Object.keys(practice).length;
@@ -449,10 +450,7 @@ function LessonDone({
 
       {apply && (
         <button
-          onClick={() => {
-            onLeave();
-            playChapter(apply.chapter.id);
-          }}
+          onClick={() => onApply?.(apply.chapter.id)}
           data-testid="apply-in-story"
           className="mt-4 flex w-full items-center gap-3 rounded-3xl border-2 border-[#9b6bff]/50 bg-[#9b6bff]/[0.08] p-4 text-left transition hover:border-[#7c4ddb]"
         >
