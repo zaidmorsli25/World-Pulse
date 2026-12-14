@@ -487,6 +487,7 @@ export const DRILLS = [
   { id: "claim-check", name: "Claim Check", desk: "tradecraft", max: 10, blurb: "Fact, allegation, opinion or prediction? Sort the statements fast." },
   { id: "flag-frenzy", name: "Flag Frenzy", desk: "diplomacy", max: 12, blurb: "Name the country from its flag before the timer runs out." },
   { id: "border-patrol", name: "Border Patrol", desk: "security", max: 10, blurb: "Who are a country's neighbours? Pick the one that shares a border." },
+  { id: "size-up", name: "Size Up", desk: "economy", max: 12, blurb: "Two countries, one question: which has more people, the bigger economy or more land?" },
 ] as const;
 export type DrillId = (typeof DRILLS)[number]["id"];
 export const DRILL_PAID_RUNS = 3;

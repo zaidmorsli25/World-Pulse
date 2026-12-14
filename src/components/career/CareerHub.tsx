@@ -35,7 +35,7 @@ export function AcademySection() {
             openAcademy(t);
           }}
           tabs={[
-            { id: "career", label: "Career", badge: left || undefined },
+            { id: "career", label: "Overview", badge: left || undefined },
             { id: "courses", label: "Courses" },
             { id: "cards", label: "Intel cards", badge: due || undefined },
             { id: "drills", label: "Drills" },

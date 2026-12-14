@@ -33,6 +33,7 @@ import { CelebrationOverlay, CoinAmount, timeAgo, Toasts, XpAmount, XPBar } from
 import { NavIcon } from "../ui/icons";
 import { RankBadge } from "../ui/RankBadge";
 import { useGame, type Section } from "./GameProvider";
+import { WeeklyReport } from "./WeeklyReport";
 import { WelcomeIntro } from "./WelcomeIntro";
 
 export interface Filters {
@@ -337,6 +338,7 @@ export function GameShell() {
       <Toasts />
       <CelebrationOverlay />
       <WelcomeIntro />
+      <WeeklyReport />
     </div>
   );
 }

@@ -91,7 +91,7 @@ export function dailyQuiz(day: string): DailyQuestion[] {
   return out;
 }
 
-export const toPublicDaily = (qs: DailyQuestion[]): PublicDailyQuestion[] => qs.map(({ answer: _a, why: _w, ...rest }) => rest);
+export const toPublicDaily = (qs: DailyQuestion[]): PublicDailyQuestion[] => qs.map(({ kind, label, context, prompt, choices, desk, country }) => ({ kind, label, context, prompt, choices, desk, country }));
 
 /** The player's result so far today: one character per answered question, "1" right, "0" wrong. */
 export const dailyProgress = (p: PlayerState, now: Date): string => p.career?.dailies?.[dayKey(now)] ?? "";

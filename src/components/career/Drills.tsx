@@ -7,12 +7,13 @@ import { careerOf, DRILL_PAID_RUNS, DRILLS, type DrillId } from "@/lib/game/care
 import { DESKS_BY_ID, type DeskId } from "@/lib/game/desks";
 import { COUNTRIES, COUNTRY_BY_ID, useWorld } from "@/lib/client/world";
 import { sound } from "@/lib/client/sound";
+import { COUNTRY_PROFILES } from "@/data/countryProfiles";
 import { FIGURES } from "@/data/figures";
 import { BLOCS, CHOKEPOINTS, CLAIMS, type ClaimKind } from "@/data/drills";
 import { useGame } from "../game/GameProvider";
 import { useLayer } from "../ui/Modal";
 import { Confetti } from "../ui/bits";
-import { Coin, XpIcon } from "../ui/icons";
+import { Coin, NavIcon, XpIcon } from "../ui/icons";
 import { MysteryCard } from "./Mystery";
 import { DeskGlyph, GlassCard } from "./ui";
 
@@ -35,15 +36,16 @@ interface Question {
   map?: { kind: "pick" } | { kind: "dot"; lat: number; lng: number };
 }
 
-const DRILL_ART: Record<DrillId, { emoji: string; time: number; how: string }> = {
-  "map-blitz": { emoji: "🗺️", time: 15, how: "A country name appears. Tap it on the map before the clock runs out." },
-  "capital-rush": { emoji: "🏛️", time: 8, how: "Pick the capital city of each country. 8 seconds a question." },
-  "whos-who": { emoji: "🎩", time: 10, how: "Match each leader to the office they hold, or the office to its holder." },
-  "bloc-builder": { emoji: "🧩", time: 10, how: "Spot who is in (or out of) NATO, the EU, ASEAN, OPEC, BRICS and more." },
-  "chokepoint-run": { emoji: "⚓", time: 12, how: "Read the clue, look at the map, and name the strait or canal." },
-  "claim-check": { emoji: "🔎", time: 10, how: "Is it a fact, an allegation, an opinion or a prediction? Sort it fast." },
-  "flag-frenzy": { emoji: "🏳️", time: 7, how: "A flag appears. Pick the country it belongs to. 7 seconds a flag." },
-  "border-patrol": { emoji: "🛂", time: 10, how: "You'll see a country. Pick the only option that shares a land border with it." },
+const DRILL_ART: Record<DrillId, { icon: keyof typeof NavIcon; time: number; how: string }> = {
+  "map-blitz": { icon: "map", time: 15, how: "A country name appears. Tap it on the map before the clock runs out." },
+  "capital-rush": { icon: "pin", time: 8, how: "Pick the capital city of each country. 8 seconds a question." },
+  "whos-who": { icon: "figures", time: 10, how: "Match each leader to the office they hold, or the office to its holder." },
+  "bloc-builder": { icon: "users", time: 10, how: "Spot who is in (or out of) NATO, the EU, ASEAN, OPEC, BRICS and more." },
+  "chokepoint-run": { icon: "globe", time: 12, how: "Read the clue, look at the map, and name the strait or canal." },
+  "claim-check": { icon: "search", time: 10, how: "Is it a fact, an allegation, an opinion or a prediction? Sort it fast." },
+  "flag-frenzy": { icon: "bolt", time: 7, how: "A flag appears. Pick the country it belongs to. 7 seconds a flag." },
+  "border-patrol": { icon: "shield", time: 10, how: "You'll see a country. Pick the only option that shares a land border with it." },
+  "size-up": { icon: "scale", time: 8, how: "Two countries appear. Pick the one with more people, the bigger economy or the larger area." },
 };
 
 // ---------------------------------------------------------------- question builders
@@ -160,8 +162,35 @@ function borderPatrol(n: number): Question[] {
   });
 }
 
+const fmtPeople = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(2)} billion` : n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)} million` : `${Math.round(n / 1000)} thousand`);
+const fmtMoney = (bn: number) => (bn >= 1000 ? `$${(bn / 1000).toFixed(1)} trillion` : `$${Math.round(bn)} billion`);
+const fmtArea = (km: number) => `${Math.round(km).toLocaleString()} km²`;
+const SIZE_METRICS: { ask: string; value: (id: string) => number | null; fmt: (v: number) => string }[] = [
+  { ask: "Which has more people?", value: (id) => COUNTRY_PROFILES[id]?.population ?? null, fmt: fmtPeople },
+  { ask: "Which has the bigger economy (GDP)?", value: (id) => COUNTRY_PROFILES[id]?.gdpUsdBn ?? null, fmt: fmtMoney },
+  { ask: "Which has the larger area?", value: (id) => COUNTRY_BY_ID.get(id)?.areaKm2 ?? null, fmt: fmtArea },
+];
+
+function sizeUp(n: number): Question[] {
+  const pool = SOVEREIGN.filter((c) => COUNTRY_PROFILES[c.id]);
+  const out: Question[] = [];
+  for (let tries = 0; out.length < n && tries < n * 30; tries++) {
+    const m = SIZE_METRICS[out.length % SIZE_METRICS.length];
+    const [a, b] = pick(pool, 2);
+    const va = m.value(a.id);
+    const vb = m.value(b.id);
+    // skip pairs that are too close to call from general knowledge
+    if (!va || !vb || Math.max(va, vb) / Math.min(va, vb) < 1.25) continue;
+    const big = va > vb ? a : b;
+    out.push({ prompt: `${a.flag} ${a.name}  or  ${b.flag} ${b.name}`, sub: m.ask, choices: [a, b].map((o) => ({ id: o.id, label: `${o.flag} ${o.name}` })), answer: big.id, why: `${a.name}: ${m.fmt(va)}. ${b.name}: ${m.fmt(vb)}.` });
+  }
+  return out;
+}
+
 function build(id: DrillId, n: number): Question[] {
   switch (id) {
+    case "size-up":
+      return sizeUp(n);
     case "flag-frenzy":
       return flagFrenzy(n);
     case "border-patrol":
@@ -183,17 +212,23 @@ function build(id: DrillId, n: number): Question[] {
 
 // ---------------------------------------------------------------- tab
 
-export function DrillsTab() {
+function DrillIcon({ id, size }: { id: DrillId; size: number }) {
+  const Icon = NavIcon[DRILL_ART[id].icon];
+  return <Icon size={size} />;
+}
+
+export function DrillsTab({ bare = false }: { bare?: boolean }) {
   const { player } = useGame();
   const [active, setActive] = useState<Drill | null>(null);
   const c = useMemo(() => (player ? careerOf(player) : null), [player]);
   if (!c) return null;
   return (
     <div className="space-y-4">
-      <GlassCard className="p-5">
+      {bare && <h2 className="font-display text-xl font-bold text-white">Training drills</h2>}
+      <GlassCard className={`p-5 ${bare ? "hidden" : ""}`}>
         <div className="flex flex-wrap items-center gap-4">
-          <div className="text-4xl" aria-hidden>
-            🎮
+          <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/10 text-gold-300" aria-hidden>
+            <NavIcon.play size={30} />
           </div>
           <div className="min-w-0 flex-1">
             <h2 className="font-display text-xl font-bold text-white">Training drills</h2>
@@ -203,7 +238,7 @@ export function DrillsTab() {
           </div>
         </div>
       </GlassCard>
-      <MysteryCard wide />
+      {!bare && <MysteryCard wide />}
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {DRILLS.map((d) => {
           const desk = DESKS_BY_ID.get(d.desk as DeskId)!;
@@ -222,8 +257,8 @@ export function DrillsTab() {
               className="group relative overflow-hidden rounded-3xl p-5 text-left ring-1 ring-white/10"
               style={{ background: `radial-gradient(120% 90% at 85% 0%, ${desk.glow}55, transparent 60%), linear-gradient(160deg, ${desk.color}cc, #0b1628 75%)` }}
             >
-              <div className="pointer-events-none absolute -right-4 -top-6 text-[110px] opacity-25 transition group-hover:scale-110 group-hover:opacity-40" aria-hidden>
-                {DRILL_ART[d.id].emoji}
+              <div className="pointer-events-none absolute -right-5 -top-5 text-white opacity-15 transition group-hover:scale-110 group-hover:opacity-25" aria-hidden>
+                <DrillIcon id={d.id} size={124} />
               </div>
               <div className="relative">
                 <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/70">
@@ -361,7 +396,7 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
       <div className="pointer-events-none absolute inset-0" style={{ background: `radial-gradient(70% 50% at 50% 0%, ${desk.color}55, transparent 70%)` }} />
       <header className="relative flex items-center gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
         <span className="text-2xl" aria-hidden>
-          {art.emoji}
+          <DrillIcon id={drill.id} size={26} />
         </span>
         <div className="min-w-0 flex-1">
           <div className="font-display text-lg font-bold">{drill.name}</div>
@@ -392,7 +427,7 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
         {stage === "intro" && (
           <div className="mx-auto flex max-w-lg flex-col items-center px-6 py-14 text-center">
             <motion.div initial={{ scale: 0.6, rotate: -10 }} animate={{ scale: 1, rotate: 0 }} className="grid h-28 w-28 place-items-center rounded-[32px] text-6xl shadow-2xl ring-1 ring-white/20" style={{ background: `linear-gradient(150deg, ${desk.glow}, ${desk.color})` }}>
-              {art.emoji}
+              <DrillIcon id={drill.id} size={56} />
             </motion.div>
             <h2 className="mt-6 font-display text-3xl font-bold">{drill.name}</h2>
             <p className="mt-3 text-white/75">{art.how}</p>

@@ -196,7 +196,7 @@ export function DailyCard({ tone = "dark" }: { tone?: "dark" | "light" }) {
       <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl ${done ? "bg-land-500 text-white" : "bg-gradient-to-br from-[#ffb020] to-[#f97316] text-white"} shadow-pop`}>
         <NavIcon.calendar size={30} />
       </span>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-[11rem] flex-1">
         <p className={`text-[11px] font-bold uppercase tracking-[0.18em] ${dark ? "text-[#ffcf8a]" : "text-[#b4530a]"}`}>Daily 5</p>
         <h3 className={`font-display text-xl font-bold leading-tight ${dark ? "text-white" : "text-navy-900"}`}>{done ? `Today: ${result.split("").filter((x) => x === "1").length} of ${DAILY_SIZE}` : "5 questions, the same for everyone"}</h3>
         <p className={`text-sm ${dark ? "text-white/70" : "text-navy-700"}`}>{done ? `A new set arrives in ${untilReset()}.` : `About 2 minutes. Up to ${DAILY_SIZE * DAILY_REWARD.coins + DAILY_REWARD.perfectCoins} coins, and you can compare your result.`}</p>

@@ -17,7 +17,7 @@ function StoryCard() {
             <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#9b6bff] to-[#5a2fc2] text-white shadow-pop">
               <NavIcon.story size={34} />
             </span>
-            <span className="min-w-0 flex-1">
+            <span className="min-w-[11rem] flex-1">
               <span className="block text-[11px] font-bold uppercase tracking-[0.18em] text-[#dcc2ff]">Story Mode</span>
               <span className="block font-display text-2xl font-bold text-white">The Advisor&apos;s Chair</span>
               <span className="block text-sm text-white/70">
@@ -43,7 +43,7 @@ export function PlaySection() {
         </div>
         <LeagueCard />
         <MysteryCard wide />
-        <DrillsTab />
+        <DrillsTab bare />
       </div>
     </DarkSection>
   );

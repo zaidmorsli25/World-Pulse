@@ -15,6 +15,13 @@ import { resetTimeLocal, SectionPanel, timeAgo, untilReset } from "../ui/bits";
 import { Guide } from "../ui/Guide";
 import { CATEGORY_META, CategoryIcon, Coin, NavIcon, XpIcon } from "../ui/icons";
 
+/** Bonus goals keep an emoji in their data (older saves refer to them); the card draws a line icon instead. */
+const GOAL_ICON: Record<string, keyof typeof NavIcon> = { "📰": "briefing", "🗞️": "briefing", "🧭": "explore", "🌍": "globe", "🤝": "users", "💯": "star", "📈": "trends", "🧑‍💼": "figures", "✅": "check" };
+const goalIcon = (emoji: string) => {
+  const Icon = NavIcon[GOAL_ICON[emoji] ?? "target"];
+  return <Icon size={22} />;
+};
+
 export function MissionsCard() {
   const { player, backend, run } = useGame();
   return (
@@ -32,7 +39,7 @@ export function MissionsCard() {
           const claimed = player.missions.claimed.includes(id);
           return (
             <li key={id} className={`flex items-center gap-3 rounded-2xl p-3 ring-1 transition ${done && !claimed ? "bg-gold-400/15 ring-gold-400/60" : "bg-white/5 ring-white/10"}`}>
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-2xl">{m.icon}</span>
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-gold-300">{goalIcon(m.icon)}</span>
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold leading-snug">{m.title}</p>
                 <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-white/15">
@@ -51,7 +58,7 @@ export function MissionsCard() {
                 </div>
               </div>
               {claimed ? (
-                <span className="chip shrink-0 bg-land-500 text-white">✓ Claimed</span>
+                <span className="chip shrink-0 bg-land-500 text-white">Claimed</span>
               ) : done ? (
                 <button className="btn btn-primary shrink-0 animate-pulse !px-3 !py-1.5 text-sm" onClick={() => run(backend.claimMission(id))}>
                   Claim
