@@ -218,6 +218,7 @@ export function GameShell() {
               trends={g.trends}
               lensTrendId={section === "map" ? g.lensTrendId : null}
               trendLinesAlways={settings.trendLinesAlways}
+              mapLife={settings.mapLife}
             />
           </motion.div>
         )}
