@@ -56,13 +56,66 @@ export async function recordDaily(day: string, right: number): Promise<number[]>
 
 const metricsKey = (day: string) => `metrics:${day}`;
 
-/** Adds 1 to a named counter for the day (UTC). Counts only: nothing about who did it. */
-export async function bumpMetric(name: string): Promise<void> {
+/** Adds 1 to each named counter for the day (UTC), in one write. Counts only: nothing about who did it. */
+export async function bumpMetrics(names: string[]): Promise<void> {
+  if (!names.length) return;
   const day = new Date().toISOString().slice(0, 10);
   const store = getStore();
   const cur = (await store.getMeta<Record<string, number>>(metricsKey(day)).catch(() => null)) ?? {};
-  cur[name] = (cur[name] ?? 0) + 1;
+  for (const name of names) cur[name] = (cur[name] ?? 0) + 1;
   await store.setMeta(metricsKey(day), cur).catch(() => {});
+}
+export const bumpMetric = (name: string) => bumpMetrics([name]);
+
+/**
+ * Counters for a player's first learning of the day: how many players were active, and how many of
+ * them signed up exactly 1, 7 or 30 days ago (for day-1, day-7 and day-30 retention). Returns the
+ * names to bump, or none when this was not the day's first learning.
+ */
+export function activeMetrics(before: PlayerState | null, after: PlayerState, now: GameClock): string[] {
+  const day = dayKey(now);
+  if (after.streak.lastActiveDay !== day || before?.streak.lastActiveDay === day) return [];
+  const out = ["active"];
+  if (!before?.streak.lastActiveDay) out.push("first_active");
+  const age = Math.round((Date.parse(day) - Date.parse(after.createdAt.slice(0, 10))) / 86400000);
+  if (age === 1) out.push("active_d1");
+  if (age === 7) out.push("active_d7");
+  if (age === 30) out.push("active_d30");
+  return out;
+}
+
+/** The figures that answer the measurement questions, worked out from the raw daily counters. */
+export function summarize(days: Record<string, Record<string, number>>) {
+  const sum = (k: string) => Object.values(days).reduce((n, d) => n + (d[k] ?? 0), 0);
+  const pct = (a: number, b: number) => (b > 0 ? Math.round((a / b) * 100) : null);
+  const keys = Object.keys(days).sort();
+  const back = (day: string, n: number) => new Date(Date.parse(day) - n * 86400000).toISOString().slice(0, 10);
+  // retention: of the players who signed up N days before a day, how many learned on that day
+  const retention = (n: number, key: string) => {
+    let came = 0;
+    let cohort = 0;
+    for (const day of keys) {
+      const signups = days[back(day, n)]?.signup;
+      if (!signups) continue;
+      cohort += signups;
+      came += days[day][key] ?? 0;
+    }
+    return { percent: pct(came, cohort), returned: came, signedUp: cohort };
+  };
+  const started = sum("lesson_start");
+  const finished = sum("lesson_quick") + sum("lesson_standard") + sum("lesson_deep");
+  return {
+    delayedRecall: { note: "Review answers on cards last seen 8 or more days earlier", percent: pct(sum("recall8_right"), sum("recall8_total")), answers: sum("recall8_total") },
+    allReviews: { percent: pct(sum("review_right"), sum("review_total")), answers: sum("review_total") },
+    firstLesson: { signups: sum("signup"), onboarded: sum("onboarded"), learnedOnce: sum("first_active"), percent: pct(sum("first_active"), sum("signup")) },
+    retention: { day1: retention(1, "active_d1"), day7: retention(7, "active_d7"), day30: retention(30, "active_d30") },
+    lessons: { started, finished, percentFinished: pct(finished, started), quick: sum("lesson_quick"), standard: sum("lesson_standard"), deep: sum("lesson_deep") },
+    missions: { built: sum("mission_built"), finished: sum("mission_done"), percentFinished: pct(sum("mission_done"), sum("mission_built")) },
+    activePlayerDays: sum("active"),
+    sampleLesson: { started: sum("try_lesson_start"), finished: sum("try_lesson_done"), wentToSignup: sum("try_signup_click") },
+    sources: { opened: sum("source_open") },
+    social: { friendsAdded: sum("friend_added"), duelsCreated: sum("duel_created"), duelsFinished: sum("duel_finished"), groupsCreated: sum("group_created"), daily5: sum("daily5_done") },
+  };
 }
 
 export async function readMetrics(days: number): Promise<Record<string, Record<string, number>>> {

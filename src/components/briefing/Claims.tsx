@@ -3,6 +3,7 @@
 // is, and (for live news) which published reports support it.
 import { useState } from "react";
 import type { Claim, ClaimKind, SourceRef } from "@/lib/types";
+import { ping } from "@/lib/client/metric";
 import { fmtDate } from "../ui/bits";
 import { NavIcon } from "../ui/icons";
 
@@ -20,10 +21,18 @@ function sourceSummary(refs: SourceRef[]): string {
   return pubs.length <= 1 ? (pubs[0] ?? "") : `${pubs[0]} + ${pubs.length - 1}`;
 }
 
+/**
+ * A confirmed report that someone said something. The saying is established; whether what they
+ * said is true is a separate question, so it gets its own label.
+ */
+const SAID = /\b(said|says|say|stated|announced|declared|claimed|told|according to|insisted|warned|promised|vowed|pledged|denied|argued)\b/i;
+export const isStatement = (c: Claim) => c.kind === "fact" && SAID.test(c.text);
+const STATEMENT = { label: "Statement", cls: "bg-[#6b2fa3]/12 text-[#5a2590]", tip: "It is confirmed that this was said. Whether it is true is a separate question" };
+
 function ClaimRow({ c, sources, size }: { c: Claim; sources: Map<string, SourceRef>; size: "md" | "lg" }) {
   const [open, setOpen] = useState(false);
   const refs = (c.sources ?? []).map((id) => sources.get(id)).filter((s): s is SourceRef => !!s);
-  const k = CLAIM_KIND[c.kind] ?? CLAIM_KIND.fact;
+  const k = isStatement(c) ? STATEMENT : (CLAIM_KIND[c.kind] ?? CLAIM_KIND.fact);
   return (
     <li className={`leading-relaxed text-navy-900 ${size === "lg" ? "text-[17px]" : ""}`}>
       <div className="flex gap-3">
@@ -33,7 +42,12 @@ function ClaimRow({ c, sources, size }: { c: Claim; sources: Map<string, SourceR
         <span className="min-w-0">
           {c.text}{" "}
           {refs.length > 0 && (
-            <button onClick={() => setOpen((o) => !o)} aria-expanded={open} className="ml-0.5 inline-flex translate-y-[-1px] items-center gap-1 rounded-full border border-navy-900/15 bg-white px-2 py-px align-middle text-[11px] font-semibold text-navy-700 transition hover:border-ocean-500 hover:text-ocean-700" title="Show the reporting behind this statement">
+            <button
+              onClick={() => {
+                if (!open) ping("source_open");
+                setOpen((o) => !o);
+              }}
+              aria-expanded={open} className="ml-0.5 inline-flex translate-y-[-1px] items-center gap-1 rounded-full border border-navy-900/15 bg-white px-2 py-px align-middle text-[11px] font-semibold text-navy-700 transition hover:border-ocean-500 hover:text-ocean-700" title="Show the reporting behind this statement">
               <NavIcon.link size={11} />
               {sourceSummary(refs)}
             </button>

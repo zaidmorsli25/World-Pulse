@@ -423,7 +423,7 @@ export function dueCards(p: PlayerState, now: Date = localNow()): string[] {
  * review); a wrong one sends it back to box 1. Stated confidence tunes the schedule: a certain,
  * correct answer skips a box, while a correct guess stays put and comes back sooner.
  */
-export function reviewCard(p: PlayerState, cardId: string, choiceId: string, now: Date, confidence?: Confidence): EngineResult & { correct: boolean; box: number; mastered: boolean; nextDays: number } {
+export function reviewCard(p: PlayerState, cardId: string, choiceId: string, now: Date, confidence?: Confidence): EngineResult & { correct: boolean; box: number; mastered: boolean; nextDays: number; fromBox: number } {
   const card = p.career?.cards[cardId];
   if (!card) throw new GameError("unknown_card", "That card isn't in your collection.", 404);
   const day = dayKey(now);
@@ -433,6 +433,7 @@ export function reviewCard(p: PlayerState, cardId: string, choiceId: string, now
   const k = c.cards[cardId];
   const correct = choiceId === cardId;
   k.seen += 1;
+  const fromBox = k.box;
   const wasMastered = k.box >= MASTERED_BOX;
   if (correct) {
     k.right += 1;
@@ -471,7 +472,7 @@ export function reviewCard(p: PlayerState, cardId: string, choiceId: string, now
     addDeskXp(s, desk, xp, now);
     ledger.push(entry(s.userId, "review", coins, xp, cardId, mastered ? "Intel card mastered" : "Intel card review", now));
   }
-  return { ...settle(p, s, ledger, now), correct, box: k.box, mastered, nextDays };
+  return { ...settle(p, s, ledger, now), correct, box: k.box, mastered, nextDays, fromBox };
 }
 
 export const masteredCards = (p: PlayerState) => Object.values(p.career?.cards ?? {}).filter((c) => c.box >= MASTERED_BOX).length;

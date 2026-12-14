@@ -87,7 +87,7 @@ export function runCareer(p: PlayerState, a: CareerAction, ctx: CareerContext, n
     }
     case "review": {
       const r = reviewCard(p, a.cardId, a.choiceId, now, a.confidence);
-      return { ...r, data: { correct: r.correct, box: r.box, mastered: r.mastered, nextDays: r.nextDays } };
+      return { ...r, data: { correct: r.correct, box: r.box, mastered: r.mastered, nextDays: r.nextDays, fromBox: r.fromBox } };
     }
     case "drill": {
       const r = finishDrill(p, a.drillId, a.score, now);

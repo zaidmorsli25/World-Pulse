@@ -4,6 +4,7 @@
 // the server for signed-in players). Nothing is saved, and the end invites the visitor to sign up.
 import { useEffect, useMemo, useState } from "react";
 import type { Backend } from "@/lib/client/backend";
+import { ping } from "@/lib/client/metric";
 import { sound } from "@/lib/client/sound";
 import { buildExercises, isSensitive, splitHeadline, type Exercise } from "@/lib/learn/newsLesson";
 import type { Claim, NewsEvent } from "@/lib/types";
@@ -52,7 +53,10 @@ export function TryLesson({ backend, open, onClose, onSignup }: { backend: Backe
       .then((n) => {
         if (!alive) return;
         const e = pickSample(n.events);
-        if (e) setEvent(e);
+        if (e) {
+          setEvent(e);
+          ping("try_lesson_start");
+        }
         else setError("There is no sample lesson right now. Create an account to see today's stories.");
       })
       .catch(() => alive && setError("The sample lesson could not load. Check your connection and try again."));
@@ -69,7 +73,10 @@ export function TryLesson({ backend, open, onClose, onSignup }: { backend: Backe
     if (pos + 1 < cards.length) {
       setPos(pos + 1);
       sound.play("page");
-    } else setDone(true);
+    } else {
+      setDone(true);
+      ping("try_lesson_done");
+    }
   };
 
   let verdict: Verdict = null;
@@ -122,7 +129,14 @@ export function TryLesson({ backend, open, onClose, onSignup }: { backend: Backe
               </li>
             ))}
           </ul>
-          <button className="btn btn-primary mt-6 w-full text-lg" onClick={onSignup} data-testid="try-signup">
+          <button
+            className="btn btn-primary mt-6 w-full text-lg"
+            onClick={() => {
+              ping("try_signup_click");
+              onSignup();
+            }}
+            data-testid="try-signup"
+          >
             Create a free account to keep going
           </button>
           <button className="mt-3 text-sm font-semibold text-navy-700/70 underline decoration-dotted underline-offset-4" onClick={onClose}>
