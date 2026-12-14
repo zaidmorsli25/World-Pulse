@@ -38,6 +38,7 @@ const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("mission"), minutes: z.number().int().min(1).max(60).optional() }),
   z.object({ action: z.literal("mission_map"), found: z.record(z.string().length(3), z.boolean()) }),
   z.object({ action: z.literal("mission_claim") }),
+  z.object({ action: z.literal("mission_skip") }),
   z.object({ action: z.literal("challenge"), id, choice: z.number().int().min(0).max(10), confidence: conf.optional() }),
   z.object({ action: z.literal("prefs"), interests: z.array(z.string().max(30)).max(12).optional(), familiarity: z.number().int().min(0).max(3).optional(), minutes: z.number().int().min(1).max(60).optional(), onboarded: z.boolean().optional() }),
 ]);

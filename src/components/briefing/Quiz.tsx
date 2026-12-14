@@ -6,28 +6,18 @@ import { sound } from "@/lib/client/sound";
 import { levelFromXp } from "@/lib/game/progression";
 import type { NewsEvent, PublicQuiz, QuestionSkill } from "@/lib/types";
 import { SKILL_REWARDS } from "@/lib/config";
-import { FigureBadge } from "../figures/FigureBadge";
 import { useGame } from "../game/GameProvider";
 import { AnimatedNumber, Confetti, XPBar } from "../ui/bits";
 import { Coin, XpIcon } from "../ui/icons";
-import { CountrySilhouette, LETTERS, QuizRegionMap } from "./MiniMap";
+import { QuestionBody, TYPE_LABEL } from "../lesson/QuestionBody";
 
-const TYPE_LABEL: Record<string, string> = {
-  multiple_choice: "Multiple choice",
-  true_false: "True or false",
-  country_id: "Identify the country",
-  figure_id: "Identify the leader",
-  cause_effect: "Cause and effect",
-  map: "Map challenge",
-};
-
-const SKILL_STYLE: Record<QuestionSkill, { cls: string; icon: string }> = {
+export const SKILL_STYLE: Record<QuestionSkill, { cls: string; icon: string }> = {
   recall: { cls: "bg-ocean-400/15 text-ocean-700", icon: "🧠" },
   inference: { cls: "bg-[#8e4ec6]/15 text-[#6b2fa3]", icon: "🔎" },
   critical: { cls: "bg-gold-400/30 text-[#8a5a00]", icon: "⚖️" },
 };
 
-function SkillTag({ skill, replay }: { skill: QuestionSkill; replay: boolean }) {
+export function SkillTag({ skill, replay }: { skill: QuestionSkill; replay: boolean }) {
   const k = SKILL_REWARDS[skill];
   return (
     <span className={`chip inline-flex items-center gap-1 ${SKILL_STYLE[skill].cls}`} title={k.tip}>
@@ -189,66 +179,7 @@ export function QuizView({ event, onExit, onDone }: { event: NewsEvent; onExit: 
         </div>
         <h3 className="mt-1 font-display text-xl font-bold text-navy-900 sm:text-2xl">{q.prompt}</h3>
 
-        {q.type === "map" && q.countryIds && (
-          <div className="mt-4">
-            <QuizRegionMap countryIds={q.countryIds} selected={sel} correct={fb ? fb.answerIndex : null} onPick={choose} disabled={!!fb || busy} />
-          </div>
-        )}
-
-        {q.type === "country_id" && q.countryIds ? (
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            {q.countryIds.map((cid, i) => {
-              const state = fb ? (i === fb.answerIndex ? "right" : i === sel ? "wrong" : "idle") : sel === i ? "sel" : "idle";
-              return (
-                <button
-                  key={cid}
-                  disabled={!!fb || busy}
-                  onClick={() => choose(i)}
-                  className={`rounded-2xl border-4 p-2 transition ${state === "right" ? "border-land-500" : state === "wrong" ? "border-[#e5484d]" : state === "sel" ? "border-gold-400" : "border-transparent hover:border-ocean-400"}`}
-                  aria-label={`Silhouette ${LETTERS[i]}${fb ? `: ${q.choices[i]}` : ""}`}
-                >
-                  <div className="scale-[0.62] origin-top sm:scale-75" style={{ height: 120 }}>
-                    <CountrySilhouette id={cid} />
-                  </div>
-                  <div className="font-display font-bold text-navy-900">
-                    {LETTERS[i]}
-                    {fb && <span className="font-medium"> · {q.choices[i]}</span>}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        ) : (
-          <div className={`mt-4 grid gap-2.5 ${q.type === "true_false" ? "grid-cols-2" : "grid-cols-1"}`}>
-            {q.choices.map((c, i) => {
-              const state = fb ? (i === fb.answerIndex ? "right" : i === sel ? "wrong" : "idle") : "idle";
-              return (
-                <motion.button
-                  key={i}
-                  whileHover={fb ? undefined : { scale: 1.015 }}
-                  whileTap={fb ? undefined : { scale: 0.98 }}
-                  disabled={!!fb || busy}
-                  onClick={() => choose(i)}
-                  className={`flex items-center gap-3 rounded-2xl border-2 px-4 py-3 text-left font-semibold transition ${
-                    state === "right"
-                      ? "border-land-600 bg-land-500 text-white shadow-[0_0_0_4px_rgba(115,178,95,0.3)]"
-                      : state === "wrong"
-                        ? "border-[#e5484d] bg-[#e5484d]/10 text-[#a8262b]"
-                        : sel === i
-                          ? "border-gold-400 bg-gold-300/20"
-                          : "border-parchment-200 bg-white text-navy-900 hover:border-ocean-400"
-                  }`}
-                >
-                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-navy-900/5 font-display text-sm">{q.type === "map" ? LETTERS[i] : i + 1}</span>
-                  {q.type === "figure_id" && q.figureIds?.[i] && <FigureBadge id={q.figureIds[i]} size={36} />}
-                  <span className="flex-1">{c}</span>
-                  {state === "right" && <span aria-label="correct">✓</span>}
-                  {state === "wrong" && <span aria-label="incorrect">✗</span>}
-                </motion.button>
-              );
-            })}
-          </div>
-        )}
+        <QuestionBody q={q} sel={sel} fb={fb} busy={busy} onChoose={choose} />
 
         {fb && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`mt-4 rounded-2xl p-4 ${fb.correct ? "bg-land-500/15" : "bg-[#fff4e5]"}`} role="status">

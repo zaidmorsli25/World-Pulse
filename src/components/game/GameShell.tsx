@@ -12,6 +12,11 @@ import { USFocusButton, USFocusView, usMapEvents } from "../map/USFocus";
 import { TrendBookModal } from "../trends/TrendBook";
 import { BigPictureModal, TrendCard } from "../trends/TrendPanels";
 import { AcademySection } from "../career/CareerHub";
+import { LessonPlayer as AcademyLessonPlayer } from "../career/Courses";
+import { LessonPlayer } from "../lesson/LessonPlayer";
+import { MissionButton } from "../mission/MissionButton";
+import { MissionRunner } from "../mission/MissionRunner";
+import { StreakPill } from "../mission/StreakPill";
 import { StorySection } from "../story/StorySection";
 import { FieldReportModal } from "../career/Reports";
 import { AchievementsSection } from "../sections/Achievements";
@@ -121,12 +126,7 @@ export function GameShell() {
             <span className={`h-2 w-2 rounded-full ${news?.mode === "live" ? "bg-land-400" : "bg-gold-400"}`} />
             {news?.mode === "live" ? "Live news" : "Demo scenarios"} · updated {timeAgo(news?.updatedAt ?? null)}
           </span>
-          <span className="hud-pill" title={`Daily streak: ${player.streak.count} ${player.streak.count === 1 ? "day" : "days"} (best ${player.streak.best}). Streak shields: ${player.streak.shields}`}>
-            <span className="text-[#ff8a3d]">
-              <NavIcon.flame size={18} />
-            </span>
-            <span className="font-display font-semibold">{player.streak.count}</span>
-          </span>
+          <StreakPill />
           <button className="hud-pill hidden transition hover:brightness-110 sm:flex" onClick={() => go("profile")} aria-label={`${player.xp} XP. Open profile`}>
             <XpAmount value={player.xp} />
           </button>
@@ -148,7 +148,7 @@ export function GameShell() {
       )}
 
       {news?.mode === "demo" && section === "map" && !usMode && (
-        <div data-testid="demo-caption" className="pointer-events-none absolute bottom-[146px] left-2 z-10 max-w-[calc(100%-80px)] sm:bottom-5 sm:left-1/2 sm:max-w-none sm:-translate-x-1/2">
+        <div data-testid="demo-caption" className="pointer-events-none absolute bottom-[146px] left-2 z-10 max-w-[calc(100%-80px)] sm:bottom-[92px] sm:left-1/2 sm:max-w-none sm:-translate-x-1/2">
           <div className="rounded-2xl bg-navy-950/80 px-3 py-1.5 text-xs font-semibold text-gold-300 shadow-game sm:rounded-full sm:px-4 sm:text-center">Demo mode: markers show fictional, illustrative scenarios, not real news.</div>
         </div>
       )}
@@ -247,12 +247,40 @@ export function GameShell() {
       {section === "map" && !usMode && <TrendCard />}
       <BigPictureModal />
       <TrendBookModal />
+      {section === "map" && <MissionButton />}
       <BriefingModal />
+      <NewsLessonHost />
+      <MissionRunner />
+      <AcademyLessonPlayer />
       <FigureModal />
       <FieldReportModal />
       <Toasts />
       <CelebrationOverlay />
       <WelcomeIntro />
     </div>
+  );
+}
+
+/** The card lesson for a news story, opened from the story cover, the Today list or the mission. */
+function NewsLessonHost() {
+  const g = useGame();
+  const req = g.newsLesson;
+  const event = req ? g.eventsById.get(req.eventId) : undefined;
+  if (!req || !event) return null;
+  const nextUnread = (g.news?.events ?? []).filter((e) => e.id !== event.id && !g.player.quizRecords[e.quizId]).sort((a, b) => b.importance.score - a.importance.score)[0];
+  return (
+    <LessonPlayer
+      event={event}
+      depth={req.depth}
+      open
+      onClose={g.closeNewsLesson}
+      onContinue={req.onContinue ?? (nextUnread ? () => g.startNewsLesson(nextUnread.id, "quick") : g.closeNewsLesson)}
+      continueLabel={req.continueLabel ?? (nextUnread ? "Next story" : "Done")}
+      onDeeper={(d) => g.startNewsLesson(event.id, d, { onContinue: req.onContinue, continueLabel: req.continueLabel })}
+      onFullBriefing={() => {
+        g.closeNewsLesson();
+        g.openEvent(event.id);
+      }}
+    />
   );
 }

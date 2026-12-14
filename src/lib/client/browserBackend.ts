@@ -29,6 +29,7 @@ import {
   claimPrediction,
   type ConnectQuizOutcome,
   isReplay,
+  lessonMaxCoins,
   localNow,
 } from "@/lib/game/engine";
 import type { LedgerEntry, PlayerState, Quiz } from "@/lib/types";
@@ -150,11 +151,14 @@ export const browserBackend: Backend = {
   },
   async news() {
     const maxCoins: Record<string, number> = {};
+    const depths: Record<string, { n: number; quick: number; standard: number }> = {};
     for (const e of content.events) {
-      const n = quizMaxCoins(QUIZZES.get(e.quizId)?.questions ?? []);
+      const quiz = QUIZZES.get(e.quizId);
+      const n = quizMaxCoins(quiz?.questions ?? []);
       if (n) maxCoins[e.id] = n;
+      if (quiz?.questions.length) depths[e.id] = { n: quiz.questions.length, quick: lessonMaxCoins(quiz, "quick"), standard: lessonMaxCoins(quiz, "standard") };
     }
-    return { mode: "demo", updatedAt: anchor.toISOString(), events: content.events, maxCoins, trends: demoTrends() };
+    return { mode: "demo", updatedAt: anchor.toISOString(), events: content.events, maxCoins, depths, trends: demoTrends() };
   },
   async signup(email, username, password) {
     const db = load();

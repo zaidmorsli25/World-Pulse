@@ -48,11 +48,11 @@ export function stepSeconds(s: MissionStep): number {
     case "review":
       return 8 * s.cards.length;
     case "story":
-      return s.depth === "quick" ? 60 : s.depth === "standard" ? 160 : 330;
+      return s.depth === "quick" ? 85 : s.depth === "standard" ? 190 : 360;
     case "map":
-      return 9 * s.countries.length;
+      return 12 * s.countries.length;
     case "challenge":
-      return 45;
+      return 60;
     case "lesson":
       return 300;
     case "drill":
@@ -264,6 +264,16 @@ export function answerChallenge(p: PlayerState, ch: Challenge, choice: number, c
   }
   const settled = first || improved || step ? settle(p, s, ledger, now) : { state: p, ledger: [], events: noEvents() };
   return { ...settled, correct, answer: ch.answer, why: ch.why, concept: ch.concept, coins, xp, first };
+}
+
+/** Skips today's review step when its cards cannot be shown (for example the lesson they came from was retired). */
+export function skipMissionReview(p: PlayerState, now: Date): EngineResult {
+  const s = clone(p);
+  const c = career(s, now);
+  const step = stepAt(c, dayKey(now), "review", () => true);
+  if (!step) return { state: p, ledger: [], events: noEvents() };
+  step.done = true;
+  return settle(p, s, [], now);
 }
 
 /** Collects the reward for finishing every step of today's mission. */

@@ -302,7 +302,7 @@ export function startQuiz(p: PlayerState, quiz: Quiz, now: Date): EngineResult &
  * The questions a lesson of each depth asks, as indexes into the quiz. Quick asks 1 (a recall
  * question if there is one), Standard asks up to 3 (one per skill where possible), Deep asks all.
  */
-export function lessonQuestions(quiz: Pick<Quiz, "questions">, depth: LessonDepth): number[] {
+export function lessonQuestions(quiz: { questions: { skill?: string }[] }, depth: LessonDepth): number[] {
   const qs = quiz.questions;
   const all = qs.map((_, i) => i);
   if (depth === "deep" || qs.length <= 1) return all;
@@ -312,6 +312,13 @@ export function lessonQuestions(quiz: Pick<Quiz, "questions">, depth: LessonDept
   for (const k of ["recall", "inference", "critical"]) if (first(k) >= 0) picks.add(first(k));
   for (const i of all) if (picks.size < Math.min(3, qs.length)) picks.add(i);
   return [...picks].sort((x, y) => x - y);
+}
+
+/** Coins a lesson of this depth can pay on a first run (its questions all right; the perfect bonus only when it covers the whole quiz). */
+export function lessonMaxCoins(quiz: { questions: { skill?: "recall" | "inference" | "critical" }[] }, depth: LessonDepth): number {
+  const idx = lessonQuestions(quiz, depth);
+  const sum = idx.reduce((n, i) => n + SKILL_REWARDS[quiz.questions[i].skill ?? "recall"].coins, 0);
+  return sum + (idx.length === quiz.questions.length && idx.length > 0 ? REWARDS.perfectBonusCoins : 0);
 }
 
 /** XP for each practice exercise of a news lesson answered correctly (paid once per exercise). */

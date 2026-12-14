@@ -11,7 +11,7 @@ import { AvatarFigure } from "../ui/Avatar";
 import { Confetti, resetTimeLocal } from "../ui/bits";
 import { Coin, XpIcon } from "../ui/icons";
 import { ItemThumb } from "../hq/HQScene";
-import { CoursesTab, LessonPlayer } from "./Courses";
+import { CoursesTab } from "./Courses";
 import { DrillsTab } from "./Drills";
 import { IntelCardsTab } from "./IntelCards";
 import { MysteryCard } from "./Mystery";
@@ -47,7 +47,6 @@ export function AcademySection() {
       {academyTab === "cards" && <IntelCardsTab />}
       {academyTab === "drills" && <DrillsTab />}
       {academyTab === "reports" && <ReportsTab />}
-      <LessonPlayer />
     </DarkSection>
   );
 }

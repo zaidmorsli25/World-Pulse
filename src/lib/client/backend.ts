@@ -19,6 +19,8 @@ export interface NewsPayload {
   usEvents?: NewsEvent[];
   /** Coins a perfect first attempt pays, per event id (computed server-side from the quiz). */
   maxCoins?: Record<string, number>;
+  /** Per event id: questions in its quiz and the coins a Quick or Standard lesson can pay. */
+  depths?: Record<string, { n: number; quick: number; standard: number }>;
   /** approved trends linking several stories (demo trends in demo mode) */
   trends?: PublicTrend[];
 }

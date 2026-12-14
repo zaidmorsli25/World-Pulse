@@ -68,6 +68,19 @@ html {
   .btn-green {
     @apply bg-gradient-to-b from-land-400 to-land-600 text-white;
   }
+  .btn-amber {
+    @apply bg-gradient-to-b from-[#f0a63a] to-[#d98a1c] text-white;
+  }
+  .btn-gold {
+    @apply bg-gradient-to-b from-gold-400 to-gold-500 text-navy-900;
+  }
+  .choice {
+    box-shadow: 0 3px 0 0 rgba(13, 26, 46, 0.1);
+  }
+  .choice:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 0 rgba(13, 26, 46, 0.1);
+  }
   .btn-ghost {
     @apply bg-white/80 text-navy-800;
   }
@@ -152,3 +165,9 @@ html {
 @keyframes wp-pulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.6); opacity: 0; } }
 .wp-pulse { transform-box: fill-box; transform-origin: center; animation: wp-pulse 1.6s ease-out infinite; }
 .reduce-motion .wp-route, .reduce-motion .wp-pulse { animation: none; }
+/* Mission path: the ring around the step that is up next; Atlas waving */
+@keyframes wp-ring { 0% { transform: scale(0.92); opacity: 0.9; } 100% { transform: scale(1.18); opacity: 0; } }
+.wp-ring { animation: wp-ring 1.5s ease-out infinite; }
+@keyframes wp-wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(9deg); } }
+.wp-wave { transform-box: view-box; transform-origin: 95px 58px; animation: wp-wave 0.9s ease-in-out infinite; }
+.reduce-motion .wp-ring, .reduce-motion .wp-wave { animation: none; }

@@ -7,7 +7,7 @@ import type { Challenge } from "@/data/challenges";
 import { buildExercises } from "../learn/newsLesson";
 import { answerLesson, chooseMajor, completeLesson, finishDrill, openChest, reviewCard, startLesson, submitExercise, submitReport } from "./career";
 import { bankQuiz, GameError, lessonQuestions, type EngineResult } from "./engine";
-import { answerChallenge, claimMissionReward, ensureMission, finishMissionMap, savePrefs, type MissionContext } from "./mission";
+import { answerChallenge, claimMissionReward, ensureMission, finishMissionMap, savePrefs, skipMissionReview, type MissionContext } from "./mission";
 import { guessMystery } from "./mystery";
 import { playChapter, type StoryInput } from "./story";
 
@@ -29,6 +29,7 @@ export type CareerAction =
   | { action: "mission"; minutes?: number }
   | { action: "mission_map"; found: Record<string, boolean> }
   | { action: "mission_claim" }
+  | { action: "mission_skip" }
   | { action: "challenge"; id: string; choice: number; confidence?: Confidence }
   | { action: "prefs"; interests?: string[]; familiarity?: number; minutes?: number; onboarded?: boolean };
 
@@ -119,6 +120,8 @@ export function runCareer(p: PlayerState, a: CareerAction, ctx: CareerContext, n
       const r = finishMissionMap(p, a.found, now);
       return { ...r, data: { xp: r.xp, right: r.right, total: r.total } };
     }
+    case "mission_skip":
+      return { ...skipMissionReview(p, now), data: {} };
     case "mission_claim": {
       const r = claimMissionReward(p, now);
       return { ...r, data: { coins: r.coins, xp: r.xp, streak: r.streak } };
