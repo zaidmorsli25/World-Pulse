@@ -32,7 +32,8 @@ export class SupabaseStore implements Store {
     return prof ? { id: u.id, email: u.email ?? email, username: prof.username, passwordHash: null, createdAt: prof.created_at } : null;
   }
   async findUserByUsername(username: string) {
-    const { data } = await this.db.from("profiles").select("id, username, created_at").ilike("username", username).maybeSingle();
+    const { data, error } = await this.db.from("profiles").select("id, username, created_at").ilike("username", username).maybeSingle();
+    if (error) throw error;
     return this.userFromProfile(data);
   }
   async getUser(id: string) {
