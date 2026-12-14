@@ -137,6 +137,8 @@ export interface NewsEvent {
   briefing: Briefing;
   sources: SourceRef[];
   quizId: string;
+  /** a story that has left the map, shown read-only by the map's time slider (never saved) */
+  archived?: boolean;
   /** "us" marks a U.S. Focus story: it appears only on the U.S. map, never on the world map (Dec 2026) */
   focus?: "us";
   /** U.S. Focus: the state (USPS code, "DC" for federal Washington) the marker sits in */

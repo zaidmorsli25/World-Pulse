@@ -274,6 +274,9 @@ export const browserBackend: Backend = {
       }
       return { player: r.state, events: r.events, data };
     }),
+  async archive() {
+    return { days: 30, events: [] };
+  },
   async social() {
     throw new ApiError("Friends, duels and groups need the online game. This demo runs on your device only.", 400, "unsupported");
   },

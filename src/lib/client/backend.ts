@@ -57,6 +57,8 @@ export interface Backend {
   kind: "server" | "browser";
   me(): Promise<Me | null>;
   news(): Promise<NewsPayload>;
+  /** stories that left the map in the last 30 days (read-only) */
+  archive(): Promise<{ days: number; events: NewsEvent[] }>;
   signup(email: string, username: string, password: string): Promise<{ needsConfirmation: boolean }>;
   login(identifier: string, password: string): Promise<void>;
   logout(): Promise<void>;
@@ -154,6 +156,7 @@ export const httpBackend: Backend = {
     }
   },
   news: () => call("/api/news"),
+  archive: () => call("/api/news/archive"),
   signup: (email, username, password) => call("/api/auth/signup", { email, username, password }),
   login: async (identifier, password) => {
     await call("/api/auth/login", { identifier, password });

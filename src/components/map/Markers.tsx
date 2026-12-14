@@ -69,11 +69,12 @@ export function MarkerButton({ e, size, done, onClick, tabIndex, dots, dim, onHo
   const partial = !!rec?.partial;
   const finished = !!rec && !partial;
   done = finished;
+  const old = !!e.archived;
   const answered = partial ? (rec.answers ?? []).filter((a) => a !== null).length : 0;
   const questions = partial ? (rec.answers ?? []).length : 0;
   const mission = player.career?.mission;
-  const recommended = !finished && !!mission && mission.day === dayKey(localNow()) && !mission.claimed && mission.steps.some((st) => st.kind === "story" && !st.done && st.eventId === e.id);
-  const fresh = !e.isDemo && Date.now() - Date.parse(e.eventDate) < 18 * 3600_000;
+  const recommended = !old && !finished && !!mission && mission.day === dayKey(localNow()) && !mission.claimed && mission.steps.some((st) => st.kind === "story" && !st.done && st.eventId === e.id);
+  const fresh = !old && !e.isDemo && Date.now() - Date.parse(e.eventDate) < 18 * 3600_000;
   const coinsLeft = Math.max(0, (news?.maxCoins?.[e.id] ?? 0) - (rec?.coinsAwarded ?? 0));
   const first = e.briefing.whatHappened[0]?.text ?? "";
   const global = e.importance.tier === "global" || e.importance.tier === "major";
@@ -115,13 +116,14 @@ export function MarkerButton({ e, size, done, onClick, tabIndex, dots, dim, onHo
         border: "2px solid rgba(255,255,255,0.85)",
         outline: recommended ? "3px solid #f7c552" : undefined,
         outlineOffset: recommended ? 3 : undefined,
-        opacity: dim ? 0.32 : done ? 0.7 : 1,
-        filter: dim ? "saturate(0.4)" : done ? "saturate(0.55)" : undefined,
+        opacity: dim ? 0.32 : old ? 0.62 : done ? 0.7 : 1,
+        filter: dim ? "saturate(0.4)" : old ? "saturate(0.25)" : done ? "saturate(0.55)" : undefined,
         transition: "opacity 200ms, filter 200ms",
       }}
-      aria-label={`${meta.label} story: ${e.title}. Importance ${TIER_LABEL[e.importance.tier]}.${done ? " Completed." : partial ? ` In progress, ${answered} of ${questions} questions answered.` : ""}${recommended ? " In today's mission." : ""}`}
+      aria-label={`${old ? `Archived story from ${new Date(e.eventDate).toLocaleDateString(undefined, { month: "long", day: "numeric" })}: ${e.title}. ` : ""}${meta.label} story: ${e.title}. Importance ${TIER_LABEL[e.importance.tier]}.${done ? " Completed." : partial ? ` In progress, ${answered} of ${questions} questions answered.` : ""}${recommended ? " In today's mission." : ""}`}
     >
-      {global && !done && <span className="absolute inset-0 -z-10 animate-pulseRing rounded-[28%]" style={{ background: meta.color }} />}
+      {old && <span className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-navy-900/90 px-1.5 text-[9px] font-bold text-white/90">{new Date(e.eventDate).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span>}
+      {global && !done && !old && <span className="absolute inset-0 -z-10 animate-pulseRing rounded-[28%]" style={{ background: meta.color }} />}
       <CategoryIcon category={e.category} size={size * 0.58} />
       {done && (
         <span className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-land-500 text-white ring-2 ring-white">
@@ -157,7 +159,11 @@ export function MarkerButton({ e, size, done, onClick, tabIndex, dots, dim, onHo
         <span className="block font-display text-sm font-semibold leading-snug">{e.title}</span>
         {first && <span className="mt-1 line-clamp-2 block font-normal text-white/70">{first}</span>}
         <span className="mt-2 flex items-center gap-3 border-t border-white/10 pt-2 text-[11px] font-semibold text-white/85">
-          {done ? (
+          {old ? (
+            <span className="flex items-center gap-1 text-white/80">
+              <NavIcon.clock size={13} /> From the archive · reading only
+            </span>
+          ) : done ? (
             <span className="flex items-center gap-1 text-[#a8f0b5]">
               <NavIcon.check size={13} /> Completed
             </span>

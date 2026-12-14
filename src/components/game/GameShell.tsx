@@ -3,7 +3,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { levelFromXp } from "@/lib/game/progression";
 import { CATEGORIES, TIERS, type Category, type Tier } from "@/lib/types";
+import type { NewsEvent } from "@/lib/types";
 import { BriefingModal } from "../briefing/BriefingModal";
+import { ArchiveCard, TimeSlider, useArchive, type Era } from "../map/TimeSlider";
 import { FigureModal } from "../figures/FigureModal";
 import { CountryPanel } from "../map/CountryPanel";
 import { MapToolbar } from "../map/MapToolbar";
@@ -182,6 +184,10 @@ export function GameShell() {
       ),
     [news, filters, completed],
   );
+  const [era, setEra] = useState<Era>("today");
+  const past = useArchive(g.backend, era);
+  const [archived, setArchived] = useState<NewsEvent | null>(null);
+  const mapEvents = useMemo(() => (past.archived.length ? [...events, ...past.archived.filter((e) => filters.categories.has(e.category) && (filters.regions.size === 0 || filters.regions.has(e.region)))] : events), [events, past.archived, filters]);
   const unread = (news?.events ?? []).filter((e) => !completed.has(e.quizId)).length;
   const usEvents = useMemo(() => usMapEvents(news?.usEvents ?? [], news?.events ?? []), [news]);
   const usMode = g.usMode;
@@ -196,11 +202,15 @@ export function GameShell() {
         ) : (
           <motion.div key="world" className="absolute inset-0" initial={{ opacity: 0, scale: 1.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.8 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
             <WorldMap
-              events={events}
+              events={mapEvents}
               completed={completed}
               selectedCountry={g.countryId}
               onCountry={(id) => g.openCountry(id)}
-              onEvent={(id) => g.openEvent(id)}
+              onEvent={(id) => {
+                const old = past.archived.find((e) => e.id === id);
+                if (old) setArchived(old);
+                else g.openEvent(id);
+              }}
               focus={g.focusCountry}
               regionFocus={regionFocus}
               showLabels={settings.showLabels}
@@ -255,6 +265,13 @@ export function GameShell() {
           tabs={<TabStrip tabs={tabs} label="Explore" className="sm:hidden" />}
         />
       )}
+
+      {section === "map" && !usMode && news?.mode === "live" && (
+        <div className="pointer-events-none absolute bottom-[84px] left-1/2 z-10 w-max max-w-[calc(100%-1rem)] -translate-x-1/2 sm:bottom-4">
+          <TimeSlider era={era} setEra={setEra} count={past.archived.length} loading={past.loading} failed={past.failed} />
+        </div>
+      )}
+      <ArchiveCard event={archived} onClose={() => setArchived(null)} />
 
       {news?.mode === "demo" && section === "map" && !usMode && (
         <div data-testid="demo-caption" className="pointer-events-none absolute bottom-[146px] left-2 z-10 max-w-[calc(100%-80px)] sm:bottom-[92px] sm:left-1/2 sm:max-w-none sm:-translate-x-1/2">
