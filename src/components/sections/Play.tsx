@@ -5,17 +5,14 @@ import { DrillsTab } from "../career/Drills";
 import { MysteryCard } from "../career/Mystery";
 import { DarkSection, GlassCard } from "../career/ui";
 import { useGame } from "../game/GameProvider";
+import { DailyCard, LeagueCard } from "../play/Daily";
 import { NavIcon } from "../ui/icons";
 
-/** Play: the game modes. Everything here still teaches, but it is the place to come for fun. */
-export function PlaySection() {
+function StoryCard() {
   const g = useGame();
-  const story = storyOf(g.player);
-  const played = Object.keys(story.chapters ?? {}).length;
+  const played = Object.keys(storyOf(g.player).chapters ?? {}).length;
   return (
-    <DarkSection title="Play" subtitle="Quick games and the story campaign. Every round still builds your analyst career.">
-      <div className="space-y-5">
-        <GlassCard className="overflow-hidden p-0" glow="#c08bff">
+    <GlassCard className="overflow-hidden p-0" glow="#c08bff">
           <button onClick={() => g.go("story")} className="flex w-full flex-wrap items-center gap-4 p-5 text-left transition hover:bg-white/[0.04]">
             <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#9b6bff] to-[#5a2fc2] text-white shadow-pop">
               <NavIcon.story size={34} />
@@ -32,6 +29,19 @@ export function PlaySection() {
             </span>
           </button>
         </GlassCard>
+  );
+}
+
+/** Play: the game modes. Everything here still teaches, but it is the place to come for fun. */
+export function PlaySection() {
+  return (
+    <DarkSection title="Play" subtitle="Quick games and the story campaign. Every round still builds your analyst career.">
+      <div className="space-y-5">
+        <div className="grid gap-5 xl:grid-cols-2">
+          <DailyCard />
+          <StoryCard />
+        </div>
+        <LeagueCard />
         <MysteryCard wide />
         <DrillsTab />
       </div>

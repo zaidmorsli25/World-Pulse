@@ -318,7 +318,7 @@ export interface PlayerState {
   version: number;
 }
 
-export type LedgerKind = "quiz" | "explore" | "purchase" | "mission" | "achievement" | "streak" | "signup" | "trend" | "lesson" | "report" | "review" | "drill" | "dossier" | "course" | "story" | "practice" | "expedition" | "challenge" | "daily";
+export type LedgerKind = "quiz" | "explore" | "purchase" | "mission" | "achievement" | "streak" | "signup" | "trend" | "lesson" | "report" | "review" | "drill" | "dossier" | "course" | "story" | "practice" | "expedition" | "challenge" | "daily" | "league";
 
 /** One step of today's mission (the guided daily session). */
 export type MissionStep =
@@ -412,6 +412,8 @@ export interface CareerState {
   weeks?: Record<string, WeekLog>;
   /** the daily challenge: day -> result string such as "10110" */
   dailies?: Record<string, string>;
+  /** the last week ("2026-W50") whose league reward was collected */
+  leagueClaimed?: string;
   /** country mastery: ISO3 -> tallies by aspect */
   countries?: Record<string, CountryMastery>;
 }

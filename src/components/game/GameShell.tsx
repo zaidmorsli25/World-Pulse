@@ -88,7 +88,7 @@ function useTabs(): Tab[] {
           },
         },
         { key: "us", label: "U.S. Focus", active: section === "map" && usMode, go: () => g.setUsMode(true) },
-        t("figures", "Political figures"),
+        t("figures", "Figures"),
       ];
     case "learn":
       return [t("academy", "Academy"), t("reading", "Reading Room")];
@@ -243,7 +243,7 @@ export function GameShell() {
       </div>
 
       <AnimatePresence>{menu && <ProfileMenu onClose={() => setMenu(false)} />}</AnimatePresence>
-      {section === "map" && <TabStrip tabs={tabs} label="Explore" className={`absolute z-20 ${usMode ? "left-1/2 top-[122px] -translate-x-1/2 sm:left-auto sm:right-4 sm:top-[78px] sm:translate-x-0" : "hidden sm:right-4 sm:top-[78px] sm:flex"}`} />}
+      {section === "map" && <TabStrip tabs={tabs} label="Explore" className={`absolute z-20 ${usMode ? "left-1/2 top-[122px] -translate-x-1/2 sm:left-3 sm:top-[88px] sm:translate-x-0" : "hidden sm:left-3 sm:top-[88px] sm:flex"}`} />}
       {section === "map" && !usMode && (
         <MapToolbar
           filters={filters}

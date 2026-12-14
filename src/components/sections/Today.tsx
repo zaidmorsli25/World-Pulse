@@ -10,6 +10,7 @@ import { useGame } from "../game/GameProvider";
 import { fmtSeconds } from "../lesson/kit";
 import { TIER_LABEL } from "../map/Markers";
 import { useMission } from "../mission/MissionRunner";
+import { DailyCard } from "../play/Daily";
 import { resetTimeLocal, SectionPanel, timeAgo, untilReset } from "../ui/bits";
 import { Guide } from "../ui/Guide";
 import { CATEGORY_META, CategoryIcon, Coin, NavIcon, XpIcon } from "../ui/icons";
@@ -231,6 +232,7 @@ export function TodaySection() {
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="min-w-0 space-y-5">
           <MissionHero />
+          <DailyCard tone="light" />
           <div>
             <div className="mb-2 flex flex-wrap items-end justify-between gap-2">
               <div>

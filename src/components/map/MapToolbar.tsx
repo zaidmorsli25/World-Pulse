@@ -122,7 +122,7 @@ export function MapToolbar({ filters, setFilters, onRegion, shown, total, tabs }
       </div>
 
       {activeTrends.length > 0 && (
-        <div className="pointer-events-auto scroll-thin flex max-w-full items-center gap-1.5 overflow-x-auto rounded-2xl px-1 pb-1">
+        <div className="pointer-events-auto scroll-thin flex max-w-full items-center gap-1.5 overflow-x-auto rounded-2xl px-1 pb-1 sm:max-w-[calc(100vw-40rem)]">
           <span className="flex shrink-0 items-center gap-1 rounded-xl bg-white/90 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-navy-800 shadow">
             <NavIcon.trends size={14} />
             Trends

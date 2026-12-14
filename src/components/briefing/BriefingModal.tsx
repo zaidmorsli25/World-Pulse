@@ -255,7 +255,8 @@ function StoryCover({ e, onRead, onStart }: { e: NewsEvent; onRead: () => void; 
   );
   const rank = (d?: LessonDepth) => (d ? LESSON_DEPTHS.indexOf(d) : -1);
   // the lesson we suggest: Standard for a new story, the next depth for one already started
-  const suggested: LessonDepth = record?.depth ? LESSON_DEPTHS[Math.min(2, rank(record.depth) + 1)] : "standard";
+  const fam = player.career?.prefs?.familiarity;
+  const suggested: LessonDepth = record?.depth ? LESSON_DEPTHS[Math.min(2, rank(record.depth) + 1)] : fam === 0 ? "quick" : fam === 3 ? "deep" : "standard";
   const first = e.briefing.whatHappened[0];
   return (
     <>

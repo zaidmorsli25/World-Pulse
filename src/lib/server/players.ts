@@ -19,6 +19,12 @@ function mergeEvents(a: GameEvents, b: GameEvents): GameEvents {
   };
 }
 
+/** The current time on the requesting player's clock (the browser sends its UTC offset in minutes). */
+export async function requestClock(): Promise<GameClock> {
+  const tz = Number((await headers().catch(() => null))?.get("x-wp-tz") ?? 0);
+  return new GameClock(Date.now(), tz);
+}
+
 /**
  * Loads the player, applies the daily roll-over, runs `mutate` (a pure engine function) and
  * saves the result with optimistic concurrency, retrying on conflicts. All currency maths

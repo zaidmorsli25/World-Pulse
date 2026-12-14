@@ -6,7 +6,8 @@ import type { Course, Lesson } from "../learn/types";
 import type { Challenge } from "@/data/challenges";
 import { buildExercises } from "../learn/newsLesson";
 import { answerLesson, chooseMajor, completeLesson, finishDrill, openChest, reviewCard, startLesson, submitExercise, submitReport } from "./career";
-import { bankQuiz, GameError, lessonQuestions, type EngineResult } from "./engine";
+import { bankQuiz, dayKey, GameError, lessonQuestions, type EngineResult } from "./engine";
+import { answerDaily, claimLeague, dailyProgress, dailyQuiz, toPublicDaily } from "./daily";
 import { answerChallenge, claimMissionReward, ensureMission, finishMissionMap, savePrefs, skipMissionReview, type MissionContext } from "./mission";
 import { guessMystery } from "./mystery";
 import { playChapter, type StoryInput } from "./story";
@@ -30,6 +31,10 @@ export type CareerAction =
   | { action: "mission_map"; found: Record<string, boolean> }
   | { action: "mission_claim" }
   | { action: "mission_skip" }
+  | { action: "daily" }
+  | { action: "daily_answer"; index: number; choice: number }
+  | { action: "league" }
+  | { action: "league_claim" }
   | { action: "challenge"; id: string; choice: number; confidence?: Confidence }
   | { action: "prefs"; interests?: string[]; familiarity?: number; minutes?: number; onboarded?: boolean };
 
@@ -40,6 +45,8 @@ export interface CareerContext {
   findChallenge?: (id: string) => Challenge | null;
   /** everything today's mission is built from */
   mission?: MissionContext;
+  /** the player's place in last week's league, read from shared storage by the caller */
+  league?: { lastWeek: { week: string; place: number } | null };
 }
 
 export type CareerResult = EngineResult & { data: Record<string, unknown> };
@@ -119,6 +126,26 @@ export function runCareer(p: PlayerState, a: CareerAction, ctx: CareerContext, n
     case "mission_map": {
       const r = finishMissionMap(p, a.found, now);
       return { ...r, data: { xp: r.xp, right: r.right, total: r.total } };
+    }
+    case "daily": {
+      const qs = dailyQuiz(dayKey(now));
+      const progress = dailyProgress(p, now);
+      // answers are revealed only for questions already answered
+      return { state: p, ledger: [], events: { achievements: [], coins: 0, xp: 0 }, data: { day: dayKey(now), questions: toPublicDaily(qs), progress, answers: qs.slice(0, progress.length).map((q) => ({ answer: q.answer, why: q.why })) } };
+    }
+    case "daily_answer": {
+      const r = answerDaily(p, a.index, a.choice, now);
+      return { ...r, data: { correct: r.correct, answer: r.answer, why: r.why, result: r.result, done: r.done, coins: r.coins, xp: r.xp, bonus: r.bonus } };
+    }
+    case "league":
+    case "league_claim": {
+      // standings live in shared storage, which only the caller can reach
+      if (!ctx.league) throw new GameError("unavailable", "The league isn't available right now.");
+      if (a.action === "league") return { state: p, ledger: [], events: { achievements: [], coins: 0, xp: 0 }, data: {} };
+      const last = ctx.league.lastWeek;
+      if (!last) throw new GameError("no_result", "You did not take part in last week's league.");
+      const r = claimLeague(p, last.week, last.place, now);
+      return { ...r, data: { coins: r.coins, place: last.place } };
     }
     case "mission_skip":
       return { ...skipMissionReview(p, now), data: {} };

@@ -5,7 +5,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type MutableRefObject } from "react";
 import { sound } from "@/lib/client/sound";
 import type { NewsEvent, Tier } from "@/lib/types";
-import { CATEGORY_META, CategoryIcon } from "../ui/icons";
+import { dayKey, localNow } from "@/lib/game/engine";
+import { useGame } from "../game/GameProvider";
+import { CATEGORY_META, CategoryIcon, Coin, NavIcon } from "../ui/icons";
 
 export const TIER_SIZE: Record<Tier, number> = { minor: 30, notable: 36, significant: 44, major: 52, global: 62 };
 export const TIER_LABEL: Record<Tier, string> = { minor: "Minor", notable: "Notable", significant: "Significant", major: "Major", global: "Global" };
@@ -58,7 +60,22 @@ export interface MarkerExtras {
 
 export function MarkerButton({ e, size, done, onClick, tabIndex, dots, dim, onHover }: { e: NewsEvent; size: number; done: boolean; onClick: (pointerType: string) => void; tabIndex?: number } & MarkerExtras) {
   const lastPointer = useRef("mouse");
+  // the hover card opens downward for markers near the top of the screen, where the toolbar sits
+  const [below, setBelow] = useState(false);
+  const place = (el: HTMLElement) => setBelow(el.getBoundingClientRect().top < 300);
+  const { player, news } = useGame();
   const meta = CATEGORY_META[e.category];
+  const rec = player.quizRecords[e.quizId];
+  const partial = !!rec?.partial;
+  const finished = !!rec && !partial;
+  done = finished;
+  const answered = partial ? (rec.answers ?? []).filter((a) => a !== null).length : 0;
+  const questions = partial ? (rec.answers ?? []).length : 0;
+  const mission = player.career?.mission;
+  const recommended = !finished && !!mission && mission.day === dayKey(localNow()) && !mission.claimed && mission.steps.some((st) => st.kind === "story" && !st.done && st.eventId === e.id);
+  const fresh = !e.isDemo && Date.now() - Date.parse(e.eventDate) < 18 * 3600_000;
+  const coinsLeft = Math.max(0, (news?.maxCoins?.[e.id] ?? 0) - (rec?.coinsAwarded ?? 0));
+  const first = e.briefing.whatHappened[0]?.text ?? "";
   const global = e.importance.tier === "global" || e.importance.tier === "major";
   return (
     <motion.button
@@ -68,9 +85,15 @@ export function MarkerButton({ e, size, done, onClick, tabIndex, dots, dim, onHo
         lastPointer.current = ev.pointerType;
         if (ev.pointerType === "touch") lastTouchAt = Date.now();
       }}
-      onPointerEnter={(ev) => isRealHover(ev.pointerType) && onHover?.(true)}
+      onPointerEnter={(ev) => {
+        place(ev.currentTarget);
+        if (isRealHover(ev.pointerType)) onHover?.(true);
+      }}
       onPointerLeave={(ev) => isRealHover(ev.pointerType) && onHover?.(false)}
-      onFocus={(ev) => ev.currentTarget.matches(":focus-visible") && onHover?.(true)}
+      onFocus={(ev) => {
+        place(ev.currentTarget);
+        if (ev.currentTarget.matches(":focus-visible")) onHover?.(true);
+      }}
       onBlur={() => onHover?.(false)}
       onClick={(ev) => {
         ev.stopPropagation();
@@ -90,17 +113,32 @@ export function MarkerButton({ e, size, done, onClick, tabIndex, dots, dim, onHo
         background: `linear-gradient(160deg, ${meta.color} 0%, ${meta.dark} 100%)`,
         boxShadow: `0 ${size * 0.1}px 0 ${meta.dark}, 0 ${size * 0.16}px ${size * 0.3}px rgba(8,17,31,0.45), inset 0 2px 0 rgba(255,255,255,0.35)`,
         border: "2px solid rgba(255,255,255,0.85)",
-        opacity: dim ? 0.32 : done ? 0.78 : 1,
-        filter: dim ? "saturate(0.4)" : undefined,
+        outline: recommended ? "3px solid #f7c552" : undefined,
+        outlineOffset: recommended ? 3 : undefined,
+        opacity: dim ? 0.32 : done ? 0.7 : 1,
+        filter: dim ? "saturate(0.4)" : done ? "saturate(0.55)" : undefined,
         transition: "opacity 200ms, filter 200ms",
       }}
-      aria-label={`${meta.label} briefing: ${e.title}. Importance ${TIER_LABEL[e.importance.tier]}${done ? ". Completed" : ""}`}
+      aria-label={`${meta.label} story: ${e.title}. Importance ${TIER_LABEL[e.importance.tier]}.${done ? " Completed." : partial ? ` In progress, ${answered} of ${questions} questions answered.` : ""}${recommended ? " In today's mission." : ""}`}
     >
       {global && !done && <span className="absolute inset-0 -z-10 animate-pulseRing rounded-[28%]" style={{ background: meta.color }} />}
       <CategoryIcon category={e.category} size={size * 0.58} />
       {done && (
-        <span className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-land-500 text-[11px] font-bold text-white ring-2 ring-white">✓</span>
+        <span className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-land-500 text-white ring-2 ring-white">
+          <NavIcon.check size={12} />
+        </span>
       )}
+      {partial && (
+        <span className="absolute -right-2 -top-2 grid h-[22px] w-[22px] place-items-center rounded-full ring-2 ring-white" style={{ background: `conic-gradient(#2d86cc ${(answered / Math.max(1, questions)) * 360}deg, #dbe6f2 0deg)` }} aria-hidden>
+          <span className="h-2.5 w-2.5 rounded-full bg-white" />
+        </span>
+      )}
+      {recommended && !partial && (
+        <span className="absolute -right-2 -top-2 grid h-[22px] w-[22px] place-items-center rounded-full bg-gold-400 text-navy-900 ring-2 ring-white" aria-hidden>
+          <NavIcon.target size={13} />
+        </span>
+      )}
+      {fresh && !done && <span className="absolute -bottom-1 -right-1 h-3 w-3 rounded-full bg-[#ff7a1a] ring-2 ring-white" aria-hidden />}
       {dots && dots.length > 0 && (
         <span className="absolute -left-1.5 -top-1.5 flex gap-0.5" aria-hidden>
           {dots.map((c) => (
@@ -109,11 +147,33 @@ export function MarkerButton({ e, size, done, onClick, tabIndex, dots, dim, onHo
         </span>
       )}
       {e.isDemo && <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-navy-900/85 px-1.5 text-[8px] font-bold uppercase tracking-wider text-gold-300">demo</span>}
-      <span className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden w-56 -translate-x-1/2 rounded-xl bg-navy-900/95 px-3 py-2 text-left text-xs font-medium leading-snug text-white shadow-game group-hover:block group-focus-visible:block">
-        <span className="mb-0.5 block text-[10px] font-bold uppercase tracking-wider" style={{ color: meta.color }}>
-          {meta.label} · {TIER_LABEL[e.importance.tier]}
+      <span className={`pointer-events-none absolute left-1/2 z-10 hidden w-64 ${below ? "top-full mt-3.5" : "bottom-full mb-2.5"} -translate-x-1/2 rounded-2xl bg-navy-900/95 px-3.5 py-3 text-left text-xs font-medium leading-snug text-white shadow-game ring-1 ring-white/10 group-hover:block group-focus-visible:block`}>
+        <span className="mb-1 flex flex-wrap items-center gap-x-1.5 text-[10px] font-bold uppercase tracking-wider">
+          <span style={{ color: meta.color }}>{meta.label}</span>
+          <span className="text-white/50">{TIER_LABEL[e.importance.tier]}</span>
+          {fresh && <span className="rounded-full bg-[#ff7a1a]/25 px-1.5 text-[#ffb27a]">Developing</span>}
+          {recommended && <span className="rounded-full bg-gold-400/25 px-1.5 text-gold-300">Today&apos;s mission</span>}
         </span>
-        {e.title}
+        <span className="block font-display text-sm font-semibold leading-snug">{e.title}</span>
+        {first && <span className="mt-1 line-clamp-2 block font-normal text-white/70">{first}</span>}
+        <span className="mt-2 flex items-center gap-3 border-t border-white/10 pt-2 text-[11px] font-semibold text-white/85">
+          {done ? (
+            <span className="flex items-center gap-1 text-[#a8f0b5]">
+              <NavIcon.check size={13} /> Completed
+            </span>
+          ) : (
+            <>
+              <span className="flex items-center gap-1">
+                <NavIcon.clock size={13} /> {partial ? `${answered}/${questions} answered` : "1, 3 or 6 min"}
+              </span>
+              {coinsLeft > 0 && (
+                <span className="flex items-center gap-1 text-gold-300">
+                  <Coin size={12} /> up to {coinsLeft}
+                </span>
+              )}
+            </>
+          )}
+        </span>
       </span>
     </motion.button>
   );

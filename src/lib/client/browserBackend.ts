@@ -36,6 +36,9 @@ import type { LedgerEntry, PlayerState, Quiz } from "@/lib/types";
 import { findLesson, nextLessonFor, toPublicCourses } from "@/data/academy";
 import { CHALLENGES, CHALLENGES_BY_ID } from "@/data/challenges";
 import { runCareer, type CareerResult } from "@/lib/game/careerActions";
+import { weekKey } from "@/lib/game/career";
+import { weekXp } from "@/lib/game/daily";
+import { levelFromXp } from "@/lib/game/progression";
 import { ApiError, type Backend, type PlayerUpdate } from "./backend";
 
 interface Account {
@@ -256,12 +259,19 @@ export const browserBackend: Backend = {
             findQuiz: (id) => QUIZZES.get(id) ?? null,
             findChallenge: (id) => CHALLENGES_BY_ID.get(id) ?? null,
             mission: { events: content.events, challenges: CHALLENGES, nextLesson: nextLessonFor },
+            league: { lastWeek: null },
           },
           now,
         );
         data = out.data;
         return out;
       });
+      // the offline demo has no other players: the league shows only you
+      if (a.action === "league") {
+        const now = localNow();
+        const xp = weekXp(r.state, now);
+        data = { ...data, week: weekKey(now), board: xp > 0 ? [{ name: r.state.username, xp, rank: levelFromXp(r.state.xp).rankIndex, place: 1, me: true }] : [], me: xp > 0 ? { place: 1, xp } : null, total: xp > 0 ? 1 : 0, last: null, solo: true };
+      }
       return { player: r.state, events: r.events, data };
     }),
   async ledger() {

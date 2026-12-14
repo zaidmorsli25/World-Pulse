@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { COUNTRY_PROFILES, PROFILE_DATA_NOTE } from "@/data/countryProfiles";
 import { FIGURES, FIGURES_BY_ID, ROLE_LABEL } from "@/data/figures";
 import { COUNTRY_BY_ID } from "@/lib/client/world";
+import { careerOf, countryStars, MASTERY_ASPECTS } from "@/lib/game/career";
 import { FigureBadge } from "../figures/FigureBadge";
 import { useGame } from "../game/GameProvider";
 import { CATEGORY_META, CategoryIcon, NavIcon } from "../ui/icons";
@@ -16,6 +17,39 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
     <div className="flex justify-between gap-4 border-b border-parchment-200 py-2 text-sm last:border-0">
       <dt className="shrink-0 font-semibold text-navy-700/80">{label}</dt>
       <dd className="text-right text-navy-900">{children}</dd>
+    </div>
+  );
+}
+
+/** What the player has shown they know about this country: one star per aspect. */
+function CountryKnowledge({ id }: { id: string }) {
+  const { player } = useGame();
+  const m = careerOf(player).countries?.[id];
+  const stars = countryStars(m);
+  return (
+    <div className="border-b border-parchment-200 bg-parchment-100 px-5 py-3">
+      <p className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-navy-700/80">
+        Your knowledge
+        <span className="flex" aria-label={`${stars} of ${MASTERY_ASPECTS.length} stars`}>
+          {MASTERY_ASPECTS.map((_, i) => (
+            <span key={i} className={i < stars ? "text-[#e0a520]" : "text-navy-900/15"}>
+              <NavIcon.star size={15} />
+            </span>
+          ))}
+        </span>
+      </p>
+      <ul className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1">
+        {MASTERY_ASPECTS.map((a) => {
+          const got = (m?.[a.id]?.r ?? 0) > 0;
+          return (
+            <li key={a.id} className={`flex items-center gap-1.5 text-[13px] ${got ? "font-semibold text-navy-900" : "text-navy-700/70"}`} title={got ? "Shown" : a.how}>
+              <span className={`grid h-4 w-4 shrink-0 place-items-center rounded-full ${got ? "bg-land-500 text-white" : "border border-navy-900/25"}`}>{got && <NavIcon.check size={10} />}</span>
+              {a.label}
+            </li>
+          );
+        })}
+      </ul>
+      {stars < MASTERY_ASPECTS.length && <p className="mt-1.5 text-[11px] text-navy-700/70">Next star: {MASTERY_ASPECTS.find((a) => !((m?.[a.id]?.r ?? 0) > 0))!.how.toLowerCase()}.</p>}
     </div>
   );
 }
@@ -60,6 +94,7 @@ export function CountryPanel() {
               {player.countriesExplored.includes(c.id) && <span className="rounded-full bg-gold-400 px-2 py-0.5 text-navy-900">✓ Explored</span>}
             </div>
           </header>
+          <CountryKnowledge id={c.id} />
           <div className="scroll-thin flex-1 overflow-y-auto px-5 py-4">
             {c.id === "USA" && (
               <button
