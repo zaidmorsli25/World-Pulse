@@ -19,7 +19,7 @@ export const ENERGY: Course = {
         {
           heading: "OPEC and OPEC+",
           paras: [
-            "The Organization of the Petroleum Exporting Countries (OPEC) was founded in Baghdad in 1960 by Iran, Iraq, Kuwait, Saudi Arabia and Venezuela. Since 2016 it has coordinated with other producers, most importantly Russia, in a wider group called OPEC+. Together they set production targets to influence prices.",
+            "The Organization of the Petroleum Exporting Countries (OPEC) was founded in Baghdad in 1960 by Iran, Iraq, Kuwait, Saudi Arabia and Venezuela. Since 2016 it has coordinated with other producers, most importantly Russia, in a wider group called OPEC+. Together they set production targets to influence prices. Members can walk away: the UAE, one of the biggest producers with lots of spare capacity, quit both OPEC and OPEC+ in May 2026 after nearly 60 years so that it could pump as much oil as it wanted.",
             "The 1973 oil embargo by Arab producers against the US and others over support for Israel quadrupled oil prices and taught consumers how exposed they were. It led to the creation of the International Energy Agency (IEA) in 1974 and to strategic petroleum reserves, emergency stockpiles governments can release in a crisis.",
           ],
         },
@@ -37,6 +37,13 @@ export const ENERGY: Course = {
             "Many producers depend on oil for most government revenue. Each has a rough fiscal breakeven price: the oil price needed to balance its budget. When prices fall below it, governments cut spending or borrow, which can fuel unrest.",
           ],
         },
+        {
+          heading: "Cracks in the cartel",
+          paras: [
+            "A cartel only works if members stick to their quotas, and many don't: some regularly pump more than they promised. The bigger threat is a member walking out. In April 2026 the UAE, which held the group's second-largest spare capacity after Saudi Arabia, announced it would leave OPEC and OPEC+ the following month. Its quota had held it to about 3 to 3.5 million barrels a day after it had invested to produce far more.",
+            "Analysts said OPEC lost about 15% of its production capacity in one go. Once tankers can move freely through the Strait of Hormuz again, the UAE is expected to pump much more, which leaves Saudi Arabia with a hard choice: cut its own output to hold prices up, or fight a price war. OPEC also matters less than it did: it supplied about 85% of internationally traded oil in the 1970s and about 50% today.",
+          ],
+        },
       ],
       caseStudy: {
         title: "The 2020 price war",
@@ -49,6 +56,7 @@ export const ENERGY: Course = {
         { term: "OPEC+", meaning: "OPEC members plus other producers led by Russia, coordinating oil output since 2016." },
         { term: "Spare capacity", meaning: "Oil output that can be brought online quickly, mostly held by Saudi Arabia and the UAE." },
         { term: "Brent", meaning: "The main global oil price benchmark, based on North Sea crude." },
+        { term: "Quota", meaning: "The production limit a cartel member agrees to. Pumping above it is called cheating on the quota." },
         { term: "Strategic petroleum reserve", meaning: "A government's emergency oil stockpile for supply crises." },
       ],
       takeaways: ["OPEC+ coordinates output to steer prices.", "Spare capacity cushions shocks; when it's thin, prices spike.", "Petrostates' budgets rise and fall with oil prices."],
