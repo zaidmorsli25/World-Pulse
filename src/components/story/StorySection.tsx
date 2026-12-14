@@ -9,6 +9,7 @@ import type { Chapter } from "@/lib/story/types";
 import { useGame } from "../game/GameProvider";
 import { Bar, DarkSection, DarkTabs, GlassCard } from "../career/ui";
 import { CrisisPlayer } from "./CrisisPlayer";
+import { NavIcon } from "../ui/icons";
 
 type Tab = "campaign" | "concepts" | "toolkit";
 
@@ -146,8 +147,8 @@ function ChapterCard({ ch, onPlay }: { ch: Chapter; onPlay: () => void }) {
           <span className="grid h-9 w-9 place-items-center rounded-full bg-black/30 font-display text-lg font-bold">{ch.n}</span>
           <div className="flex flex-col items-end gap-1">
             {rec && <span className="rounded-full bg-[#4ade80] px-2 py-0.5 text-[10px] font-bold text-[#03271f]">✓ Handled</span>}
-            {ch.switchSideOf && <span className="rounded-full bg-gold-400 px-2 py-0.5 text-[10px] font-bold text-navy-900">🔄 Other side</span>}
-            {!open && <span className="rounded-full bg-black/40 px-2 py-0.5 text-[10px] font-bold">🔒 Locked</span>}
+            {ch.switchSideOf && <span className="rounded-full bg-gold-400 px-2 py-0.5 text-[10px] font-bold text-navy-900"><NavIcon.refresh size={10} className="inline-block align-[-2px]" /> Other side</span>}
+            {!open && <span className="rounded-full bg-black/40 px-2 py-0.5 text-[10px] font-bold"><NavIcon.lock size={10} className="inline-block align-[-2px]" /> Locked</span>}
           </div>
         </div>
         <div className="relative mt-1 font-display text-lg font-bold leading-tight">{ch.title}</div>

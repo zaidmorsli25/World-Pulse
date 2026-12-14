@@ -27,7 +27,7 @@ function Failed3D() {
 const Room3D = dynamic(() => import("../hq3d/Room3D").then((m) => m.Room3D).catch(() => Failed3D as unknown as typeof import("../hq3d/Room3D").Room3D), { ssr: false, loading: () => <div className="absolute inset-0 grid place-items-center bg-navy-950 text-sm font-semibold text-white/70">Opening the room…</div> });
 
 const ROOM_PANEL: Record<RoomId, string> = { office: "Decorate", library: "Your trend books", situation: "Story tracker", briefing: "Fact or opinion?", rooftop: "Capital spotter" };
-import { Coin } from "../ui/icons";
+import { Coin, NavIcon } from "../ui/icons";
 
 const ROOM_VIEW: Record<RoomId, () => React.ReactElement> = {
   office: OfficeRoom,
@@ -187,7 +187,7 @@ export function HeadquartersSection() {
                       Enter
                     </button>
                   ) : rankLocked ? (
-                    <span className="chip shrink-0 bg-parchment-100 text-navy-700">🔒 {RANKS[item!.minRank].name}</span>
+                    <span className="chip shrink-0 bg-parchment-100 text-navy-700"><NavIcon.lock size={11} className="inline-block align-[-2px]" /> {RANKS[item!.minRank].name}</span>
                   ) : (
                     <button className="btn btn-primary shrink-0 !px-3 !py-1.5 text-sm" disabled={busy || short} onClick={() => unlock(r)} title={short ? `You need ${item!.price - player.coins} more coins` : undefined}>
                       <span className="inline-flex items-center gap-1">

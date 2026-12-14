@@ -8,7 +8,7 @@ import { useWorld } from "@/lib/client/world";
 import { sound } from "@/lib/client/sound";
 import { useGame } from "../game/GameProvider";
 import { Confetti, resetTimeLocal, untilReset } from "../ui/bits";
-import { Coin, XpIcon } from "../ui/icons";
+import { Coin, NavIcon, XpIcon } from "../ui/icons";
 import { GlassCard } from "./ui";
 
 const norm = (s: string) =>
@@ -168,7 +168,7 @@ export function MysteryCard({ wide = false }: { wide?: boolean }) {
                   g.openCountry(target.id);
                 }}
               >
-                🗺️ Explore {target.name} on the map
+                <NavIcon.map size={14} className="inline-block align-[-2px]" /> Explore {target.name} on the map
               </button>
             </div>
           )}

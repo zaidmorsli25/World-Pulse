@@ -256,7 +256,7 @@ export function RoomStage({
           </div>
           <div className="absolute right-2 top-2 flex items-center gap-1.5 sm:right-3 sm:top-3">
             <button className={`rounded-full px-3 py-1.5 text-xs font-bold backdrop-blur transition sm:text-sm ${hints ? "bg-gold-400 text-navy-900" : "bg-navy-900/80 text-white hover:bg-navy-800"}`} onClick={() => setHints((h) => !h)} aria-pressed={hints} title="Show what you can click">
-              ✨ <span className="hidden sm:inline">Explore</span>
+              <NavIcon.star size={14} className="inline-block align-[-2px]" /> <span className="hidden sm:inline">Explore</span>
             </button>
             {full && (
               <button className="rounded-full bg-gold-400 px-3 py-1.5 text-xs font-bold text-navy-900 shadow sm:text-sm" onClick={() => setDrawer((d) => !d)} aria-expanded={drawer}>

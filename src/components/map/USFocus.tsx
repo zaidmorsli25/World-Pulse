@@ -8,6 +8,7 @@ import { timeAgo } from "../ui/bits";
 import { useLayer } from "../ui/Modal";
 import { TIER_LABEL } from "./Markers";
 import { USMap } from "./USMap";
+import { NavIcon } from "../ui/icons";
 
 /** The Capitol: where world stories centred on the U.S. as a whole sit on the U.S. map. */
 const CAPITOL = { lat: 38.8899, lng: -77.0091 };
@@ -78,7 +79,7 @@ export function USFocusView({ events, completed, showUi, onExit }: { events: New
             </span>
           </span>
           <button onClick={onExit} className="btn btn-gold !rounded-xl !px-3 !py-1.5 text-sm" aria-label="Exit U.S. Focus and return to the world map">
-            🌍 Exit<span className="hidden sm:inline"> to world map</span>
+            <NavIcon.globe size={14} className="inline-block align-[-2px]" /> Exit<span className="hidden sm:inline"> to world map</span>
           </button>
         </div>
       </motion.div>

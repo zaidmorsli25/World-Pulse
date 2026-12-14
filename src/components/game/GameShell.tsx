@@ -282,7 +282,7 @@ export function GameShell() {
       {g.newsError && (
         <div className="absolute bottom-36 left-1/2 z-20 -translate-x-1/2">
           <button className="hud-pill text-sm" onClick={g.reloadNews}>
-            ⚠️ News could not load. Tap to retry.
+            <NavIcon.info size={14} className="inline-block align-[-2px]" /> News could not load. Tap to retry.
           </button>
         </div>
       )}

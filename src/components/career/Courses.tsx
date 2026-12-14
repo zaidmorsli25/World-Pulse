@@ -43,7 +43,7 @@ export function CourseCover({ course, done, total }: { course: PublicCourse; don
         <span className="rounded-full bg-black/30 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur">{d.short}</span>
       </div>
       {done === total && (
-        <span className="absolute bottom-3 left-3 rounded-full bg-gold-400 px-2 py-0.5 text-[10px] font-bold text-navy-900 shadow">🎓 Certified</span>
+        <span className="absolute bottom-3 left-3 rounded-full bg-gold-400 px-2 py-0.5 text-[10px] font-bold text-navy-900 shadow"><NavIcon.academy size={10} className="inline-block align-[-2px]" /> Certified</span>
       )}
     </div>
   );
@@ -485,7 +485,7 @@ function LessonResult({ result, lesson, next, onExercise, onNext, onRetry, onClo
       <div className="mt-7 flex flex-wrap justify-center gap-2">
         {lesson.exercise && !exDone && (rec?.exerciseTries ?? 0) < MAX_EXERCISE_TRIES && (
           <button className="btn btn-primary" onClick={onExercise}>
-            ✍️ Written exercise (bonus)
+            <NavIcon.pencil size={14} className="inline-block align-[-2px]" /> Written exercise (bonus)
           </button>
         )}
         {next && (
@@ -632,7 +632,7 @@ export function RubricList({ grade }: { grade: Grade }) {
     <div className="mt-5 space-y-2">
       {grade.flags.map((f) => (
         <div key={f} className="rounded-2xl bg-[#e5484d]/15 px-4 py-2.5 text-sm text-[#ffc9c9] ring-1 ring-[#e5484d]/40">
-          ⚠️ {f}
+          <NavIcon.info size={12} className="inline-block align-[-2px]" /> {f}
         </div>
       ))}
       {grade.lines.map((l) => {

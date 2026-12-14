@@ -165,11 +165,11 @@ function BigPicture({ t }: { t: PublicTrend }) {
             {read.size} of {total} stories read
           </p>
         </div>
-        {t.isDemo && <div className="relative mt-4 rounded-xl bg-navy-950/40 px-3 py-2 text-sm font-semibold text-gold-300 ring-1 ring-gold-300/50">⚠️ Demo trend: it links fictional demo scenarios. It is not real news.</div>}
+        {t.isDemo && <div className="relative mt-4 rounded-xl bg-navy-950/40 px-3 py-2 text-sm font-semibold text-gold-300 ring-1 ring-gold-300/50"><NavIcon.info size={12} className="inline-block align-[-2px]" /> Demo trend: it links fictional demo scenarios. It is not real news.</div>}
       </header>
       <div className="scroll-thin flex-1 overflow-y-auto px-6 py-6 sm:px-8">
         <section className="mb-6">
-          <h3 className="mb-2.5 font-display text-lg font-bold text-navy-900">🌐 What is going on?</h3>
+          <h3 className="mb-2.5 font-display text-lg font-bold text-navy-900"><NavIcon.globe size={18} className="inline-block align-[-2px]" /> What is going on?</h3>
           <div className="space-y-3 leading-relaxed text-navy-900">
             {t.summary.map((para, i) => (
               <p key={i}>{para}</p>
@@ -178,7 +178,7 @@ function BigPicture({ t }: { t: PublicTrend }) {
         </section>
 
         <section className="mb-6">
-          <h3 className="mb-1 font-display text-lg font-bold text-navy-900">🧵 How the stories connect</h3>
+          <h3 className="mb-1 font-display text-lg font-bold text-navy-900"><NavIcon.link size={18} className="inline-block align-[-2px]" /> How the stories connect</h3>
           <p className="mb-3 text-sm text-navy-700/80">
             <b>Direct</b> stories are caused by the trend itself. <b>Ripple</b> stories are knock-on effects. Each link is stated by the reporting it cites.
           </p>
@@ -231,7 +231,7 @@ function BigPicture({ t }: { t: PublicTrend }) {
 
         {t.timeline.length > 0 && (
           <section className="mb-6">
-            <h3 className="mb-3 font-display text-lg font-bold text-navy-900">🗓️ Timeline</h3>
+            <h3 className="mb-3 font-display text-lg font-bold text-navy-900"><NavIcon.timeline size={18} className="inline-block align-[-2px]" /> Timeline</h3>
             <ol className="relative ml-2 border-l-2 pl-5" style={{ borderColor: t.color }}>
               {t.timeline.map((x, i) => (
                 <li key={i} className="relative mb-3 last:mb-0">

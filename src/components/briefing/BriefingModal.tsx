@@ -19,11 +19,14 @@ import { ConnectionMap, KeyIdeas, Perspectives, Scenarios, StoryTimeline } from 
 
 export { CLAIM_KIND };
 
-function Section({ title, emoji, children }: { title: string; emoji: string; children: React.ReactNode }) {
+function Section({ title, icon, children }: { title: string; icon: keyof typeof NavIcon; children: React.ReactNode }) {
   return (
     <section className="mb-6">
       <h3 className="mb-2.5 flex items-center gap-2 font-display text-lg font-bold text-navy-900">
-        <span aria-hidden>{emoji}</span>
+        {(() => {
+          const Ico = NavIcon[icon];
+          return <Ico size={20} className="text-ocean-600" />;
+        })()}
         {title}
       </h3>
       {children}
@@ -96,17 +99,17 @@ function BriefingBody({ e }: { e: NewsEvent }) {
       {mode === "quiz" && <QuizView event={e} onExit={() => setMode("read")} onDone={() => openEvent(null)} />}
       {mode === "read" && (
         <div className="scroll-thin flex-1 overflow-y-auto px-6 py-6 sm:px-8">
-          <Section title="What happened?" emoji="📍">
+          <Section title="What happened?" icon="pin">
             <ClaimList claims={e.briefing.whatHappened} sources={e.sources} />
           </Section>
           <KeyIdeas e={e} />
           {(e.briefing.background.length > 0 || (e.briefing.timeline?.length ?? 0) > 1) && (
-            <Section title="Background" emoji="📜">
+            <Section title="Background" icon="scroll">
               <ClaimList claims={e.briefing.background} sources={e.sources} />
               <StoryTimeline e={e} />
             </Section>
           )}
-          <Section title="Who is involved?" emoji="👥">
+          <Section title="Who is involved?" icon="users">
             <ConnectionMap e={e} />
             <div className="flex flex-wrap gap-2">
               {e.briefing.involved.map((p, i) => {
@@ -138,10 +141,10 @@ function BriefingBody({ e }: { e: NewsEvent }) {
             </div>
           </Section>
           <Perspectives e={e} />
-          <Section title="Why does it matter?" emoji="🌐">
+          <Section title="Why does it matter?" icon="globe">
             <ClaimList claims={e.briefing.whyItMatters} sources={e.sources} />
           </Section>
-          <Section title="What happens next?" emoji="🔭">
+          <Section title="What happens next?" icon="telescope">
             <ClaimList claims={e.briefing.whatNext} sources={e.sources} />
             <p className="mt-2 text-xs text-navy-700/70">Items marked &quot;Outlook&quot; are possibilities, not certainties.</p>
           </Section>

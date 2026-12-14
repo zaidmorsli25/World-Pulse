@@ -7,7 +7,7 @@ import { usePortrait } from "@/lib/client/portraits";
 import { COUNTRY_BY_ID } from "@/lib/client/world";
 import type { Involved, NewsEvent } from "@/lib/types";
 import { useGame } from "../game/GameProvider";
-import { CATEGORY_META } from "../ui/icons";
+import { CATEGORY_META, NavIcon } from "../ui/icons";
 import { ConceptIcon, CONCEPTS, conceptsFor } from "./Concepts";
 
 /** Key ideas: concept icons for the story, plus the briefing's own key terms. */
@@ -19,7 +19,7 @@ export function KeyIdeas({ e }: { e: NewsEvent }) {
   return (
     <section className="mb-6 rounded-2xl bg-ocean-400/[0.07] p-4 ring-1 ring-ocean-400/20" aria-label="Key ideas">
       <h3 className="mb-2.5 flex items-center gap-2 font-display text-base font-bold text-navy-900">
-        <span aria-hidden>💡</span> Key ideas in this story
+        <NavIcon.bulb size={16} className="inline-block align-[-2px]" /> Key ideas in this story
       </h3>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {ids.map((id) => {
@@ -251,7 +251,7 @@ export function StoryTimeline({ e }: { e: NewsEvent }) {
   const color = CATEGORY_META[e.category].color;
   return (
     <div className="mt-4 rounded-2xl bg-[#fbf8f1] p-4 ring-1 ring-parchment-200" aria-label="Timeline">
-      <p className="mb-3 text-xs font-bold uppercase tracking-wider text-navy-700/70">🗓️ Timeline</p>
+      <p className="mb-3 text-xs font-bold uppercase tracking-wider text-navy-700/70"><NavIcon.timeline size={12} className="inline-block align-[-2px]" /> Timeline</p>
       <ol className="hidden items-start sm:flex">
         {t.map((x, i) => (
           <li key={i} className="relative flex-1 px-1.5 text-center">
@@ -302,7 +302,7 @@ export function Perspectives({ e }: { e: NewsEvent }) {
   return (
     <section className="mb-6">
       <h3 className="mb-1 flex items-center gap-2 font-display text-lg font-bold text-navy-900">
-        <span aria-hidden>🗣️</span> How each side sees it
+        <NavIcon.users size={16} className="inline-block align-[-2px]" /> How each side sees it
       </h3>
       <p className="mb-3 text-xs text-navy-700/70">Each party in its own terms, as reported. Understanding a view is not the same as agreeing with it.</p>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -336,7 +336,7 @@ export function Scenarios({ e }: { e: NewsEvent }) {
   return (
     <section className="mb-6 rounded-2xl bg-gradient-to-br from-navy-900 to-[#1c2f55] p-5 text-white">
       <h3 className="flex items-center gap-2 font-display text-lg font-bold">
-        <span aria-hidden>🧭</span> Scenarios to watch
+        <NavIcon.telescope size={16} className="inline-block align-[-2px]" /> Scenarios to watch
       </h3>
       <p className="mt-0.5 text-xs text-white/60">WorldPulse analysis, not reporting. Likelihoods use the estimative scale intelligence analysts use.</p>
       <div className="mt-4 space-y-3">

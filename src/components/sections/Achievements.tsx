@@ -5,7 +5,7 @@ import { CATALOG } from "@/lib/game/catalog";
 import { levelFromXp } from "@/lib/game/progression";
 import { useGame } from "../game/GameProvider";
 import { fmtDay, SectionPanel } from "../ui/bits";
-import { Coin, XpIcon } from "../ui/icons";
+import { Coin, NavIcon, XpIcon } from "../ui/icons";
 
 export function AchievementsSection() {
   const { player } = useGame();
@@ -25,7 +25,7 @@ export function AchievementsSection() {
               <span className={`text-3xl ${reached ? "" : "grayscale"}`}>{r.icon}</span>
               <span className="mt-1 font-display text-sm font-bold leading-tight text-navy-900">{r.name}</span>
               <span className="text-xs text-navy-700/70">Level {r.level}</span>
-              {rewards.length > 0 && <span className="mt-1 text-[11px] leading-tight text-navy-700/90">🎁 {rewards.map((x) => x.name).join(", ")}</span>}
+              {rewards.length > 0 && <span className="mt-1 text-[11px] leading-tight text-navy-700/90"><NavIcon.chest size={11} className="inline-block align-[-2px]" /> {rewards.map((x) => x.name).join(", ")}</span>}
             </li>
           );
         })}

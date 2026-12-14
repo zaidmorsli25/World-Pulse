@@ -253,7 +253,7 @@ function ConnectTheDots({ t }: { t: PublicTrend }) {
   if (!open)
     return (
       <div className="rounded-2xl bg-white p-5 text-center ring-1 ring-parchment-200">
-        <p className="font-display text-lg font-bold text-navy-900">🔒 Read every story first</p>
+        <p className="font-display text-lg font-bold text-navy-900"><NavIcon.lock size={16} className="inline-block align-[-2px]" /> Read every story first</p>
         <p className="mt-1 text-sm text-navy-700/80">The connect-the-dots quiz opens once you&apos;ve read all of this trend&apos;s stories on the map. Each one adds a page to the book.</p>
       </div>
     );
