@@ -244,6 +244,9 @@ function who(e: NewsEvent, rnd: () => number): Exercise | null {
   return { id: "who", kind: "who", prompt: `Which office does ${f.name} hold?`, figureId: f.id, choices, answer: choices.indexOf(f.position), why: `${f.name}: ${f.position}${f.country ? "" : f.organization ? `, ${f.organization}` : ""}. Checked on ${f.verifiedAsOf}.` };
 }
 
+/** True when the briefing was rewritten more than 2 hours after the player last studied it. */
+export const updatedSinceStudied = (e: Pick<NewsEvent, "updatedAt" | "archived">, rec: { lastAttemptAt: string } | undefined): boolean => !!rec && !e.archived && Date.parse(e.updatedAt) - Date.parse(rec.lastAttemptAt) > 2 * 3600_000;
+
 /** Every practice exercise this story supports, in a stable order. */
 export function buildExercises(e: NewsEvent): Exercise[] {
   const rnd = seeded(`ex:${e.id}`);

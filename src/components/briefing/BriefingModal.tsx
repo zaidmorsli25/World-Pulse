@@ -5,7 +5,7 @@ import { IMPORTANCE_WEIGHTS, REWARDS } from "@/lib/config";
 import { COUNTRY_BY_ID } from "@/lib/client/world";
 import type { NewsEvent } from "@/lib/types";
 import { CLAIM_KIND, ClaimList } from "./Claims";
-import { buildLesson, isSensitive, lessonMinutes, splitHeadline } from "@/lib/learn/newsLesson";
+import { buildLesson, isSensitive, lessonMinutes, splitHeadline, updatedSinceStudied } from "@/lib/learn/newsLesson";
 import { LESSON_DEPTHS, type LessonDepth } from "@/lib/types";
 import { useGame } from "../game/GameProvider";
 import { DEPTH_META } from "../lesson/LessonPlayer";
@@ -79,6 +79,11 @@ function BriefingBody({ e }: { e: NewsEvent }) {
             </p>
           </div>
         </div>
+        {updatedSinceStudied(e, record) && (
+          <div className="relative mt-4 rounded-xl bg-white/15 px-3 py-2 text-sm ring-1 ring-white/40" data-testid="story-updated">
+            <b>Update to a story you studied.</b> This briefing was rewritten on {fmtDate(e.updatedAt)}, after you studied it on {fmtDate(record!.lastAttemptAt)}. Everything you earned is kept. Read it again to see what changed.
+          </div>
+        )}
         {e.isDemo && (
           <div className="relative mt-4 rounded-xl bg-navy-950/40 px-3 py-2 text-sm font-semibold text-gold-300 ring-1 ring-gold-300/50">
             Demo scenario: a fictional, illustrative event for trying out the game. It is not real news.

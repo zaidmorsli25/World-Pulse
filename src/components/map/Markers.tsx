@@ -1,4 +1,5 @@
 "use client";
+import { updatedSinceStudied } from "@/lib/learn/newsLesson";
 import type { GeoProjection } from "d3-geo";
 import type { ZoomTransform } from "d3-zoom";
 import { AnimatePresence, motion } from "framer-motion";
@@ -70,6 +71,7 @@ export function MarkerButton({ e, size, done, onClick, tabIndex, dots, dim, onHo
   const finished = !!rec && !partial;
   done = finished;
   const old = !!e.archived;
+  const updated = updatedSinceStudied(e, rec);
   const answered = partial ? (rec.answers ?? []).filter((a) => a !== null).length : 0;
   const questions = partial ? (rec.answers ?? []).length : 0;
   const mission = player.career?.mission;
@@ -141,6 +143,11 @@ export function MarkerButton({ e, size, done, onClick, tabIndex, dots, dim, onHo
         </span>
       )}
       {fresh && !done && <span className="absolute -bottom-1 -right-1 h-3 w-3 rounded-full bg-[#ff7a1a] ring-2 ring-white" aria-hidden />}
+      {updated && (
+        <span className="absolute -bottom-1.5 -left-1.5 grid h-[18px] w-[18px] place-items-center rounded-full bg-ocean-500 text-white ring-2 ring-white" title="Updated since you studied it" aria-hidden>
+          <NavIcon.refresh size={11} />
+        </span>
+      )}
       {dots && dots.length > 0 && (
         <span className="absolute -left-1.5 -top-1.5 flex gap-0.5" aria-hidden>
           {dots.map((c) => (
@@ -154,6 +161,7 @@ export function MarkerButton({ e, size, done, onClick, tabIndex, dots, dim, onHo
           <span style={{ color: meta.color }}>{meta.label}</span>
           <span className="text-white/50">{TIER_LABEL[e.importance.tier]}</span>
           {fresh && <span className="rounded-full bg-[#ff7a1a]/25 px-1.5 text-[#ffb27a]">Developing</span>}
+          {updated && <span className="rounded-full bg-ocean-400/30 px-1.5 text-[#a9d6ff]">Updated</span>}
           {recommended && <span className="rounded-full bg-gold-400/25 px-1.5 text-gold-300">Today&apos;s mission</span>}
         </span>
         <span className="block font-display text-sm font-semibold leading-snug">{e.title}</span>
