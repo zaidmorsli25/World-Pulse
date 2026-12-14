@@ -9,7 +9,7 @@ import { RARITIES, type Slot } from "@/lib/types";
 import { useGame } from "../game/GameProvider";
 import { ItemThumb } from "../hq/HQScene";
 import { CoinAmount, RarityBadge, SectionPanel } from "../ui/bits";
-import { Coin } from "../ui/icons";
+import { Coin, NavIcon } from "../ui/icons";
 
 const TABS: { id: string; label: string; slots: Slot[] }[] = [
   { id: "style", label: "Style", slots: ["outfit", "headwear", "accessory"] },
@@ -87,7 +87,7 @@ export function ShopSection() {
                       <span className="absolute left-2 top-2">
                         <RarityBadge rarity={it.rarity} />
                       </span>
-                      {locked && !owned && <span className="absolute inset-x-2 bottom-1 rounded-lg bg-navy-900/80 px-2 py-0.5 text-center text-[11px] font-semibold text-white">🔒 {RANKS[it.minRank].name}</span>}
+                      {locked && !owned && <span className="absolute inset-x-2 bottom-1 rounded-lg bg-navy-900/80 px-2 py-0.5 text-center text-[11px] font-semibold text-white"><NavIcon.lock size={11} className="inline-block align-[-2px]" /> {RANKS[it.minRank].name}</span>}
                     </div>
                     <div className="flex flex-1 flex-col gap-1 border-t border-parchment-200 p-3">
                       <h3 className="font-display font-bold leading-tight text-navy-900">{it.name}</h3>
@@ -106,11 +106,11 @@ export function ShopSection() {
                         )
                       ) : it.deskReward ? (
                         <button className="mt-1 rounded-xl bg-parchment-100 px-2 py-1.5 text-center text-xs font-semibold text-navy-700 hover:bg-parchment-200" onClick={() => openAcademy("career")}>
-                          🎓 Desk reward: {DESKS_BY_ID.get(it.deskReward.desk)?.short} level {it.deskReward.level}
+                          <NavIcon.academy size={14} className="inline-block align-[-2px]" /> Desk reward: {DESKS_BY_ID.get(it.deskReward.desk)?.short} level {it.deskReward.level}
                         </button>
                       ) : it.chestOnly ? (
                         <button className="mt-1 rounded-xl bg-parchment-100 px-2 py-1.5 text-center text-xs font-semibold text-navy-700 hover:bg-parchment-200" onClick={() => openAcademy("career")}>
-                          🎁 Found only in gold chests
+                          <NavIcon.chest size={14} className="inline-block align-[-2px]" /> Found only in gold chests
                         </button>
                       ) : it.rankReward ? (
                         <span className="mt-1 rounded-xl bg-parchment-100 px-2 py-1.5 text-center text-xs font-semibold text-navy-700">Rank reward: reach {RANKS[it.minRank].name}</span>

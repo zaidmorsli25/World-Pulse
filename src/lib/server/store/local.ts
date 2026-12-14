@@ -68,6 +68,15 @@ export class LocalStore implements Store {
     db.users.push(copy(user));
     await this.persist();
   }
+  async deleteUser(userId: string) {
+    const db = this.load();
+    db.users = db.users.filter((u) => u.id !== userId);
+    delete db.players[userId];
+    db.ledger = db.ledger.filter((l) => l.userId !== userId);
+    db.attempts = db.attempts.filter((a) => a.userId !== userId);
+    for (const [k, v] of Object.entries(db.resetTokens)) if ((v as { userId?: string }).userId === userId) delete db.resetTokens[k];
+    await this.persist();
+  }
   async setPasswordHash(userId: string, hash: string) {
     const u = this.load().users.find((x) => x.id === userId);
     if (u) u.passwordHash = hash;

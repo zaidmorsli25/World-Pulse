@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { sound } from "@/lib/client/sound";
 import { LABEL_CHOICES, type Exercise } from "@/lib/learn/newsLesson";
 import { LETTERS, QuizRegionMap } from "../briefing/MiniMap";
+import { FigureBadge } from "../figures/FigureBadge";
 import { NavIcon } from "../ui/icons";
 import { ChoiceButton, Kicker } from "./kit";
 
@@ -18,6 +19,7 @@ const EX_META: Record<Exercise["kind"], { label: string; icon: React.ReactNode }
   label: { label: "Fact or claim?", icon: <NavIcon.scale size={15} /> },
   order: { label: "Put it in order", icon: <NavIcon.timeline size={15} /> },
   match: { label: "Match the players", icon: <NavIcon.users size={15} /> },
+  who: { label: "Who's who", icon: <NavIcon.figures size={15} /> },
 };
 
 /** Number keys 1..n pick an option while the exercise is open. */
@@ -249,6 +251,14 @@ export function ExerciseView({ x, answered, onResult }: { x: Exercise; answered:
       <h2 className="mb-4 mt-1.5 font-display text-xl font-bold leading-snug text-navy-900 sm:text-2xl">{x.prompt}</h2>
       {x.kind === "locate" && <Locate x={x} answered={answered} onResult={onResult} />}
       {x.kind === "term" && <Choices options={x.choices} answer={x.answer} answered={answered} onResult={onResult} />}
+      {x.kind === "who" && (
+        <>
+          <div className="mb-4 flex justify-center">
+            <FigureBadge id={x.figureId} size={88} />
+          </div>
+          <Choices options={x.choices} answer={x.answer} answered={answered} onResult={onResult} />
+        </>
+      )}
       {x.kind === "gap" && <Gap x={x} answered={answered} onResult={onResult} />}
       {x.kind === "label" && <Label x={x} answered={answered} onResult={onResult} />}
       {x.kind === "order" && <Order x={x} answered={answered} onResult={onResult} />}

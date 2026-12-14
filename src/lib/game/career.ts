@@ -423,7 +423,7 @@ export function dueCards(p: PlayerState, now: Date = localNow()): string[] {
  * review); a wrong one sends it back to box 1. Stated confidence tunes the schedule: a certain,
  * correct answer skips a box, while a correct guess stays put and comes back sooner.
  */
-export function reviewCard(p: PlayerState, cardId: string, choiceId: string, now: Date, confidence?: Confidence): EngineResult & { correct: boolean; box: number; mastered: boolean; nextDays: number } {
+export function reviewCard(p: PlayerState, cardId: string, choiceId: string, now: Date, confidence?: Confidence): EngineResult & { correct: boolean; box: number; mastered: boolean; nextDays: number; fromBox: number } {
   const card = p.career?.cards[cardId];
   if (!card) throw new GameError("unknown_card", "That card isn't in your collection.", 404);
   const day = dayKey(now);
@@ -433,6 +433,7 @@ export function reviewCard(p: PlayerState, cardId: string, choiceId: string, now
   const k = c.cards[cardId];
   const correct = choiceId === cardId;
   k.seen += 1;
+  const fromBox = k.box;
   const wasMastered = k.box >= MASTERED_BOX;
   if (correct) {
     k.right += 1;
@@ -471,7 +472,7 @@ export function reviewCard(p: PlayerState, cardId: string, choiceId: string, now
     addDeskXp(s, desk, xp, now);
     ledger.push(entry(s.userId, "review", coins, xp, cardId, mastered ? "Intel card mastered" : "Intel card review", now));
   }
-  return { ...settle(p, s, ledger, now), correct, box: k.box, mastered, nextDays };
+  return { ...settle(p, s, ledger, now), correct, box: k.box, mastered, nextDays, fromBox };
 }
 
 export const masteredCards = (p: PlayerState) => Object.values(p.career?.cards ?? {}).filter((c) => c.box >= MASTERED_BOX).length;
@@ -488,11 +489,18 @@ export const DRILLS = [
   { id: "flag-frenzy", name: "Flag Frenzy", desk: "diplomacy", max: 12, blurb: "Name the country from its flag before the timer runs out." },
   { id: "border-patrol", name: "Border Patrol", desk: "security", max: 10, blurb: "Who are a country's neighbours? Pick the one that shares a border." },
   { id: "size-up", name: "Size Up", desk: "economy", max: 12, blurb: "Two countries, one question: which has more people, the bigger economy or more land?" },
+  { id: "trade-routes", name: "Trade Routes", desk: "energy", max: 10, blurb: "Who digs, grows or ships the things the world runs on? Name the biggest supplier." },
+  { id: "headline-detective", name: "Headline Detective", desk: "tradecraft", max: 8, blurb: "Read the facts, then pick the 1 headline that reports them without spin." },
+  { id: "before-after", name: "Before or After", desk: "diplomacy", max: 12, blurb: "Two turning points of world history. Which came first?" },
+  { id: "odd-one-out", name: "Odd One Out", desk: "diplomacy", max: 10, blurb: "3 countries share a link. Find the 1 that does not belong." },
+  { id: "chart-room", name: "Chart Room", desk: "economy", max: 8, blurb: "Read a chart and answer what it really shows, the way analysts do." },
+  { id: "leader-lineup", name: "Leader Lineup", desk: "power", max: 10, blurb: "Who leads where, which country a leader belongs to and how each country is governed." },
+  { id: "news-recap", name: "News Recap", desk: "tradecraft", max: 8, blurb: "How much of this week's news stuck? Match facts and terms to their stories." },
 ] as const;
 export type DrillId = (typeof DRILLS)[number]["id"];
 export const DRILL_PAID_RUNS = 3;
 
-export function finishDrill(p: PlayerState, drillId: string, score: number, now: Date): EngineResult & { coins: number; xp: number; best: boolean } {
+export function finishDrill(p: PlayerState, drillId: string, score: number, now: Date, missed: string[] = []): EngineResult & { coins: number; xp: number; best: boolean; added: number } {
   const d = DRILLS.find((x) => x.id === drillId);
   if (!d) throw new GameError("unknown_drill", "Unknown drill.", 404);
   if (!Number.isInteger(score) || score < 0 || score > d.max) throw new GameError("bad_score", "Invalid score.");
@@ -504,6 +512,9 @@ export function finishDrill(p: PlayerState, drillId: string, score: number, now:
   c.stats.drills += 1;
   const best = score > (c.drillBest[drillId] ?? -1);
   if (best) c.drillBest[drillId] = score;
+  // leaders missed in a drill join the review cards, so they come back until they stick
+  let added = 0;
+  for (const id of new Set(missed)) if (FIGURES_BY_ID.has(id) && addCard(c, `F:${id}`, now, { d: "power" })) added += 1;
   let coins = 0;
   let xp = 0;
   if (runs < DRILL_PAID_RUNS) {
@@ -518,7 +529,7 @@ export function finishDrill(p: PlayerState, drillId: string, score: number, now:
     addDeskXp(s, d.desk as DeskId, xp, now);
     ledger.push(entry(s.userId, "drill", coins, xp, drillId, `Drill: ${d.name} ${score}/${d.max}`, now));
   }
-  return { ...settle(p, s, ledger, now), coins, xp, best };
+  return { ...settle(p, s, ledger, now), coins, xp, best: best && score > 0, added };
 }
 
 // ---------------------------------------------------------------- daily dossier

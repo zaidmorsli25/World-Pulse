@@ -9,6 +9,7 @@ import { labelPoint } from "@/lib/client/labelPoint";
 import type { NewsEvent } from "@/lib/types";
 import { NavIcon } from "../ui/icons";
 import type { PublicTrend } from "@/lib/trends";
+import { MapLife } from "./MapLife";
 import { MarkerLayer, positionMarkers } from "./Markers";
 import { leadStory, TrendLines, visibleLinks, type Thread } from "./TrendLines";
 import { CATEGORY_META } from "../ui/icons";
@@ -36,6 +37,8 @@ export interface MapProps {
   trendLinesAlways: boolean;
   /** shade the half of the world where it is currently night */
   showNight?: boolean;
+  /** decorative ships and aircraft (never shown with reduced motion) */
+  mapLife?: boolean;
 }
 
 const REGION_BOXES: Record<string, [[number, number], [number, number]]> = {
@@ -407,6 +410,7 @@ function WorldMapInner(p: MapProps) {
               )}
               <path d={shapes.borders} fill="none" stroke="#fbf6e6" strokeOpacity={0.5} strokeWidth={0.7} vectorEffect="non-scaling-stroke" pointerEvents="none" />
               <path d={shapes.land} fill="none" stroke="#1d3b2a" strokeOpacity={0.55} strokeWidth={0.8} vectorEffect="non-scaling-stroke" pointerEvents="none" />
+              {p.mapLife && !lens && !reduced() && <MapLife projection={projection} k={Math.round(k * 2) / 2} />}
               {/* night side of the planet, right now */}
               {night.map((d, i) => (
                 <path key={`n-${i}`} d={d} fill="#020a1a" fillOpacity={0.055} pointerEvents="none" />

@@ -6,6 +6,7 @@ import { MysteryCard } from "../career/Mystery";
 import { DarkSection, GlassCard } from "../career/ui";
 import { useGame } from "../game/GameProvider";
 import { DailyCard, LeagueCard } from "../play/Daily";
+import { SocialCard } from "../play/Social";
 import { NavIcon } from "../ui/icons";
 
 function StoryCard() {
@@ -34,6 +35,7 @@ function StoryCard() {
 
 /** Play: the game modes. Everything here still teaches, but it is the place to come for fun. */
 export function PlaySection() {
+  const g = useGame();
   return (
     <DarkSection title="Play" subtitle="Quick games and the story campaign. Every round still builds your analyst career.">
       <div className="space-y-5">
@@ -42,6 +44,7 @@ export function PlaySection() {
           <StoryCard />
         </div>
         <LeagueCard />
+        {g.backend.kind === "server" && <SocialCard />}
         <MysteryCard wide />
         <DrillsTab bare />
       </div>

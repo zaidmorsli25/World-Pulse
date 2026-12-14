@@ -102,7 +102,7 @@ export function entry(userId: string, kind: LedgerKind, coins: number, xp: numbe
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
 
 /** Ledger kinds that count as learning for the daily streak. */
-const ACTIVE_KINDS = new Set<LedgerKind>(["quiz", "lesson", "report", "review", "drill", "course", "story", "practice", "expedition", "challenge", "daily"]);
+const ACTIVE_KINDS = new Set<LedgerKind>(["quiz", "lesson", "report", "review", "drill", "course", "story", "practice", "expedition", "challenge", "daily", "duel"]);
 
 export interface EngineResult {
   state: PlayerState;

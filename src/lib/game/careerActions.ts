@@ -20,7 +20,7 @@ export type CareerAction =
   | { action: "exercise"; lessonId: string; text: string }
   | { action: "report"; eventId: string; report: FieldReportInput }
   | { action: "review"; cardId: string; choiceId: string; confidence?: Confidence }
-  | { action: "drill"; drillId: string; score: number }
+  | { action: "drill"; drillId: string; score: number; missed?: string[] }
   | { action: "chest"; chest: string }
   | { action: "mystery"; guess: string }
   | ({ action: "story" } & StoryInput)
@@ -36,7 +36,7 @@ export type CareerAction =
   | { action: "league" }
   | { action: "league_claim" }
   | { action: "challenge"; id: string; choice: number; confidence?: Confidence }
-  | { action: "prefs"; interests?: string[]; familiarity?: number; minutes?: number; onboarded?: boolean };
+  | { action: "prefs"; interests?: string[]; familiarity?: number; minutes?: number; onboarded?: boolean; social?: "open" | "off" };
 
 export interface CareerContext {
   findLesson: (id: string) => { course: Course; lesson: Lesson } | null;
@@ -46,7 +46,7 @@ export interface CareerContext {
   /** everything today's mission is built from */
   mission?: MissionContext;
   /** the player's place in last week's league, read from shared storage by the caller */
-  league?: { lastWeek: { week: string; place: number } | null };
+  league?: { lastWeek: { week: string; place: number; total?: number } | null };
 }
 
 export type CareerResult = EngineResult & { data: Record<string, unknown> };
@@ -87,11 +87,11 @@ export function runCareer(p: PlayerState, a: CareerAction, ctx: CareerContext, n
     }
     case "review": {
       const r = reviewCard(p, a.cardId, a.choiceId, now, a.confidence);
-      return { ...r, data: { correct: r.correct, box: r.box, mastered: r.mastered, nextDays: r.nextDays } };
+      return { ...r, data: { correct: r.correct, box: r.box, mastered: r.mastered, nextDays: r.nextDays, fromBox: r.fromBox } };
     }
     case "drill": {
-      const r = finishDrill(p, a.drillId, a.score, now);
-      return { ...r, data: { coins: r.coins, xp: r.xp, best: r.best } };
+      const r = finishDrill(p, a.drillId, a.score, now, a.missed);
+      return { ...r, data: { coins: r.coins, xp: r.xp, best: r.best, added: r.added } };
     }
     case "chest": {
       const r = openChest(p, a.chest, now);
@@ -144,8 +144,8 @@ export function runCareer(p: PlayerState, a: CareerAction, ctx: CareerContext, n
       if (a.action === "league") return { state: p, ledger: [], events: { achievements: [], coins: 0, xp: 0 }, data: {} };
       const last = ctx.league.lastWeek;
       if (!last) throw new GameError("no_result", "You did not take part in last week's league.");
-      const r = claimLeague(p, last.week, last.place, now);
-      return { ...r, data: { coins: r.coins, place: last.place } };
+      const r = claimLeague(p, last.week, last.place, now, last.total ?? 0);
+      return { ...r, data: { coins: r.coins, place: last.place, promoted: r.promoted, tier: r.tier } };
     }
     case "mission_skip":
       return { ...skipMissionReview(p, now), data: {} };

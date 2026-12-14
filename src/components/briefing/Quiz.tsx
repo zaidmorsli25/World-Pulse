@@ -8,20 +8,25 @@ import type { NewsEvent, PublicQuiz, QuestionSkill } from "@/lib/types";
 import { SKILL_REWARDS } from "@/lib/config";
 import { useGame } from "../game/GameProvider";
 import { AnimatedNumber, Confetti, XPBar } from "../ui/bits";
-import { Coin, XpIcon } from "../ui/icons";
+import { Coin, NavIcon, XpIcon } from "../ui/icons";
 import { QuestionBody, TYPE_LABEL } from "../lesson/QuestionBody";
 
-export const SKILL_STYLE: Record<QuestionSkill, { cls: string; icon: string }> = {
-  recall: { cls: "bg-ocean-400/15 text-ocean-700", icon: "🧠" },
-  inference: { cls: "bg-[#8e4ec6]/15 text-[#6b2fa3]", icon: "🔎" },
-  critical: { cls: "bg-gold-400/30 text-[#8a5a00]", icon: "⚖️" },
+export const SKILL_STYLE: Record<QuestionSkill, { cls: string; icon: keyof typeof NavIcon }> = {
+  recall: { cls: "bg-ocean-400/15 text-ocean-700", icon: "cards" },
+  inference: { cls: "bg-[#8e4ec6]/15 text-[#6b2fa3]", icon: "search" },
+  critical: { cls: "bg-gold-400/30 text-[#8a5a00]", icon: "scale" },
 };
+
+function SkillIcon({ skill }: { skill: QuestionSkill }) {
+  const Ico = NavIcon[SKILL_STYLE[skill].icon];
+  return <Ico size={13} className="inline-block align-[-2px]" />;
+}
 
 export function SkillTag({ skill, replay }: { skill: QuestionSkill; replay: boolean }) {
   const k = SKILL_REWARDS[skill];
   return (
     <span className={`chip inline-flex items-center gap-1 ${SKILL_STYLE[skill].cls}`} title={k.tip}>
-      <span aria-hidden>{SKILL_STYLE[skill].icon}</span> {k.label}
+      <SkillIcon skill={skill} /> {k.label}
       {!replay && (
         <span className="ml-1 inline-flex items-center gap-0.5 font-bold">
           · <Coin size={13} /> {k.coins}
@@ -158,7 +163,7 @@ export function QuizView({ event, onExit, onDone }: { event: NewsEvent; onExit: 
           </button>
           {trend && (
             <button className="text-sm font-semibold text-ocean-700 hover:underline" onClick={() => openBigPicture(trend.id)} title="Opens on top of your quiz. Close it to come straight back here.">
-              🧵 The big picture
+              <NavIcon.link size={14} className="inline-block align-[-2px]" /> The big picture
             </button>
           )}
         </span>
@@ -183,10 +188,10 @@ export function QuizView({ event, onExit, onDone }: { event: NewsEvent; onExit: 
 
         {fb && (
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className={`mt-4 rounded-2xl p-4 ${fb.correct ? "bg-land-500/15" : "bg-[#fff4e5]"}`} role="status">
-            <p className="font-display text-lg font-bold text-navy-900">{fb.correct ? "Correct! 🎉" : "Not quite, but now you know."}</p>
+            <p className="font-display text-lg font-bold text-navy-900">{fb.correct ? "Correct!" : "Not quite, but now you know."}</p>
             {(q.skill ?? "recall") !== "recall" && <p className="mt-2 text-xs font-bold uppercase tracking-wider text-navy-700/70">How to reason it out</p>}
             <p className="mt-1 text-navy-800">{fb.explanation}</p>
-            {fb.context && <p className="mt-2 text-sm text-navy-700/80">💡 {fb.context}</p>}
+            {fb.context && <p className="mt-2 text-sm text-navy-700/80"><NavIcon.bulb size={14} className="inline-block align-[-2px]" /> {fb.context}</p>}
           </motion.div>
         )}
       </motion.div>
@@ -214,8 +219,8 @@ function QuizResults({ eventId, result, xpBefore, replay, onDone, onReview, skil
       {result.perfect && <Confetti count={40} />}
       <div className="flex justify-center gap-2">
         {[0, 1, 2].map((i) => (
-          <motion.span key={i} initial={{ scale: 0, rotate: -40 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 0.2 + i * 0.18, type: "spring", stiffness: 300, damping: 12 }} className={`text-5xl ${i < stars ? "" : "opacity-20 grayscale"}`}>
-            ⭐
+          <motion.span key={i} initial={{ scale: 0, rotate: -40 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: 0.2 + i * 0.18, type: "spring", stiffness: 300, damping: 12 }} className={i < stars ? "text-[#e0a520] [&_path]:fill-current" : "text-navy-900/15"}>
+            <NavIcon.star size={52} />
           </motion.span>
         ))}
       </div>
@@ -228,7 +233,7 @@ function QuizResults({ eventId, result, xpBefore, replay, onDone, onReview, skil
         <div className="mx-auto mt-4 flex max-w-md flex-wrap justify-center gap-2">
           {bySkill.map((x) => (
             <span key={x.k} className={`chip ${SKILL_STYLE[x.k].cls}`}>
-              {SKILL_STYLE[x.k].icon} {SKILL_REWARDS[x.k].label}: {x.right}/{x.total}
+              <SkillIcon skill={x.k} /> {SKILL_REWARDS[x.k].label}: {x.right}/{x.total}
             </span>
           ))}
         </div>
@@ -286,7 +291,7 @@ function ReportPrompt({ eventId }: { eventId: string }) {
       <div className="mt-0.5 font-display text-lg font-semibold">File a field report on this story</div>
       <p className="mt-1 text-sm text-white/75">Write your own bottom line, pick the evidence, forecast what happens next. Graded instantly: up to 120 coins and 90 XP.</p>
       <button className="btn btn-primary mt-3 w-full" onClick={() => openReport(eventId)}>
-        ✍️ Write field report
+        <NavIcon.pencil size={14} className="inline-block align-[-2px]" /> Write field report
       </button>
     </div>
   );

@@ -14,7 +14,9 @@ import { dayKey, entry, GameError, settle, type EngineResult } from "./engine";
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
 
 export interface DailyQuestion {
-  kind: "capital" | "border" | "leader" | "analyst";
+  kind: "capital" | "border" | "leader" | "analyst" | "flag";
+  /** shown very large above the prompt (a flag) */
+  big?: string;
   /** small line above the question */
   label: string;
   context?: string;
@@ -42,13 +44,13 @@ interface CountryRow {
   unMember?: boolean;
   areaKm2?: number | null;
 }
-const ALL = countries as CountryRow[];
-const STATES = ALL.filter((c) => c.independent !== false && c.unMember !== false && c.capital);
-const BY_ID = new Map(ALL.map((c) => [c.id, c]));
+export const ALL = countries as CountryRow[];
+export const STATES = ALL.filter((c) => c.independent !== false && c.unMember !== false && c.capital);
+export const BY_ID = new Map(ALL.map((c) => [c.id, c]));
 const LEADER_ROLES = new Set(["head_of_state", "head_of_government", "head_of_state_and_government", "monarch"]);
-const LEADERS = FIGURES.filter((f) => LEADER_ROLES.has(f.role) && f.country && BY_ID.has(f.country));
+export const LEADERS = FIGURES.filter((f) => LEADER_ROLES.has(f.role) && f.country && BY_ID.has(f.country));
 
-function place<T>(right: T, wrong: T[], rnd: () => number): { choices: T[]; answer: number } {
+export function place<T>(right: T, wrong: T[], rnd: () => number): { choices: T[]; answer: number } {
   const choices = shuffled([right, ...wrong.slice(0, 3)], rnd);
   return { choices, answer: choices.indexOf(right) };
 }
@@ -91,7 +93,7 @@ export function dailyQuiz(day: string): DailyQuestion[] {
   return out;
 }
 
-export const toPublicDaily = (qs: DailyQuestion[]): PublicDailyQuestion[] => qs.map(({ kind, label, context, prompt, choices, desk, country }) => ({ kind, label, context, prompt, choices, desk, country }));
+export const toPublicDaily = (qs: DailyQuestion[]): PublicDailyQuestion[] => qs.map(({ kind, label, context, prompt, choices, desk, country, big }) => ({ kind, label, context, prompt, choices, desk, country, big }));
 
 /** The player's result so far today: one character per answered question, "1" right, "0" wrong. */
 export const dailyProgress = (p: PlayerState, now: Date): string => p.career?.dailies?.[dayKey(now)] ?? "";
@@ -137,6 +139,8 @@ export interface LeagueEntry {
   xp: number;
   /** rank index, for the insignia */
   r: number;
+  /** league tier 0..6 */
+  t?: number;
 }
 export type LeagueBoard = Record<string, LeagueEntry>;
 export const LEAGUE_MAX = 300;
@@ -149,15 +153,20 @@ export function leagueReward(place: number): number {
 export const weekXp = (p: PlayerState, now: Date): number => p.career?.weeks?.[weekKey(now)]?.xp ?? 0;
 
 /** Sorted standings. Ties keep the earlier name order so the list is stable. */
-export function standings(board: LeagueBoard): { id: string; name: string; xp: number; rank: number; place: number }[] {
+export function standings(board: LeagueBoard): { id: string; name: string; xp: number; rank: number; tier: number; place: number }[] {
   return Object.entries(board)
     .filter(([, e]) => e.xp > 0)
     .sort((a, b) => b[1].xp - a[1].xp || a[1].n.localeCompare(b[1].n))
-    .map(([id, e], i) => ({ id, name: e.n, xp: e.xp, rank: e.r, place: i + 1 }));
+    .map(([id, e], i) => ({ id, name: e.n, xp: e.xp, rank: e.r, tier: e.t ?? 0, place: i + 1 }));
 }
 
 /** Pays last week's league result, once. */
-export function claimLeague(p: PlayerState, week: string, place: number, now: Date): EngineResult & { coins: number } {
+export const LEAGUE_TIERS = ["Bronze", "Silver", "Gold", "Platinum", "Diamond", "Ambassador", "Global Elite"] as const;
+/** Finishing this high moves a player up 1 tier: the top 3, or the top 30% of a big table. */
+export const promotionLine = (total: number) => Math.max(3, Math.ceil(total * 0.3));
+export const tierOf = (p: PlayerState) => Math.max(0, Math.min(LEAGUE_TIERS.length - 1, p.career?.leagueTier ?? 0));
+
+export function claimLeague(p: PlayerState, week: string, place: number, now: Date, total = 0): EngineResult & { coins: number; promoted: boolean; tier: number } {
   const s = clone(p);
   const c = career(s, now);
   if (c.leagueClaimed && c.leagueClaimed >= week) throw new GameError("claimed", "You already collected that week's reward.");
@@ -165,7 +174,10 @@ export function claimLeague(p: PlayerState, week: string, place: number, now: Da
   const coins = leagueReward(place);
   c.leagueClaimed = week;
   s.coins += coins;
-  return { ...settle(p, s, [entry(s.userId, "league", coins, 0, `league-${week}`, `Weekly league: finished ${ordinal(place)}`, now)], now), coins };
+  const before = Math.max(0, Math.min(LEAGUE_TIERS.length - 1, c.leagueTier ?? 0));
+  const promoted = place <= promotionLine(total) && before < LEAGUE_TIERS.length - 1;
+  if (promoted) c.leagueTier = before + 1;
+  return { ...settle(p, s, [entry(s.userId, "league", coins, 0, `league-${week}`, `Weekly league: finished ${ordinal(place)}${promoted ? `, promoted to ${LEAGUE_TIERS[before + 1]}` : ""}`, now)], now), coins, promoted, tier: c.leagueTier ?? 0 };
 }
 
 export const ordinal = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? "th" : n % 10 === 1 ? "st" : n % 10 === 2 ? "nd" : n % 10 === 3 ? "rd" : "th"}`;

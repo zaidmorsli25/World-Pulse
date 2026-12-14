@@ -2,12 +2,12 @@
 // The Daily 5 (the same 5 questions for everyone, once a day) and the weekly XP league.
 import { useCallback, useEffect, useState } from "react";
 import { sound } from "@/lib/client/sound";
-import { DAILY_REWARD, DAILY_SIZE, leagueReward, ordinal, type PublicDailyQuestion } from "@/lib/game/daily";
+import { DAILY_REWARD, DAILY_SIZE, LEAGUE_TIERS, leagueReward, ordinal, promotionLine, tierOf, type PublicDailyQuestion } from "@/lib/game/daily";
 import { DESKS_BY_ID, type DeskId } from "@/lib/game/desks";
 import { dayKey, localNow } from "@/lib/game/engine";
 import { GlassCard } from "../career/ui";
 import { useGame } from "../game/GameProvider";
-import { ActionBar, ChoiceButton, FocusShell, Kicker, Slide, type Verdict } from "../lesson/kit";
+import { ActionBar, ChoiceButton, FocusShell, Kicker, Slide, useChoiceKeys, type Verdict } from "../lesson/kit";
 import { Confetti, untilReset } from "../ui/bits";
 import { Guide } from "../ui/Guide";
 import { Coin, NavIcon, XpIcon } from "../ui/icons";
@@ -23,7 +23,7 @@ interface DailyData {
 
 export const todayResult = (dailies: Record<string, string> | undefined) => dailies?.[dayKey(localNow())] ?? "";
 
-function Cells({ result, size = 28 }: { result: string; size?: number }) {
+export function Cells({ result, size = 28 }: { result: string; size?: number }) {
   return (
     <span className="flex gap-1.5" role="img" aria-label={`${result.split("").filter((x) => x === "1").length} of ${DAILY_SIZE} right`}>
       {Array.from({ length: DAILY_SIZE }, (_, i) => (
@@ -113,6 +113,7 @@ export function DailyFive({ open, onClose }: { open: boolean; onClose: () => voi
   };
 
   const desk = q ? DESKS_BY_ID.get(q.desk as DeskId) : undefined;
+  useChoiceKeys(q?.choices.length ?? 0, open && !!q && !finished && !res && !busy, setPick);
   const verdict: Verdict = res ? { ok: res.correct, body: res.why } : null;
   return (
     <FocusShell
@@ -223,11 +224,21 @@ export function DailyCard({ tone = "dark" }: { tone?: "dark" | "light" }) {
   );
 }
 
+export function TierPill({ tier }: { tier: number }) {
+  const colors = ["#b0733c", "#9aa7b8", "#d9a514", "#58c4c0", "#6aa9ff", "#b58cff", "#ff8a5c"];
+  return (
+    <span className="rounded-full px-2 py-0.5 text-[11px] font-bold text-navy-950" style={{ background: colors[tier] ?? colors[0] }}>
+      {LEAGUE_TIERS[tier] ?? LEAGUE_TIERS[0]}
+    </span>
+  );
+}
+
 interface LeagueData {
   week: string;
-  board: { name: string; xp: number; rank: number; place: number; me: boolean }[];
+  board: { name: string; xp: number; rank: number; tier?: number; place: number; me: boolean }[];
   me: { place: number; xp: number } | null;
   total: number;
+  tier?: number;
   last: { week: string; place: number; total: number; reward: number } | null;
   solo?: boolean;
 }
@@ -264,8 +275,10 @@ export function LeagueCard() {
     if (r) {
       sound.play("coin");
       setData((d) => (d ? { ...d, last: null } : d));
+      if (r.data.promoted) g.toast({ kind: "achievement", title: `Promoted to the ${LEAGUE_TIERS[(r.data.tier as number) ?? 0]} league`, body: "A strong week moves you up a tier." });
     }
   };
+  const tier = tierOf(g.player);
   const shown = data ? (data.me && data.me.place > 10 ? [...data.board.slice(0, 9), ...data.board.filter((b) => b.me)] : data.board.slice(0, 10)) : [];
   return (
     <GlassCard className="p-5" glow="#4da3e0">
@@ -273,7 +286,9 @@ export function LeagueCard() {
         <div>
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#a9d6ff]">Weekly league</p>
           <h3 className="font-display text-xl font-bold text-white">{data?.me ? `You are ${ordinal(data.me.place)} of ${data.total}` : "Earn XP this week to join"}</h3>
-          <p className="text-sm text-white/70">Everyone is ranked by the XP they earn from Monday to Sunday. Ends in {untilMonday()}.</p>
+          <p className="text-sm text-white/70">
+            Everyone is ranked by the XP they earn from Monday to Sunday. Ends in {untilMonday()}. Finish in the top {promotionLine(data?.total ?? 0)} to move up a tier{tier < LEAGUE_TIERS.length - 1 ? `, from ${LEAGUE_TIERS[tier]} to ${LEAGUE_TIERS[tier + 1]}` : ""}. Nobody is moved down.
+          </p>
         </div>
         <p className="flex items-center gap-1.5 text-xs font-semibold text-white/70">
           <Coin size={14} /> {leagueReward(1)} for 1st · {leagueReward(3)} for top 3 · {leagueReward(10)} for top 10
@@ -305,6 +320,7 @@ export function LeagueCard() {
                 {b.name}
                 {b.me && <span className="ml-1.5 text-xs font-bold text-gold-300">you</span>}
               </span>
+              <TierPill tier={b.tier ?? 0} />
               <span className="flex shrink-0 items-center gap-1 font-display font-bold tabular-nums text-[#8cf0b0]">
                 <XpIcon size={14} /> {b.xp.toLocaleString()}
               </span>

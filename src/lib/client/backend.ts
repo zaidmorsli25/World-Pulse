@@ -57,6 +57,8 @@ export interface Backend {
   kind: "server" | "browser";
   me(): Promise<Me | null>;
   news(): Promise<NewsPayload>;
+  /** stories that left the map in the last 30 days (read-only) */
+  archive(): Promise<{ days: number; events: NewsEvent[] }>;
   signup(email: string, username: string, password: string): Promise<{ needsConfirmation: boolean }>;
   login(identifier: string, password: string): Promise<void>;
   logout(): Promise<void>;
@@ -84,7 +86,25 @@ export interface Backend {
   academy(): Promise<{ courses: PublicCourse[] }>;
   /** every analyst-career action: lessons, exercises, field reports, intel cards, drills, chests */
   career(a: CareerAction): Promise<CareerPayload>;
+  /** friends, duels and private groups (online only) */
+  social(a: SocialAction): Promise<CareerPayload>;
+  /** everything the game stores about the player, as one object to download */
+  exportData(): Promise<Record<string, unknown>>;
+  /** permanently deletes the account; the password confirms it */
+  deleteAccount(password: string): Promise<void>;
 }
+
+export type SocialAction =
+  | { action: "overview" }
+  | { action: "friend_add"; name: string }
+  | { action: "friend_remove"; name: string }
+  | { action: "duel_create"; name: string; topic: string }
+  | { action: "duel_open"; id: string }
+  | { action: "duel_answer"; id: string; index: number; choice: number }
+  | { action: "group_create"; name: string }
+  | { action: "group_join"; code: string }
+  | { action: "group_leave"; code: string }
+  | { action: "group_view"; code: string };
 
 export interface CareerPayload extends PlayerUpdate {
   data: Record<string, unknown>;
@@ -136,6 +156,7 @@ export const httpBackend: Backend = {
     }
   },
   news: () => call("/api/news"),
+  archive: () => call("/api/news/archive"),
   signup: (email, username, password) => call("/api/auth/signup", { email, username, password }),
   login: async (identifier, password) => {
     await call("/api/auth/login", { identifier, password });
@@ -167,6 +188,11 @@ export const httpBackend: Backend = {
   ledger: async () => (await call<{ entries: LedgerRow[] }>("/api/ledger")).entries,
   academy: () => call("/api/academy"),
   career: (a) => call("/api/career", a),
+  social: (a) => call("/api/social", a),
+  exportData: () => call("/api/account/export"),
+  deleteAccount: async (password) => {
+    await call("/api/account/delete", { password });
+  },
 };
 
 let backendPromise: Promise<Backend> | null = null;

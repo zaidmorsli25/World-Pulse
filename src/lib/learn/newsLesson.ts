@@ -7,6 +7,7 @@
  * are pure and seeded by the event id, so the browser and the server build the same lesson.
  */
 import countries from "@/data/generated/countries.json";
+import { FIGURES, FIGURES_BY_ID } from "@/data/figures";
 import type { Claim, ClaimKind, LessonDepth, NewsEvent } from "../types";
 
 interface CountryRow {
@@ -93,6 +94,7 @@ export type Exercise =
   | { id: string; kind: "gap"; prompt: string; before: string; after: string; choices: string[]; answer: number; why: string }
   | { id: string; kind: "label"; prompt: string; text: string; answer: ClaimKind; why: string }
   | { id: string; kind: "order"; prompt: string; items: { when: string; text: string }[]; /** items[i] belongs at position order[i] */ order: number[]; why: string }
+  | { id: string; kind: "who"; prompt: string; figureId: string; choices: string[]; answer: number; why: string }
   | { id: string; kind: "match"; prompt: string; left: string[]; right: string[]; /** right[pairs[i]] goes with left[i] */ pairs: number[]; why: string };
 
 /** Meanings used as wrong options when a briefing has too few key terms of its own. */
@@ -230,10 +232,25 @@ function match(e: NewsEvent, rnd: () => number): Exercise | null {
   };
 }
 
+/** "Which office does this person hold?", for a story that features someone in the figures directory. */
+function who(e: NewsEvent, rnd: () => number): Exercise | null {
+  const f = e.figures.map((id) => FIGURES_BY_ID.get(id)).find((x) => !!x);
+  if (!f) return null;
+  // wrong options: real offices of the same kind held by other people, so none is absurd
+  const others = shuffled(FIGURES.filter((o) => o.id !== f.id && o.position !== f.position && (o.role === f.role || o.country === f.country)), rnd);
+  const wrong = [...new Set(others.map((o) => o.position))].slice(0, 3);
+  if (wrong.length < 3) return null;
+  const choices = shuffled([f.position, ...wrong], rnd);
+  return { id: "who", kind: "who", prompt: `Which office does ${f.name} hold?`, figureId: f.id, choices, answer: choices.indexOf(f.position), why: `${f.name}: ${f.position}${f.country ? "" : f.organization ? `, ${f.organization}` : ""}. Checked on ${f.verifiedAsOf}.` };
+}
+
+/** True when the briefing was rewritten more than 2 hours after the player last studied it. */
+export const updatedSinceStudied = (e: Pick<NewsEvent, "updatedAt" | "archived">, rec: { lastAttemptAt: string } | undefined): boolean => !!rec && !e.archived && Date.parse(e.updatedAt) - Date.parse(rec.lastAttemptAt) > 2 * 3600_000;
+
 /** Every practice exercise this story supports, in a stable order. */
 export function buildExercises(e: NewsEvent): Exercise[] {
   const rnd = seeded(`ex:${e.id}`);
-  return [locate(e, rnd), termCheck(e, 0, rnd), label(e, rnd), order(e, rnd), match(e, rnd), gap(e, rnd), termCheck(e, 1, rnd)].filter((x): x is Exercise => !!x);
+  return [locate(e, rnd), termCheck(e, 0, rnd), label(e, rnd), order(e, rnd), match(e, rnd), gap(e, rnd), termCheck(e, 1, rnd), who(e, rnd)].filter((x): x is Exercise => !!x);
 }
 
 // ---------------------------------------------------------------- the card run
@@ -294,6 +311,7 @@ export function buildLesson(e: NewsEvent, depth: LessonDepth, questions: number[
   if (qs[1] !== undefined) cards.push({ kind: "question", index: qs[1] });
   if (get("order")) push(cards, "order");
   else push(cards, "match");
+  push(cards, "who");
   if (b.whatNext.length) cards.push({ kind: "read", title: "What happens next", icon: "next", claims: b.whatNext.slice(0, depth === "deep" ? 4 : 2), note: "Forecasts are possibilities, not certainties." });
   if (qs[2] !== undefined) cards.push({ kind: "question", index: qs[2] });
   if (depth === "standard") return cards;

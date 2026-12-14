@@ -47,6 +47,12 @@ export class SupabaseStore implements Store {
   async createUser() {
     // Users are created by Supabase Auth (see auth.ts); the profile row is created on first save.
   }
+  async deleteUser(userId: string) {
+    // every player table hangs off profiles, and profiles off auth.users, with "on delete cascade"
+    const { error } = await this.db.auth.admin.deleteUser(userId);
+    if (error) throw error;
+    await this.db.from("profiles").delete().eq("id", userId);
+  }
   async setPasswordHash() {
     throw new Error("Passwords are managed by Supabase Auth.");
   }

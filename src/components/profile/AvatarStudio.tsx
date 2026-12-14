@@ -7,6 +7,7 @@ import type { AvatarConfig, Slot } from "@/lib/types";
 import { useGame } from "../game/GameProvider";
 import { AvatarFigure, BACKDROPS, BROWS, DETAILS, EYE_COLORS, EYES, FACE_SHAPES, FACIAL_HAIR, fullAvatar, GLASSES, HAIR_COLORS, HAIR_STYLES, MOUTHS, SKIN } from "../ui/Avatar";
 import { Modal } from "../ui/Modal";
+import { NavIcon } from "../ui/icons";
 
 type Key = keyof typeof AVATAR_LIMITS;
 const TABS = ["Face", "Hair", "Extras", "Wardrobe"] as const;
@@ -113,7 +114,7 @@ function Studio({ onClose }: { onClose: () => void }) {
         <AvatarFigure avatar={draft} equipped={player.equipped} size={200} className="h-36 w-36 drop-shadow-lg md:h-52 md:w-52" />
         <div className="flex w-full max-w-xs gap-2">
           <button className="btn btn-ghost flex-1 !py-2 text-sm" onClick={randomize}>
-            🎲 Surprise me
+            <NavIcon.refresh size={14} className="inline-block align-[-2px]" /> Surprise me
           </button>
           {dirty && (
             <button className="btn btn-ghost !py-2 text-sm" onClick={() => setDraft(fullAvatar(player.avatar))}>

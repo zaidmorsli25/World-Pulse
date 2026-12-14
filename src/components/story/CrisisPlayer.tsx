@@ -1,4 +1,5 @@
 "use client";
+import { chapterFor, CONCEPT_LESSON } from "@/lib/game/storyLinks";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
@@ -169,7 +170,7 @@ function Player({ ch, onClose, onNext }: { ch: Chapter; onClose: () => void; onN
 function SettingTag({ ch }: { ch: Chapter }) {
   return (
     <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold ring-1 ${ch.setting === "fictional" ? "bg-[#c49bff]/15 text-[#dcc2ff] ring-[#c49bff]/30" : "bg-[#4fd1c5]/15 text-[#9ff0e6] ring-[#4fd1c5]/30"}`} title={ch.settingNote}>
-      {ch.setting === "fictional" ? "🎭 Fictional scenario" : "🌍 Real country · simulated decisions"}
+      {ch.setting === "fictional" ? "Fictional scenario" : "Real country · simulated decisions"}
     </span>
   );
 }
@@ -193,7 +194,7 @@ function Intro({ ch, echoLine, onGo }: { ch: Chapter; echoLine: string | null; o
       <div className="flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-2">
           <SettingTag ch={ch} />
-          {ch.switchSideOf && <span className="rounded-full bg-gold-400/15 px-2.5 py-1 text-[11px] font-bold text-gold-300 ring-1 ring-gold-400/30">🔄 The other side of “{CHAPTER_BY_ID.get(ch.switchSideOf)?.title}”</span>}
+          {ch.switchSideOf && <span className="rounded-full bg-gold-400/15 px-2.5 py-1 text-[11px] font-bold text-gold-300 ring-1 ring-gold-400/30"><NavIcon.refresh size={12} className="inline-block align-[-2px]" /> The other side of “{CHAPTER_BY_ID.get(ch.switchSideOf)?.title}”</span>}
           <span className="text-xs font-semibold text-white/55">⏱ {ch.minutes}</span>
         </div>
         <div className="rounded-3xl bg-gradient-to-br from-[#1b2c47] to-[#101b2e] p-5 ring-1 ring-white/10">
@@ -362,7 +363,7 @@ function RoundStage({
                       className={`rounded-2xl p-3 text-left ring-1 transition ${open ? "bg-[#12406e] ring-[#7cc4ff]/50 sm:col-span-3" : locked ? "bg-white/[0.03] opacity-40 ring-white/5" : "bg-white/[0.06] ring-white/10 hover:bg-white/10"}`}
                     >
                       <div className="flex items-center gap-2 text-sm font-bold">
-                        <span>{open ? "📂" : "📁"}</span> {b.title}
+                        <NavIcon.layers size={14} className={open ? "text-gold-300" : "opacity-60"} /> {b.title}
                       </div>
                       {open && (
                         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-1.5 text-sm leading-relaxed text-white/85">
@@ -377,7 +378,7 @@ function RoundStage({
 
             <section aria-label="Data desk">
               <button onClick={() => setShowData((s) => !s)} className="flex w-full items-center justify-between rounded-2xl bg-white/[0.05] px-3 py-2 text-left text-sm font-semibold ring-1 ring-white/10" aria-expanded={showData}>
-                <span>📊 Data desk: {ch.data.length} numbers</span>
+                <span><NavIcon.trends size={14} className="inline-block align-[-2px]" /> Data desk: {ch.data.length} numbers</span>
                 <span className="text-white/50">{showData ? "Hide" : "Show"}</span>
               </button>
               {showData && (
@@ -466,8 +467,8 @@ function DebriefStage({ ch, picked, meters, onNext }: { ch: Chapter; picked: Sto
   const [flipped, setFlipped] = useState<Record<number, boolean>>({});
   const lenses = [
     { k: "Realism", sub: "power & security", icon: "♜", color: "#ff9f6b", text: d.lenses.realism },
-    { k: "Liberalism", sub: "trade & institutions", icon: "🤝", color: "#4fd1c5", text: d.lenses.liberalism },
-    { k: "Constructivism", sub: "identity & ideas", icon: "💭", color: "#c49bff", text: d.lenses.constructivism },
+    { k: "Liberalism", sub: "trade & institutions", icon: "⚖", color: "#4fd1c5", text: d.lenses.liberalism },
+    { k: "Constructivism", sub: "identity & ideas", icon: "✦", color: "#c49bff", text: d.lenses.constructivism },
   ];
   return (
     <div className="space-y-5">
@@ -601,6 +602,9 @@ function ReflectStage({ ch, busy, onSubmit }: { ch: Chapter; busy: boolean; onSu
   );
 }
 
+/** News categories each crisis speaks to, for the "in the real news now" links. */
+const CATEGORY_HINT: Record<string, string[]> = { canal: ["trade"], gas: ["energy"], vote: ["election"], grain: ["humanitarian"], strait: ["security", "conflict"], supplier: ["sanctions"], chips: ["technology"], swing: ["organizations", "diplomacy"], port: ["trade"] };
+
 function SummaryStage({ ch, outcome, onClose, onReplay, onNext }: { ch: Chapter; outcome: StoryOutcome; onClose: () => void; onReplay: () => void; onNext: (id: string) => void }) {
   const g = useGame();
   const story = storyOf(g.player);
@@ -661,6 +665,66 @@ function SummaryStage({ ch, outcome, onClose, onReplay, onNext }: { ch: Chapter;
           </div>
         </div>
       )}
+
+      {(() => {
+        const intro = ch.concepts.filter((c) => c.kind === "intro");
+        const lessons = [...new Map(ch.concepts.flatMap((c) => (CONCEPT_LESSON[c.id] ? [[CONCEPT_LESSON[c.id].id, { ...CONCEPT_LESSON[c.id], concept: CONCEPT_BY_ID.get(c.id)?.name ?? "" }] as const] : []))).values()].slice(0, 3);
+        const related = (g.news?.events ?? []).filter((e) => chapterFor(g.player, e.category)?.chapter.id === ch.id || (CATEGORY_HINT[ch.id] ?? []).includes(e.category)).slice(0, 2);
+        return (
+          <div className="rounded-3xl bg-white/[0.04] p-4 ring-1 ring-white/10" data-testid="story-links">
+            <h3 className="font-display text-lg font-semibold">Keep it</h3>
+            {outcome.first && intro.length > 0 && (
+              <p className="mt-1 flex items-start gap-2 text-sm text-white/80">
+                <span className="mt-0.5 text-gold-300">
+                  <NavIcon.cards size={16} />
+                </span>
+                {intro.map((c) => CONCEPT_BY_ID.get(c.id)?.name).join(", ")} {intro.length === 1 ? "has" : "have"} joined your review cards. You will be asked about {intro.length === 1 ? "it" : "them"} tomorrow and again at growing gaps.
+              </p>
+            )}
+            {lessons.length > 0 && (
+              <div className="mt-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-white/55">The ideas, in depth</p>
+                <div className="mt-1.5 flex flex-wrap gap-2">
+                  {lessons.map((l) => (
+                    <button
+                      key={l.id}
+                      onClick={() => {
+                        onClose();
+                        g.openAcademy("courses", l.id);
+                      }}
+                      className="rounded-2xl bg-white/[0.07] px-3 py-2 text-left text-sm ring-1 ring-white/15 transition hover:bg-white/15"
+                    >
+                      <span className="block font-semibold text-white">{l.title}</span>
+                      <span className="block text-xs text-white/60">Academy lesson on {l.concept.toLowerCase()}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {related.length > 0 && (
+              <div className="mt-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-white/55">In the real news now</p>
+                <div className="mt-1.5 flex flex-wrap gap-2">
+                  {related.map((e) => (
+                    <button
+                      key={e.id}
+                      onClick={() => {
+                        onClose();
+                        g.go("map");
+                        g.openEvent(e.id);
+                      }}
+                      className="max-w-full rounded-2xl bg-white/[0.07] px-3 py-2 text-left text-sm font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/15"
+                    >
+                      {e.title}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-xs text-white/50">This crisis was a simulation. Those stories are reported events, with their sources.</p>
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       <div className="rounded-3xl bg-[#2a1d45] p-5 text-center ring-1 ring-[#c49bff]/30">
         <div className="text-[11px] font-bold uppercase tracking-widest text-[#dcc2ff]">Next time…</div>

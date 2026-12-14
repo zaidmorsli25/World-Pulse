@@ -4,7 +4,19 @@ import { FIGURES, ROLE_LABEL, VERIFIED_AS_OF, type FigureRole } from "@/data/fig
 import { COUNTRY_BY_ID } from "@/lib/client/world";
 import { FigureBadge } from "../figures/FigureBadge";
 import { useGame } from "../game/GameProvider";
+import { DRILLS } from "@/lib/game/career";
+import { DrillRunner } from "../career/Drills";
 import { fmtDay, SectionPanel } from "../ui/bits";
+import { NavIcon } from "../ui/icons";
+
+/** How well a leader is known: opening a profile is not the same as recalling it later. */
+export function recallOf(cards: Record<string, { box: number; right: number; seen: number }> | undefined, id: string): { label: string; cls: string } | null {
+  const k = cards?.[`F:${id}`];
+  if (!k) return null;
+  if (k.box >= 5) return { label: "Known", cls: "bg-land-500/15 text-land-600" };
+  if (k.right > 0) return { label: `Recalled ${k.right}×`, cls: "bg-ocean-400/15 text-ocean-700" };
+  return { label: "In review", cls: "bg-gold-300/40 text-[#8a5a00]" };
+}
 
 const GROUPS: { id: string; label: string; roles: FigureRole[] }[] = [
   { id: "all", label: "All", roles: [] },
@@ -20,6 +32,10 @@ export function FiguresSection() {
   const { openFigure, player } = useGame();
   const [q, setQ] = useState("");
   const [group, setGroup] = useState("all");
+  const [practice, setPractice] = useState<string | null>(null);
+  const cards = player.career?.cards;
+  const known = FIGURES.filter((f) => (cards?.[`F:${f.id}`]?.box ?? 0) >= 5).length;
+  const recalled = FIGURES.filter((f) => (cards?.[`F:${f.id}`]?.right ?? 0) > 0).length;
   const list = useMemo(() => {
     const roles = GROUPS.find((g) => g.id === group)!.roles;
     const n = q.toLowerCase();
@@ -28,6 +44,25 @@ export function FiguresSection() {
 
   return (
     <SectionPanel title="Political Figures" subtitle={`${FIGURES.length} leaders, officials and business figures · verified as of ${fmtDay(VERIFIED_AS_OF)} · ${player.figuresViewed.length} profiles opened`}>
+      <div className="mb-4 flex flex-wrap items-center gap-3 rounded-3xl bg-gradient-to-br from-navy-800 to-navy-700 p-4 text-white">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-gold-300">
+          <NavIcon.figures size={26} />
+        </span>
+        <div className="min-w-[12rem] flex-1">
+          <p className="font-display text-lg font-bold">Practise, don&apos;t just browse</p>
+          <p className="text-sm text-white/75">
+            Opened {player.figuresViewed.length} · recalled {recalled} · known {known} of {FIGURES.length}. A profile you open joins your review cards, and anyone you miss in a drill comes back until it sticks.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <button className="btn btn-primary !py-2 text-sm" onClick={() => setPractice("leader-lineup")} data-testid="figures-practice">
+            Leader Lineup
+          </button>
+          <button className="btn btn-ghost !py-2 text-sm" onClick={() => setPractice("whos-who")}>
+            Who&apos;s Who
+          </button>
+        </div>
+      </div>
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
         <input className="input sm:max-w-xs" placeholder="Search by name, country or office…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search political figures" />
         <div className="scroll-thin flex gap-1.5 overflow-x-auto pb-1">
@@ -48,12 +83,17 @@ export function FiguresSection() {
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5 font-display font-semibold text-navy-900">
                   <span className="truncate">{f.name}</span>
-                  {seen && <span className="text-xs text-land-600" title="Profile opened">✓</span>}
+                  {seen && !recallOf(cards, f.id) && (
+                    <span className="text-land-600" title="Profile opened">
+                      <NavIcon.check size={13} />
+                    </span>
+                  )}
                 </span>
                 <span className="block truncate text-xs text-navy-700/80">{f.position}</span>
                 <span className="mt-1 flex flex-wrap gap-1">
                   <span className="chip bg-ocean-400/15 text-ocean-700">{ROLE_LABEL[f.role]}</span>
-                  <span className="chip bg-parchment-200 text-navy-800">{c ? `${c.flag} ${c.name}` : `🌐 ${f.organization}`}</span>
+                  <span className="chip bg-parchment-200 text-navy-800">{c ? `${c.flag} ${c.name}` : f.organization}</span>
+                  {recallOf(cards, f.id) && <span className={`chip ${recallOf(cards, f.id)!.cls}`}>{recallOf(cards, f.id)!.label}</span>}
                 </span>
               </span>
             </button>
@@ -61,7 +101,8 @@ export function FiguresSection() {
         })}
       </div>
       {list.length === 0 && <p className="py-10 text-center text-navy-700/70">No figures match your search.</p>}
-      <p className="mt-6 text-xs text-navy-700/60">Portraits are shown as initials until licensed photographs are added. Leadership changes often; profiles show the date each office was last verified.</p>
+      <p className="mt-6 text-xs text-navy-700/60">Photographs come from Wikimedia Commons under open licences; where none is available the profile shows initials. Leadership changes often, so each profile shows the date its office was last checked.</p>
+      <DrillRunner drill={DRILLS.find((d) => d.id === practice) ?? null} onClose={() => setPractice(null)} />
     </SectionPanel>
   );
 }

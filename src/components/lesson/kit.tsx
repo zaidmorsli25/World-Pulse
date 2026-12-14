@@ -3,7 +3,7 @@
 // challenge): one shell with a progress bar on top and one action bar at the bottom, so every
 // short activity in the game looks and behaves the same way.
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { sound } from "@/lib/client/sound";
 import type { Confidence } from "@/lib/types";
@@ -168,6 +168,26 @@ export function ChoiceButton({ children, state = "idle", onClick, disabled, hotk
       <span className="min-w-0 flex-1">{children}</span>
     </button>
   );
+}
+
+/** Number keys 1..n pick an option while `enabled`. */
+export function useChoiceKeys(n: number, enabled: boolean, onPick: (i: number) => void) {
+  const ref = useRef(onPick);
+  ref.current = onPick;
+  useEffect(() => {
+    if (!enabled || !n) return;
+    const on = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT")) return;
+      const k = parseInt(e.key, 10);
+      if (k >= 1 && k <= n) {
+        e.preventDefault();
+        ref.current(k - 1);
+      }
+    };
+    window.addEventListener("keydown", on);
+    return () => window.removeEventListener("keydown", on);
+  }, [n, enabled]);
 }
 
 export const CONFIDENCE_LABEL: Record<Confidence, string> = { sure: "I'm certain", think: "I think so", guess: "I'm guessing" };

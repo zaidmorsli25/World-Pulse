@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { GameClock, newPlayer, touchDaily, type EngineResult } from "@/lib/game/engine";
 import type { GameEvents, PlayerState, QuizAttempt } from "@/lib/types";
 import { getStore } from "./store";
+import { bumpMetric } from "./social";
 import { ConflictError } from "./store/types";
 import { HttpError } from "./http";
 
@@ -33,7 +34,7 @@ export async function requestClock(): Promise<GameClock> {
 export async function withPlayer<T extends EngineResult & { attempt?: QuizAttempt }>(
   userId: string,
   mutate?: (p: PlayerState, now: Date) => T,
-): Promise<{ state: PlayerState; events: GameEvents; result?: T }> {
+): Promise<{ state: PlayerState; events: GameEvents; result?: T; before: PlayerState | null }> {
   const store = getStore();
   // the browser sends its UTC offset in minutes, so the player's day rolls over at their own midnight
   const tz = Number((await headers().catch(() => null))?.get("x-wp-tz") ?? 0);
@@ -61,11 +62,12 @@ export async function withPlayer<T extends EngineResult & { attempt?: QuizAttemp
       events = mergeEvents(events, result.events);
       ledger = [...ledger, ...result.ledger];
     }
-    if (state === loaded && expected !== -1) return { state, events: noEvents(), result };
+    if (state === loaded && expected !== -1) return { state, events: noEvents(), result, before: loaded };
     if (state.version <= expected) state = { ...state, version: expected + 1 };
     try {
       await store.savePlayer(state, expected, ledger, result?.attempt);
-      return { state, events, result };
+      if (expected === -1) await bumpMetric("signup").catch(() => {});
+      return { state, events, result, before: expected === -1 ? null : loaded };
     } catch (e) {
       if (!(e instanceof ConflictError) || attempt === 2) throw e;
     }

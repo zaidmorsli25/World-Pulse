@@ -3,7 +3,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { levelFromXp } from "@/lib/game/progression";
 import { CATEGORIES, TIERS, type Category, type Tier } from "@/lib/types";
+import type { NewsEvent } from "@/lib/types";
 import { BriefingModal } from "../briefing/BriefingModal";
+import { ArchiveCard, TimeSlider, useArchive, type Era } from "../map/TimeSlider";
 import { FigureModal } from "../figures/FigureModal";
 import { CountryPanel } from "../map/CountryPanel";
 import { MapToolbar } from "../map/MapToolbar";
@@ -182,6 +184,10 @@ export function GameShell() {
       ),
     [news, filters, completed],
   );
+  const [era, setEra] = useState<Era>("today");
+  const past = useArchive(g.backend, era);
+  const [archived, setArchived] = useState<NewsEvent | null>(null);
+  const mapEvents = useMemo(() => (past.archived.length ? [...events, ...past.archived.filter((e) => filters.categories.has(e.category) && (filters.regions.size === 0 || filters.regions.has(e.region)))] : events), [events, past.archived, filters]);
   const unread = (news?.events ?? []).filter((e) => !completed.has(e.quizId)).length;
   const usEvents = useMemo(() => usMapEvents(news?.usEvents ?? [], news?.events ?? []), [news]);
   const usMode = g.usMode;
@@ -196,11 +202,15 @@ export function GameShell() {
         ) : (
           <motion.div key="world" className="absolute inset-0" initial={{ opacity: 0, scale: 1.5 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.8 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
             <WorldMap
-              events={events}
+              events={mapEvents}
               completed={completed}
               selectedCountry={g.countryId}
               onCountry={(id) => g.openCountry(id)}
-              onEvent={(id) => g.openEvent(id)}
+              onEvent={(id) => {
+                const old = past.archived.find((e) => e.id === id);
+                if (old) setArchived(old);
+                else g.openEvent(id);
+              }}
               focus={g.focusCountry}
               regionFocus={regionFocus}
               showLabels={settings.showLabels}
@@ -208,6 +218,7 @@ export function GameShell() {
               trends={g.trends}
               lensTrendId={section === "map" ? g.lensTrendId : null}
               trendLinesAlways={settings.trendLinesAlways}
+              mapLife={settings.mapLife}
             />
           </motion.div>
         )}
@@ -256,6 +267,13 @@ export function GameShell() {
         />
       )}
 
+      {section === "map" && !usMode && news?.mode === "live" && (
+        <div className="pointer-events-none absolute bottom-[146px] left-1/2 z-10 w-max max-w-[calc(100%-1rem)] -translate-x-1/2 sm:bottom-[92px]">
+          <TimeSlider era={era} setEra={setEra} count={past.archived.length} loading={past.loading} failed={past.failed} />
+        </div>
+      )}
+      <ArchiveCard event={archived} onClose={() => setArchived(null)} />
+
       {news?.mode === "demo" && section === "map" && !usMode && (
         <div data-testid="demo-caption" className="pointer-events-none absolute bottom-[146px] left-2 z-10 max-w-[calc(100%-80px)] sm:bottom-[92px] sm:left-1/2 sm:max-w-none sm:-translate-x-1/2">
           <div className="rounded-2xl bg-navy-950/80 px-3 py-1.5 text-xs font-semibold text-gold-300 shadow-game sm:rounded-full sm:px-4 sm:text-center">Demo mode: markers show fictional, illustrative scenarios, not real news.</div>
@@ -264,7 +282,7 @@ export function GameShell() {
       {g.newsError && (
         <div className="absolute bottom-36 left-1/2 z-20 -translate-x-1/2">
           <button className="hud-pill text-sm" onClick={g.reloadNews}>
-            ⚠️ News could not load. Tap to retry.
+            <NavIcon.info size={14} className="inline-block align-[-2px]" /> News could not load. Tap to retry.
           </button>
         </div>
       )}
@@ -363,6 +381,16 @@ function NewsLessonHost() {
         g.closeNewsLesson();
         g.openEvent(event.id);
       }}
+      // not in the middle of today's mission, which has its own next step
+      onApply={
+        req.onContinue
+          ? undefined
+          : (id) => {
+              g.closeNewsLesson();
+              g.openEvent(null);
+              g.playChapter(id);
+            }
+      }
     />
   );
 }

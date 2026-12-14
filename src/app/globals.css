@@ -171,3 +171,23 @@ html {
 @keyframes wp-wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(9deg); } }
 .wp-wave { transform-box: view-box; transform-origin: 95px 58px; animation: wp-wave 0.9s ease-in-out infinite; }
 .reduce-motion .wp-ring, .reduce-motion .wp-wave { animation: none; }
+
+/* High contrast (Settings): faded text becomes solid and focus outlines get heavier. */
+.high-contrast [class*="text-white/"] {
+  color: #fff !important;
+}
+.high-contrast [class*="text-navy-700/"],
+.high-contrast [class*="text-navy-800/"],
+.high-contrast .text-navy-700 {
+  color: #0b1628 !important;
+}
+.high-contrast [class*="border-parchment-200"] {
+  border-color: #6b7a90 !important;
+}
+.high-contrast [class*="ring-white/1"] {
+  --tw-ring-color: rgb(255 255 255 / 0.55) !important;
+}
+.high-contrast :focus-visible {
+  outline: 3px solid #f7c552 !important;
+  outline-offset: 2px;
+}

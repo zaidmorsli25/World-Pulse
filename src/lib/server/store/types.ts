@@ -45,6 +45,9 @@ export interface Store {
   /** Returns the user id if the token is valid and unexpired, and deletes it (single use). */
   takeResetToken(tokenHash: string): Promise<string | null>;
 
+  /** Permanently removes the account and everything stored for it. */
+  deleteUser(userId: string): Promise<void>;
+
   loadPlayer(userId: string): Promise<PlayerState | null>;
   /** Saves only if the stored version equals `expectedVersion` (-1 for a new player). Optimistic concurrency. */
   savePlayer(state: PlayerState, expectedVersion: number, ledger: LedgerEntry[], attempt?: QuizAttempt): Promise<void>;
