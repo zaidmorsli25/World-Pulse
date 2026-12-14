@@ -74,7 +74,7 @@ function PlayerLine({ f, action }: { f: FriendRow; action?: React.ReactNode }) {
   return (
     <li className={`flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl px-3 py-2 ${f.me ? "bg-gold-400/20 ring-1 ring-gold-400/60" : "bg-white/[0.05]"}`}>
       <RankBadge index={f.rank} size={24} />
-      <span className="min-w-0 flex-1 truncate font-semibold text-white">
+      <span className="min-w-[7.5rem] flex-1 truncate font-semibold text-white">
         {f.name}
         {f.me && <span className="ml-1.5 text-xs font-bold text-gold-300">you</span>}
       </span>

@@ -268,7 +268,7 @@ export function GameShell() {
       )}
 
       {section === "map" && !usMode && news?.mode === "live" && (
-        <div className="pointer-events-none absolute bottom-[84px] left-1/2 z-10 w-max max-w-[calc(100%-1rem)] -translate-x-1/2 sm:bottom-4">
+        <div className="pointer-events-none absolute bottom-[146px] left-1/2 z-10 w-max max-w-[calc(100%-1rem)] -translate-x-1/2 sm:bottom-[92px]">
           <TimeSlider era={era} setEra={setEra} count={past.archived.length} loading={past.loading} failed={past.failed} />
         </div>
       )}

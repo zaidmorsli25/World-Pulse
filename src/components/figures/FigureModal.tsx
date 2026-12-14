@@ -105,9 +105,9 @@ function Connections({ f, onOpen }: { f: Figure; onOpen: (id: string) => void })
       <div className="relative rounded-2xl bg-parchment-100 p-3">
         <div className="mx-auto mb-2 w-fit rounded-xl bg-navy-800 px-3 py-1.5 text-center text-sm font-bold text-white">{f.name}</div>
         {peers.length > 0 && (
-          <ul className="grid gap-1.5 sm:grid-cols-2">
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-1.5 sm:grid-cols-2">
             {peers.map((o) => (
-              <li key={o.id}>
+              <li key={o.id} className="min-w-0">
                 <button onClick={() => onOpen(o.id)} className="flex w-full items-center gap-2 rounded-xl border-2 border-parchment-200 bg-white p-2 text-left transition hover:border-ocean-400">
                   <FigureBadge figure={o} size={34} />
                   <span className="min-w-0">

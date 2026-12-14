@@ -54,8 +54,8 @@ export function TimeSlider({ era, setEra, count, loading, failed }: { era: Era; 
         ))}
       </div>
       {era !== "today" && (
-        <p className="rounded-full bg-navy-950/80 px-3 py-1 text-[11px] font-semibold text-white/85" role="status">
-          {loading ? "Loading past stories…" : failed ? "Past stories could not load. Try again later." : count === 0 ? "No older stories in this period yet. The archive fills as stories leave the map." : `${count} earlier ${count === 1 ? "story" : "stories"} shown faded, with ${count === 1 ? "its" : "their"} date. They are for reading only.`}
+        <p className="max-w-[17rem] rounded-2xl bg-navy-950/80 px-3 py-1 text-center text-[11px] font-semibold text-white/85 sm:max-w-none" role="status">
+          {loading ? "Loading past stories…" : failed ? "Past stories could not load. Try again later." : count === 0 ? "No older stories in this period yet. The archive fills as stories leave the map." : `${count} earlier ${count === 1 ? "story" : "stories"} shown faded with ${count === 1 ? "its" : "their"} date, for reading only`}
         </p>
       )}
     </div>

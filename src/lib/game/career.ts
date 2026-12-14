@@ -529,7 +529,7 @@ export function finishDrill(p: PlayerState, drillId: string, score: number, now:
     addDeskXp(s, d.desk as DeskId, xp, now);
     ledger.push(entry(s.userId, "drill", coins, xp, drillId, `Drill: ${d.name} ${score}/${d.max}`, now));
   }
-  return { ...settle(p, s, ledger, now), coins, xp, best, added };
+  return { ...settle(p, s, ledger, now), coins, xp, best: best && score > 0, added };
 }
 
 // ---------------------------------------------------------------- daily dossier
