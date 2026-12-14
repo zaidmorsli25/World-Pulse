@@ -36,7 +36,7 @@ export type CareerAction =
   | { action: "league" }
   | { action: "league_claim" }
   | { action: "challenge"; id: string; choice: number; confidence?: Confidence }
-  | { action: "prefs"; interests?: string[]; familiarity?: number; minutes?: number; onboarded?: boolean; social?: "open" | "off"; textSize?: number };
+  | { action: "prefs"; interests?: string[]; familiarity?: number; minutes?: number; onboarded?: boolean; social?: "open" | "off" };
 
 export interface CareerContext {
   findLesson: (id: string) => { course: Course; lesson: Lesson } | null;

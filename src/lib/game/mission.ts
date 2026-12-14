@@ -301,7 +301,7 @@ export function claimMissionReward(p: PlayerState, now: Date): EngineResult & { 
 /** Desk ids a player may pick as interests in onboarding. */
 export const INTEREST_IDS = [...DESKS_BY_ID.keys()];
 
-export function savePrefs(p: PlayerState, prefs: { interests?: string[]; familiarity?: number; minutes?: number; onboarded?: boolean; social?: "open" | "off"; textSize?: number }, now: Date): EngineResult {
+export function savePrefs(p: PlayerState, prefs: { interests?: string[]; familiarity?: number; minutes?: number; onboarded?: boolean; social?: "open" | "off" }, now: Date): EngineResult {
   const s = clone(p);
   const c = career(s, now);
   const next = { ...c.prefs };
@@ -313,7 +313,6 @@ export function savePrefs(p: PlayerState, prefs: { interests?: string[]; familia
   }
   if (prefs.onboarded && !next.onboarded) next.onboarded = now.toISOString();
   if (prefs.social) next.social = prefs.social;
-  if (prefs.textSize !== undefined) next.textSize = Math.max(0, Math.min(2, Math.round(prefs.textSize)));
   c.prefs = next;
   return settle(p, s, [], now);
 }

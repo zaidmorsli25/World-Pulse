@@ -351,8 +351,6 @@ export interface LearnerPrefs {
   onboarded?: string;
   /** "off" hides the player from friend search, friend lists and challenges (default: open) */
   social?: "open" | "off";
-  /** text size step for reading: 0 normal, 1 large, 2 larger */
-  textSize?: number;
 }
 
 /** Right/total tallies. */

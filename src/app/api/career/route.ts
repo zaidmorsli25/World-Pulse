@@ -49,7 +49,7 @@ const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("league") }),
   z.object({ action: z.literal("league_claim") }),
   z.object({ action: z.literal("challenge"), id, choice: z.number().int().min(0).max(10), confidence: conf.optional() }),
-  z.object({ action: z.literal("prefs"), interests: z.array(z.string().max(30)).max(12).optional(), familiarity: z.number().int().min(0).max(3).optional(), minutes: z.number().int().min(1).max(60).optional(), onboarded: z.boolean().optional(), social: z.enum(["open", "off"]).optional(), textSize: z.number().int().min(0).max(2).optional() }),
+  z.object({ action: z.literal("prefs"), interests: z.array(z.string().max(30)).max(12).optional(), familiarity: z.number().int().min(0).max(3).optional(), minutes: z.number().int().min(1).max(60).optional(), onboarded: z.boolean().optional(), social: z.enum(["open", "off"]).optional() }),
 ]);
 
 /** Actions that need the current news (the others skip the extra load). */
