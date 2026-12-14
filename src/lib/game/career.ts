@@ -488,6 +488,12 @@ export const DRILLS = [
   { id: "flag-frenzy", name: "Flag Frenzy", desk: "diplomacy", max: 12, blurb: "Name the country from its flag before the timer runs out." },
   { id: "border-patrol", name: "Border Patrol", desk: "security", max: 10, blurb: "Who are a country's neighbours? Pick the one that shares a border." },
   { id: "size-up", name: "Size Up", desk: "economy", max: 12, blurb: "Two countries, one question: which has more people, the bigger economy or more land?" },
+  { id: "trade-routes", name: "Trade Routes", desk: "energy", max: 10, blurb: "Who digs, grows or ships the things the world runs on? Name the biggest supplier." },
+  { id: "headline-detective", name: "Headline Detective", desk: "tradecraft", max: 8, blurb: "Read the facts, then pick the 1 headline that reports them without spin." },
+  { id: "before-after", name: "Before or After", desk: "diplomacy", max: 12, blurb: "Two turning points of world history. Which came first?" },
+  { id: "odd-one-out", name: "Odd One Out", desk: "diplomacy", max: 10, blurb: "3 countries share a link. Find the 1 that does not belong." },
+  { id: "chart-room", name: "Chart Room", desk: "economy", max: 8, blurb: "Read a chart and answer what it really shows, the way analysts do." },
+  { id: "news-recap", name: "News Recap", desk: "tradecraft", max: 8, blurb: "How much of this week's news stuck? Match facts and terms to their stories." },
 ] as const;
 export type DrillId = (typeof DRILLS)[number]["id"];
 export const DRILL_PAID_RUNS = 3;

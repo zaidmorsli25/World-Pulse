@@ -10,6 +10,8 @@ import { sound } from "@/lib/client/sound";
 import { COUNTRY_PROFILES } from "@/data/countryProfiles";
 import { FIGURES } from "@/data/figures";
 import { BLOCS, CHOKEPOINTS, CLAIMS, type ClaimKind } from "@/data/drills";
+import { GROUPS, HEADLINES, MOMENTS, RESOURCES } from "@/data/drills2";
+import type { NewsEvent } from "@/lib/types";
 import { useGame } from "../game/GameProvider";
 import { useLayer } from "../ui/Modal";
 import { Confetti } from "../ui/bits";
@@ -34,6 +36,10 @@ interface Question {
   big?: boolean;
   /** map-blitz: click the country; chokepoint: show a dot */
   map?: { kind: "pick" } | { kind: "dot"; lat: number; lng: number };
+  /** chart-room: a bar chart to read */
+  chart?: { title: string; unit: string; bars: { label: string; value: number; text: string }[] };
+  /** a short passage shown above the prompt (headline detective) */
+  lead?: string;
 }
 
 const DRILL_ART: Record<DrillId, { icon: keyof typeof NavIcon; time: number; how: string }> = {
@@ -46,6 +52,12 @@ const DRILL_ART: Record<DrillId, { icon: keyof typeof NavIcon; time: number; how
   "flag-frenzy": { icon: "bolt", time: 7, how: "A flag appears. Pick the country it belongs to. 7 seconds a flag." },
   "border-patrol": { icon: "shield", time: 10, how: "You'll see a country. Pick the only option that shares a land border with it." },
   "size-up": { icon: "scale", time: 8, how: "Two countries appear. Pick the one with more people, the bigger economy or the larger area." },
+  "trade-routes": { icon: "globe", time: 12, how: "Each question names a resource or product. Pick the country that supplies the most of it." },
+  "headline-detective": { icon: "search", time: 30, how: "You get the facts of a made-up story and 4 headlines. Pick the one that is accurate and neutral." },
+  "before-after": { icon: "reading", time: 10, how: "Two events appear. Pick the one that happened first." },
+  "odd-one-out": { icon: "users", time: 12, how: "4 countries appear. 3 of them share something. Pick the one that does not." },
+  "chart-room": { icon: "scale", time: 20, how: "A chart appears with a question about it. Read the bars, not your memory." },
+  "news-recap": { icon: "briefing", time: 20, how: "Questions come from the stories on the map this week: their facts and their key terms." },
 };
 
 // ---------------------------------------------------------------- question builders
@@ -127,10 +139,10 @@ function chokepointRun(n: number): Question[] {
 }
 
 const KINDS: { id: ClaimKind; label: string }[] = [
-  { id: "fact", label: "✅ Fact" },
-  { id: "allegation", label: "⚖️ Allegation" },
-  { id: "opinion", label: "💬 Opinion" },
-  { id: "prediction", label: "🔮 Prediction" },
+  { id: "fact", label: "Fact" },
+  { id: "allegation", label: "Allegation" },
+  { id: "opinion", label: "Opinion" },
+  { id: "prediction", label: "Prediction" },
 ];
 function claimCheck(n: number): Question[] {
   return pick(CLAIMS, n).map((c) => ({ prompt: `“${c.text}”`, sub: "What kind of statement is this?", choices: KINDS, answer: c.kind, why: c.why }));
@@ -187,8 +199,132 @@ function sizeUp(n: number): Question[] {
   return out;
 }
 
-function build(id: DrillId, n: number): Question[] {
+function tradeRoutes(n: number): Question[] {
+  return pick(RESOURCES, n).map((r) => ({
+    prompt: r.ask,
+    choices: shuffle([r.answer, ...pick(r.near, 3)]).map((id) => ({ id, label: cname(id) })),
+    answer: r.answer,
+    why: r.why,
+  }));
+}
+
+function headlineDetective(n: number): Question[] {
+  return pick(HEADLINES, n).map((h) => ({
+    lead: h.facts,
+    prompt: "Which headline reports this accurately and without spin?",
+    choices: shuffle(h.headlines.map((label, i) => ({ id: String(i), label }))),
+    answer: "0",
+    why: h.why,
+  }));
+}
+
+function beforeAfter(n: number): Question[] {
+  const out: Question[] = [];
+  for (let tries = 0; out.length < n && tries < n * 30; tries++) {
+    const [a, b] = pick(MOMENTS, 2);
+    // the nearer in time, the harder: allow close pairs only late in the round
+    const gap = Math.abs(a.year - b.year);
+    if (gap < 2 || (out.length < n / 2 && gap < 12)) continue;
+    const first = a.year < b.year ? a : b;
+    out.push({ prompt: "Which happened first?", choices: [a, b].map((m) => ({ id: String(m.year), label: m.text })), answer: String(first.year), why: `${a.text}: ${a.year}. ${b.text}: ${b.year}.` });
+  }
+  return out;
+}
+
+function oddOneOut(n: number): Question[] {
+  const out: Question[] = [];
+  const groups = shuffle(GROUPS);
+  for (let i = 0; out.length < n; i++) {
+    const g = groups[i % groups.length];
+    const odd = pick(g.odd, 1)[0];
+    out.push({ prompt: "Which one does not belong?", sub: "3 of these share a link", choices: shuffle([odd, ...pick(g.members, 3)]).map((id) => ({ id, label: cname(id) })), answer: odd, why: `The other 3 are ${g.what}.` });
+  }
+  return out;
+}
+
+const CHART_METRICS: { title: string; unit: string; value: (id: string) => number | null; fmt: (v: number) => string }[] = [
+  { title: "Population", unit: "people, 2024 estimate (UN)", value: (id) => COUNTRY_PROFILES[id]?.population ?? null, fmt: fmtPeople },
+  { title: "Size of the economy (GDP)", unit: "US dollars, 2024 estimate (IMF)", value: (id) => COUNTRY_PROFILES[id]?.gdpUsdBn ?? null, fmt: fmtMoney },
+  {
+    title: "Income per person (GDP per person)",
+    unit: "US dollars, 2024 estimate (IMF, UN)",
+    value: (id) => {
+      const p = COUNTRY_PROFILES[id];
+      return p?.gdpUsdBn && p.population ? (p.gdpUsdBn * 1e9) / p.population : null;
+    },
+    fmt: (v) => `$${(Math.round(v / 100) * 100).toLocaleString()}`,
+  },
+];
+const TIMES = [2, 3, 5, 10, 20, 50];
+
+function chartRoom(n: number): Question[] {
+  const pool = SOVEREIGN.filter((c) => COUNTRY_PROFILES[c.id]?.gdpUsdBn);
+  const out: Question[] = [];
+  for (let tries = 0; out.length < n && tries < n * 40; tries++) {
+    const m = CHART_METRICS[out.length % CHART_METRICS.length];
+    const cs = pick(pool, 4);
+    const bars = cs.map((c) => ({ id: c.id, label: `${c.flag} ${c.name}`, value: m.value(c.id) ?? 0, text: "" })).map((b) => ({ ...b, text: m.fmt(b.value) }));
+    const sorted = [...bars].sort((a, b) => b.value - a.value);
+    // every bar must be readable and clearly different from the next
+    if (sorted[3].value <= 0 || sorted.some((b, i) => i > 0 && sorted[i - 1].value / b.value < 1.2)) continue;
+    const chart = { title: m.title, unit: m.unit, bars };
+    const ask = out.length % 3;
+    const all = bars.map((b) => ({ id: b.id, label: b.label }));
+    if (ask === 0) {
+      out.push({ chart, prompt: "Which of these is the second largest?", choices: all, answer: sorted[1].id, why: `${sorted[0].label} is largest at ${sorted[0].text}, then ${sorted[1].label} at ${sorted[1].text}.` });
+    } else if (ask === 1) {
+      out.push({ chart, prompt: "Which of these is the smallest?", choices: all, answer: sorted[3].id, why: `${sorted[3].label} is smallest at ${sorted[3].text}.` });
+    } else {
+      const ratio = sorted[0].value / sorted[3].value;
+      const near = TIMES.reduce((a, b) => (Math.abs(Math.log(b / ratio)) < Math.abs(Math.log(a / ratio)) ? b : a));
+      // only ask when one of the options is plainly the closest
+      if (ratio > 80 || TIMES.some((t) => t !== near && Math.abs(Math.log(t / ratio)) < Math.abs(Math.log(near / ratio)) + 0.25)) continue;
+      const opts = TIMES.filter((t) => t === near || Math.abs(TIMES.indexOf(t) - TIMES.indexOf(near)) <= 2).slice(0, 4);
+      out.push({ chart, prompt: `About how many times bigger is ${sorted[0].label} than ${sorted[3].label}?`, choices: opts.map((t) => ({ id: String(t), label: `About ${t} times` })), answer: String(near), why: `${sorted[0].text} against ${sorted[3].text} is about ${ratio.toFixed(ratio < 10 ? 1 : 0)} times.` });
+    }
+  }
+  return out;
+}
+
+/** Questions from the stories on the map: which story a fact belongs to, and what its key terms mean. */
+function newsRecap(n: number, events: NewsEvent[]): Question[] {
+  const real = events.filter((e) => e.briefing.whatHappened.length);
+  const short = (t: string) => (t.length > 80 ? `${t.slice(0, 77)}…` : t);
+  const qs: Question[] = [];
+  if (real.length >= 4) {
+    for (const e of real) {
+      const fact = e.briefing.whatHappened[e.briefing.whatHappened.length > 1 ? 1 : 0];
+      const others = pick(real.filter((o) => o.id !== e.id), 3);
+      qs.push({ lead: fact.text, prompt: "Which story is this from?", choices: shuffle([e, ...others]).map((o) => ({ id: o.id, label: short(o.title) })), answer: e.id, why: `It comes from “${short(e.title)}”.` });
+    }
+  }
+  const terms = new Map<string, string>();
+  for (const e of real) for (const k of e.briefing.keyTerms ?? []) if (!terms.has(k.term.toLowerCase())) terms.set(k.term.toLowerCase(), k.meaning);
+  const list = [...terms.entries()].map(([term, meaning]) => ({ term, meaning }));
+  if (list.length >= 4) {
+    for (const k of list) {
+      // the meaning must not give the term away
+      if (k.meaning.toLowerCase().includes(k.term)) continue;
+      qs.push({ lead: k.meaning, prompt: "Which term from this week's news is this?", choices: shuffle([k, ...pick(list.filter((o) => o.term !== k.term), 3)]).map((o) => ({ id: o.term, label: o.term })), answer: k.term, why: `${k.term}: ${k.meaning}` });
+    }
+  }
+  return pick(qs, n);
+}
+
+function build(id: DrillId, n: number, events: NewsEvent[]): Question[] {
   switch (id) {
+    case "trade-routes":
+      return tradeRoutes(n);
+    case "headline-detective":
+      return headlineDetective(n);
+    case "before-after":
+      return beforeAfter(n);
+    case "odd-one-out":
+      return oddOneOut(n);
+    case "chart-room":
+      return chartRoom(n);
+    case "news-recap":
+      return newsRecap(n, events);
     case "size-up":
       return sizeUp(n);
     case "flag-frenzy":
@@ -314,10 +450,12 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
   const [picked, setPicked] = useState<string | null | undefined>(undefined);
   const [result, setResult] = useState<{ coins: number; xp: number; best: boolean } | null>(null);
   const [saving, setSaving] = useState(false);
+  const [timed, setTimed] = useState(true);
+  const events = useMemo(() => g.news?.events ?? [], [g.news]);
   const q = qs[i];
 
   const start = () => {
-    setQs(build(drill.id, drill.max));
+    setQs(build(drill.id, drill.max, events));
     setI(0);
     setScore(0);
     setCombo(0);
@@ -368,12 +506,12 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
     [picked, q],
   );
 
-  // auto-advance after feedback
+  // auto-advance after feedback (only with the timer on: untimed rounds wait for a tap)
   useEffect(() => {
-    if (picked === undefined) return;
-    const t = setTimeout(next, q?.why ? 2600 : 1200);
+    if (picked === undefined || !timed) return;
+    const t = setTimeout(next, q?.why ? Math.max(2600, q.why.length * 45) : 1200);
     return () => clearTimeout(t);
-  }, [picked, next, q]);
+  }, [picked, next, q, timed]);
 
   // keyboard: 1-4 to answer, space/enter to skip feedback
   useEffect(() => {
@@ -410,8 +548,8 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
           <div className="flex items-center gap-2">
             <AnimatePresence>
               {combo >= 2 && (
-                <motion.span key={combo} initial={{ scale: 1.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} className="rounded-full bg-orange-500/90 px-2.5 py-1 text-xs font-bold">
-                  🔥 {combo} in a row
+                <motion.span key={combo} initial={{ scale: 1.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-1 rounded-full bg-orange-500/90 px-2.5 py-1 text-xs font-bold">
+                  <NavIcon.flame size={13} /> {combo} in a row
                 </motion.span>
               )}
             </AnimatePresence>
@@ -419,7 +557,7 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
           </div>
         )}
         <button onClick={onClose} className="rounded-full bg-white/10 px-3 py-1.5 text-sm font-semibold hover:bg-white/20" aria-label="Close drill">
-          ✕
+          <NavIcon.close size={16} />
         </button>
       </header>
 
@@ -434,19 +572,33 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
             <p className="mt-2 text-sm text-white/50">
               {drill.max} questions · trains the {desk.name} desk
             </p>
-            <button onClick={start} className="btn-gold mt-8 px-10 py-3 text-lg">
+            <button onClick={() => setTimed((t) => !t)} aria-pressed={!timed} className="mt-5 flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white/80 hover:bg-white/15">
+              <NavIcon.clock size={16} /> {timed ? `Timer on: ${art.time} seconds a question` : "Timer off: take as long as you like"}
+            </button>
+            <button onClick={start} className="btn-gold mt-6 px-10 py-3 text-lg">
               Start
+            </button>
+          </div>
+        )}
+
+        {stage === "play" && !q && (
+          <div className="mx-auto flex max-w-md flex-col items-center px-6 py-14 text-center">
+            <p className="text-white/75">There are not enough stories on the map for this drill right now. Try again after the next news update.</p>
+            <button onClick={onClose} className="mt-6 rounded-2xl bg-white/10 px-6 py-2.5 font-semibold hover:bg-white/20">
+              Back
             </button>
           </div>
         )}
 
         {stage === "play" && q && (
           <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
-            <Timer key={i} seconds={art.time} paused={picked !== undefined} onEnd={() => answer(null)} color={desk.glow} />
+            {timed && <Timer key={i} seconds={art.time} paused={picked !== undefined} onEnd={() => answer(null)} color={desk.glow} />}
             <AnimatePresence mode="wait">
               <motion.div key={i} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.22 }}>
                 {q.sub && <div className="mt-5 text-center text-xs font-semibold uppercase tracking-[0.18em] text-white/50">{q.sub}</div>}
-                <h3 className={`mt-2 text-center font-display font-bold ${q.big ? "text-[96px] leading-none sm:text-[120px]" : q.prompt.length > 90 ? "text-xl" : q.prompt.length > 40 ? "text-2xl" : "text-3xl sm:text-4xl"}`}>{q.prompt}</h3>
+                {q.lead && <p className="mx-auto mt-5 max-w-2xl rounded-2xl bg-white/[0.07] p-4 text-[15px] leading-relaxed text-white/90 ring-1 ring-white/10">{q.lead}</p>}
+                {q.chart && <BarChart chart={q.chart} />}
+                <h3 className={`mt-2 text-center font-display font-bold ${q.lead || q.chart ? "mt-5 text-xl" : ""} ${q.big ? "text-[96px] leading-none sm:text-[120px]" : q.prompt.length > 90 ? "text-xl" : q.prompt.length > 40 ? "text-2xl" : "text-3xl sm:text-4xl"}`}>{q.prompt}</h3>
 
                 {q.map?.kind === "pick" && <MapPick target={q.answer} picked={picked} onPick={answer} />}
                 {q.map?.kind === "dot" && <MapDot lat={q.map.lat} lng={q.map.lng} />}
@@ -494,12 +646,12 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
         {stage === "done" && (
           <div className="mx-auto flex max-w-md flex-col items-center px-6 py-12 text-center">
             {score >= drill.max * 0.8 && <Confetti />}
-            <div className="text-6xl">{score === drill.max ? "🏆" : score >= drill.max * 0.6 ? "🎯" : "📚"}</div>
+            <div className="grid h-20 w-20 place-items-center rounded-full bg-white/10 text-gold-300">{score === drill.max ? <NavIcon.achievements size={40} /> : score >= drill.max * 0.6 ? <NavIcon.target size={40} /> : <NavIcon.book size={40} />}</div>
             <h2 className="mt-4 font-display text-4xl font-bold">
               {score} / {drill.max}
             </h2>
             <p className="mt-1 text-white/70">{score === drill.max ? "Flawless run." : score >= drill.max * 0.8 ? "Sharp work, analyst." : score >= drill.max * 0.5 ? "Solid. Run it again to lock it in." : "Every miss is a fact you'll remember next time."}</p>
-            {bestCombo >= 3 && <p className="mt-1 text-sm text-orange-300">🔥 Best streak: {bestCombo}</p>}
+            {bestCombo >= 3 && <p className="mt-1 text-sm text-orange-300">Best run: {bestCombo} in a row</p>}
             <div className="mt-6 flex min-h-[44px] items-center justify-center gap-3">
               {saving && <span className="text-sm text-white/50">Saving…</span>}
               {result && (result.coins || result.xp) ? (
@@ -528,6 +680,28 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
         )}
       </div>
     </>
+  );
+}
+
+/** A labelled bar chart with its unit and source, so the answer can be read off the bars. */
+function BarChart({ chart }: { chart: NonNullable<Question["chart"]> }) {
+  const max = Math.max(...chart.bars.map((b) => b.value));
+  return (
+    <figure className="mx-auto mt-5 max-w-2xl rounded-2xl bg-white/[0.07] p-4 ring-1 ring-white/10">
+      <figcaption className="font-display text-base font-bold text-white">{chart.title}</figcaption>
+      <div className="text-xs text-white/55">{chart.unit}</div>
+      <div className="mt-3 space-y-2">
+        {chart.bars.map((b) => (
+          <div key={b.label} className="grid grid-cols-[minmax(0,9rem)_1fr] items-center gap-2 sm:grid-cols-[minmax(0,12rem)_1fr]">
+            <div className="truncate text-sm font-semibold text-white/90">{b.label}</div>
+            <div className="flex items-center gap-2">
+              <div className="h-5 rounded-md bg-ocean-400" style={{ width: `${Math.max(1.5, (b.value / max) * 78)}%` }} />
+              <span className="shrink-0 text-xs tabular-nums text-white/75">{b.text}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </figure>
   );
 }
 
