@@ -1,6 +1,6 @@
 /**
  * Reference data for the arcade drills. Memberships checked against each organisation's own
- * member list on 2026-12-02. Countries are ISO3 codes, matching countries.json and the map.
+ * member list on 2026-12-02 (OPEC rechecked 2026-12-07 after the UAE's exit, BBC 2026-04-28). Countries are ISO3 codes, matching countries.json and the map.
  */
 
 export interface Bloc {
@@ -52,9 +52,9 @@ export const BLOCS: Bloc[] = [
   {
     id: "opec",
     name: "OPEC",
-    about: "The oil exporters' cartel. Qatar left in 2019 and Angola in 2024; Russia cooperates through the wider OPEC+ group but is not a member.",
-    members: ["DZA", "COG", "GNQ", "GAB", "IRN", "IRQ", "KWT", "LBY", "NGA", "SAU", "ARE", "VEN"],
-    near: ["RUS", "MEX", "NOR", "KAZ", "QAT", "AGO", "USA", "BRA", "OMN", "CAN"],
+    about: "The oil exporters' cartel. Qatar left in 2019, Angola in 2024 and the UAE in May 2026; Russia cooperates through the wider OPEC+ group but is not a member.",
+    members: ["DZA", "COG", "GNQ", "GAB", "IRN", "IRQ", "KWT", "LBY", "NGA", "SAU", "VEN"],
+    near: ["ARE", "RUS", "MEX", "NOR", "KAZ", "QAT", "AGO", "USA", "BRA", "OMN", "CAN"],
   },
   {
     id: "p5",
@@ -77,6 +77,27 @@ export const BLOCS: Bloc[] = [
     members: ["BRA", "RUS", "IND", "CHN", "ZAF", "EGY", "ETH", "IRN", "ARE", "IDN"],
     near: ["MEX", "ARG", "TUR", "KOR", "NGA", "PAK"],
   },
+  {
+    id: "ecowas",
+    name: "ECOWAS",
+    about: "The Economic Community of West African States, founded in 1975 for free movement and trade. Mali, Burkina Faso and Niger, all run by military governments, left in January 2025.",
+    members: ["BEN", "CPV", "CIV", "GMB", "GHA", "GIN", "GNB", "LBR", "NGA", "SEN", "SLE", "TGO"],
+    near: ["MLI", "BFA", "NER", "MRT", "CMR", "TCD", "GAB", "MAR"],
+  },
+  {
+    id: "aes",
+    name: "the Alliance of Sahel States",
+    about: "A confederation formed in July 2024 by Mali, Burkina Faso and Niger after military takeovers, as they broke away from ECOWAS.",
+    members: ["MLI", "BFA", "NER"],
+    near: ["SEN", "CIV", "GHA", "TCD", "NGA", "MRT", "DZA", "TGO", "BEN"],
+  },
+  {
+    id: "arab-league",
+    name: "the Arab League",
+    about: "22 Arabic-speaking members, founded in Cairo in 1945. Syria was suspended in 2011 and readmitted in 2023.",
+    members: ["DZA", "BHR", "COM", "DJI", "EGY", "IRQ", "JOR", "KWT", "LBN", "LBY", "MRT", "MAR", "OMN", "PSE", "QAT", "SAU", "SOM", "SDN", "SYR", "TUN", "ARE", "YEM"],
+    near: ["IRN", "TUR", "ISR", "ETH", "ERI", "TCD", "MLI", "PAK", "AFG", "SSD"],
+  },
 ];
 
 export interface Chokepoint {
@@ -88,7 +109,7 @@ export interface Chokepoint {
 }
 
 export const CHOKEPOINTS: Chokepoint[] = [
-  { id: "hormuz", name: "Strait of Hormuz", clue: "Links the Persian Gulf to the Gulf of Oman. Roughly a fifth of the world's oil passes through it.", lat: 26.6, lng: 56.4 },
+  { id: "hormuz", name: "Strait of Hormuz", clue: "Links the Persian Gulf to the Gulf of Oman. In normal times about a fifth of the world's oil and liquefied gas passes through it.", lat: 26.6, lng: 56.4 },
   { id: "malacca", name: "Strait of Malacca", clue: "The main sea lane between the Indian Ocean and the Pacific, running past Singapore.", lat: 2.6, lng: 101.3 },
   { id: "suez", name: "Suez Canal", clue: "A sea-level canal opened in 1869 that joins the Mediterranean to the Red Sea.", lat: 30.6, lng: 32.3 },
   { id: "bab", name: "Bab el-Mandeb", clue: "The narrow southern gate of the Red Sea, between Yemen and Djibouti.", lat: 12.6, lng: 43.3 },

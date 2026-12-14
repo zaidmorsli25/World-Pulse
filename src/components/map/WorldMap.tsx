@@ -455,7 +455,7 @@ function WorldMapInner(p: MapProps) {
         </div>
       )}
 
-      <div className="absolute bottom-24 right-3 z-20 flex flex-col gap-2 sm:bottom-6 sm:right-4">
+      <div className="absolute bottom-[152px] right-3 z-20 flex flex-col gap-2 sm:bottom-6 sm:right-4">
         <button className="btn btn-ghost h-11 w-11 !p-0" onClick={() => zoomBy(1.8)} aria-label="Zoom in">
           <NavIcon.plus size={20} />
         </button>

@@ -192,7 +192,7 @@ export function LessonPlayer() {
   return createPortal(
     <AnimatePresence>
       {found && (
-        <motion.div key={found.lesson.id} className="fixed inset-0 z-[55] flex flex-col bg-[#08111f] text-white" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 30 }} role="dialog" aria-modal="true" aria-label={found.lesson.title}>
+        <motion.div key={found.lesson.id} className="fixed inset-0 z-[70] flex flex-col bg-[#08111f] text-white" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 30 }} role="dialog" aria-modal="true" aria-label={found.lesson.title}>
           <Player course={found.course} lesson={found.lesson} next={found.next} onClose={() => openLesson(null)} />
         </motion.div>
       )}

@@ -17,7 +17,7 @@ const norm = (s: string) =>
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "");
 
-export function MapToolbar({ filters, setFilters, onRegion, shown, total }: { filters: Filters; setFilters: (f: Filters) => void; onRegion: (r: string) => void; shown: number; total: number }) {
+export function MapToolbar({ filters, setFilters, onRegion, shown, total, tabs }: { filters: Filters; setFilters: (f: Filters) => void; onRegion: (r: string) => void; shown: number; total: number; tabs?: React.ReactNode }) {
   const { flyToCountry, openCountry, openFigure, trends, lensTrendId, setLensTrend, settings, setSettings } = useGame();
   const activeTrends = trends.filter((t) => t.status === "active" && t.links.filter((l) => l.live).length >= 2);
   const [q, setQ] = useState("");
@@ -57,7 +57,7 @@ export function MapToolbar({ filters, setFilters, onRegion, shown, total }: { fi
   const activeFilterCount = CATEGORIES.length - filters.categories.size + (TIERS.length - filters.tiers.size) + filters.regions.size + (filters.status !== "all" ? 1 : 0);
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-[74px] z-20 flex flex-col items-center gap-2 px-2 sm:top-3 sm:px-0">
+    <div className="pointer-events-none absolute inset-x-0 top-[70px] z-20 flex flex-col items-center gap-2 px-2 sm:top-3 sm:px-0">
       <div className="pointer-events-auto flex w-full max-w-xl items-center gap-2 sm:w-[min(36rem,calc(100vw-30rem))]">
         <div className="relative flex-1">
           <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-navy-700">
@@ -112,7 +112,8 @@ export function MapToolbar({ filters, setFilters, onRegion, shown, total }: { fi
         </button>
       </div>
 
-      <div className="pointer-events-auto scroll-thin flex max-w-full gap-1.5 overflow-x-auto rounded-2xl px-1 pb-1">
+      {tabs}
+      <div className="pointer-events-auto scroll-thin hidden max-w-full gap-1.5 overflow-x-auto rounded-2xl px-1 pb-1 sm:flex">
         {ZOOM_REGIONS.map((r) => (
           <button key={r} onClick={() => onRegion(r)} className="shrink-0 rounded-xl bg-navy-900/75 px-3 py-1 text-xs font-semibold text-white shadow backdrop-blur transition hover:bg-navy-900">
             {r}
@@ -121,7 +122,7 @@ export function MapToolbar({ filters, setFilters, onRegion, shown, total }: { fi
       </div>
 
       {activeTrends.length > 0 && (
-        <div className="pointer-events-auto scroll-thin flex max-w-full items-center gap-1.5 overflow-x-auto rounded-2xl px-1 pb-1">
+        <div className="pointer-events-auto scroll-thin flex max-w-full items-center gap-1.5 overflow-x-auto rounded-2xl px-1 pb-1 sm:max-w-[calc(100vw-40rem)]">
           <span className="flex shrink-0 items-center gap-1 rounded-xl bg-white/90 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-navy-800 shadow">
             <NavIcon.trends size={14} />
             Trends

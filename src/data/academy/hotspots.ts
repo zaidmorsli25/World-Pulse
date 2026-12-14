@@ -2,7 +2,8 @@ import type { Course, LessonQuestion } from "@/lib/learn/types";
 
 const q = (skill: LessonQuestion["skill"], prompt: string, choices: string[], answer: number, why: string): LessonQuestion => ({ skill, prompt, choices, answer, why });
 
-// Facts checked on 2026-12-02 (Venezuela lesson: 2026-12-04, from BBC News reporting). Each lesson sticks to the long-running structure of a region and
+// Facts checked on 2026-12-02 (Venezuela lesson: 2026-12-04, from BBC News reporting; Middle East 2026 section: 2026-12-05, from the
+// Reading Room guide's approved-outlet reporting). Each lesson sticks to the long-running structure of a region and
 // dated milestones, so it stays useful as the daily news moves on.
 export const HOTSPOTS: Course = {
   id: "world-hotspots",
@@ -15,7 +16,7 @@ export const HOTSPOTS: Course = {
     {
       id: "hs-middle-east",
       title: "The Middle East's Fault Lines",
-      minutes: 10,
+      minutes: 12,
       hook: "One region holds about half of the world's proven oil reserves, sacred sites of 3 world religions and several overlapping wars. Here is the map behind the headlines.",
       sections: [
         {
@@ -39,6 +40,14 @@ export const HOTSPOTS: Course = {
             "Iran's nuclear programme is the other fault line. The 2015 nuclear deal (the JCPOA) limited it in exchange for sanctions relief; the US left the deal in 2018. In June 2025 Israel struck Iranian nuclear and military sites, the US bombed the Fordow, Natanz and Isfahan facilities, and a ceasefire followed after 12 days.",
           ],
         },
+        {
+          heading: "2026: the standoff becomes open war",
+          paras: [
+            "On 28 February 2026 the US and Israel launched large air strikes on Iran. Supreme Leader Ali Khamenei was killed in the opening strikes, and his son Mojtaba Khamenei was named the new Supreme Leader on 8 March. Iran fired missiles and drones at Israel and at Gulf Arab states that host US troops.",
+            "Iran's strongest weapon turned out to be geography. It asserted control over the Strait of Hormuz, the only sea route out of the Persian Gulf, and made shipping there dangerous. A ceasefire in April and an interim deal in June both broke down, and by late 2026 the US was enforcing a naval blockade of Iranian ports while talks stalled.",
+            "The war spread through Iran's allies: Israel fought Hezbollah in southern Lebanon, and Yemen's Houthis stepped up attacks on Saudi Arabia. Read the Reading Room guide \"The US-Israel war with Iran\" for the full story.",
+          ],
+        },
       ],
       caseStudy: {
         title: "The Red Sea shipping crisis",
@@ -52,13 +61,14 @@ export const HOTSPOTS: Course = {
         { term: "Axis of Resistance", meaning: "Iran's name for its network of allied armed groups and governments opposing Israel and the US." },
         { term: "Abraham Accords", meaning: "The 2020 agreements normalising relations between Israel and several Arab states." },
         { term: "JCPOA", meaning: "The 2015 nuclear deal that capped Iran's nuclear programme in exchange for sanctions relief." },
+        { term: "Naval blockade", meaning: "Using warships to stop ships from reaching or leaving a country's ports, as the US did to Iran in 2026." },
       ],
-      takeaways: ["Many Middle East conflicts are linked through the Iran–Israel and Iran–Saudi rivalries.", "Non-state groups like Hezbollah and the Houthis are major actors in their own right.", "The region's wars move global energy and shipping prices."],
+      takeaways: ["Many Middle East conflicts are linked through the Iran–Israel and Iran–Saudi rivalries, which became open war with Iran in 2026.", "Non-state groups like Hezbollah and the Houthis are major actors in their own right.", "The region's wars move global energy and shipping prices."],
       questions: [
         q("recall", "Which agreements normalised ties between Israel and the UAE, Bahrain, Morocco and Sudan?", ["The Oslo Accords", "The Abraham Accords", "The Camp David Accords", "The JCPOA"], 1, "The 2020 Abraham Accords normalised those relationships."),
         q("recall", "What happened to Bashar al-Assad's government in December 2024?", ["It won a new election", "It fell", "It joined the Abraham Accords", "It signed a nuclear deal"], 1, "Assad's government fell in December 2024, a major blow to Iran's network."),
         q("inference", "Why did Houthi attacks in the Red Sea hurt Egypt's economy?", ["Egypt pays the Houthis", "Ships avoided the route that leads to the Suez Canal, cutting canal fees", "Egypt's oil fields were hit", "Egypt closed its ports"], 1, "Ships that avoid the Red Sea do not pay Suez tolls, so Egypt's canal revenue fell."),
-        q("inference", "Iran and Saudi Arabia restored ties in 2023. What does that suggest about the rivalry?", ["It has ended for good", "Rivals can manage tensions through diplomacy while still competing", "Saudi Arabia joined the Axis of Resistance", "China now controls both"], 1, "Restored ties lower the risk of direct clashes; competition through allies can continue."),
+        q("inference", "In the 2026 war, how could Iran hurt economies far from the Gulf without winning battles?", ["By closing the Suez Canal", "By making shipping through the Strait of Hormuz dangerous, the only sea route out of the Gulf", "By banning oil sales to China", "By leaving the United Nations"], 1, "Oil and gas from the Gulf must pass through Hormuz, so threatening ships there raises energy prices worldwide."),
         q("critical", "A headline says a strike 'ended Iran's nuclear programme'. What is the most careful response?", ["Accept it: governments know best", "Ask what independent evidence, such as inspectors' reports, shows about the damage", "Assume it is false", "Ignore nuclear stories"], 1, "Claims about damage from the parties involved need independent confirmation, for example from the IAEA."),
       ],
       exercise: {

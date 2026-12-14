@@ -362,6 +362,85 @@ export const GUIDES: Guide[] = [
       { publication: "Bloomberg", headline: "AI boom hands lifeline to German industry rocked by car slump", url: "https://www.bloomberg.com/news/articles/2026-11-27/ai-boom-hands-lifeline-to-german-industry-rocked-by-car-slump" },
     ],
   },
+  {
+    id: "the-war-in-gaza-and-its-aftermath",
+    title: "The war in Gaza and its aftermath",
+    dek: "How the 7 October attack led to a 2-year war, what the US-brokered ceasefire actually settled, why it has stalled on one question, and how Israel's search for a new government could shape what comes next.",
+    asOf: "2026-12-06",
+    minutes: 12,
+    chapters: [
+      {
+        heading: "The short version",
+        paragraphs: [
+          "On 7 October 2023 Hamas, the armed Islamist group that governed the Gaza Strip, led an attack on southern Israel in which about 1,200 people were killed and 251 were taken back to Gaza as hostages. Israel answered with a military campaign in Gaza that lasted 2 years. Gaza's Hamas-run health ministry, whose figures the UN considers reliable, says more than 74,800 people have been killed in Israeli attacks since then.",
+          "In October 2025 Israel and Hamas agreed a ceasefire brokered by the United States as part of President Donald Trump's peace plan. The big battles stopped, but the conflict did not end. Israeli strikes continue almost every day in the parts of Gaza that Hamas still controls, the next stages of the plan are stuck, and most of Gaza's 2.1 million people are still displaced, many of them living in tents through a second wet winter.",
+        ],
+      },
+      {
+        heading: "What the ceasefire deal says",
+        paragraphs: [
+          "The deal is a trade carried out in stages. Hamas agreed to give up governing Gaza and to hand over its weapons. In return, Israeli troops would pull back in phases from the roughly 60% of Gaza they still hold, and a transitional government would take over the running of the territory.",
+          "2 outside bodies are meant to make this work. The Board of Peace is a US-led body set up to oversee the plan. An International Stabilisation Force of foreign troops is meant to provide security inside Gaza, as a buffer between Israeli forces and Palestinians. Israel approved a first, pilot deployment of that force at the end of November 2026, with troops expected from countries including Uganda and Morocco.",
+        ],
+      },
+      {
+        heading: "Why it is stuck: disarmament first, or withdrawal first?",
+        paragraphs: [
+          "The plan has stalled on the order of events. Israel insists that Hamas must fully disarm before its troops withdraw any further, and says Hamas bears direct responsibility for Gaza's hardship and for the failure to start rebuilding. In July 2026 Hamas accepted a Board of Peace plan to give up its weapons in exchange for a phased Israeli withdrawal, but it has not disarmed, and it blames Israel's restrictions and strikes for the delays. With each side blaming the other, the next stages of the plan are stalled.",
+          "Meanwhile the violence continues at a lower level. The health ministry says more than 1,700 people have been killed in Gaza since the ceasefire began; as of November, Israel said 6 of its soldiers had been killed there in the same period. Israel says it is targeting Hamas fighters and commanders. On 6 December 2026 the Israeli military said it had killed Nafiz Sabih, the head of Hamas's military wing and the 5th person to lead it since the war began; his 2 predecessors were both killed in Israeli air strikes earlier in 2026. Some strikes are disputed: in late November Israel said 2 men it killed at a clinic run by the medical charity MSF were Hamas fighters, while MSF said they were its watchmen.",
+        ],
+      },
+      {
+        heading: "Life in Gaza now",
+        paragraphs: [
+          "About 65% of Gaza's people live in tents or makeshift shelters, the UN says. Winter storms in November and again in early December flooded dozens of camps. In the December storm, local authorities said more than 4,900 families lost their shelters and a 5-year-old boy drowned in a rain-filled pond near Khan Younis.",
+          "How much help gets in is one of the sharpest disputes. Israel controls Gaza's crossings. Its military aid agency, Cogat, says it has let in more than 103,000 tents and is blocking only items that could be used for military purposes. UN agencies say Israeli restrictions, including on 'dual use' goods such as engine oil for generators and water plants, and funding shortfalls are holding aid back. In November even the Board of Peace called Israel's response to the floods 'insufficient', while also saying Hamas's refusal to disarm made things worse.",
+          "Unrwa, the UN agency for Palestinian refugees and the main humanitarian body for Palestinians, is caught in the middle. Israel banned its work inside Israel and occupied East Jerusalem and accuses it of being infiltrated by Hamas; Unrwa denies this and says it vets its staff closely. A UN investigation found evidence of possible involvement in the 7 October attack for 9 staff members, whose contracts were ended.",
+        ],
+      },
+      {
+        heading: "Israel's politics and Gaza's future",
+        paragraphs: [
+          "Israel held a general election in October 2026 that left no side with a majority. Benjamin Netanyahu stays on as caretaker prime minister while his main rival, former army chief Gadi Eisenkot, tries to build a coalition to replace him. The 28-day mandate Israel's president gave Eisenkot was due to run out on 6 December 2026, and he could ask for a 14-day extension. If nobody can form a government, Israel must hold another election within 90 days. A record 19 seats went to Arab-led parties, which recommended Eisenkot, and whether any government can rely on their support has become the central fight.",
+          "A change of government would not automatically change Israel's Gaza policy: the BBC notes that Eisenkot's stated position on Gaza during the campaign was broadly similar to Netanyahu's. But a new government could approach aid, Unrwa and the October 7 inquiry differently. The acting head of Unrwa told the BBC he hoped a new government would allow a 'reset', and coalition talks have touched on a state inquiry into the security failures of 7 October.",
+        ],
+      },
+    ],
+    players: [
+      { name: "Israel's government", role: "Led by Benjamin Netanyahu as caretaker prime minister until a new coalition is formed. Says Hamas must fully disarm before more troop withdrawals." },
+      { name: "Gadi Eisenkot", role: "Former Israeli army chief and leader of the Yashar party, trying to form a government to replace Netanyahu." },
+      { name: "Hamas", role: "Armed Islamist group that led the 7 October attack and still controls the parts of Gaza Israeli troops do not hold. Agreed to give up governing and its weapons in stages, but has not disarmed." },
+      { name: "Board of Peace", role: "US-led body set up to oversee Trump's Gaza peace plan, including disarmament and the handover to a transitional government." },
+      { name: "International Stabilisation Force", role: "Planned force of foreign troops to keep security inside Gaza. Its first pilot deployment was approved by Israel in November 2026." },
+      { name: "UN agencies and Unrwa", role: "Run much of the aid effort and press Israel to let more supplies in. Unrwa's work is restricted by Israel." },
+      { name: "Egypt, Qatar and Turkey", role: "Mediators between Israel and Hamas." },
+    ],
+    terms: [
+      { term: "Ceasefire", meaning: "An agreement to stop fighting. It does not settle the political questions behind a war, which is why fighting can continue at a lower level." },
+      { term: "Disarmament", meaning: "An armed group handing over or destroying its weapons, usually checked by a neutral party." },
+      { term: "Stabilisation force", meaning: "Foreign troops sent to keep order and separate the sides after a war, without belonging to either of them." },
+      { term: "Displaced people", meaning: "People forced to leave their homes who are still inside their own country (unlike refugees, who have crossed a border)." },
+      { term: "Dual-use goods", meaning: "Items with both civilian and military uses, such as engine oil or some building materials, which Israel limits entering Gaza." },
+      { term: "Caretaker government", meaning: "A government that stays in office after an election only until a new one is formed, usually without making big new decisions." },
+    ],
+    watch: [
+      "Whether Eisenkot forms a government, gets an extension, or Israel heads toward another election.",
+      "Whether Hamas starts handing over weapons, and whether Israeli troops pull back further.",
+      "How the first stabilisation force troops are received on the ground.",
+      "How much aid and shelter material gets into Gaza as winter goes on.",
+      "Whether Israel keeps targeting Hamas leaders, and how Hamas responds.",
+    ],
+    sources: [
+      { publication: "BBC News", headline: "Hamas military chief killed in overnight Gaza strike, says IDF", url: "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo" },
+      { publication: "BBC News", headline: "Boy drowns and thousands displaced in Gaza as heavy rain causes more flooding", url: "https://www.bbc.co.uk/news/articles/ckx28y0zd5ero" },
+      { publication: "BBC News", headline: "Board of Peace says Israel's aid response after Gaza floods 'insufficent'", url: "https://www.bbc.co.uk/news/articles/cw4g1g4ll5m1o" },
+      { publication: "BBC News", headline: "New Israeli government is opportunity for reset, Unrwa chief tells BBC", url: "https://www.bbc.co.uk/news/articles/cm2l5pxvw0xlo" },
+      { publication: "BBC News", headline: "Two staff killed in Israeli strike on Gaza medical clinic, MSF says", url: "https://www.bbc.co.uk/news/articles/cm5y10yydln3o" },
+      { publication: "BBC News", headline: "Race to form new Israeli governing coalition hit by ultimatum", url: "https://www.bbc.co.uk/news/articles/cxr5g723j55ro" },
+      { publication: "NPR", headline: "Israel's Netanyahu and Eisenkot meet to discuss forming unity government", url: "https://www.npr.org/2026/11/29/nx-s1-6057115/israels-netanyahu-and-eisenkot-meet-to-discuss-forming-unity-government" },
+      { publication: "UN News", headline: "Security Council LIVE: First foreign troops cleared for Gaza as peace plan hangs in the balance", url: "https://news.un.org/en/story/2026/11/1168899" },
+    ],
+  },
 ];
 
 export const GUIDES_BY_ID = new Map(GUIDES.map((g) => [g.id, g]));

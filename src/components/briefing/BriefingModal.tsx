@@ -1,10 +1,14 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { FIGURES_BY_ID } from "@/data/figures";
 import { IMPORTANCE_WEIGHTS, REWARDS } from "@/lib/config";
 import { COUNTRY_BY_ID } from "@/lib/client/world";
-import type { Claim, ClaimKind, NewsEvent } from "@/lib/types";
+import type { NewsEvent } from "@/lib/types";
+import { CLAIM_KIND, ClaimList } from "./Claims";
+import { buildLesson, isSensitive, lessonMinutes, splitHeadline } from "@/lib/learn/newsLesson";
+import { LESSON_DEPTHS, type LessonDepth } from "@/lib/types";
 import { useGame } from "../game/GameProvider";
+import { DEPTH_META } from "../lesson/LessonPlayer";
 import { TIER_LABEL } from "../map/Markers";
 import { fmtDate, timeAgo } from "../ui/bits";
 import { CATEGORY_META, CategoryIcon, Coin, NavIcon, XpIcon } from "../ui/icons";
@@ -13,28 +17,7 @@ import { EventTrends } from "../trends/TrendPanels";
 import { QuizView } from "./Quiz";
 import { ConnectionMap, KeyIdeas, Perspectives, Scenarios, StoryTimeline } from "./Visuals";
 
-export const CLAIM_KIND: Record<ClaimKind, { label: string; cls: string; tip: string }> = {
-  fact: { label: "Confirmed", cls: "bg-land-500/15 text-land-600", tip: "Confirmed by the reporting" },
-  allegation: { label: "Allegation", cls: "bg-[#f97316]/15 text-[#b45309]", tip: "Claimed by one side; not independently confirmed" },
-  disputed: { label: "Disputed", cls: "bg-[#e5484d]/15 text-[#b4262b]", tip: "The parties disagree about this" },
-  opinion: { label: "Opinion", cls: "bg-[#8e4ec6]/15 text-[#6b2fa3]", tip: "Someone's view or analysis" },
-  prediction: { label: "Outlook", cls: "bg-ocean-400/15 text-ocean-700", tip: "What may happen; uncertain" },
-};
-
-function Claims({ claims }: { claims: Claim[] }) {
-  return (
-    <ul className="space-y-2.5">
-      {claims.map((c, i) => (
-        <li key={i} className="flex gap-3 leading-relaxed text-navy-900">
-          <span className={`chip mt-0.5 h-fit shrink-0 ${CLAIM_KIND[c.kind].cls}`} title={CLAIM_KIND[c.kind].tip}>
-            {CLAIM_KIND[c.kind].label}
-          </span>
-          <span>{c.text}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
+export { CLAIM_KIND };
 
 function Section({ title, emoji, children }: { title: string; emoji: string; children: React.ReactNode }) {
   return (
@@ -59,51 +42,62 @@ export function BriefingModal() {
 }
 
 function BriefingBody({ e }: { e: NewsEvent }) {
-  const { player, news, openFigure, flyToCountry, openCountry, openEvent } = useGame();
-  const [mode, setMode] = useState<"read" | "quiz">("read");
+  const { player, news, openFigure, flyToCountry, openCountry, openEvent, startNewsLesson } = useGame();
+  const record = player.quizRecords[e.quizId];
+  const finished = !!record && !record.partial;
+  // a finished story opens on the full briefing; a new or partly read one on the choice of lesson
+  const [mode, setMode] = useState<"cover" | "read" | "quiz">(finished ? "read" : "cover");
   const [showWhy, setShowWhy] = useState(false);
   const meta = CATEGORY_META[e.category];
-  const record = player.quizRecords[e.quizId];
   const maxCoins = news?.maxCoins?.[e.id] ?? 5 * REWARDS.coinsPerCorrect + REWARDS.perfectBonusCoins;
+  const { head, sub } = splitHeadline(e.title);
+  const developing = !e.isDemo && Date.now() - Date.parse(e.eventDate) < 18 * 3600_000;
 
   return (
     <>
-      <header className="relative shrink-0 px-6 pb-5 pt-6 text-white sm:px-8" style={{ background: `linear-gradient(135deg, ${meta.color}, ${meta.dark})` }}>
+      <header className="relative shrink-0 px-5 pb-5 pt-6 text-white sm:px-8" style={{ background: `linear-gradient(135deg, ${meta.color}, ${meta.dark})` }}>
         <div className="absolute inset-0 opacity-15" style={{ backgroundImage: "radial-gradient(circle at 20% 20%, #fff 0, transparent 40%)" }} />
         <div className="relative flex items-start gap-4 pr-10">
-          <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl border-2 border-white/80 bg-white/15 shadow-pop">
+          <div className="hidden h-14 w-14 shrink-0 place-items-center rounded-2xl border-2 border-white/80 bg-white/15 shadow-pop sm:grid">
             <CategoryIcon category={e.category} size={32} />
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider">
-              <span>{meta.label}</span>
-              <span className="rounded-full bg-white/20 px-2 py-0.5">{TIER_LABEL[e.importance.tier]} · {e.importance.score}/100</span>
-              <span className="rounded-full bg-white/20 px-2 py-0.5">{e.briefing.readingMinutes} min read</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="sm:hidden">
+                  <CategoryIcon category={e.category} size={15} />
+                </span>
+                {meta.label}
+              </span>
+              <span className="rounded-full bg-white/20 px-2 py-0.5">{TIER_LABEL[e.importance.tier]}</span>
+              {developing && <span className="rounded-full bg-white/20 px-2 py-0.5" title="Important facts may still change. Check the update time.">Developing</span>}
             </div>
-            <h2 className="mt-1 font-display text-2xl font-bold leading-tight sm:text-3xl">{e.title}</h2>
-            <p className="mt-1.5 text-sm text-white/85">
-              Event date: {fmtDate(e.eventDate)} · Updated {timeAgo(e.updatedAt)}
+            <h2 className="mt-1.5 font-display text-2xl font-bold leading-[1.15] sm:text-[1.9rem]">{head}</h2>
+            {sub && <p className="mt-1.5 text-base leading-snug text-white/90 sm:text-lg">{sub}</p>}
+            <p className="mt-2 text-xs text-white/80 sm:text-sm">
+              Happened {fmtDate(e.eventDate)} · briefing updated {timeAgo(e.updatedAt)}
             </p>
           </div>
         </div>
         {e.isDemo && (
           <div className="relative mt-4 rounded-xl bg-navy-950/40 px-3 py-2 text-sm font-semibold text-gold-300 ring-1 ring-gold-300/50">
-            ⚠️ Demo scenario: this is a fictional, illustrative event for trying out the game. It is not real news.
+            Demo scenario: a fictional, illustrative event for trying out the game. It is not real news.
           </div>
         )}
       </header>
 
-      {mode === "quiz" ? (
-        <QuizView event={e} onExit={() => setMode("read")} onDone={() => openEvent(null)} />
-      ) : (
+      {mode === "cover" && <StoryCover e={e} onRead={() => setMode("read")} onStart={(d) => startNewsLesson(e.id, d)} />}
+
+      {mode === "quiz" && <QuizView event={e} onExit={() => setMode("read")} onDone={() => openEvent(null)} />}
+      {mode === "read" && (
         <div className="scroll-thin flex-1 overflow-y-auto px-6 py-6 sm:px-8">
           <Section title="What happened?" emoji="📍">
-            <Claims claims={e.briefing.whatHappened} />
+            <ClaimList claims={e.briefing.whatHappened} sources={e.sources} />
           </Section>
           <KeyIdeas e={e} />
           {(e.briefing.background.length > 0 || (e.briefing.timeline?.length ?? 0) > 1) && (
             <Section title="Background" emoji="📜">
-              <Claims claims={e.briefing.background} />
+              <ClaimList claims={e.briefing.background} sources={e.sources} />
               <StoryTimeline e={e} />
             </Section>
           )}
@@ -140,10 +134,10 @@ function BriefingBody({ e }: { e: NewsEvent }) {
           </Section>
           <Perspectives e={e} />
           <Section title="Why does it matter?" emoji="🌐">
-            <Claims claims={e.briefing.whyItMatters} />
+            <ClaimList claims={e.briefing.whyItMatters} sources={e.sources} />
           </Section>
           <Section title="What happens next?" emoji="🔭">
-            <Claims claims={e.briefing.whatNext} />
+            <ClaimList claims={e.briefing.whatNext} sources={e.sources} />
             <p className="mt-2 text-xs text-navy-700/70">Items marked &quot;Outlook&quot; are possibilities, not certainties.</p>
           </Section>
           <Scenarios e={e} />
@@ -210,11 +204,15 @@ function BriefingBody({ e }: { e: NewsEvent }) {
       )}
 
       {mode === "read" && (
-        <footer className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-parchment-200 bg-parchment-100 px-6 py-4 sm:px-8">
+        <footer className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-parchment-200 bg-parchment-100 px-5 py-3.5 sm:px-8">
           <div className="text-sm text-navy-700">
-            {record ? (
+            {finished ? (
               <span>
-                ✅ Completed · best score {record.bestCorrect}/{record.total}. Replays are practice.
+                Completed · best score {record.bestCorrect}/{record.total}. Replays are practice.
+              </span>
+            ) : record ? (
+              <span>
+                {(record.answers ?? []).filter((a) => a !== null).length} of {record.total} questions banked. The rest still pay.
               </span>
             ) : (
               <span className="flex flex-wrap items-center gap-1.5">
@@ -222,11 +220,98 @@ function BriefingBody({ e }: { e: NewsEvent }) {
               </span>
             )}
           </div>
-          <button className="btn btn-primary text-lg" onClick={() => setMode("quiz")}>
-            {record ? "Practice quiz" : "Take the quiz"} →
-          </button>
+          {finished ? (
+            <button className="btn btn-primary" onClick={() => setMode("quiz")}>
+              Practice quiz
+            </button>
+          ) : (
+            <button className="btn btn-green text-lg" onClick={() => setMode("cover")}>
+              {record ? "Continue the lesson" : "Start the lesson"}
+            </button>
+          )}
         </footer>
       )}
+    </>
+  );
+}
+
+/** The first screen of a story: one sentence of what happened and a choice of how deep to go. */
+function StoryCover({ e, onRead, onStart }: { e: NewsEvent; onRead: () => void; onStart: (d: LessonDepth) => void }) {
+  const { player, news } = useGame();
+  const record = player.quizRecords[e.quizId];
+  const info = news?.depths?.[e.id];
+  const n = info?.n ?? 3;
+  const banked = (record?.answers ?? []).filter((a) => a !== null).length;
+  const sensitive = isSensitive(e);
+  const options = useMemo(
+    () =>
+      LESSON_DEPTHS.map((d) => {
+        const count = d === "quick" ? 1 : d === "standard" ? Math.min(3, n) : n;
+        const cards = buildLesson(e, d, Array.from({ length: count }, (_, i) => i));
+        const coins = d === "quick" ? info?.quick : d === "standard" ? info?.standard : news?.maxCoins?.[e.id];
+        return { d, count, minutes: lessonMinutes(cards), coins };
+      }),
+    [e, n, info, news],
+  );
+  const rank = (d?: LessonDepth) => (d ? LESSON_DEPTHS.indexOf(d) : -1);
+  // the lesson we suggest: Standard for a new story, the next depth for one already started
+  const fam = player.career?.prefs?.familiarity;
+  const suggested: LessonDepth = record?.depth ? LESSON_DEPTHS[Math.min(2, rank(record.depth) + 1)] : fam === 0 ? "quick" : fam === 3 ? "deep" : "standard";
+  const first = e.briefing.whatHappened[0];
+  return (
+    <>
+      <div className="scroll-thin flex-1 overflow-y-auto px-5 py-5 sm:px-8">
+        {first && <p className="text-[17px] leading-relaxed text-navy-900">{first.text}</p>}
+        {sensitive && <p className="mt-2 text-sm text-navy-700/80">This story involves loss or suffering. The lesson keeps a respectful tone.</p>}
+        <h3 className="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-navy-700/70">{record ? `You have banked ${banked} of ${record.total} questions. Pick up where you left off` : "Choose how deep to go"}</h3>
+        <div className="mt-2.5 grid gap-2.5 sm:grid-cols-3">
+          {options.map((o) => {
+            const done = rank(record?.depth) >= rank(o.d);
+            const best = o.d === suggested;
+            return (
+              <button
+                key={o.d}
+                onClick={() => onStart(o.d)}
+                disabled={done}
+                className={`group relative flex items-center gap-3 rounded-2xl border-2 p-3.5 text-left transition sm:flex-col sm:items-start sm:gap-1.5 ${done ? "border-parchment-200 bg-parchment-100 opacity-70" : best ? "border-land-500 bg-[#eef7e9] shadow-[0_4px_0_0_rgba(93,156,78,0.35)] hover:-translate-y-0.5" : "border-parchment-200 bg-white hover:-translate-y-0.5 hover:border-ocean-400"}`}
+              >
+                {best && !done && <span className="absolute -top-2.5 right-3 rounded-full bg-land-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Recommended</span>}
+                <span className="min-w-0 flex-1 sm:flex-none">
+                  <span className="block font-display text-lg font-bold leading-tight text-navy-900">{DEPTH_META[o.d].name}</span>
+                  <span className="block text-sm text-navy-700">{DEPTH_META[o.d].blurb}</span>
+                </span>
+                <span className="shrink-0 text-right text-xs font-semibold text-navy-700 sm:mt-1 sm:text-left">
+                  {done ? (
+                    <span className="inline-flex items-center gap-1 text-land-600">
+                      <NavIcon.check size={14} /> Done
+                    </span>
+                  ) : (
+                    <>
+                      <span className="flex items-center justify-end gap-1 sm:justify-start">
+                        <NavIcon.clock size={13} /> about {o.minutes} min · {o.count} question{o.count === 1 ? "" : "s"}
+                      </span>
+                      {o.coins ? (
+                        <span className="mt-0.5 flex items-center justify-end gap-1 sm:justify-start">
+                          <Coin size={13} /> up to {Math.max(0, o.coins - (record?.coinsAwarded ?? 0))} coins
+                        </span>
+                      ) : null}
+                    </>
+                  )}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-3 text-sm text-navy-700/80">Each question pays once. Start short and come back for the rest whenever you like.</p>
+      </div>
+      <footer className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-parchment-200 bg-parchment-100 px-5 py-3.5 sm:px-8">
+        <button className="btn btn-ghost !py-2 text-sm" onClick={onRead}>
+          <NavIcon.scroll size={16} /> Read the full briefing
+        </button>
+        <span className="text-xs text-navy-700/70">
+          {e.sources.length} source{e.sources.length === 1 ? "" : "s"}: {[...new Set(e.sources.map((s) => (s.publication === "Demo" ? "demo" : s.publication)))].slice(0, 3).join(", ")}
+        </span>
+      </footer>
     </>
   );
 }

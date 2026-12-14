@@ -4,12 +4,13 @@
  * news events) is passed in by the caller so this module never pulls answer keys into the
  * browser bundle.
  */
-import type { CareerState, Category, LedgerEntry, NewsEvent, PlayerState } from "../types";
+import type { CareerState, Category, Confidence, CountryMastery, LedgerEntry, NewsEvent, PlayerState, WeekLog } from "../types";
 import { DESKS, DESKS_BY_ID, deskOf, MAJOR_BONUS, MAJOR_COOLDOWN_DAYS, masteryOf, type DeskId } from "./desks";
-import { dayKey, entry, GameError, settle, type EngineResult } from "./engine";
+import { dayKey, entry, GameError, localNow, settle, type EngineResult } from "./engine";
 import { gradeExercise, gradeFieldReport, reportRewards, exerciseRewards, type FieldReportInput, type Grade } from "../learn/grade";
 import type { Course, Lesson } from "../learn/types";
 import { CATALOG } from "./catalog";
+import { FIGURES_BY_ID } from "@/data/figures";
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
 const noEvents = () => ({ achievements: [] as string[], coins: 0, xp: 0 });
@@ -42,7 +43,97 @@ export function career(s: PlayerState, now: Date): CareerState {
 }
 
 /** Read-only view for the UI (never mutates). */
-export const careerOf = (p: PlayerState, now = new Date()): CareerState => career(clone(p), now);
+export const careerOf = (p: PlayerState, now: Date = localNow()): CareerState => career(clone(p), now);
+
+// ---------------------------------------------------------------- learner profile
+
+/** Counts one answer toward a demonstrated-accuracy tally (a desk id or a skill). */
+export function tally(c: CareerState, key: string, right: boolean) {
+  const a = (c.acc ??= {});
+  const t = (a[key] ??= { r: 0, t: 0 });
+  t.t += 1;
+  if (right) t.r += 1;
+}
+
+/** Records whether the player was right at the confidence they stated. */
+export function calibrate(c: CareerState, conf: Confidence, right: boolean) {
+  const k = (c.calib ??= {});
+  const t = (k[conf] ??= { r: 0, t: 0 });
+  t.t += 1;
+  if (right) t.r += 1;
+}
+
+export const MAX_COUNTRIES_TRACKED = 260;
+
+/** Counts one answer toward a country's mastery profile. */
+export function countryTally(c: CareerState, id: string, aspect: keyof CountryMastery, right: boolean) {
+  if (!/^[A-Z]{3}$/.test(id)) return;
+  const all = (c.countries ??= {});
+  if (!all[id] && Object.keys(all).length >= MAX_COUNTRIES_TRACKED) return;
+  const m = (all[id] ??= {});
+  const t = (m[aspect] ??= { r: 0, t: 0 });
+  t.t += 1;
+  if (right) t.r += 1;
+}
+
+/** The 4 things a player can show they know about a country, in the order they are usually learned. */
+export const MASTERY_ASPECTS: { id: keyof CountryMastery; label: string; how: string }[] = [
+  { id: "geo", label: "Location", how: "Name it in a map check" },
+  { id: "facts", label: "Capital", how: "Recall its capital on a review card" },
+  { id: "news", label: "Current events", how: "Answer questions on a story about it" },
+  { id: "people", label: "Leaders", how: "Recall one of its leaders on a review card" },
+];
+/** 0 to 4 stars: one for each aspect answered right at least once. */
+export function countryStars(m: CountryMastery | undefined): number {
+  return MASTERY_ASPECTS.filter((a) => (m?.[a.id]?.r ?? 0) > 0).length;
+}
+
+/**
+ * Ticks off the steps of today's mission that other systems have completed: a story step when
+ * its lesson was banked at the planned depth, a review step when its cards have been reviewed,
+ * a lesson or drill step when that was done today. Mutates `s`.
+ */
+export function syncMission(s: PlayerState, now: Date) {
+  const c = s.career;
+  const m = c?.mission;
+  const day = dayKey(now);
+  if (!c || !m || m.day !== day || m.claimed) return;
+  const rank = (d?: string) => ["quick", "standard", "deep"].indexOf(d ?? "");
+  for (const step of m.steps) {
+    if (step.done) continue;
+    if (step.kind === "story") {
+      const rec = s.quizRecords[step.quizId];
+      step.done = !!rec && (!rec.partial || rank(rec.depth) >= rank(step.depth));
+    } else if (step.kind === "review") step.done = step.cards.every((id) => !c.cards[id] || c.cards[id].due > day);
+    else if (step.kind === "lesson") step.done = !!c.lessons[step.lessonId];
+    else if (step.kind === "drill") step.done = c.today.day === day && (c.today.drillRuns[step.drillId] ?? 0) > 0;
+  }
+}
+
+/** ISO week of the player's local day, e.g. "2026-W51". */
+export function weekKey(now: Date): string {
+  const d = new Date(Date.parse(dayKey(now)));
+  const dow = (d.getUTCDay() + 6) % 7; // Monday = 0
+  d.setUTCDate(d.getUTCDate() - dow + 3); // Thursday of this week decides the year
+  const jan4 = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  const week = 1 + Math.round(((d.getTime() - jan4.getTime()) / 86400000 - 3 + ((jan4.getUTCDay() + 6) % 7)) / 7);
+  return `${d.getUTCFullYear()}-W${String(week).padStart(2, "0")}`;
+}
+
+export const emptyWeek = (): WeekLog => ({ xp: 0, stories: 0, lessons: 0, reviews: 0, recall: 0, right: 0, answered: 0, missions: 0, minutes: 0, days: [] });
+
+/** Adds to this week's log (weekly report and leagues). Keeps the 6 most recent weeks. */
+export function logWeek(s: PlayerState, now: Date, add: Partial<Omit<WeekLog, "days">>) {
+  const c = career(s, now);
+  const weeks = (c.weeks ??= {});
+  const key = weekKey(now);
+  const w = (weeks[key] ??= emptyWeek());
+  for (const [k, v] of Object.entries(add) as [keyof Omit<WeekLog, "days">, number][]) w[k] = (w[k] ?? 0) + (v ?? 0);
+  const day = dayKey(now);
+  if (!w.days.includes(day)) w.days.push(day);
+  const keys = Object.keys(weeks).sort();
+  for (const k of keys.slice(0, Math.max(0, keys.length - 6))) delete weeks[k];
+}
 
 /** Adds desk XP, applying the specialisation bonus. Returns the desk XP actually added. */
 export function addDeskXp(s: PlayerState, desk: DeskId, xp: number, now: Date): number {
@@ -110,13 +201,25 @@ export function lessonOpen(p: PlayerState, course: Pick<Course, "lessons">, less
   return !!p.career?.lessons[course.lessons[i - 1].id];
 }
 
+/**
+ * Version of the Academy's answer layout. Bumped when lesson choices were reordered (2026-12-05),
+ * so a half-finished lesson saved under the old order starts fresh instead of showing answers
+ * against the wrong choices.
+ */
+export const LESSON_LAYOUT = 2;
+
+function pendingFor(p: PlayerState, lesson: Lesson) {
+  const pend = p.career?.pendingLesson;
+  return pend && pend.id === lesson.id && pend.layout === LESSON_LAYOUT && pend.answers.length === lesson.questions.length ? pend : null;
+}
+
 export function startLesson(p: PlayerState, course: Course, lesson: Lesson, now: Date): EngineResult & { resumed: (number | null)[] | null; replay: boolean } {
   if (!lessonOpen(p, course, lesson.id)) throw new GameError("lesson_locked", "Finish the previous lesson in this course first.");
   const replay = !!p.career?.lessons[lesson.id];
-  const pend = p.career?.pendingLesson;
-  if (pend && pend.id === lesson.id && pend.answers.length === lesson.questions.length && !replay) return { state: p, ledger: [], events: noEvents(), resumed: pend.answers, replay };
+  const pend = pendingFor(p, lesson);
+  if (pend && !replay) return { state: p, ledger: [], events: noEvents(), resumed: pend.answers, replay };
   const s = clone(p);
-  career(s, now).pendingLesson = { id: lesson.id, answers: lesson.questions.map(() => null) };
+  career(s, now).pendingLesson = { id: lesson.id, answers: lesson.questions.map(() => null), layout: LESSON_LAYOUT };
   return { ...settle(p, s, [], now), resumed: null, replay };
 }
 
@@ -126,10 +229,10 @@ export function answerLesson(p: PlayerState, lesson: Lesson, index: number, choi
   if (!Number.isInteger(choice) || choice < 0 || choice >= q.choices.length) throw new GameError("bad_choice", "Invalid choice.");
   const s = clone(p);
   const c = career(s, now);
-  if (!c.pendingLesson || c.pendingLesson.id !== lesson.id || c.pendingLesson.answers.length !== lesson.questions.length) c.pendingLesson = { id: lesson.id, answers: lesson.questions.map(() => null) };
-  const prev = c.pendingLesson.answers[index];
+  const pend = pendingFor(s, lesson) ?? (c.pendingLesson = { id: lesson.id, answers: lesson.questions.map(() => null), layout: LESSON_LAYOUT });
+  const prev = pend.answers[index];
   const final = prev ?? choice;
-  c.pendingLesson.answers[index] = final;
+  pend.answers[index] = final;
   const res = prev !== null && prev !== undefined ? { state: p, ledger: [], events: noEvents() } : settle(p, s, [], now);
   return { ...res, correct: final === q.answer, answer: q.answer, why: q.why };
 }
@@ -145,8 +248,8 @@ export interface LessonOutcome extends EngineResult {
 }
 
 export function completeLesson(p: PlayerState, course: Course, lesson: Lesson, now: Date): LessonOutcome {
-  const pend = p.career?.pendingLesson;
-  if (!pend || pend.id !== lesson.id || pend.answers.some((a) => a === null || a === undefined)) throw new GameError("incomplete", "Answer every question first.");
+  const pend = pendingFor(p, lesson);
+  if (!pend || pend.answers.some((a) => a === null || a === undefined)) throw new GameError("incomplete", "Answer every question first.");
   const s = clone(p);
   const c = career(s, now);
   const answers = pend.answers as number[];
@@ -173,6 +276,11 @@ export function completeLesson(p: PlayerState, course: Course, lesson: Lesson, n
     // finishing a lesson is worth something even with a rough score
     xp += 10;
     c.lessons[lesson.id] = { at: now.toISOString(), correct, total, coins, xp };
+    results.forEach((r, i) => {
+      tally(c, course.desk, r.correct);
+      tally(c, lesson.questions[i].skill, r.correct);
+    });
+    logWeek(s, now, { xp, lessons: 1, right: correct, answered: total });
     c.stats.lessons += 1;
     c.today.lessons += 1;
     s.coins += coins;
@@ -302,7 +410,7 @@ export function collectNewsCards(s: PlayerState, event: Pick<NewsEvent, "categor
   }
 }
 
-export function dueCards(p: PlayerState, now = new Date()): string[] {
+export function dueCards(p: PlayerState, now: Date = localNow()): string[] {
   const day = dayKey(now);
   return Object.entries(p.career?.cards ?? {})
     .filter(([, v]) => v.due <= day)
@@ -310,7 +418,12 @@ export function dueCards(p: PlayerState, now = new Date()): string[] {
     .map(([id]) => id);
 }
 
-export function reviewCard(p: PlayerState, cardId: string, choiceId: string, now: Date): EngineResult & { correct: boolean; box: number; mastered: boolean } {
+/**
+ * Reviews one due card. A right answer moves the card up a box (longer gap before the next
+ * review); a wrong one sends it back to box 1. Stated confidence tunes the schedule: a certain,
+ * correct answer skips a box, while a correct guess stays put and comes back sooner.
+ */
+export function reviewCard(p: PlayerState, cardId: string, choiceId: string, now: Date, confidence?: Confidence): EngineResult & { correct: boolean; box: number; mastered: boolean; nextDays: number } {
   const card = p.career?.cards[cardId];
   if (!card) throw new GameError("unknown_card", "That card isn't in your collection.", 404);
   const day = dayKey(now);
@@ -323,11 +436,21 @@ export function reviewCard(p: PlayerState, cardId: string, choiceId: string, now
   const wasMastered = k.box >= MASTERED_BOX;
   if (correct) {
     k.right += 1;
-    k.box = Math.min(6, k.box + 1);
+    const step = confidence === "sure" ? 2 : confidence === "guess" ? 0 : 1;
+    k.box = Math.min(6, Math.max(k.box, 1) + step);
   } else k.box = 1;
-  k.due = addDays(day, correct ? BOX_DAYS[k.box] : 1);
+  const nextDays = correct ? Math.max(1, BOX_DAYS[k.box]) : 1;
+  k.due = addDays(day, nextDays);
   c.today.reviews += 1;
   c.stats.reviews += 1;
+  const desk = (k.d as DeskId) ?? "tradecraft";
+  tally(c, desk, correct);
+  if (confidence) calibrate(c, confidence, correct);
+  if (cardId.startsWith("C:")) countryTally(c, cardId.slice(2), "facts", correct);
+  if (cardId.startsWith("F:")) {
+    const home = FIGURES_BY_ID.get(cardId.slice(2))?.country;
+    if (home) countryTally(c, home, "people", correct);
+  }
   let coins = 0;
   let xp = 0;
   if (correct && c.today.reviewPaid < REVIEW_PAID_PER_DAY) {
@@ -340,14 +463,15 @@ export function reviewCard(p: PlayerState, cardId: string, choiceId: string, now
     coins += MASTER_REWARD.coins;
     xp += MASTER_REWARD.xp;
   }
+  logWeek(s, now, { xp, reviews: 1, recall: correct ? 1 : 0 });
   const ledger: LedgerEntry[] = [];
   if (coins || xp) {
     s.coins += coins;
     s.xp += xp;
-    addDeskXp(s, (k.d as DeskId) ?? "tradecraft", xp, now);
+    addDeskXp(s, desk, xp, now);
     ledger.push(entry(s.userId, "review", coins, xp, cardId, mastered ? "Intel card mastered" : "Intel card review", now));
   }
-  return { ...settle(p, s, ledger, now), correct, box: k.box, mastered };
+  return { ...settle(p, s, ledger, now), correct, box: k.box, mastered, nextDays };
 }
 
 export const masteredCards = (p: PlayerState) => Object.values(p.career?.cards ?? {}).filter((c) => c.box >= MASTERED_BOX).length;
@@ -363,6 +487,7 @@ export const DRILLS = [
   { id: "claim-check", name: "Claim Check", desk: "tradecraft", max: 10, blurb: "Fact, allegation, opinion or prediction? Sort the statements fast." },
   { id: "flag-frenzy", name: "Flag Frenzy", desk: "diplomacy", max: 12, blurb: "Name the country from its flag before the timer runs out." },
   { id: "border-patrol", name: "Border Patrol", desk: "security", max: 10, blurb: "Who are a country's neighbours? Pick the one that shares a border." },
+  { id: "size-up", name: "Size Up", desk: "economy", max: 12, blurb: "Two countries, one question: which has more people, the bigger economy or more land?" },
 ] as const;
 export type DrillId = (typeof DRILLS)[number]["id"];
 export const DRILL_PAID_RUNS = 3;
@@ -406,7 +531,7 @@ export interface DossierTask {
   target: number;
 }
 
-export function dossierTasks(p: PlayerState, now = new Date()): DossierTask[] {
+export function dossierTasks(p: PlayerState, now: Date = localNow()): DossierTask[] {
   const c = careerOf(p, now);
   const cards = Object.keys(c.cards).length;
   const daily = p.daily.day === dayKey(now) ? p.daily.briefingsCompleted : 0;

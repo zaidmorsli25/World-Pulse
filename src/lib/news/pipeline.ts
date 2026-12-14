@@ -3,6 +3,7 @@
  *   fetch approved feeds → filter → dedupe → cluster → score → summarize (AI) → verify → validate → store
  */
 import countries from "@/data/generated/countries.json";
+import { shuffleChoices } from "./shuffleChoices";
 import { FIGURE_IDS } from "@/data/figures";
 import { NEWS } from "../config";
 import type { Briefing, Category, Involved, NewsEvent, Quiz, Region } from "../types";
@@ -122,7 +123,7 @@ export function buildEvent(c: Cluster, g: GeneratedBriefing, now: Date): { event
       .map((a) => ({ id: a.id, publication: a.publication, headline: a.headline, url: a.url, publishedAt: a.publishedAt })),
     quizId,
   };
-  return { event, quiz: { id: quizId, eventId: id, category: event.category, questions: valid.map((q, i) => ({ ...q, id: `${quizId}-${i}` })) } };
+  return { event, quiz: { id: quizId, eventId: id, category: event.category, questions: valid.map((q, i) => ({ ...shuffleChoices(q, `${quizId}-${i}`), id: `${quizId}-${i}` })) } };
 }
 
 /** A story that needs a (new) briefing. Serializable, so a run can be split across requests. */

@@ -28,10 +28,17 @@ import {
   answerPrediction,
   claimPrediction,
   type ConnectQuizOutcome,
+  isReplay,
+  lessonMaxCoins,
+  localNow,
 } from "@/lib/game/engine";
 import type { LedgerEntry, PlayerState, Quiz } from "@/lib/types";
-import { findLesson, toPublicCourses } from "@/data/academy";
+import { findLesson, nextLessonFor, toPublicCourses } from "@/data/academy";
+import { CHALLENGES, CHALLENGES_BY_ID } from "@/data/challenges";
 import { runCareer, type CareerResult } from "@/lib/game/careerActions";
+import { weekKey } from "@/lib/game/career";
+import { weekXp } from "@/lib/game/daily";
+import { levelFromXp } from "@/lib/game/progression";
 import { ApiError, type Backend, type PlayerUpdate } from "./backend";
 
 interface Account {
@@ -92,7 +99,7 @@ function requireUser(): string {
 function mutate<T extends EngineResult>(fn: (p: PlayerState, now: Date) => T): T & { state: PlayerState } {
   const db = load();
   const uid = requireUser();
-  const now = new Date();
+  const now = localNow();
   const daily = touchDaily(db.players[uid], now);
   const r = fn(daily.state, now);
   db.players[uid] = r.state;
@@ -147,11 +154,14 @@ export const browserBackend: Backend = {
   },
   async news() {
     const maxCoins: Record<string, number> = {};
+    const depths: Record<string, { n: number; quick: number; standard: number }> = {};
     for (const e of content.events) {
-      const n = quizMaxCoins(QUIZZES.get(e.quizId)?.questions ?? []);
+      const quiz = QUIZZES.get(e.quizId);
+      const n = quizMaxCoins(quiz?.questions ?? []);
       if (n) maxCoins[e.id] = n;
+      if (quiz?.questions.length) depths[e.id] = { n: quiz.questions.length, quick: lessonMaxCoins(quiz, "quick"), standard: lessonMaxCoins(quiz, "standard") };
     }
-    return { mode: "demo", updatedAt: anchor.toISOString(), events: content.events, maxCoins, trends: demoTrends() };
+    return { mode: "demo", updatedAt: anchor.toISOString(), events: content.events, maxCoins, depths, trends: demoTrends() };
   },
   async signup(email, username, password) {
     const db = load();
@@ -203,7 +213,7 @@ export const browserBackend: Backend = {
         quiz: { id: quiz.id, eventId: quiz.eventId, questions: quiz.questions.map(({ id, type, skill, prompt, choices, countryIds, figureIds }) => ({ id, type, skill: skill ?? "recall", prompt, choices, countryIds, figureIds })) },
         resumed: r.resumed,
         player: r.state,
-        replay: !!r.state.quizRecords[quiz.id],
+        replay: isReplay(r.state, quiz.id),
       };
     }),
   answer: (quizId, index, choice) =>
@@ -240,10 +250,28 @@ export const browserBackend: Backend = {
     guard(() => {
       let data: Record<string, unknown> = {};
       const r = mutate((p, now) => {
-        const out: CareerResult = runCareer(p, a, { findLesson, findEvent: (id) => content.events.find((e) => e.id === id) ?? null }, now);
+        const out: CareerResult = runCareer(
+          p,
+          a,
+          {
+            findLesson,
+            findEvent: (id) => content.events.find((e) => e.id === id) ?? null,
+            findQuiz: (id) => QUIZZES.get(id) ?? null,
+            findChallenge: (id) => CHALLENGES_BY_ID.get(id) ?? null,
+            mission: { events: content.events, challenges: CHALLENGES, nextLesson: nextLessonFor },
+            league: { lastWeek: null },
+          },
+          now,
+        );
         data = out.data;
         return out;
       });
+      // the offline demo has no other players: the league shows only you
+      if (a.action === "league") {
+        const now = localNow();
+        const xp = weekXp(r.state, now);
+        data = { ...data, week: weekKey(now), board: xp > 0 ? [{ name: r.state.username, xp, rank: levelFromXp(r.state.xp).rankIndex, place: 1, me: true }] : [], me: xp > 0 ? { place: 1, xp } : null, total: xp > 0 ? 1 : 0, last: null, solo: true };
+      }
       return { player: r.state, events: r.events, data };
     }),
   async ledger() {

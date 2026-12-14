@@ -5,8 +5,9 @@
  * server uses, and each finished quiz is queued. When the connection comes back, the queue is
  * replayed through the normal quiz routes, so the server grades it and pays the real rewards.
  */
-import { answerQuestion, completeQuiz, startQuiz } from "@/lib/game/engine";
-import type { PlayerState, Quiz } from "@/lib/types";
+import { answerQuestion, bankQuiz, completeQuiz, isReplay, lessonQuestions, localNow, startQuiz } from "@/lib/game/engine";
+import { buildExercises } from "@/lib/learn/newsLesson";
+import type { LessonDepth, PlayerState, Quiz } from "@/lib/types";
 import { ApiError, type Backend, type Me, type NewsPayload } from "./backend";
 
 const K = { me: "wp-off-me", news: "wp-off-news", pack: "wp-off-pack", queue: "wp-off-queue", academy: "wp-off-academy" };
@@ -14,8 +15,11 @@ const SW_CACHE = "wp-offline-v1";
 
 interface QueuedQuiz {
   quizId: string;
-  answers: number[];
+  /** -1 or null marks a question not answered yet (a lesson banked in part) */
+  answers: (number | null)[];
   at: string;
+  /** set for a news lesson banked offline (Quick or Standard) instead of a whole quiz */
+  bank?: { depth: LessonDepth; practice: string[] };
 }
 
 function read<T>(key: string): T | null {
@@ -75,8 +79,12 @@ export async function syncOffline(http: Backend): Promise<number> {
       const item = queue[0];
       try {
         await http.startQuiz(item.quizId);
-        for (let i = 0; i < item.answers.length; i++) await http.answer(item.quizId, i, item.answers[i]);
-        await http.completeQuiz(item.quizId);
+        for (let i = 0; i < item.answers.length; i++) {
+          const a = item.answers[i];
+          if (a !== null && a >= 0) await http.answer(item.quizId, i, a);
+        }
+        if (item.bank) await http.career({ action: "news_bank", quizId: item.quizId, depth: item.bank.depth, practice: item.bank.practice });
+        else await http.completeQuiz(item.quizId);
         sent++;
       } catch (e) {
         if (isNetwork(e)) break; // still offline: keep the rest for later
@@ -144,21 +152,21 @@ export function withOffline(http: Backend): Backend {
         const quiz = isNetwork(e) ? packQuiz(quizId) : null;
         if (!quiz) throw isNetwork(e) ? new ApiError("This quiz wasn't saved for offline play. Open it once while online.", 0, "network") : e;
         const p = local.get(quizId) ?? cachedPlayer();
-        const res = startQuiz(p, quiz, new Date());
+        const res = startQuiz(p, quiz, localNow());
         local.set(quizId, res.state);
         const pub = {
           id: quiz.id,
           eventId: quiz.eventId,
           questions: quiz.questions.map(({ id, type, prompt, choices, countryIds, figureIds, skill }) => ({ id, type, prompt, choices, countryIds, figureIds, skill: skill ?? "recall" })),
         };
-        return { quiz: pub, resumed: res.resumed, player: res.state, replay: !!res.state.quizRecords[quiz.id] };
+        return { quiz: pub, resumed: res.resumed, player: res.state, replay: isReplay(res.state, quiz.id) };
       }
     },
     async answer(quizId, index, choice) {
       const p = local.get(quizId);
       const quiz = p ? packQuiz(quizId) : null;
       if (!p || !quiz) return http.answer(quizId, index, choice);
-      const r = answerQuestion(p, quiz, index, choice, new Date());
+      const r = answerQuestion(p, quiz, index, choice, localNow());
       local.set(quizId, r.state);
       return { correct: r.correct, answerIndex: r.answerIndex, explanation: r.explanation, context: r.context, locked: r.locked };
     },
@@ -167,7 +175,7 @@ export function withOffline(http: Backend): Backend {
       const quiz = p ? packQuiz(quizId) : null;
       if (!p || !quiz) return http.completeQuiz(quizId);
       const answers = (p.pendingQuiz?.answers ?? []) as number[];
-      const r = completeQuiz(p, quiz, quiz.category, new Date());
+      const r = completeQuiz(p, quiz, quiz.category, localNow());
       local.delete(quizId);
       savePlayer(r.state);
       write(K.queue, [...(read<QueuedQuiz[]>(K.queue) ?? []), { quizId, answers, at: new Date().toISOString() }]);
@@ -182,6 +190,25 @@ export function withOffline(http: Backend): Backend {
         xp: r.attempt.xp,
         results: r.results,
       };
+    },
+    async career(a) {
+      // a news lesson started offline is banked on this device and replayed to the server later
+      const p = a.action === "news_bank" ? local.get(a.quizId) : undefined;
+      const quiz = p && a.action === "news_bank" ? packQuiz(a.quizId) : null;
+      if (a.action !== "news_bank" || !p || !quiz) return http.career(a);
+      const event = read<NewsPayload>(K.news)?.events.find((e) => e.id === quiz.eventId);
+      const practice = a.practice ?? [];
+      const r = bankQuiz(p, quiz, quiz.category, localNow(), event, {
+        need: lessonQuestions(quiz, a.depth),
+        depth: a.depth,
+        practice: event ? { valid: buildExercises(event).map((x) => x.id), right: practice } : undefined,
+      });
+      local.delete(a.quizId);
+      savePlayer(r.state);
+      const answers = r.state.quizRecords[quiz.id]?.answers ?? (p.pendingQuiz?.answers as (number | null)[]) ?? [];
+      const queue = (read<QueuedQuiz[]>(K.queue) ?? []).filter((q) => q.quizId !== a.quizId);
+      write(K.queue, [...queue, { quizId: a.quizId, answers, at: new Date().toISOString(), bank: r.done ? undefined : { depth: a.depth, practice } }]);
+      return { player: r.state, events: r.events, data: { correct: r.correct, total: r.total, perfect: r.perfect, firstCompletion: r.firstCompletion, coins: r.attempt.coins, xp: r.attempt.xp, results: r.results, done: r.done, practiceXp: r.practiceXp } };
     },
   };
 }

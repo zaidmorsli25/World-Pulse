@@ -274,6 +274,189 @@ export const NavIcon = {
       <path d="M4 4l24 24" />
     </S>
   ),
+  // ---- 2.0 interface family: one line weight, one corner style, used wherever an emoji used to stand in
+  explore: (p: P) => (
+    <S {...p}>
+      <circle cx="16" cy="16" r="11.5" />
+      <path d="M20.5 11.5l-2.4 6.6-6.6 2.4 2.4-6.6z" />
+    </S>
+  ),
+  today: (p: P) => (
+    <S {...p}>
+      <circle cx="16" cy="16" r="5.2" />
+      <path d="M16 4.5v3M16 24.5v3M4.5 16h3M24.5 16h3M7.9 7.9l2.1 2.1M22 22l2.1 2.1M7.9 24.1L10 22M22 10l2.1-2.1" />
+    </S>
+  ),
+  play: (p: P) => (
+    <S {...p}>
+      <path d="M9.5 10h13a6 6 0 016 6.6l-.7 5a3.4 3.4 0 01-6 1.6L19.5 20h-7l-2.3 3.2a3.4 3.4 0 01-6-1.6l-.7-5A6 6 0 019.5 10z" />
+      <path d="M10.5 13.5v4M8.5 15.5h4" />
+      <circle cx="21" cy="14.2" r=".6" fill="currentColor" />
+      <circle cx="23.4" cy="16.8" r=".6" fill="currentColor" />
+    </S>
+  ),
+  target: (p: P) => (
+    <S {...p}>
+      <circle cx="16" cy="16" r="11.5" />
+      <circle cx="16" cy="16" r="6.5" />
+      <circle cx="16" cy="16" r="1.4" fill="currentColor" />
+    </S>
+  ),
+  clock: (p: P) => (
+    <S {...p}>
+      <circle cx="16" cy="16" r="11.5" />
+      <path d="M16 9.5V16l4.2 2.6" />
+    </S>
+  ),
+  bolt: (p: P) => (
+    <S {...p}>
+      <path d="M17.5 4L7 18h7.5L13 28l11-14.5h-7.5z" />
+    </S>
+  ),
+  arrowRight: (p: P) => (
+    <S {...p}>
+      <path d="M6 16h20M18 8l8 8-8 8" />
+    </S>
+  ),
+  arrowLeft: (p: P) => (
+    <S {...p}>
+      <path d="M26 16H6M14 8l-8 8 8 8" />
+    </S>
+  ),
+  chevron: (p: P) => (
+    <S {...p}>
+      <path d="M12 6l10 10-10 10" />
+    </S>
+  ),
+  shield: (p: P) => (
+    <S {...p}>
+      <path d="M16 4l10 3.6v7.6c0 6-4.2 10.4-10 12.8C10.2 25.6 6 21.2 6 15.200V7.600z" />
+    </S>
+  ),
+  star: (p: P) => (
+    <S {...p}>
+      <path d="M16 4.5l3.5 7.2 7.9 1.1-5.7 5.6 1.4 7.900L16 22.500l-7.1 3.8 1.4-7.9-5.7-5.6 7.9-1.100z" />
+    </S>
+  ),
+  pin: (p: P) => (
+    <S {...p}>
+      <path d="M16 28s9-8.2 9-15a9 9 0 10-18 0c0 6.8 9 15 9 15z" />
+      <circle cx="16" cy="13" r="3.2" />
+    </S>
+  ),
+  bulb: (p: P) => (
+    <S {...p}>
+      <path d="M11.5 20.500C9 18.8 7.5 16.2 7.5 13a8.5 8.5 0 0117 0c0 3.2-1.5 5.8-4 7.500V23h-9z" />
+      <path d="M12.5 27h7" />
+    </S>
+  ),
+  scale: (p: P) => (
+    <S {...p}>
+      <path d="M16 5v22M9 27h14M6 9h20" />
+      <path d="M6 9l-3.5 8a3.8 3.8 0 007 0zM26 9l-3.5 8a3.8 3.8 0 007 0z" />
+    </S>
+  ),
+  timeline: (p: P) => (
+    <S {...p}>
+      <path d="M8 5v22" />
+      <circle cx="8" cy="9" r="2.2" fill="currentColor" />
+      <circle cx="8" cy="16" r="2.2" fill="currentColor" />
+      <circle cx="8" cy="23" r="2.2" fill="currentColor" />
+      <path d="M14 9h12M14 16h9M14 23h11" />
+    </S>
+  ),
+  telescope: (p: P) => (
+    <S {...p}>
+      <path d="M4.5 15.500l15-7 2.8 6-15 7zM19.5 8.500l4-1.9 2.8 6-4 1.9" />
+      <path d="M13 19.500L10 28M14.5 18.800L18 28" />
+    </S>
+  ),
+  globe: (p: P) => (
+    <S {...p}>
+      <circle cx="16" cy="16" r="11.5" />
+      <path d="M4.5 16h23M16 4.500c3.6 3.3 5.4 7.1 5.4 11.500s-1.8 8.2-5.4 11.500c-3.6-3.3-5.4-7.1-5.4-11.500S12.4 7.8 16 4.500z" />
+    </S>
+  ),
+  scroll: (p: P) => (
+    <S {...p}>
+      <path d="M9 6h14a3 3 0 013 3v1h-5" />
+      <path d="M21 9v14a3 3 0 01-3 3H8a3 3 0 01-3-3v-1h13v1a3 3 0 003 3" />
+      <path d="M9 6a3 3 0 00-3 3v13M11 12h6M11 16.500h6" />
+    </S>
+  ),
+  users: (p: P) => (
+    <S {...p}>
+      <circle cx="11" cy="12" r="4" />
+      <circle cx="22" cy="13" r="3.2" />
+      <path d="M3.5 26c0-4.1 3.4-7.5 7.5-7.500s7.5 3.4 7.5 7.500M21 19c3.9 0 7 2.8 7 6.5" />
+    </S>
+  ),
+  cards: (p: P) => (
+    <S {...p}>
+      <rect x="9" y="8" width="15" height="19" rx="2.5" />
+      <path d="M6.5 23.500l-1.9-13a2.5 2.5 0 012.1-2.800L9 7.4" />
+      <path d="M13.5 14h6M13.5 18.500h4" />
+    </S>
+  ),
+  chest: (p: P) => (
+    <S {...p}>
+      <path d="M5 14v11h22V14M5 14a7 7 0 017-7h8a7 7 0 017 7z" />
+      <path d="M5 14h22M16 12.500v5" />
+    </S>
+  ),
+  pencil: (p: P) => (
+    <S {...p}>
+      <path d="M6 26l1.5-6L21 6.500l4.5 4.500L12 24.500zM18 9.500l4.5 4.5" />
+    </S>
+  ),
+  share: (p: P) => (
+    <S {...p}>
+      <path d="M16 20V5M10.5 10.500L16 5l5.5 5.500M7 16v9a2 2 0 002 2h14a2 2 0 002-2v-9" />
+    </S>
+  ),
+  refresh: (p: P) => (
+    <S {...p}>
+      <path d="M26 16a10 10 0 11-3-7.100M26 5v5h-5" />
+    </S>
+  ),
+  info: (p: P) => (
+    <S {...p}>
+      <circle cx="16" cy="16" r="11.5" />
+      <path d="M16 15v7" />
+      <circle cx="16" cy="10.5" r=".800" fill="currentColor" />
+    </S>
+  ),
+  layers: (p: P) => (
+    <S {...p}>
+      <path d="M16 5l12 6-12 6-12-6zM4 16l12 6 12-6M4 21l12 6 12-6" />
+    </S>
+  ),
+  swords: (p: P) => (
+    <S {...p}>
+      <path d="M6 6l14 14M26 6L12 20M9 23l-3 3M23 23l3 3M8 19l5 5M24 19l-5 5" />
+    </S>
+  ),
+  calendar: (p: P) => (
+    <S {...p}>
+      <rect x="5" y="7" width="22" height="20" rx="3" />
+      <path d="M5 13h22M11 4.500V9M21 4.500V9" />
+    </S>
+  ),
+  menu: (p: P) => (
+    <S {...p}>
+      <path d="M6 9h20M6 16h20M6 23h20" />
+    </S>
+  ),
+  logout: (p: P) => (
+    <S {...p}>
+      <path d="M13 5H8a2 2 0 00-2 2v18a2 2 0 002 2h5M20 10l6 6-6 6M26 16H13" />
+    </S>
+  ),
+  sound: (p: P) => (
+    <S {...p}>
+      <path d="M5 12.500v7h5l7 5.500V7l-7 5.500zM22 11.500a6.5 6.5 0 010 9M25 8a11.5 11.5 0 010 16" />
+    </S>
+  ),
   flame: (p: P) => (
     <S {...p}>
       <path d="M16 28c5 0 8-3.5 8-8 0-6-6-8-5-15-4 2-7 6-7 10-1.5-1-2-3-2-4-2 2-2 5.5-2 9 0 4.5 3 8 8 8z" fill="currentColor" stroke="none" />

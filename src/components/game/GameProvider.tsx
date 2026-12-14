@@ -8,10 +8,11 @@ import type { PublicCourse } from "@/lib/learn/types";
 import { useSettings, type Settings } from "@/lib/client/settings";
 import { sound } from "@/lib/client/sound";
 import type { PublicTrend } from "@/lib/trends";
-import type { GameEvents, NewsEvent, PlayerState } from "@/lib/types";
+import type { PublicChallenge } from "@/data/challenges";
+import type { GameEvents, LessonDepth, NewsEvent, PlayerState } from "@/lib/types";
 
-export type Section = "map" | "briefing" | "story" | "academy" | "reading" | "figures" | "hq" | "shop" | "achievements" | "profile" | "settings";
-export const SECTIONS: Section[] = ["map", "briefing", "story", "academy", "reading", "figures", "hq", "shop", "achievements", "profile", "settings"];
+export type Section = "map" | "briefing" | "story" | "play" | "academy" | "reading" | "figures" | "hq" | "shop" | "achievements" | "profile" | "settings";
+export const SECTIONS: Section[] = ["map", "briefing", "story", "play", "academy", "reading", "figures", "hq", "shop", "achievements", "profile", "settings"];
 export type AcademyTab = "career" | "courses" | "cards" | "drills" | "reports";
 
 export interface Toast {
@@ -26,6 +27,8 @@ export interface Celebration {
   kind: "level" | "rank";
   title: string;
   body: string;
+  /** for a promotion: the new rank's name */
+  rank?: string;
 }
 
 interface Ctx {
@@ -83,6 +86,24 @@ interface Ctx {
   openReport: (id: string | null) => void;
   /** runs a career action; applies the player update and reports errors as toasts */
   career: (a: CareerAction) => Promise<CareerPayload | null>;
+  /** the card lesson that is open, if any */
+  newsLesson: NewsLessonRequest | null;
+  startNewsLesson: (eventId: string, depth: LessonDepth, opts?: { onContinue?: () => void; continueLabel?: string }) => void;
+  closeNewsLesson: () => void;
+  /** today's mission screen */
+  missionOpen: boolean;
+  openMission: (open: boolean) => void;
+  /** text of the analyst challenges in today's mission (answers stay on the server) */
+  challenges: PublicChallenge[];
+  /** builds today's mission if needed; `minutes` changes the daily commitment */
+  refreshMission: (minutes?: number) => Promise<void>;
+}
+
+export interface NewsLessonRequest {
+  eventId: string;
+  depth: LessonDepth;
+  onContinue?: () => void;
+  continueLabel?: string;
 }
 
 const GameCtx = createContext<Ctx | null>(null);
@@ -119,6 +140,9 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
   const [reportEventId, setReportEventId] = useState<string | null>(null);
   const coursesLoading = useRef(false);
   const [celebration, setCelebration] = useState<Celebration | null>(null);
+  const [newsLesson, setNewsLesson] = useState<NewsLessonRequest | null>(null);
+  const [missionOpen, setMissionOpen] = useState(false);
+  const [challenges, setChallenges] = useState<PublicChallenge[]>([]);
   const toastId = useRef(0);
 
   useEffect(() => {
@@ -164,7 +188,7 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
         }
       }
       if (ev.rankUp) {
-        setCelebration({ kind: "rank", title: `Promoted to ${ev.rankUp.to}!`, body: "New cosmetics and headquarters upgrades are now available." });
+        setCelebration({ kind: "rank", title: `Promoted to ${ev.rankUp.to}`, body: "Your work has been noticed.", rank: ev.rankUp.to });
         sound.play("levelup");
       } else if (ev.levelUp) {
         setCelebration({ kind: "level", title: `Level ${ev.levelUp.to}!`, body: "Your expertise in world affairs is growing." });
@@ -202,6 +226,26 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
     },
     [apply, toast, onLogout],
   );
+
+  const refreshMission = useCallback(
+    async (minutes?: number) => {
+      try {
+        const r = await backend.career({ action: "mission", ...(minutes ? { minutes } : {}) });
+        setMe((m) => ({ ...m, player: r.player }));
+        setChallenges((r.data.challenges as PublicChallenge[] | undefined) ?? []);
+      } catch (e) {
+        // offline or a hiccup: the rest of the game still works, and the next load tries again
+        if (minutes) toast({ kind: "error", title: (e as Error).message ?? "Could not update your daily goal." });
+      }
+    },
+    [backend, toast],
+  );
+  useEffect(() => {
+    void refreshMission();
+    // a tab left open overnight picks up the new day's mission
+    const t = setInterval(() => void refreshMission(), 30 * 60_000);
+    return () => clearInterval(t);
+  }, [refreshMission]);
 
   const go = useCallback((s: Section) => {
     sound.play("click");
@@ -317,6 +361,19 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
       setReportEventId(id);
     },
     career: (a) => run(backend.career(a)),
+    newsLesson,
+    startNewsLesson: (eventId, depth, opts) => {
+      sound.play("open");
+      setNewsLesson({ eventId, depth, ...opts });
+    },
+    closeNewsLesson: () => setNewsLesson(null),
+    missionOpen,
+    openMission: (open) => {
+      sound.play(open ? "open" : "close");
+      setMissionOpen(open);
+    },
+    challenges,
+    refreshMission,
   };
   return <GameCtx.Provider value={value}>{children}</GameCtx.Provider>;
 }

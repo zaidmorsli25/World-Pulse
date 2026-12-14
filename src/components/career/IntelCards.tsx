@@ -8,6 +8,7 @@ import type { CardState } from "@/lib/types";
 import { FIGURES_BY_ID } from "@/data/figures";
 import { COUNTRY_BY_ID, COUNTRIES } from "@/lib/client/world";
 import { sound } from "@/lib/client/sound";
+import { dayKey, localNow } from "@/lib/game/engine";
 import { useGame } from "../game/GameProvider";
 import { Confetti } from "../ui/bits";
 import { Coin, XpIcon } from "../ui/icons";
@@ -46,14 +47,14 @@ export function resolveCard(id: string, state: CardState | undefined, courses: P
   return null;
 }
 
-function hash(s: string) {
+export function hash(s: string) {
   let h = 2166136261;
   for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
   return h >>> 0;
 }
 
 /** 3 plausible wrong answers of the same kind, chosen deterministically per card and day. */
-function distractors(face: CardFace, pool: CardFace[], courses: PublicCourse[] | null): CardFace[] {
+export function distractors(face: CardFace, pool: CardFace[], courses: PublicCourse[] | null): CardFace[] {
   let candidates = pool.filter((p) => p.kind === face.kind && p.id !== face.id && p.back !== face.back);
   if (candidates.length < 6) {
     const extra: CardFace[] = [];
@@ -63,7 +64,7 @@ function distractors(face: CardFace, pool: CardFace[], courses: PublicCourse[] |
     candidates = [...candidates, ...extra.filter((x) => x && x.id !== face.id && x.back !== face.back)];
   }
   const seen = new Set<string>();
-  const day = new Date().toISOString().slice(0, 10);
+  const day = dayKey(localNow());
   return candidates
     .map((c) => ({ c, k: hash(`${face.id}:${c.id}:${day}`) }))
     .sort((x, y) => x.k - y.k)
