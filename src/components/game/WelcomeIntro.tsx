@@ -97,6 +97,8 @@ export function WelcomeIntro() {
               ["layers", "Stories in 1, 3 or 6 minutes", "Every story is now a short lesson with things to do, not just a page to read. Go deeper whenever you want, and your answers are kept."],
               ["flame", "A streak you earn", "Your streak now grows on days you finish a lesson, and the day follows your own clock."],
               ["explore", "5 places", "Explore, Today, Learn, Play and Headquarters. Everything you had is still here."],
+              ["users", "Friends, duels and groups", "Add friends by player name, send a 10-question duel, or start a private group for a class or a club. Find them under Play."],
+              ["clock", "More to practise", "7 new drills, a Leader Lineup for Political Figures, and a time slider on the map that brings back the past month of stories."],
             ].map(([icon, title, body]) => {
               const Icon = NavIcon[icon as keyof typeof NavIcon];
               return (

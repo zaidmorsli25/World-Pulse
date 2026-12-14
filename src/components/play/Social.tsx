@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { CareerPayload, SocialAction } from "@/lib/client/backend";
 import { sound } from "@/lib/client/sound";
-import { LEAGUE_TIERS, type PublicDailyQuestion } from "@/lib/game/daily";
+import type { PublicDailyQuestion } from "@/lib/game/daily";
 import { DESKS_BY_ID, type DeskId } from "@/lib/game/desks";
 import { DUEL_REWARD, DUEL_SIZE, DUEL_TOPICS, MAX_FRIENDS, MAX_GROUPS } from "@/lib/game/social";
 import { GlassCard } from "../career/ui";
