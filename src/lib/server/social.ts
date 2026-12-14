@@ -50,3 +50,27 @@ export async function recordDaily(day: string, right: number): Promise<number[]>
   await getStore().setMeta(dailyKey(day), { n }).catch(() => {});
   return n;
 }
+
+/* ------------------------------------------------------------------ usage counters */
+
+const metricsKey = (day: string) => `metrics:${day}`;
+
+/** Adds 1 to a named counter for the day (UTC). Counts only: nothing about who did it. */
+export async function bumpMetric(name: string): Promise<void> {
+  const day = new Date().toISOString().slice(0, 10);
+  const store = getStore();
+  const cur = (await store.getMeta<Record<string, number>>(metricsKey(day)).catch(() => null)) ?? {};
+  cur[name] = (cur[name] ?? 0) + 1;
+  await store.setMeta(metricsKey(day), cur).catch(() => {});
+}
+
+export async function readMetrics(days: number): Promise<Record<string, Record<string, number>>> {
+  const store = getStore();
+  const out: Record<string, Record<string, number>> = {};
+  for (let i = 0; i < days; i++) {
+    const day = new Date(Date.now() - i * 86400000).toISOString().slice(0, 10);
+    const v = await store.getMeta<Record<string, number>>(metricsKey(day)).catch(() => null);
+    if (v) out[day] = v;
+  }
+  return out;
+}

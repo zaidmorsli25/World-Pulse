@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { z } from "zod";
 import { findLesson, nextLessonFor } from "@/data/academy";
 import { CHALLENGES, CHALLENGES_BY_ID } from "@/data/challenges";
@@ -5,7 +6,7 @@ import { runCareer, type CareerAction } from "@/lib/game/careerActions";
 import { findEvent, getContent } from "@/lib/server/content";
 import { handler, json } from "@/lib/server/http";
 import { requestClock, withPlayer } from "@/lib/server/players";
-import { lastWeekKey, pushLeague, readDailyStats, readLeague, recordDaily } from "@/lib/server/social";
+import { bumpMetric, lastWeekKey, pushLeague, readDailyStats, readLeague, recordDaily } from "@/lib/server/social";
 import { weekKey } from "@/lib/game/career";
 import { leagueReward, standings } from "@/lib/game/daily";
 import { dayKey } from "@/lib/game/engine";
@@ -99,5 +100,8 @@ export const POST = handler({ auth: true, body: Body, limit: 120 }, async ({ use
       };
     }
   }
+  // usage counters are written after the response, so they never slow a player down
+  const metric = a.action === "mission_claim" ? "mission_done" : a.action === "news_bank" ? `lesson_${a.depth}` : finishedDaily ? "daily5_done" : a.action === "prefs" && a.onboarded ? "onboarded" : a.action === "mission_map" ? "map_check" : a.action === "challenge" ? "challenge" : null;
+  if (metric) after(() => bumpMetric(metric));
   return json({ player: state, events, data });
 });
