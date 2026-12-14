@@ -5,10 +5,13 @@
  * matches a concept you have already met). Progress is never gated behind a quiz.
  */
 import { CHAPTER_BY_ID, CHAPTERS } from "@/data/story";
-import { clearanceOf, CLEARANCE } from "@/data/story/concepts";
+import { clearanceOf, CLEARANCE, CONCEPT_BY_ID } from "@/data/story/concepts";
 import type { Chapter, StoryChoice } from "../story/types";
 import type { PlayerState, StoryState } from "../types";
-import { career } from "./career";
+import { addCard, cardSlug, career } from "./career";
+
+/** The desk a concept's review card files under, by the learning goal it serves. */
+const GOAL_DESK: Record<number, string> = { 1: "diplomacy", 2: "economy", 3: "tradecraft", 4: "security", 5: "power", 6: "economy", 7: "diplomacy", 8: "diplomacy" };
 import { entry, GameError, settle, type EngineResult } from "./engine";
 
 export const STORY_REWARDS = {
@@ -146,6 +149,14 @@ export function playChapter(p: PlayerState, input: StoryInput, now: Date): Engin
     warmup: (prev?.warmup ?? false) || input.warmup,
     ...(input.reflection ? { reflection: input.reflection } : prev?.reflection ? { reflection: prev.reflection } : {}),
   };
+
+  // ---- the concepts a crisis introduces join the review cards, so they come back after the story ends
+  if (first) {
+    for (const k of ch.concepts.filter((x) => x.kind === "intro")) {
+      const def = CONCEPT_BY_ID.get(k.id);
+      if (def) addCard(c, `N:${cardSlug(def.name)}`, now, { t: def.name, m: def.short.slice(0, 220), d: GOAL_DESK[def.goal] ?? "tradecraft" });
+    }
+  }
 
   // ---- clearance (far goal)
   let clearanceUp: string | null = null;

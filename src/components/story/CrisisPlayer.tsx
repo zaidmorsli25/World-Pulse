@@ -1,4 +1,5 @@
 "use client";
+import { chapterFor, CONCEPT_LESSON } from "@/lib/game/storyLinks";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
@@ -601,6 +602,9 @@ function ReflectStage({ ch, busy, onSubmit }: { ch: Chapter; busy: boolean; onSu
   );
 }
 
+/** News categories each crisis speaks to, for the "in the real news now" links. */
+const CATEGORY_HINT: Record<string, string[]> = { canal: ["trade"], gas: ["energy"], vote: ["election"], grain: ["humanitarian"], strait: ["security", "conflict"], supplier: ["sanctions"], chips: ["technology"], swing: ["organizations", "diplomacy"], port: ["trade"] };
+
 function SummaryStage({ ch, outcome, onClose, onReplay, onNext }: { ch: Chapter; outcome: StoryOutcome; onClose: () => void; onReplay: () => void; onNext: (id: string) => void }) {
   const g = useGame();
   const story = storyOf(g.player);
@@ -661,6 +665,66 @@ function SummaryStage({ ch, outcome, onClose, onReplay, onNext }: { ch: Chapter;
           </div>
         </div>
       )}
+
+      {(() => {
+        const intro = ch.concepts.filter((c) => c.kind === "intro");
+        const lessons = [...new Map(ch.concepts.flatMap((c) => (CONCEPT_LESSON[c.id] ? [[CONCEPT_LESSON[c.id].id, { ...CONCEPT_LESSON[c.id], concept: CONCEPT_BY_ID.get(c.id)?.name ?? "" }] as const] : []))).values()].slice(0, 3);
+        const related = (g.news?.events ?? []).filter((e) => chapterFor(g.player, e.category)?.chapter.id === ch.id || (CATEGORY_HINT[ch.id] ?? []).includes(e.category)).slice(0, 2);
+        return (
+          <div className="rounded-3xl bg-white/[0.04] p-4 ring-1 ring-white/10" data-testid="story-links">
+            <h3 className="font-display text-lg font-semibold">Keep it</h3>
+            {outcome.first && intro.length > 0 && (
+              <p className="mt-1 flex items-start gap-2 text-sm text-white/80">
+                <span className="mt-0.5 text-gold-300">
+                  <NavIcon.cards size={16} />
+                </span>
+                {intro.map((c) => CONCEPT_BY_ID.get(c.id)?.name).join(", ")} {intro.length === 1 ? "has" : "have"} joined your review cards. You will be asked about {intro.length === 1 ? "it" : "them"} tomorrow and again at growing gaps.
+              </p>
+            )}
+            {lessons.length > 0 && (
+              <div className="mt-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-white/55">The ideas, in depth</p>
+                <div className="mt-1.5 flex flex-wrap gap-2">
+                  {lessons.map((l) => (
+                    <button
+                      key={l.id}
+                      onClick={() => {
+                        onClose();
+                        g.openAcademy("courses", l.id);
+                      }}
+                      className="rounded-2xl bg-white/[0.07] px-3 py-2 text-left text-sm ring-1 ring-white/15 transition hover:bg-white/15"
+                    >
+                      <span className="block font-semibold text-white">{l.title}</span>
+                      <span className="block text-xs text-white/60">Academy lesson on {l.concept.toLowerCase()}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {related.length > 0 && (
+              <div className="mt-3">
+                <p className="text-xs font-bold uppercase tracking-wider text-white/55">In the real news now</p>
+                <div className="mt-1.5 flex flex-wrap gap-2">
+                  {related.map((e) => (
+                    <button
+                      key={e.id}
+                      onClick={() => {
+                        onClose();
+                        g.go("map");
+                        g.openEvent(e.id);
+                      }}
+                      className="max-w-full rounded-2xl bg-white/[0.07] px-3 py-2 text-left text-sm font-semibold text-white ring-1 ring-white/15 transition hover:bg-white/15"
+                    >
+                      {e.title}
+                    </button>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-xs text-white/50">This crisis was a simulation. Those stories are reported events, with their sources.</p>
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       <div className="rounded-3xl bg-[#2a1d45] p-5 text-center ring-1 ring-[#c49bff]/30">
         <div className="text-[11px] font-bold uppercase tracking-widest text-[#dcc2ff]">Next time…</div>

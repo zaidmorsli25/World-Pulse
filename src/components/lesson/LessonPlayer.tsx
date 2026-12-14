@@ -3,6 +3,7 @@
 // Quick (about 1 minute) asks 1 quiz question, Standard asks 3, Deep asks all of them. Answers
 // are locked in on the server as they are given, so closing the lesson never loses progress and
 // reopening it resumes where the player stopped.
+import { chapterFor } from "@/lib/game/storyLinks";
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { AnswerPayload } from "@/lib/client/backend";
@@ -355,8 +356,14 @@ function LessonDone({
   onFullBriefing?: () => void;
   onDeeper?: (d: LessonDepth) => void;
 }) {
-  const { player, news } = useGame();
+  const { player, news, playChapter, openEvent } = useGame();
   const desk = DESKS_BY_ID.get(deskOf(e.category))!;
+  // not after a tragedy: a game about it would strike the wrong note
+  const apply = sensitive || e.focus === "us" ? null : chapterFor(player, e.category);
+  const onLeave = () => {
+    onContinue();
+    openEvent(null);
+  };
   const terms = (e.briefing.keyTerms ?? []).filter((k) => k.term && k.meaning).slice(0, 4);
   const practiceRight = Object.values(practice).filter(Boolean).length;
   const practiceTotal = Object.keys(practice).length;
@@ -437,6 +444,28 @@ function LessonDone({
             </span>
           </span>
           <NavIcon.chevron size={18} className="shrink-0 text-ocean-700" />
+        </button>
+      )}
+
+      {apply && (
+        <button
+          onClick={() => {
+            onLeave();
+            playChapter(apply.chapter.id);
+          }}
+          data-testid="apply-in-story"
+          className="mt-4 flex w-full items-center gap-3 rounded-3xl border-2 border-[#9b6bff]/50 bg-[#9b6bff]/[0.08] p-4 text-left transition hover:border-[#7c4ddb]"
+        >
+          <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-[#9b6bff] to-[#5a2fc2] text-white">
+            <NavIcon.story size={22} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-display font-semibold text-navy-900">Apply it: {apply.chapter.title}</span>
+            <span className="block text-sm text-navy-700">
+              {apply.played ? "Replay this Story Mode crisis with today's story in mind." : "A Story Mode crisis that turns on the same idea."} You play {apply.chapter.role.charAt(0).toLowerCase() + apply.chapter.role.slice(1)}. About {apply.chapter.minutes}.
+            </span>
+          </span>
+          <NavIcon.chevron size={18} className="shrink-0 text-[#5a2fc2]" />
         </button>
       )}
 

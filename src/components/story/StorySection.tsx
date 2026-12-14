@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ACTS, CHAPTERS } from "@/data/story";
 import { CLEARANCE, clearanceOf, CONCEPT_LEVEL_NAMES, conceptLevel, CONCEPTS, GOALS, TOOLS } from "@/data/story/concepts";
 import { chapterOpen, conceptPoints, nextChapter, storyOf } from "@/lib/game/story";
@@ -13,9 +13,16 @@ import { CrisisPlayer } from "./CrisisPlayer";
 type Tab = "campaign" | "concepts" | "toolkit";
 
 export function StorySection() {
-  const { player } = useGame();
+  const { player, pendingChapter, playChapter } = useGame();
   const [tab, setTab] = useState<Tab>("campaign");
   const [open, setOpen] = useState<string | null>(null);
+  // a crisis asked for from a news lesson opens as soon as this page is on screen
+  useEffect(() => {
+    if (!pendingChapter) return;
+    setTab("campaign");
+    setOpen(pendingChapter);
+    playChapter(null);
+  }, [pendingChapter, playChapter]);
   const story = storyOf(player);
   const pts = conceptPoints(story);
   const cl = clearanceOf(pts);
@@ -23,7 +30,7 @@ export function StorySection() {
     <DarkSection
       title="Story Mode · The Advisor's Chair"
       subtitle="Sit in the advisor's chair during real-style crises. Make the hard call, watch it ripple, then debrief."
-      actions={<span className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-gold-300 ring-1 ring-gold-400/30">🎖️ {cl.name}</span>}
+      actions={<span className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-gold-300 ring-1 ring-gold-400/30">Clearance: {cl.name}</span>}
     >
       <div className="sticky top-0 z-10 -mx-4 mb-4 bg-gradient-to-b from-[#0e1b31] via-[#0e1b31]/95 to-transparent px-4 pb-3 pt-1 sm:-mx-7 sm:px-7">
         <DarkTabs<Tab>
@@ -84,6 +91,7 @@ function Campaign({ onPlay }: { onPlay: (id: string) => void }) {
           </div>
           <Bar value={cl.progress} className="mt-2" />
           <p className="mt-2 text-xs text-white/60">{cl.next ? `${cl.next.at - pts} more to ${cl.next.name}. ${cl.next.perk}` : "Highest clearance reached."}</p>
+          <p className="mt-2 border-t border-white/10 pt-2 text-xs text-white/60">Clearance measures Story Mode alone. Everything you earn here also counts towards your one career rank, the weekly league and your desk mastery, the same as lessons and drills.</p>
           <div className="mt-3 flex gap-1">
             {CLEARANCE.map((c, i) => (
               <span key={c.name} title={c.name} className={`h-1.5 flex-1 rounded-full ${i <= cl.index ? "bg-gold-400" : "bg-white/10"}`} />

@@ -78,6 +78,9 @@ interface Ctx {
   openAcademy: (tab: AcademyTab, lessonId?: string | null) => void;
   lessonId: string | null;
   openLesson: (id: string | null) => void;
+  /** a Story Mode crisis asked for from elsewhere (a lesson's "apply it" link); the Story page opens it */
+  pendingChapter: string | null;
+  playChapter: (id: string | null) => void;
   /** Academy courses, loaded on first use */
   courses: PublicCourse[] | null;
   loadCourses: () => void;
@@ -126,6 +129,7 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
   const [settings, setSettings] = useSettings();
   const [section, setSection] = useState<Section>("map");
   const [openEventId, setOpenEventId] = useState<string | null>(null);
+  const [pendingChapter, setPendingChapter] = useState<string | null>(null);
   const [countryId, setCountryId] = useState<string | null>(null);
   const [figureId, setFigureId] = useState<string | null>(null);
   const [focusCountry, setFocusCountry] = useState<{ id: string; nonce: number } | null>(null);
@@ -342,6 +346,11 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
     openLesson: (id) => {
       if (id) sound.play("open");
       setLessonId(id);
+    },
+    pendingChapter,
+    playChapter: (id) => {
+      setPendingChapter(id);
+      if (id && section !== "story") go("story");
     },
     courses,
     loadCourses: () => {
