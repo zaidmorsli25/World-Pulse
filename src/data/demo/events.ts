@@ -216,7 +216,7 @@ const SPECS: DemoSpec[] = [
     involved: [
       { name: "Saudi Arabia", kind: "country", ref: "SAU", role: "Leading OPEC producer" },
       { name: "Russia", kind: "country", ref: "RUS", role: "Leading non-OPEC member of OPEC+" },
-      { name: "United Arab Emirates", kind: "country", ref: "ARE", role: "OPEC member" },
+      { name: "United Arab Emirates", kind: "country", ref: "ARE", role: "Major Gulf oil producer" },
       { name: "OPEC", kind: "organization", role: "Producer group" },
     ],
     whyItMatters: [

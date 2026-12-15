@@ -275,7 +275,7 @@ export const POWER: Course = {
       caseStudy: {
         title: "Israel and Spain, late 2026",
         paras: [
-          "Israel's October 2026 election left Benjamin Netanyahu's Likud and its allies with 53 seats, short of 61, while Arab-led parties won an unprecedented 19. President Isaac Herzog asked former army chief Gadi Eisenkot to form a government. Eisenkot aimed for a minority government with outside backing from Arab-led and ultra-Orthodox parties, but in early December his ally Naftali Bennett refused to join a government that relied on the Joint List, as BBC News reported. Netanyahu stayed on as caretaker prime minister during the talks.",
+          "Israel's October 2026 election left Benjamin Netanyahu's Likud and its allies with 53 seats, short of 61, while Arab-led parties won an unprecedented 19. President Isaac Herzog asked former army chief Gadi Eisenkot to form a government, and Netanyahu stayed on as caretaker prime minister during 6 weeks of talks. On 10 December 2026 Eisenkot's coalition won a confidence vote by 58 votes to 50 and took office as a minority government: the Arab-led parties are not in the cabinet, but their votes keep it alive. To topple it, Netanyahu would need 61 lawmakers to back an alternative government, BBC News reported, but a failed budget vote early in 2027 would bring it down automatically.",
           "In Spain's late-November 2026 election, the conservative People's Party won the most votes, about 32.5%, and Prime Minister Pedro Sánchez conceded. The People's Party's leader, Alberto Núñez Feijóo, can only reach a majority with the far-right Vox party, which won 16% and more than 50 seats, according to BBC News. The 2 parties already govern together in 4 regions, but disagree on issues such as migration and climate policy.",
         ],
       },
@@ -295,7 +295,7 @@ export const POWER: Course = {
         q("critical", "A headline the day after an election says a party \"won\" because it came first. What should an analyst check before saying who will govern?", ["Nothing: first place always governs", "Whether that party, with willing partners, can reach a majority of seats", "Only the turnout", "Whether the party leader gave a victory speech"], 1, "Coming first does not guarantee power; seat math and partners' red lines decide who governs."),
       ],
       exercise: {
-        prompt: "Pick Israel or Spain in late 2026 and explain what the leading candidate needs to form a government, and which party's choice could decide it.",
+        prompt: "Pick Israel or Spain in late 2026 and explain how the new or would-be government reaches a majority, and which party's choice could decide whether it survives.",
         concepts: [
           { label: "seat math", stems: ["seat", "majority", "61", "176", "number"] },
           { label: "a partner or kingmaker", stems: ["vox", "bennett", "joint list", "arab", "orthodox", "partner", "kingmaker", "ally", "allies"] },
