@@ -89,7 +89,7 @@ export const GUIDES: Guide[] = [
     players: [
       { name: "Donald Trump", role: "US president. Ordered the strikes with Israel, signed the June interim deal, then declared the ceasefire over in July. Wants the strait open and toll-free." },
       { name: "JD Vance", role: "US vice president, a lead voice in the summer negotiations." },
-      { name: "Benjamin Netanyahu", role: "Israel's prime minister. Co-launched the war and fights Iran's ally Hezbollah in Lebanon." },
+      { name: "Benjamin Netanyahu", role: "Israel's prime minister when the war began; he co-launched it and fought Iran's ally Hezbollah in Lebanon. He was replaced by Gadi Eisenkot on 10 December 2026." },
       { name: "Mojtaba Khamenei", role: "Iran's Supreme Leader since 8 March 2026, son of Ali Khamenei. Not seen in public since the war began." },
       { name: "Revolutionary Guards (IRGC)", role: "Iran's most powerful military force. Runs the attacks on shipping and on Gulf states." },
       { name: "Qatar and Pakistan", role: "The main mediators. Qatar is also a target: its gas plant was hit and it has been attacked again." },
@@ -365,8 +365,8 @@ export const GUIDES: Guide[] = [
   {
     id: "the-war-in-gaza-and-its-aftermath",
     title: "The war in Gaza and its aftermath",
-    dek: "How the 7 October attack led to a 2-year war, what the US-brokered ceasefire actually settled, why it has stalled on one question, and how Israel's search for a new government could shape what comes next.",
-    asOf: "2026-12-06",
+    dek: "How the 7 October attack led to a 2-year war, what the US-brokered ceasefire actually settled, why it has stalled on one question, and how Israel's new government could shape what comes next.",
+    asOf: "2026-12-15",
     minutes: 12,
     chapters: [
       {
@@ -401,14 +401,14 @@ export const GUIDES: Guide[] = [
       {
         heading: "Israel's politics and Gaza's future",
         paragraphs: [
-          "Israel held a general election in October 2026 that left no side with a majority. Benjamin Netanyahu stays on as caretaker prime minister while his main rival, former army chief Gadi Eisenkot, tries to build a coalition to replace him. The 28-day mandate Israel's president gave Eisenkot was due to run out on 6 December 2026, and he could ask for a 14-day extension. If nobody can form a government, Israel must hold another election within 90 days. A record 19 seats went to Arab-led parties, which recommended Eisenkot, and whether any government can rely on their support has become the central fight.",
-          "A change of government would not automatically change Israel's Gaza policy: the BBC notes that Eisenkot's stated position on Gaza during the campaign was broadly similar to Netanyahu's. But a new government could approach aid, Unrwa and the October 7 inquiry differently. The acting head of Unrwa told the BBC he hoped a new government would allow a 'reset', and coalition talks have touched on a state inquiry into the security failures of 7 October.",
+          "Israel held a general election in October 2026 that left no side with a majority. After 6 weeks of talks, former army chief Gadi Eisenkot won a Knesset confidence vote by 58 votes to 50 on 10 December 2026 and replaced Benjamin Netanyahu as prime minister. His coalition mixes secular and ultra-Orthodox, left, centrist and right-wing parties. It is a minority government: it survives because Arab-led parties, which won a record 19 seats, back it from outside the cabinet. Netanyahu, whose Likud is still the largest party, has vowed to bring it down.",
+          "The new government has promised a change of approach more than a reversal. Eisenkot backs the US-led 20-point peace plan and still vows to dismantle Hamas, and Israeli strikes in Gaza continued in his first days in office. But his coalition has dropped the previous government's talk of annexing the West Bank, promised to crack down on violent settlers, and on 14 December approved a state commission of inquiry into the 7 October attack and the war, something Netanyahu had long resisted. New foreign minister Yair Lapid called the suffering of Gaza's civilians a 'human tragedy', while saying a Palestinian state would not be set up in the coming years.",
         ],
       },
     ],
     players: [
-      { name: "Israel's government", role: "Led by Benjamin Netanyahu as caretaker prime minister until a new coalition is formed. Says Hamas must fully disarm before more troop withdrawals." },
-      { name: "Gadi Eisenkot", role: "Former Israeli army chief and leader of the Yashar party, trying to form a government to replace Netanyahu." },
+      { name: "Israel's government", role: "Led since 10 December 2026 by Prime Minister Gadi Eisenkot, a former army chief, in a minority coalition. Backs the US peace plan but says Hamas must be dismantled." },
+      { name: "Benjamin Netanyahu", role: "Israel's prime minister for most of the war, now leading the opposition from the largest party, Likud." },
       { name: "Hamas", role: "Armed Islamist group that led the 7 October attack and still controls the parts of Gaza Israeli troops do not hold. Agreed to give up governing and its weapons in stages, but has not disarmed." },
       { name: "Board of Peace", role: "US-led body set up to oversee Trump's Gaza peace plan, including disarmament and the handover to a transitional government." },
       { name: "International Stabilisation Force", role: "Planned force of foreign troops to keep security inside Gaza. Its first pilot deployment was approved by Israel in November 2026." },
@@ -424,7 +424,8 @@ export const GUIDES: Guide[] = [
       { term: "Caretaker government", meaning: "A government that stays in office after an election only until a new one is formed, usually without making big new decisions." },
     ],
     watch: [
-      "Whether Eisenkot forms a government, gets an extension, or Israel heads toward another election.",
+      "Whether Eisenkot's fragile coalition survives, especially the budget vote due early in 2027.",
+      "What the new 7 October state inquiry finds; an interim report is due within a year.",
       "Whether Hamas starts handing over weapons, and whether Israeli troops pull back further.",
       "How the first stabilisation force troops are received on the ground.",
       "How much aid and shelter material gets into Gaza as winter goes on.",
@@ -437,8 +438,101 @@ export const GUIDES: Guide[] = [
       { publication: "BBC News", headline: "New Israeli government is opportunity for reset, Unrwa chief tells BBC", url: "https://www.bbc.co.uk/news/articles/cm2l5pxvw0xlo" },
       { publication: "BBC News", headline: "Two staff killed in Israeli strike on Gaza medical clinic, MSF says", url: "https://www.bbc.co.uk/news/articles/cm5y10yydln3o" },
       { publication: "BBC News", headline: "Race to form new Israeli governing coalition hit by ultimatum", url: "https://www.bbc.co.uk/news/articles/cxr5g723j55ro" },
+      { publication: "BBC News", headline: "Gadi Eisenkot is Israel's new PM – how could it change the country?", url: "https://www.bbc.co.uk/news/articles/cw1mdyp0z55po" },
+      { publication: "BBC News", headline: "Israel's new cabinet approves inquiry into 7 October 2023 attack", url: "https://www.bbc.co.uk/news/articles/cm930evq1nv1o" },
+      { publication: "BBC News", headline: "Israel's new foreign minister Yair Lapid says suffering of Gazans is 'human tragedy'", url: "https://www.bbc.co.uk/news/articles/c6p9d3n7981ro" },
       { publication: "NPR", headline: "Israel's Netanyahu and Eisenkot meet to discuss forming unity government", url: "https://www.npr.org/2026/11/29/nx-s1-6057115/israels-netanyahu-and-eisenkot-meet-to-discuss-forming-unity-government" },
       { publication: "UN News", headline: "Security Council LIVE: First foreign troops cleared for Gaza as peace plan hangs in the balance", url: "https://news.un.org/en/story/2026/11/1168899" },
+    ],
+  },
+  {
+    id: "climate-change",
+    title: "Climate change: record heat and a world divided",
+    dek: "Why 2026 and 2027 are on course to break heat records, what the record-breaking El Niño has to do with it, why the COP31 climate summit collapsed, and how the energy contest between the US and China shapes what happens next.",
+    asOf: "2026-12-15",
+    minutes: 12,
+    chapters: [
+      {
+        heading: "The short version",
+        paragraphs: [
+          "The planet is heating up because burning coal, oil and gas releases carbon dioxide and other greenhouse gases, which trap heat in the atmosphere. Scientists measure warming against the 'pre-industrial' period, before humans started burning fossil fuels on a large scale in the 1800s. The 2015 Paris Agreement set a goal of holding warming well below 2C and trying to limit it to 1.5C, the level scientists link to avoiding the worst effects.",
+          "That goal is slipping away. 2026 is on course to be the hottest year on record, the UK's Met Office expects 2027 to be hotter still, and the world is on track for about 2.8C of warming by the end of the century, BBC News reported. At the same time, the annual UN climate summit, COP31 in Antalya, Turkey, ended in November 2026 without an agreement, in a world split over energy, money and trust.",
+        ],
+      },
+      {
+        heading: "Off the charts: the heat records",
+        paragraphs: [
+          "As COP31 opened on 9 November 2026, the US research group Berkeley Earth said it was 95% confident that 2026 would beat the record set in 2024. The UN's World Meteorological Organization (WMO), more cautious, said 2026 would be among the 4 warmest years on record. The EU's Copernicus climate service confirmed that October 2026 was the hottest October on record, and in December that November was the first month ever in which global temperatures averaged more than 2C above pre-industrial levels.",
+          "The Met Office forecasts that 2027 will average about 1.7C above pre-industrial levels, somewhere between 1.58C and 1.82C. That would be 0.15C above the 2024 record. It may sound small, but for the whole planet over a whole year it is a huge jump: annual records usually rise by about a tenth of that. The scientist who leads the forecast said some colleagues were 'truly shocked'.",
+          "The heat is already costing lives. BBC News reported wildfires across Europe, a sudden glacier collapse in Nepal that killed more than 1,000 people, and an estimated 5,258 deaths linked to hot weather in England in summer 2026, by far the highest since monitoring began in 2016.",
+        ],
+      },
+      {
+        heading: "El Niño: the natural swing on top of the trend",
+        paragraphs: [
+          "Part of the extra heat comes from El Niño, a natural pattern in the Pacific Ocean. Normally, trade winds push warm surface water west towards Asia, and colder water rises in the east, off South America. Every 2 to 7 years those winds weaken or reverse, warm water sloshes back east, and the ocean releases heat into the atmosphere. Its cooler opposite is called La Niña. The name, Spanish for 'the Christ Child', comes from Peruvian fishermen who noticed the warming peaked around Christmas.",
+          "The 2026 El Niño is, by some measures, the strongest in decades and possibly centuries. Sea surface temperatures in the main monitoring area of the Pacific have topped 30C for the first time on record, more than 3C above average. It is expected to peak around the turn of the year and could last until mid-2027. It has already fuelled fires in Indonesia and drought in Central America, where wells and rivers have run dry.",
+          "A helpful way to picture it: if El Niño is a jump on a trampoline, global warming raises the trampoline. The same jump now reaches higher. The WMO notes that El Niño does not add new heat to the planet; it releases heat stored in the oceans, which have absorbed about 90% of the extra heat trapped by greenhouse gases. As the WMO's chief put it, there is simply more heat available to release.",
+          "Scientists disagree about one big question: is climate change making El Niño itself stronger? The WMO's official position is that there is no evidence it changes how often or how strongly El Niño happens. But studies of ancient corals in the Galápagos suggest El Niño swings over the past 40 years have been much stronger than before 1850, and some climate models agree. Other researchers say the modern record holds too few strong events to be sure. This is a good example of science that is still open, and worth reading carefully.",
+        ],
+      },
+      {
+        heading: "Why COP31 collapsed",
+        paragraphs: [
+          "A COP, or 'Conference of the Parties', is the yearly UN summit where almost every country negotiates climate action. Decisions are made by consensus, which means any country can block a deal. At COP28 in Dubai in 2023, countries agreed for the first time to 'transition away from fossil fuels'.",
+          "In Antalya the draft deal, the 'Antalya Pact', did not mention fossil fuels at all. About 130 governments, roughly 2 in 3 of those present, demanded explicit language on moving away from them, arguing that without it the new deal would weaken the Dubai promise. Oil producers refused. A Saudi negotiator speaking for the 22 Arab League countries said they had caused less than 2% of historical emissions, and Russia said it could not accept any wording on fossil fuels. Australia's Chris Bowen, who led the negotiations, blamed 'the most complicated and fraught geopolitical environment in living memory'. The talks ended with no agreement.",
+          "Money was the second fault line. Developing countries say they are asked to pay for damage they did little to cause, and that much of the 'climate finance' rich countries provide comes as loans that must be repaid rather than grants. The EU had ruled out major new funding before the talks began. After the collapse, the UN's climate chief Simon Stiell said the process needed to 'improve, modernise and reform'. Some governments want majority voting when consensus fails; others want willing countries to make their own deals. The counter-argument is that consensus protects smaller and poorer nations from being overruled by the powerful.",
+        ],
+      },
+      {
+        heading: "Molecules or electrons: the energy contest",
+        paragraphs: [
+          "Behind the summit sits a contest between the world's 2 energy superpowers. The US, which had no official delegation in Antalya because President Donald Trump rejects the UN climate process, is betting on oil and gas: pumping record volumes and pressing allies to buy them. China is betting on electricity: making most of the world's solar panels, batteries and electric cars. During COP31, Trump, China's Xi Jinping and Russia's Vladimir Putin issued a joint declaration in Shenzhen that included a pledge to increase supplies of refined petroleum products.",
+          "Other countries are caught between the two. The 2026 war with Iran, which effectively closed the Strait of Hormuz, sent oil and gas prices soaring, and many governments now put energy bills first. Canada's Prime Minister Mark Carney admitted in December that Canada will miss its 2030 goal, cutting emissions by about 25% instead of up to 45%, while passing a law to fast-track big projects such as pipelines. The UK approved a new North Sea gas field and must decide on Rosebank, its largest undeveloped oil field.",
+          "Yet the shift to clean energy keeps moving. The cost of power from new solar farms fell by 90% between 2010 and 2024, and from onshore wind by 70%, according to the International Renewable Energy Agency, though inflation and higher interest rates have pushed costs back up recently. The International Energy Agency expects growth in renewable capacity over the next 6 years to be 57% greater than in the previous period. For countries that import fuel, home-grown wind and solar also mean less exposure to wars far away. The problem, as BBC News put it, is that the transition is not moving nearly fast enough for the climate.",
+        ],
+      },
+      {
+        heading: "How to read climate news like an analyst",
+        paragraphs: [
+          "Separate the trend from the swing: a hot year driven partly by El Niño does not mean warming has 'sped up' for good, and a cooler La Niña year does not mean it has stopped. Look at the long-term line. Check the baseline: '1.7C' means above pre-industrial levels, not above last year. And when a summit 'fails', ask what actually changed on the ground: national laws, investment and prices often matter more than the final text.",
+        ],
+      },
+    ],
+    players: [
+      { name: "UN climate body (UNFCCC)", role: "Runs the yearly COP talks. Its chief, Simon Stiell, wants to reform the process after COP31's collapse." },
+      { name: "Turkey and Australia", role: "Hosted and co-led COP31. Turkey's environment minister Murat Kurum was summit president; Australia's Chris Bowen led the negotiations." },
+      { name: "European Union", role: "Pushed for explicit wording on moving away from fossil fuels, but ruled out major new climate funding." },
+      { name: "Saudi Arabia and the Arab League group", role: "Oil producers who blocked fossil fuel wording, arguing rich industrialised nations bear most responsibility for past emissions." },
+      { name: "Russia", role: "Major oil and gas exporter that refused any fossil fuel wording and attacked Europe over climate finance." },
+      { name: "United States", role: "Sent no official delegation to COP31. Under President Trump it rejects the UN climate process and is expanding oil and gas production." },
+      { name: "China", role: "The largest maker of solar panels, batteries and electric cars, and the biggest source of new renewable power worldwide." },
+      { name: "World Meteorological Organization (WMO)", role: "The UN's weather and climate agency, which tracks temperature records and El Niño." },
+    ],
+    terms: [
+      { term: "Greenhouse gas", meaning: "A gas, such as carbon dioxide or methane, that traps heat in the atmosphere. Burning fossil fuels is the main source." },
+      { term: "Pre-industrial levels", meaning: "The climate before large-scale fossil fuel burning began in the 1800s, used as the baseline for measuring warming." },
+      { term: "Paris Agreement", meaning: "The 2015 deal in which nearly every country agreed to hold warming well below 2C and try to limit it to 1.5C." },
+      { term: "COP", meaning: "The 'Conference of the Parties', the yearly UN climate summit. Decisions need consensus." },
+      { term: "El Niño and La Niña", meaning: "Natural swings in Pacific Ocean temperatures every few years. El Niño warms the planet for a while; La Niña cools it." },
+      { term: "Climate finance", meaning: "Money from richer countries to help poorer ones cut emissions and adapt to a hotter world." },
+      { term: "Adaptation", meaning: "Preparing for climate impacts that can no longer be avoided, such as flood defences or heat-resistant crops." },
+      { term: "Electrification", meaning: "Switching energy uses such as cars and heating from burning fuel to electricity, ideally from clean sources." },
+    ],
+    watch: [
+      "How strong El Niño gets at its peak around the new year, and whether 2027 breaks the record as forecast.",
+      "Whether the UN changes how COP decisions are made after the Antalya collapse.",
+      "Energy prices this winter, and whether governments keep choosing bills over climate targets.",
+      "The UK's decision on the Rosebank oil field, and Canada's fast-track projects law in its Senate.",
+      "Whether a switch from El Niño to La Niña during 2027 brings a short pause in record heat.",
+    ],
+    sources: [
+      { publication: "BBC News", headline: "El Niño pushes world towards record heat as COP31 opens", url: "https://www.bbc.co.uk/news/articles/c6pvgg7mdvdvo" },
+      { publication: "BBC News", headline: "What failure of COP31 reveals about a divided world", url: "https://www.bbc.co.uk/news/articles/cky970n83rvjo" },
+      { publication: "BBC News", headline: "Why this super El Niño is raising new questions about our changing climate", url: "https://www.bbc.co.uk/news/articles/cv36g2y2pl0po" },
+      { publication: "BBC News", headline: "Why Met Office scientists 'truly shocked' by record 2027 heat forecast", url: "https://www.bbc.co.uk/news/articles/cmp3v6yr055no" },
+      { publication: "BBC News", headline: "The superpower battle over energy, and the impact on your bills", url: "https://www.bbc.co.uk/news/articles/cw62y2z53pg1o" },
+      { publication: "BBC News", headline: "Carney admits Canada will miss climate targets as major projects Bill C-39 passes in the House", url: "https://www.bbc.co.uk/news/articles/cmdx1jkl51wlo" },
     ],
   },
 ];
