@@ -7,7 +7,9 @@
  * production with `npm run refresh:reference`. Countries without a curated profile still show
  * the openly licensed basics (capital, region, languages, currencies, area) from world-countries.
  */
-import { VERIFIED_AS_OF } from "./figures";
+import { verifiedRangeLabel } from "./figures";
+
+const shortDay = (day: string) => new Date(`${day}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 export interface CountryProfile {
   population: number; // people
@@ -21,7 +23,7 @@ export interface CountryProfile {
   note?: string;
 }
 
-export const PROFILE_DATA_NOTE = `Population and GDP are rounded 2024 estimates (UN, IMF). Leadership verified as of ${VERIFIED_AS_OF}.`;
+export const PROFILE_DATA_NOTE = `Population and GDP are rounded 2024 estimates (UN, IMF). Leadership checked ${verifiedRangeLabel(shortDay)}.`;
 
 const p = (x: CountryProfile) => x;
 
