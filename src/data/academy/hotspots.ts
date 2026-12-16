@@ -341,7 +341,7 @@ export const HOTSPOTS: Course = {
           heading: "January 2026 and the interim government",
           paras: [
             "On 3 January 2026, after months of US military build-up in the Caribbean and strikes on boats the US accused of carrying drugs, US forces seized Maduro in Caracas and flew him to New York, where he faces drug-trafficking and narco-terrorism charges. He has pleaded not guilty. Brazil's President Lula called the raid an \"extremely dangerous precedent\".",
-            "Maduro's vice president, Delcy Rodríguez, became interim president. Her government has worked closely with Washington, including an oil deal on terms favourable to the US, and has held talks with parts of the opposition on a \"route map\" toward democracy. Machado returned from exile in October 2026 and González in December 2026; no election date has been set.",
+            "Maduro's vice president, Delcy Rodríguez, became interim president. Her government has worked closely with Washington, including an oil deal on terms favourable to the US, and has held talks with parts of the opposition on a \"route map\" toward democracy. Machado returned from exile in October 2026 and González in December 2026. In November the National Assembly said it would repeal a law barring opposition figures from public office, and in December Rodríguez pardoned about 1,000 people held over political protests, a step the US welcomed. No election date has been set.",
           ],
         },
       ],

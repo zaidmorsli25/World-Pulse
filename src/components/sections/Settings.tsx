@@ -1,5 +1,5 @@
 "use client";
-import { VERIFIED_AS_OF } from "@/data/figures";
+import { verifiedRangeLabel } from "@/data/figures";
 import { AMBIENCES, MUSIC_TRACKS, sound } from "@/lib/client/sound";
 import { useState } from "react";
 import { DESKS } from "@/lib/game/desks";
@@ -301,7 +301,7 @@ export function SettingsSection() {
             </p>
             <p>Live briefings are summaries of reporting from BBC News, NPR, The New York Times, The Wall Street Journal, Bloomberg, Reuters, the Associated Press, CBC News and UN News. Each briefing links to the original articles. WorldPulse never republishes full articles and does not bypass paywalls.</p>
             <p>Demo scenarios are fictional and are labelled as such everywhere they appear.</p>
-            <p>Political figure details were last verified on {fmtDay(VERIFIED_AS_OF)}. Officeholders change, so check the linked sources for the latest.</p>
+            <p>Political figure profiles were checked {verifiedRangeLabel(fmtDay)}, and each profile shows its own date. Officeholders change, so check the linked sources for the latest.</p>
             <p className="text-xs text-navy-700/70">Map data: Natural Earth (public domain). Country facts: world-countries (ODbL). Borders and names shown do not imply endorsement of any territorial claim.</p>
           </div>
         </Card>

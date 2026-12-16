@@ -191,6 +191,70 @@ export const DIPLOMACY: Course = {
       },
     },
     {
+      id: "dip-g20-miami",
+      title: "The G20 in Miami: One Summit, Many Rifts",
+      minutes: 8,
+      hook: "20 of the world's biggest economies met at a Florida golf resort in December 2026. The final statement never mentioned the war that dominated the talks.",
+      sections: [
+        {
+          heading: "What the G20 is for",
+          paras: [
+            "The G20 began in 1999 as a meeting of finance ministers and central bankers after the Asian financial crisis. During the 2008 global financial crisis it was raised to a summit of leaders, and it became the main place where large rich and emerging economies coordinate on growth, debt, trade and financial rules.",
+            "There is no permanent headquarters or staff. The presidency rotates each year, and the host country sets the agenda, picks guest countries and runs the summit. That gives the host real power over what gets discussed and how the meeting looks.",
+          ],
+        },
+        {
+          heading: "The 2026 summit",
+          paras: [
+            "The US held the presidency in 2026, and President Trump hosted the summit at his own golf resort in Doral, near Miami, with a dinner at his Mar-a-Lago residence. Leaders of the member economies and 16 guest countries discussed trade, energy and artificial intelligence.",
+            "Russia's President Putin did not attend, but he addressed the leaders by video, called for sanctions on Russia to be lifted and said the war in Ukraine was \"not an invasion\". Russia had largely been kept away from such gatherings since its 2022 invasion, and Putin has not attended a G20 summit in person since 2019. Ukraine's President Zelensky was not invited.",
+            "The leaders of the UK, France, Germany and Canada answered that Russia started the war and Putin alone could end it. Trump called himself a neutral party, said it \"takes two to tango\" and that he believed Putin wanted a deal more than Zelensky did. The final G20 declaration left Ukraine out entirely, which France's President Macron said he regretted.",
+          ],
+        },
+        {
+          heading: "Deals on the sidelines",
+          paras: [
+            "Much of a summit's business happens in side meetings. In Miami the US signed interim trade agreements with India and Vietnam. The India deal aims to lift trade between the 2 countries to $500 billion a year by 2030, while India kept protections for farm products such as dairy and corn. Vietnam agreed to cut tariffs on most US goods and to buy US farm products and Boeing planes.",
+            "Trump and China's President Xi Jinping also met for the 4th time in 2026. Their main open issue was a trade truce due to expire on 10 January 2027, alongside disputes over chip export rules, critical minerals and Taiwan. The UK takes over the G20 presidency next and will host the 2027 summit in Manchester.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "When a summit statement goes quiet",
+        paras: [
+          "G20 declarations are agreed by consensus, so every member, including Russia, can block wording it dislikes. In 2022 and 2023 hosts in Indonesia and India spent days finding compromise language on Ukraine. In 2026 the declaration left the war out.",
+          "For an analyst, the silence is information. It shows the members could not, or chose not to, agree on any words about the war, and it explains why European leaders voiced their criticism separately, in their own speeches and statements.",
+        ],
+      },
+      keyTerms: [
+        { term: "G20 presidency", meaning: "The 1-year role of hosting the G20, which lets a country set the agenda and invite guests." },
+        { term: "Consensus", meaning: "A decision rule where a text is adopted only if no member objects, giving each member a practical veto." },
+        { term: "Sidelines", meaning: "Meetings between leaders held next to the main summit, where many bilateral deals are done." },
+        { term: "Trade truce", meaning: "A temporary pause in raising tariffs while 2 countries keep negotiating." },
+      ],
+      takeaways: [
+        "The G20 rotates its presidency, and the host shapes the agenda, the guest list and the tone.",
+        "The 2026 Miami summit exposed a split between the US and European allies over Russia and Ukraine.",
+        "What a declaration leaves out can matter as much as what it says.",
+      ],
+      questions: [
+        q("recall", "Why did the G20 first become a summit of leaders rather than finance ministers?", ["The 2008 global financial crisis", "The end of the Cold War in 1991", "Russia's suspension from the G8 in 2014", "The founding of the UN in 1945"], 0, "The G20 started in 1999 for finance ministers and was raised to leaders' level during the 2008 financial crisis."),
+        q("recall", "What did the final declaration of the 2026 G20 summit say about the war in Ukraine?", ["It condemned Russia's invasion", "It called for a ceasefire within 30 days", "It praised Ukraine's peace plan", "It did not mention Ukraine at all"], 3, "The declaration left Ukraine out, which Macron said he regretted."),
+        q("inference", "Why could Russia shape a G20 declaration even though Putin only appeared by video?", ["Russia holds the G20 presidency", "Declarations need consensus, so any member can block wording it rejects", "Video speeches count double", "Russia funds the G20's staff"], 1, "Because texts are agreed by consensus, every member, Russia included, has a practical veto over the wording."),
+        q("inference", "Which power of the host country does the 2026 summit show most clearly?", ["Writing other countries' laws", "Choosing the venue, the guests and the tone of the meeting", "Removing members from the G20", "Setting tariffs for all members"], 1, "The host picked its own resort, left Zelensky out and chose a deal-making tone; it cannot change members' laws or tariffs."),
+        q("critical", "A headline says \"G20 united after Miami summit\" because a declaration was agreed. What is the most careful reading?", ["Agree: a declaration means full agreement", "Check what the declaration left out and what leaders said separately", "Assume the declaration is fake", "Ignore the summit because Putin was not there in person"], 1, "A consensus text can hide deep divisions; leaving Ukraine out and the separate European criticism show the split."),
+      ],
+      exercise: {
+        prompt: "You brief a European foreign minister after the Miami summit. Explain what the missing Ukraine wording means, and name 1 thing from the summit you would watch in early 2027.",
+        concepts: [
+          { label: "the missing wording or consensus", stems: ["consensus", "omit", "left out", "silen", "missing", "wording", "declaration"] },
+          { label: "the US and Europe split", stems: ["split", "divi", "europ", "ally", "allies", "rift", "neutral"] },
+          { label: "something to watch", stems: ["truce", "10 january", "china", "india", "vietnam", "trade", "manchester", "uk presidency", "putin", "zelensky"] },
+        ],
+        minWords: 45,
+      },
+    },
+    {
       id: "dip-treaties",
       title: "How Treaties Are Made and Unmade",
       minutes: 7,

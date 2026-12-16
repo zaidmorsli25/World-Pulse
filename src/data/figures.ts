@@ -199,6 +199,18 @@ export const FIGURES: Figure[] = [
 export const FIGURES_BY_ID = new Map(FIGURES.map((x) => [x.id, x]));
 export const FIGURE_IDS = new Set(FIGURES.map((x) => x.id));
 
+/** Oldest and newest per-profile check dates; profiles are re-verified one by one as news changes them. */
+export function verifiedRange(figs: Pick<Figure, "verifiedAsOf">[] = FIGURES): { oldest: string; newest: string } {
+  const days = figs.map((x) => x.verifiedAsOf).sort();
+  return { oldest: days[0] ?? VERIFIED_AS_OF, newest: days[days.length - 1] ?? VERIFIED_AS_OF };
+}
+
+export const VERIFIED_RANGE = verifiedRange();
+/** "Nov 27" style label for the range, e.g. "from Nov 27 to Dec 15", or "on Nov 27" when all match. */
+export function verifiedRangeLabel(fmt: (day: string) => string, r = VERIFIED_RANGE): string {
+  return r.oldest === r.newest ? `on ${fmt(r.oldest)}` : `from ${fmt(r.oldest)} to ${fmt(r.newest)}`;
+}
+
 export const ROLE_LABEL: Record<FigureRole, string> = {
   head_of_state: "Head of state",
   head_of_government: "Head of government",

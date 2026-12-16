@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { FIGURES, ROLE_LABEL, VERIFIED_AS_OF, type FigureRole } from "@/data/figures";
+import { FIGURES, ROLE_LABEL, verifiedRangeLabel, type FigureRole } from "@/data/figures";
 import { COUNTRY_BY_ID } from "@/lib/client/world";
 import { FigureBadge } from "../figures/FigureBadge";
 import { useGame } from "../game/GameProvider";
@@ -43,7 +43,7 @@ export function FiguresSection() {
   }, [q, group]);
 
   return (
-    <SectionPanel title="Political Figures" subtitle={`${FIGURES.length} leaders, officials and business figures · verified as of ${fmtDay(VERIFIED_AS_OF)} · ${player.figuresViewed.length} profiles opened`}>
+    <SectionPanel title="Political Figures" subtitle={`${FIGURES.length} leaders, officials and business figures · checked ${verifiedRangeLabel(fmtDay)} · ${player.figuresViewed.length} profiles opened`}>
       <div className="mb-4 flex flex-wrap items-center gap-3 rounded-3xl bg-gradient-to-br from-navy-800 to-navy-700 p-4 text-white">
         <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-gold-300">
           <NavIcon.figures size={26} />
