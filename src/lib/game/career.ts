@@ -194,10 +194,11 @@ export const LESSON_REWARDS: Record<"recall" | "inference" | "critical", { coins
 export const LESSON_PERFECT = { coins: 25, xp: 20 };
 export const COURSE_COMPLETE = { coins: 150, xp: 120 };
 
-/** A lesson is open once the one before it in the course has been completed. */
-export function lessonOpen(p: PlayerState, course: Pick<Course, "lessons">, lessonId: string): boolean {
+/** A lesson is open once the one before it in the course has been completed; lessons on current news are always open. */
+export function lessonOpen(p: PlayerState, course: { lessons: Pick<Course["lessons"][number], "id" | "timely">[] }, lessonId: string): boolean {
   const i = course.lessons.findIndex((l) => l.id === lessonId);
   if (i <= 0) return i === 0;
+  if (course.lessons[i].timely) return true;
   return !!p.career?.lessons[course.lessons[i - 1].id];
 }
 
