@@ -38,6 +38,11 @@ export interface Lesson {
   takeaways: string[];
   questions: LessonQuestion[];
   exercise?: Exercise;
+  /**
+   * Set on lessons about a current storyline (YYYY-MM-DD of the news they cover). Such lessons
+   * open without finishing earlier lessons in the course, so news stays readable while it is news.
+   */
+  timely?: string;
 }
 
 export interface Course {

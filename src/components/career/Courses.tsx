@@ -139,7 +139,7 @@ function CourseView({ course, onBack }: { course: PublicCourse; onBack: () => vo
         <ol className="space-y-2">
           {course.lessons.map((l, i) => {
             const rec = c.lessons[l.id];
-            const locked = i > 0 && !c.lessons[course.lessons[i - 1].id];
+            const locked = i > 0 && !l.timely && !c.lessons[course.lessons[i - 1].id];
             return (
               <li key={l.id}>
                 <button disabled={locked} onClick={() => g.openLesson(l.id)} className={`flex w-full items-center gap-3 rounded-2xl p-3 text-left ring-1 transition ${locked ? "bg-white/[0.02] opacity-50 ring-white/5" : "bg-white/[0.05] ring-white/10 hover:bg-white/10"}`}>
@@ -147,7 +147,10 @@ function CourseView({ course, onBack }: { course: PublicCourse; onBack: () => vo
                     {rec ? "✓" : locked ? <NavIcon.lock size={16} /> : i + 1}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{l.title}</span>
+                    <span className="block font-semibold">
+                      {l.title}
+                      {l.timely && !rec && <span className="ml-2 inline-block rounded-full bg-gold-300/20 px-2 py-0.5 align-middle text-[10px] font-bold uppercase tracking-wide text-gold-300">In the news</span>}
+                    </span>
                     <span className="block text-xs text-white/55">
                       {l.minutes} min read · {l.questions.length} questions{l.exercise ? " · written exercise" : ""}
                     </span>

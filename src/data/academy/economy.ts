@@ -305,5 +305,82 @@ export const ECONOMY: Course = {
         minWords: 45,
       },
     },
+    {
+      id: "eco-india-trade-pivot",
+      timely: "2026-12-16",
+      title: "India's Trade Pivot: 3 Deals in 1 Week",
+      minutes: 8,
+      hook: "In December 2026 India closed trade deals with Canada, the US and the EU within days. For decades it had been one of the world's most reluctant free traders.",
+      sections: [
+        {
+          heading: "Why India used to say no",
+          paras: [
+            "India has long protected its farmers and small manufacturers with high import tariffs. Hundreds of millions of people depend on farming, so cheap imported food is politically explosive.",
+            "In 2019, after 7 years of talks, India walked away from the Regional Comprehensive Economic Partnership (RCEP), a giant Asia-Pacific trade pact that includes China. Its main fear was a flood of cheaper Chinese goods. That decision cemented India's image as a country that would rather stay out of big trade deals.",
+          ],
+        },
+        {
+          heading: "3 deals, 3 different kinds",
+          paras: [
+            "Not every \"trade deal\" is the same thing. Analysts sort them by how much each side actually gives up, and India's 3 December deals show the range.",
+          ],
+          bullets: [
+            "Canada (talks concluded 12 December, not yet signed): a Comprehensive Economic Partnership Agreement that would cut or remove tariffs on 95% of goods and services traded, aiming for C$70 billion in trade by 2030. It also repairs ties that froze after allegations that Indian government agents were linked to the 2023 killing of a Sikh separatist leader on Canadian soil.",
+            "United States (signed at the G20 in Miami): a first-phase deal in which India lowers its regular tariffs on US goods and plans to buy $500 billion of American goods, including energy and Boeing aircraft, over 5 years. In return the US eases its extra, punitive tariffs; a proposed 17% rate on Indian goods, instead of 25%, is due to be settled in early 2027.",
+            "European Union (signed in Brussels on 16 December): a full free trade agreement nearly 2 decades in the making, which still needs the European Parliament's approval.",
+          ],
+        },
+        {
+          heading: "Inside the EU deal",
+          paras: [
+            "Together, India and the EU's 27 members cover nearly 2 billion people, about a quarter of world GDP and a third of world trade. The deal frees trade on over 96% of EU exports to India and 99% of Indian exports to the EU. European Commission President Ursula von der Leyen called it the \"mother of all deals\".",
+            "Each side opened something sensitive. India agreed to let in up to 175,000 European cars a year at lower duties, rising to 300,000 by the 14th year, and to cut duties on premium wine from 150% to 20%. A quota of 100,000 tonnes of European apples worries growers in Kashmir and Himachal Pradesh. India gains cheaper access for clothes, shoes and other labour-heavy goods, where it competes with China and Bangladesh.",
+            "The 2 economies mostly complement each other: India sells phones, garments, medicines and diamonds; Europe sells advanced machinery, aircraft and chemicals. That makes the deal less painful than one between direct rivals.",
+          ],
+        },
+        {
+          heading: "Why a signed deal is only half the story",
+          paras: [
+            "About 55% of India's exports already entered the EU duty-free, so fewer than half gain directly from the new tariff cuts. Indian firms must still meet strict EU rules, such as pesticide limits on rice and tea and the EU's carbon border levy (CBAM), which charges importers for the carbon emitted making goods like steel.",
+            "India's companies use only about 25% of the trade agreements available to them, compared with 70 to 80% in rich economies, because the paperwork can cost more than the tariff saving. Politics also lingers. India's continued purchases of Russian oil still cause friction with European governments, and European Council President António Costa said India had \"an important role to play\" in pushing Russia to end its war.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "Hedging, not choosing a side",
+        paras: [
+          "Prime Minister Narendra Modi said the world needs \"not new blocs, but new partnerships\" that strengthen \"the strategic autonomy of nations\". Strategic autonomy is India's long-standing idea of keeping good ties with several powers without fully joining any camp.",
+          "The 3 deals fit that idea. As US tariffs and China's grip on key supply chains push countries to spread their risks, India is binding itself to the US, Europe and Canada at once while keeping its relationship with Russia. An analyst should read these deals as insurance against any single partner, not as India picking the West over everyone else.",
+        ],
+      },
+      keyTerms: [
+        { term: "Free trade agreement (FTA)", meaning: "A treaty in which 2 or more economies cut tariffs and other barriers on most of the trade between them." },
+        { term: "MFN tariff", meaning: "A country's standard import duty, charged to every WTO member without a special deal (\"most-favoured nation\")." },
+        { term: "Tariff-rate quota", meaning: "A set amount of a good that can enter at a low duty each year; anything above it pays the full rate." },
+        { term: "Utilisation rate", meaning: "The share of eligible trade that actually claims a trade deal's lower tariffs." },
+        { term: "Strategic autonomy", meaning: "India's policy of keeping ties with several major powers without joining any one bloc." },
+      ],
+      takeaways: [
+        "India moved from trade-deal sceptic to deal-maker, closing pacts with Canada, the US and the EU in 1 week of December 2026.",
+        "Deals differ: the EU pact is a full FTA, while the US deal mainly trades Indian tariff cuts and purchases for relief from extra US tariffs.",
+        "Gains depend on rules, paperwork and politics after signing, not just on the tariff headline.",
+      ],
+      questions: [
+        q("recall", "Which big Asia-Pacific trade pact did India walk away from in 2019, fearing cheap Chinese imports?", ["RCEP", "NAFTA", "The WTO", "BRICS"], 0, "India left the Regional Comprehensive Economic Partnership after 7 years of talks."),
+        q("recall", "How does India's 2026 deal with the EU treat European cars?", ["It bans them", "It lets a yearly quota in at lower duties, rising from 175,000 to 300,000 cars", "It removes all car duties at once", "It only covers electric cars"], 1, "A tariff-rate quota opens the market step by step while protecting local carmakers."),
+        q("inference", "Why do analysts call the US deal one-sided compared with the EU deal?", ["The US cut its standard tariffs to zero", "India cuts its regular tariffs while the US mainly eases extra, punitive tariffs", "The US must buy $500 billion of Indian goods", "India gets no access to the US market"], 1, "In a normal FTA both sides cut regular (MFN) tariffs; here the US mostly offers relief from penalties it had added."),
+        q("inference", "Only about 25% of India's eligible trade uses its trade agreements. What does that suggest?", ["The deals are illegal", "Paperwork and rules can outweigh tariff savings, so signed deals may deliver less than headlines say", "Indian firms export nothing", "Tariffs don't matter at all"], 1, "A low utilisation rate means many firms skip the deal's benefits because compliance costs too much."),
+        q("critical", "A commentator says the 3 deals prove India has joined a Western bloc against Russia and China. What is the strongest reply?", ["Agree: trade deals are alliances", "India frames them as partnerships for strategic autonomy and still buys Russian oil despite European pressure, so they look more like hedging", "India has cut all ties with Russia", "The deals were never signed"], 1, "Modi spoke of partnerships, not blocs, and India's Russian oil purchases still cause friction with Europe: hedging, not choosing a side."),
+      ],
+      exercise: {
+        prompt: "You advise a European car maker or an Indian clothing exporter. Explain what the EU-India deal changes for your company and name 1 obstacle that could stop you benefiting.",
+        concepts: [
+          { label: "a tariff change or quota", stems: ["tariff", "duty", "duties", "quota", "175,000", "300,000", "cheaper"] },
+          { label: "a product or market", stems: ["car", "vehicle", "garment", "cloth", "apparel", "textile", "export", "market"] },
+          { label: "an obstacle after signing", stems: ["rule", "standard", "paperwork", "cbam", "carbon", "parliament", "approv", "complian", "utilis", "utiliz"] },
+        ],
+        minWords: 45,
+      },
+    },
   ],
 };

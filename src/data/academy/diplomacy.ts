@@ -192,6 +192,7 @@ export const DIPLOMACY: Course = {
     },
     {
       id: "dip-g20-miami",
+      timely: "2026-12-16",
       title: "The G20 in Miami: One Summit, Many Rifts",
       minutes: 8,
       hook: "20 of the world's biggest economies met at a Florida golf resort in December 2026. The final statement never mentioned the war that dominated the talks.",
