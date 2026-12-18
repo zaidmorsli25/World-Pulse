@@ -304,5 +304,72 @@ export const POWER: Course = {
         minWords: 45,
       },
     },
+    {
+      id: "pow-impeachment-philippines",
+      timely: "2026-12-17",
+      title: "Impeachment: How the Philippines Removed Its Vice-President",
+      minutes: 9,
+      hook: "On 17 December 2026 the Philippine Senate convicted Vice-President Sara Duterte, the early frontrunner for the 2028 presidential race, and banned her from public office for life. Impeachment is how democracies remove officials between elections, and it is never only about the law.",
+      sections: [
+        {
+          heading: "How impeachment works",
+          paras: [
+            "Impeachment is a process for removing a sitting official, such as a president, vice-president or judge, before their term ends. In many presidential systems it has 2 steps: the lower house of the legislature impeaches, which works like an indictment, and the upper house then holds a trial and decides whether to convict.",
+            "The Philippines copied this model from the United States. Its House of Representatives brings the charges, and its 24-member Senate sits as an impeachment court. Conviction needs a two-thirds vote. There is no appeal, and the penalty is removal from office plus a ban on holding any public office again.",
+            "Because the judges are elected politicians, impeachment sits between law and politics. Supporters of a convicted official often call it persecution, while their opponents call it accountability. Analysts look at both the evidence and the vote counts.",
+          ],
+        },
+        {
+          heading: "From running mates to rivals",
+          paras: [
+            "Sara Duterte is the eldest daughter of former President Rodrigo Duterte. In 2022 she ran as the vice-presidential partner of Ferdinand Marcos Jr., the son of another powerful political family, and their joint ticket won by a landslide. In the Philippines the president and vice-president are elected separately, so a vice-president has their own mandate: about 32 million people voted for her.",
+            "The alliance soon fell apart. She served as education secretary, then resigned from the cabinet in 2024. In November 2024 she said in a livestream that she had arranged for Marcos to be killed if she were killed, remarks she later called a misinterpretation. In March 2025 her father was arrested and sent to the International Criminal Court in The Hague, where he is on trial for crimes against humanity over his drug war.",
+            "An impeachment case filed against her in 2025 was thrown out by the Supreme Court on a technicality. After a 1-year ban on refiling, the House brought it again and a Senate trial began in July 2026. In October prosecutors dropped every charge except unexplained wealth: they argued she had failed to fully declare her net worth, as all state workers must each year.",
+          ],
+        },
+        {
+          heading: "The vote, and the rule that decided it",
+          paras: [
+            "On 17 December, 15 senators voted guilty, 4 voted not guilty and 1 abstained. Another 4 senators, all Duterte allies, did not vote: 2 were detained on corruption charges, 1 was overseas and 1, a former police chief under her father, is wanted by the International Criminal Court.",
+            "Weeks before the vote the Senate passed a resolution defining two-thirds as two-thirds of the senators able to vote, not of all 24. With 20 voting, conviction needed 14 votes. Under the other reading it would have needed 16, so the 15 guilty votes would have meant acquittal. Procedural rules like this one can decide an outcome as much as the evidence does.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "Who gains, and who fills the seat",
+        paras: [
+          "Marcos is limited by the constitution to 1 term, ending in 2028. With Duterte banned, he has more room to back a successor of his choosing, and political alliances are expected to shift. Duterte said she accepted the verdict and had not decided on her plans. Of her brothers, 2 hold office: Sebastian is mayor of Davao and Paolo is a congressman.",
+          "The vice-presidency is now empty. The president nominates a replacement from the Senate or the House, and both chambers must confirm the choice. That last happened in 2001, after President Joseph Estrada was removed and his vice-president, Gloria Arroyo, became president and named Senator Teofisto Guingona as her vice-president.",
+        ],
+      },
+      keyTerms: [
+        { term: "Impeachment", meaning: "Formal charges brought by a legislature against a sitting official, which can lead to a trial and removal." },
+        { term: "Conviction", meaning: "The guilty verdict at the end of an impeachment trial, which removes the official from office." },
+        { term: "Supermajority", meaning: "A required majority larger than half, such as two-thirds, used for the most serious decisions." },
+        { term: "Disqualification", meaning: "A ban on holding public office, sometimes added to removal, as in the Philippines." },
+        { term: "Term limit", meaning: "A legal cap on how long or how many times a leader can serve. Philippine presidents get 1 term of 6 years." },
+      ],
+      takeaways: [
+        "Impeachment usually has 2 steps: the lower house charges, the upper house tries and convicts by a supermajority.",
+        "Because elected politicians act as judges, impeachments are both legal and political battles.",
+        "Small procedural rules, such as how a two-thirds threshold is counted, can decide the result.",
+      ],
+      questions: [
+        q("recall", "In the Philippine process, which body holds the trial and decides whether to convict?", ["The Supreme Court", "The House of Representatives", "The Senate", "The president"], 2, "The House brings the charges; the Senate sits as the impeachment court."),
+        q("recall", "What penalty did Sara Duterte receive after her conviction?", ["A fine and a warning", "Removal from office and a lifetime ban on holding public office", "A suspension until 2028", "Prison, with no other penalty"], 1, "Conviction removed her as vice-president and disqualified her from public office for life, ending her 2028 presidential plans."),
+        q("inference", "20 senators voted and 15 voted guilty. Why would the result have flipped if two-thirds were counted from all 24 senators?", ["24 senators would have needed only 12 votes", "Two-thirds of 24 is 16, so 15 guilty votes would have fallen short", "Absent senators count as guilty votes", "The Supreme Court would have voted instead"], 1, "Two-thirds of 20 is about 13.3, so 14 votes were enough. Two-thirds of 24 is 16, one more than the 15 she got."),
+        q("inference", "Why does removing a vice-president in the Philippines not hand the job to the president's running mate or party automatically?", ["The vice-president is elected separately, so a vacancy is filled by a nominee whom Congress must confirm", "The Supreme Court picks the new vice-president", "The post stays empty until a special election", "The Senate leader becomes vice-president"], 0, "Philippine vice-presidents win their own election, and a vacancy is filled by a presidential nominee confirmed by both chambers."),
+        q("critical", "One commentator calls the verdict pure political persecution; another calls it pure accountability. What is the most careful analyst's view?", ["Persecution, because the vote was close", "Accountability, because a court of law decided it", "Weigh both: the charge concerned undeclared wealth, but the verdict also reshapes a bitter Marcos-Duterte rivalry and the 2028 race", "Neither matters, since she can appeal"], 2, "Impeachment is decided by politicians, so an analyst looks at the evidence and the political stakes together. There is no appeal under Philippine law."),
+      ],
+      exercise: {
+        prompt: "Explain to a friend why the Philippine Senate's vote on Sara Duterte matters beyond 1 person. Mention how impeachment works and 1 way the result could change Philippine politics.",
+        concepts: [
+          { label: "how impeachment works", stems: ["house", "senate", "trial", "two-thirds", "convict", "charge", "impeach"] },
+          { label: "the stakes or consequences", stems: ["2028", "election", "ban", "disqualif", "remov", "successor", "vacan", "allianc"] },
+          { label: "the political rivalry", stems: ["marcos", "rival", "feud", "politic", "persecut", "dynast", "family"] },
+        ],
+        minWords: 45,
+      },
+    },
   ],
 };
