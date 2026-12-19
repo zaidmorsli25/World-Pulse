@@ -36,6 +36,13 @@ export const ECONOMY: Course = {
             "Higher US rates attract investment into dollar assets, which tends to strengthen the dollar. For countries that borrowed in dollars, a stronger dollar makes debts more expensive to repay in their own currency. Their central banks may have to raise rates too, even if their own economy is weak, to stop money leaving.",
           ],
         },
+        {
+          heading: "Japan: leaving the era of near-zero rates",
+          paras: [
+            "Japan shows the opposite problem. After a banking and property crisis in the 1990s it cut rates to almost nothing and spent decades trying to push inflation up to escape stagnation, even using negative rates (charging banks to hold money) until 2024. Cheap yen loans fed the carry trade: investors borrowed yen at low rates to buy higher-yielding assets abroad.",
+            "Now inflation sits above the Bank of Japan's 2% target, driven partly by energy prices after the Iran war. On 18 December 2026 the bank raised its rate from 1.25% to 1.5%, its 3rd rise of the year and the first time in 37 years it has raised rates 3 times in 1 year. Higher Japanese rates also make the yen more attractive, which can help a weak currency.",
+          ],
+        },
       ],
       caseStudy: {
         title: "The 2022 rate shock",
@@ -49,8 +56,9 @@ export const ECONOMY: Course = {
         { term: "Inflation target", meaning: "The rate of price rises a central bank aims for, often about 2% a year." },
         { term: "Central bank independence", meaning: "Shielding monetary policy from short-term political pressure." },
         { term: "Dollar-denominated debt", meaning: "Borrowing owed in US dollars, which gets costlier when the dollar strengthens." },
+        { term: "Carry trade", meaning: "Borrowing in a low-interest currency, such as the yen, to invest where returns are higher." },
       ],
-      takeaways: ["Higher rates cool spending and inflation; lower rates do the opposite.", "Independence makes central bank promises credible.", "US rate rises strengthen the dollar and squeeze dollar borrowers worldwide."],
+      takeaways: ["Higher rates cool spending and inflation; lower rates do the opposite.", "Independence makes central bank promises credible.", "US rate rises strengthen the dollar and squeeze dollar borrowers worldwide.", "Japan is raising rates after decades near zero, which ripples through global investment."],
       questions: [
         q("recall", "What is the Fed's dual mandate?", ["Low taxes and low spending", "Maximum employment and stable prices", "A strong dollar and high exports", "Low rates and high growth"], 1, "The Fed is tasked with maximum employment and stable prices."),
         q("recall", "Why are central banks usually made independent?", ["To stop them printing money", "To shield monetary policy from short-term political pressure", "Because the IMF requires it", "To let them set tax rates"], 1, "Independence makes their commitments to low inflation more credible."),

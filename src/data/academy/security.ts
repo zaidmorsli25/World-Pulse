@@ -301,5 +301,73 @@ export const SECURITY: Course = {
         minWords: 45,
       },
     },
+    {
+      id: "sec-japan-defence",
+      timely: "2026-12-18",
+      title: "Japan Rearms: The End of a Low-Defence Era",
+      minutes: 9,
+      hook: "On 18 December 2026 Japan approved its biggest defence plan since World War Two: 66.3 trillion yen over 5 years, and a goal of spending 3% of its economy on security by 2031. For a country whose constitution renounces war, that is a turning point.",
+      sections: [
+        {
+          heading: "A constitution that renounces war",
+          paras: [
+            "After its defeat in 1945, Japan adopted a new constitution in 1947, written under US occupation. Its Article 9 says the Japanese people forever renounce war as a sovereign right and the threat or use of force to settle international disputes. Japan built the Self-Defence Forces instead of a regular army, and for decades it kept defence spending at about 1% of its economy.",
+            "Japan's security rested on 2 pillars: its own forces, limited to defending Japanese territory, and its treaty alliance with the United States, which keeps tens of thousands of troops in Japan. This approach is often called exclusively defence-oriented policy.",
+            "Japan also keeps the 3 non-nuclear principles, adopted in the late 1960s: it will not possess nuclear weapons, produce them or allow them onto its territory. It relies on the US nuclear umbrella instead.",
+          ],
+        },
+        {
+          heading: "Step by step, the limits loosened",
+          paras: [
+            "In 2015, under Prime Minister Shinzo Abe, Japan reinterpreted its constitution to allow limited collective self-defence: its forces may now help defend an ally under attack, even if Japan itself has not been attacked, when Japan's survival is threatened.",
+            "In 2022 a new national security strategy set a goal of 2% of the economy for security, roughly double the earlier level. The plan approved in December 2026 goes much further: 66.3 trillion yen (about £321bn) in military spending over 5 years, a 54% increase on the 2022 plan, rising to 3% of the economy by 2031.",
+            "The plan aims for 75% of Japan's weapons to be made at home, puts combat drones and artificial intelligence first, and says the government will discuss acquiring nuclear-powered submarines. Prime Minister Sanae Takaichi said Japan had not changed its basic stance on the 3 non-nuclear principles. Nuclear-powered submarines run on a reactor but do not carry nuclear weapons.",
+          ],
+        },
+        {
+          heading: "Why now: China, Taiwan and the neighbourhood",
+          paras: [
+            "The plan calls China Japan's greatest strategic challenge. China's defence spending is 4 to 5 times larger than Japan's, and the 2 countries dispute islands and waters in the East China Sea. Japan also points to North Korea's missiles, Russian military activity and growing cooperation between the 3.",
+            "Taiwan is central. Japan's nearest island to Taiwan, Yonaguni, lies only about 110 km (70 miles) away. In November 2025 Takaichi told parliament that a Chinese attack on Taiwan could count as a threat to Japan's survival, the legal trigger from the 2015 reform, which angered Beijing.",
+            "Takaichi said the plan came from a strong sense of crisis and that the lines between wartime and peacetime have become blurry. It also asks the public to prepare for risks such as wartime shortages of fuel and daily necessities.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "How each side tells the story",
+        paras: [
+          "China's foreign ministry accused Tokyo of trying to revive Japanese militarism, of peddling a so-called China threat and of interfering in China's internal affairs over Taiwan. North Korean state media called Japan a war state and repeated threats that Japanese military sites could be targeted.",
+          "Japan's government presents the plan as deterrence by a peace-loving nation that has defended only itself since 1945. Japan's Defence Minister Shinjiro Koizumi has said a stronger Japan is critical to preventing war. An analyst weighs both readings: the history behind China's fears is real, and so is the military build-up Japan is responding to. The money matters too: in the same week the Bank of Japan raised interest rates for the 3rd time in 2026, which makes government borrowing costlier.",
+        ],
+      },
+      keyTerms: [
+        { term: "Article 9", meaning: "The clause of Japan's 1947 constitution that renounces war and the use of force to settle disputes." },
+        { term: "Self-Defence Forces", meaning: "Japan's military, created in 1954 and limited by the constitution to defence." },
+        { term: "Collective self-defence", meaning: "Helping defend an ally under attack. Japan has allowed a limited form since 2015." },
+        { term: "Nuclear umbrella", meaning: "A promise by a nuclear power to deter attacks on its allies with its own nuclear weapons." },
+        { term: "Defence spending as % of GDP", meaning: "Military budget measured against the size of the economy, the usual way to compare countries." },
+      ],
+      takeaways: [
+        "Japan's postwar constitution renounces war, and for decades it kept defence spending near 1% of its economy.",
+        "The December 2026 plan raises security spending to 3% of the economy by 2031 and names China the greatest strategic challenge.",
+        "Japan calls it deterrence; China calls it a return to militarism. Analysts weigh both against the region's real military balance.",
+      ],
+      questions: [
+        q("recall", "What does Article 9 of Japan's constitution do?", ["Bans Japan from joining any alliance", "Renounces war and the use of force to settle international disputes", "Requires Japan to build nuclear weapons", "Makes the emperor the head of the military"], 1, "Article 9 renounces war as a sovereign right, which is why Japan's forces are called Self-Defence Forces."),
+        q("recall", "What spending goal does Japan's December 2026 defence plan set?", ["1% of the economy by 2027", "2% of the economy by 2027", "3% of the economy by 2031", "5% of the economy by 2035"], 2, "The plan lifts total security spending from about 2% to 3% of GDP by 2031."),
+        q("inference", "Why did Takaichi's 2025 remark that a Chinese attack on Taiwan could threaten Japan's survival matter so much?", ["It is the legal trigger that, since 2015, lets Japan's forces help defend others", "It ended Japan's alliance with the US", "It meant Japan would recognise Taiwan as a country", "It cancelled the 3 non-nuclear principles"], 0, "Since the 2015 reinterpretation, a threat to Japan's survival is the condition for limited collective self-defence."),
+        q("inference", "The plan says Japan will discuss nuclear-powered submarines, but Takaichi says the non-nuclear principles stand. How can both be true?", ["Nuclear-powered submarines use a reactor for power and need not carry nuclear weapons", "The principles only apply on land", "The submarines would belong to the US", "They can't; one statement must be false"], 0, "Nuclear power for propulsion is different from nuclear weapons, which the 3 principles cover."),
+        q("critical", "One report calls Japan's plan pure defence; another calls it a return to militarism. What is the most careful analyst's approach?", ["Accept Japan's view, since it is a democracy", "Accept China's view, since China is the larger power", "Weigh both: Japan faces a real build-up by China and North Korea, and China's fears draw on real history", "Ignore both, since budgets never matter"], 2, "Each side's framing serves its interests. An analyst checks the military balance, the history and the actual capabilities being bought."),
+      ],
+      exercise: {
+        prompt: "Explain to a friend why Japan, a country whose constitution renounces war, is now raising defence spending to 3% of its economy. Mention at least 1 cause and how 1 neighbour reacted.",
+        concepts: [
+          { label: "Japan's pacifist starting point", stems: ["article 9", "constitution", "pacifis", "renounce", "1945", "self-defence", "self defence", "1%"] },
+          { label: "a cause of the build-up", stems: ["china", "taiwan", "north korea", "russia", "threat", "missile", "deterr"] },
+          { label: "a reaction or consequence", stems: ["militaris", "beijing", "react", "accus", "tension", "warn", "budget", "borrow"] },
+        ],
+        minWords: 45,
+      },
+    },
   ],
 };
