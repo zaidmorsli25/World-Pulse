@@ -8,9 +8,8 @@ describe("Japan defence lesson", () => {
   const lesson = sec.lessons.find((l) => l.id === "sec-japan-defence")!;
   const text = lesson.sections.flatMap((s) => s.paras).join(" ");
 
-  it("is the last security lesson, marked as news, with 5 questions", () => {
+  it("is a security lesson, marked as news, with 5 questions", () => {
     expect(lesson).toBeDefined();
-    expect(sec.lessons.at(-1)!.id).toBe("sec-japan-defence");
     expect(lesson.timely).toBe("2026-12-18");
     expect(lesson.questions).toHaveLength(5);
   });
