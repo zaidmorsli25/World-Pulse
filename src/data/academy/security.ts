@@ -369,5 +369,79 @@ export const SECURITY: Course = {
         minWords: 45,
       },
     },
+    {
+      id: "sec-black-sea",
+      timely: "2026-12-18",
+      title: "The Black Sea: Shipping Under Fire",
+      minutes: 9,
+      hook: "On 18 December 2026 drones struck 3 cargo ships in Romania's waters, close to the border with Ukraine. Romania is a NATO member, and its president says there is \"no doubt\" the drones came from Russian-held Crimea. The Black Sea is now reported to be the deadliest shipping route in the world.",
+      sections: [
+        {
+          heading: "A closed sea with 6 coastlines",
+          paras: [
+            "The Black Sea is bordered by 6 countries: Ukraine, Russia, Georgia, Turkey, Bulgaria and Romania. Its only link to the open ocean runs through the Turkish Straits, the Bosporus and the Dardanelles. Under the 1936 Montreux Convention, Turkey controls these straits and can limit the warships that pass. In 2022, after Russia's full-scale invasion of Ukraine, Turkey used the convention to close the straits to warships of the countries at war.",
+            "3 of the 6 coastal states are NATO members: Turkey, Romania and Bulgaria. That means a naval clash in the western Black Sea can quickly touch the alliance's territory.",
+            "The sea is Ukraine's economic lifeline. Ukraine is one of the world's biggest grain exporters, and it ships grain and sunflower oil from its own ports and from Danube river ports, along a corridor that runs close to the Romanian coast.",
+          ],
+        },
+        {
+          heading: "What happened in December 2026",
+          paras: [
+            "Romanian officials said the 18 December attack came in 3 waves, 1 in the morning and 2 in the afternoon. The Turkish captain of the worst-hit ship was reported missing after jumping overboard to escape a fire. The next day a Romanian F-16 shot down a drone in Romania's airspace over the Black Sea. Romania, which shares a 614 km (381 mile) land border with Ukraine, began shooting down drones that enter its territory earlier in 2026.",
+            "18 commercial ships have been struck in the region recently. An International Maritime Organization report in September said dozens of sailors had been killed in the Black Sea and the Sea of Azov in 2026, compared with 24 confirmed deaths in the Strait of Hormuz. President Nicușor Dan said attacks have become much more frequent since the summer.",
+            "Russia denies targeting merchant shipping. It says it hits vessels carrying weapons and dual-use cargo to Ukraine, and that countries sending military aid have \"lost the right to claim neutrality\". Most of the ships struck in the past 10 weeks were listed as empty. The Kremlin has rejected calls for a naval ceasefire and accuses Ukraine of attacking Russian merchant ships.",
+          ],
+        },
+        {
+          heading: "Attribution: why Romania now names Russia",
+          paras: [
+            "In the past, Romanian authorities hesitated to blame Russia directly. Saying who did it, called attribution, needs evidence, and a wrong accusation against a nuclear power is costly. Since October NATO has increased its surveillance over the western Black Sea at Romania's request. That surveillance, the drones' flight paths and the analysis of fragments from earlier attacks gave Romania the evidence it needed.",
+            "Attribution is only the first step. Romania says it is in permanent contact with NATO. Under Article 4 of NATO's treaty, any member can ask allies to consult when it feels threatened; Article 5, collective defence, applies to an armed attack on a member. Ships in a member's waters are a gray area that allies must judge carefully.",
+          ],
+        },
+        {
+          heading: "Hybrid warfare across Europe",
+          paras: [
+            "Hybrid warfare is a loose term for non-military methods such as cyber-attacks, sabotage and misinformation, used to put pressure on an adversary and destabilise it, often through proxies so the sponsor can deny involvement.",
+            "European governments have blamed Russia for a wave of such incidents: Germany for a drone attack at Leipzig airport in August, Estonia for an attempted arson attack on a drone factory in November, and the UK for a cyber-attack on its energy sector in June. Romania's intelligence service said it had thwarted Russian plots against Romanian arms factories and a major NATO airbase. Russia denies involvement in all of them.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "Who says what",
+        paras: [
+          "Romania, the EU and several European governments call the strikes Russian attacks on civilian shipping in a NATO country's waters. EU Council President António Costa said Russia must agree to safe passage for civilian vessels, and foreign ministers from 8 countries, including the UK, France and Germany, called for an immediate ceasefire for grain shipping.",
+          "Russia says it targets military cargo, points to Romania's plans to make weapons jointly with Ukraine, and accuses Ukraine of striking Russian ships too. An analyst checks each claim against evidence: what the ships carried, where the drones came from, and the pattern over time.",
+        ],
+      },
+      keyTerms: [
+        { term: "Montreux Convention", meaning: "The 1936 treaty that gives Turkey control of the Bosporus and Dardanelles and lets it limit warships passing through." },
+        { term: "Attribution", meaning: "Establishing, with evidence, who carried out an attack. It is hard when attackers use drones, proxies or cyber tools." },
+        { term: "Hybrid warfare", meaning: "Pressure on an adversary through non-military means such as sabotage, cyber-attacks and misinformation, usually with deniability." },
+        { term: "Dual-use cargo", meaning: "Goods that can serve both civilian and military purposes, such as fuel, electronics or vehicles." },
+        { term: "NATO Article 4", meaning: "The clause that lets any NATO member call allies to consult when it feels its security is threatened." },
+      ],
+      takeaways: [
+        "The Black Sea is Ukraine's export lifeline, and 3 of its 6 coastal states are NATO members.",
+        "Romania now openly blames Russia for drone strikes on ships in its waters, after NATO surveillance and drone fragments gave it evidence.",
+        "Hybrid attacks are built to be deniable, so attribution and careful responses matter as much as the attacks themselves.",
+      ],
+      questions: [
+        q("recall", "Which 3 Black Sea coastal states are NATO members?", ["Turkey, Romania and Bulgaria", "Ukraine, Georgia and Turkey", "Romania, Russia and Bulgaria", "Georgia, Bulgaria and Ukraine"], 0, "Turkey, Romania and Bulgaria are NATO members; Ukraine and Georgia are not."),
+        q("recall", "What does the 1936 Montreux Convention do?", ["Splits the Black Sea between Russia and Ukraine", "Gives Turkey control of the Bosporus and Dardanelles and lets it limit warships", "Created NATO's Black Sea fleet", "Banned grain exports by sea"], 1, "Turkey used it in 2022 to close the straits to warships of the countries at war."),
+        q("inference", "Why did Romania wait before blaming Russia directly for earlier attacks?", ["It had no ships in the Black Sea", "Attribution needs evidence, and wrongly accusing a nuclear power is costly", "NATO forbade it", "Russia had admitted the attacks"], 1, "Romania named Russia once surveillance, flight paths and drone fragments gave it evidence."),
+        q("inference", "Russia says it targets ships carrying weapons. Which reported fact most weakens that claim?", ["The ships were in Romanian waters", "Most ships struck in the past 10 weeks were listed as empty", "A Romanian F-16 shot down a drone", "The EU condemned the attacks"], 1, "Empty ships carry no weapons, which undercuts the stated reason for the strikes."),
+        q("critical", "A cyber-attack hits a European power grid and a government blames Russia within an hour. What should a careful analyst do?", ["Accept it, since Russia has done this before", "Reject it, since Russia denies it", "Look for the evidence behind the claim, such as technical traces, a known unit or a pattern, before judging", "Ignore it, since hybrid attacks don't matter"], 2, "A pattern makes a claim more likely, but attribution should rest on evidence, not assumption."),
+      ],
+      exercise: {
+        prompt: "Explain to a friend why attacks on cargo ships off Romania worry people far beyond the Black Sea. Mention who is blamed, what they say, and 1 risk for NATO or for world trade.",
+        concepts: [
+          { label: "who is blamed and their response", stems: ["russia", "crimea", "deni", "military cargo", "weapon", "kremlin"] },
+          { label: "why the sea matters", stems: ["grain", "export", "ukrain", "trade", "food", "shipping", "corridor"] },
+          { label: "a risk for NATO or the world", stems: ["nato", "romania", "article", "escalat", "member", "price", "ally", "allies"] },
+        ],
+        minWords: 45,
+      },
+    },
   ],
 };
