@@ -339,7 +339,7 @@ export const POWER: Course = {
         title: "Who gains, and who fills the seat",
         paras: [
           "Marcos is limited by the constitution to 1 term, ending in 2028. With Duterte banned, he has more room to back a successor of his choosing, and political alliances are expected to shift. Duterte said she accepted the verdict and had not decided on her plans. Of her brothers, 2 hold office: Sebastian is mayor of Davao and Paolo is a congressman.",
-          "The vice-presidency is now empty. The president nominates a replacement from the Senate or the House, and both chambers must confirm the choice. That last happened in 2001, after President Joseph Estrada was removed and his vice-president, Gloria Arroyo, became president and named Senator Teofisto Guingona as her vice-president.",
+          "The vice-presidency is now empty. The president nominates a replacement from the Senate or the House, and both chambers must confirm the choice. On 21 December 2026 Marcos nominated Senator Vicente Sotto III, 78, a former comedy star who is the longest-serving senator in the country's history and who lost the 2022 vice-presidential race to Duterte. A friendly vice-president would help Marcos finish his term without distraction. The last time a vacancy was filled this way was in 2001, after President Joseph Estrada was removed and his vice-president, Gloria Arroyo, became president and named Senator Teofisto Guingona as her vice-president.",
         ],
       },
       keyTerms: [

@@ -443,5 +443,79 @@ export const SECURITY: Course = {
         minWords: 45,
       },
     },
+    {
+      id: "sec-lebanon-arms",
+      timely: "2026-12-20",
+      title: "Lebanon: Who Gets to Hold the Guns?",
+      minutes: 9,
+      hook: "On 20 December 2026 more than 150,000 Hezbollah supporters rallied in central Beirut, according to AFP, against the government's plan to disarm the group. It is the worst confrontation between Hezbollah and the Lebanese state in almost 2 decades, and it turns on a basic question: should only the state be allowed to have weapons?",
+      sections: [
+        {
+          heading: "The state's monopoly on force",
+          paras: [
+            "Political scientists often define a state as the body that holds a monopoly on the legitimate use of force inside its territory: only its army and police may use weapons, under its laws. When an armed group inside a country can fight wars on its own, the state cannot fully control its borders, its security or its foreign policy.",
+            "Lebanon is a sharp test of this idea. Its political system shares power between religious communities: by long-standing agreement the president is a Maronite Christian, the prime minister a Sunni Muslim and the speaker of parliament a Shia Muslim. The 1989 Taif Agreement, which ended the 1975 to 1990 civil war, led most militias to give up their weapons. Hezbollah kept its arms, saying it needed them to fight Israel's occupation of southern Lebanon.",
+          ],
+        },
+        {
+          heading: "What Hezbollah is",
+          paras: [
+            "Hezbollah, Arabic for \"Party of God\", was created in the 1980s during Israel's occupation of Lebanon in the civil war. Iran is its main supporter. It is designated a terrorist organisation by countries including the US and the UK. Before the recent wars it was considered more powerful than Lebanon's chronically underfunded national army.",
+            "Hezbollah is also a political party with seats in parliament and in the government, and a social movement that runs schools and hospitals. For many Shia Lebanese it is part of the identity of a community that was long marginalised. Its supporters call it \"the resistance\" and see it as their only protection against Israel.",
+            "2 wars with Israel have left the group weakened and increasingly isolated. Its long-time leader Hassan Nasrallah was killed in an Israeli air strike in 2024 and was succeeded by Naim Qassem.",
+          ],
+        },
+        {
+          heading: "2026: from war to a standoff in Beirut",
+          paras: [
+            "In March 2026 Hezbollah fired rockets into Israel at the start of the US-Israeli war against Iran, pulling Lebanon into another deadly conflict. Lebanon's government responded by banning Hezbollah's military activities and demanding that it surrender its weapons, though it has not been able to enforce the ban. Israel invaded and now occupies parts of southern Lebanon, where 60 villages have been destroyed and 200,000 people remain displaced. Israel says it will only withdraw once Hezbollah is disarmed, and talks between the 2 governments have stalled.",
+            "The current protests began around the start of December, after the cabinet sent a case about half a tonne of explosives being smuggled to Hezbollah to a special court for national security crimes. Prosecutors charged 13 people, including Hezbollah members. Hezbollah says the explosives were meant for use against Israel; the government says only the state has the authority to defend the country. Prime Minister Nawaf Salam put it this way: \"the authority to declare war or peace must rest solely with the state's institutions\". More than 150 members of the security forces have been wounded in clashes.",
+            "President Joseph Aoun calls his policy a \"state monopoly on arms\", but he has ruled out disarming Hezbollah by force, fearing that could lead to violence between Lebanese. Qassem says the group has no intention of clashing with the army, but calls the campaign against it a threat to its existence.",
+          ],
+        },
+        {
+          heading: "UN peacekeepers on the way out",
+          paras: [
+            "A UN peacekeeping force, UNIFIL, has served in southern Lebanon since 1978. It has about 7,500 peacekeepers from 45 countries. In 2025 the UN Security Council voted to end its mandate on 31 December 2026. On 18 December 2026 the council adopted a French-drafted resolution for a phased withdrawal over 1 year, during which the force can still carry out tasks such as clearing mines.",
+            "Lebanon's government had wanted the force to stay, fearing a security vacuum, while the US and Israel opposed an extension. Aoun has called for a multinational force to help Lebanon's army deploy along the border instead.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "What Lebanese people think",
+        paras: [
+          "A Gallup poll in December 2025 suggested that nearly 4 in 5 Lebanese wanted only the national army to be allowed to keep weapons. Support was overwhelming among Christians, Druze and Sunnis, while more than 2 thirds of Shia disagreed.",
+          "Both sides make serious arguments. Critics say Hezbollah has dragged Lebanon into wars it did not choose and serves the interests of Iran. Supporters say Lebanon's army cannot defend the country, so Hezbollah's weapons protect them from Israel, and they accuse the government of acting under US and Israeli pressure. An analyst notes that the split follows religious lines, which is exactly why leaders fear that forcing the issue could reopen old wounds.",
+        ],
+      },
+      keyTerms: [
+        { term: "Monopoly on force", meaning: "The idea that only the state's army and police may legitimately use weapons inside a country." },
+        { term: "Confessional system", meaning: "A political system that shares out top offices and seats between religious communities, as in Lebanon." },
+        { term: "Taif Agreement", meaning: "The 1989 deal that ended Lebanon's civil war and led most militias to disarm; Hezbollah kept its weapons." },
+        { term: "Non-state armed group", meaning: "An armed organisation that is not part of a country's official forces, such as a militia or rebel group." },
+        { term: "UNIFIL", meaning: "The UN Interim Force in Lebanon, a peacekeeping mission in the south since 1978, now being phased out." },
+      ],
+      takeaways: [
+        "A state that does not control all the weapons on its territory cannot fully control its own war and peace decisions.",
+        "Hezbollah is an armed group, a political party and a social movement at once, which makes disarming it a political problem, not only a military one.",
+        "Israel links its withdrawal from southern Lebanon to Hezbollah's disarmament, while the UN peacekeepers who watched the border are leaving.",
+      ],
+      questions: [
+        q("recall", "Why did Hezbollah keep its weapons when most Lebanese militias disarmed after the civil war?", ["The UN gave it permission", "It said it needed them to fight Israel's occupation of southern Lebanon", "It joined the national army", "The Taif Agreement did not apply to Beirut"], 1, "After the 1989 Taif Agreement most militias disarmed, but Hezbollah kept its arms, citing Israel's occupation of the south."),
+        q("recall", "What did Lebanon's government do in March 2026, after Hezbollah fired rockets into Israel?", ["Declared war on Israel", "Banned Hezbollah's military activities and demanded it surrender its weapons", "Invited Hezbollah to join the army", "Asked UNIFIL to leave"], 1, "The ban has not been enforced, but it set up today's standoff."),
+        q("inference", "Israel says it will withdraw from southern Lebanon only once Hezbollah is disarmed. Why does that raise the stakes of the Beirut standoff?", ["It means the occupation's end depends partly on a dispute inside Lebanon", "It means Israel will leave immediately", "It means UNIFIL must disarm Hezbollah", "It has no effect on Lebanon"], 0, "Lebanon's government needs progress on disarmament to recover its territory, while Hezbollah sees disarmament as a threat to its existence."),
+        q("inference", "President Aoun wants a state monopoly on arms but has ruled out using force against Hezbollah. What best explains that choice?", ["He supports Hezbollah", "Using force could set Lebanese against each other along religious lines and lead to violence", "The constitution forbids the army from acting", "The UN banned it"], 1, "Aoun has said he fears violence; polls show the question splits Lebanon by religious community."),
+        q("critical", "A headline says \"Lebanese reject Hezbollah's weapons\". Based on the December 2025 Gallup poll, what is the most accurate way to put it?", ["All Lebanese reject Hezbollah's weapons", "Most Lebanese want only the army to hold weapons, but most Shia disagree", "Most Lebanese support Hezbollah's weapons", "The poll found no clear view"], 1, "Nearly 4 in 5 backed an army monopoly overall, but more than 2 thirds of Shia disagreed, so the headline hides a deep split."),
+      ],
+      exercise: {
+        prompt: "Explain to a friend why disarming Hezbollah is so hard for Lebanon's government. Mention what the government wants, why Hezbollah and its supporters refuse, and 1 outside factor that makes it harder.",
+        concepts: [
+          { label: "what the government wants", stems: ["monopoly", "state", "army", "disarm", "war or peace", "weapon"] },
+          { label: "why Hezbollah refuses", stems: ["israel", "protect", "defen", "resist", "shia", "existence", "occupation"] },
+          { label: "an outside factor", stems: ["iran", "israel", "occup", "unifil", "peacekeep", "us ", "united states", "withdraw"] },
+        ],
+        minWords: 45,
+      },
+    },
   ],
 };
