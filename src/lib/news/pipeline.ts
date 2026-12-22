@@ -8,7 +8,7 @@ import { FIGURE_IDS } from "@/data/figures";
 import { NEWS } from "../config";
 import type { Briefing, Category, Involved, NewsEvent, Quiz, Region } from "../types";
 import type { LiveNews, Store, StoredArticle } from "../server/store/types";
-import { categorize, detectFigures, relevance } from "./classify";
+import { categorize, detectCountries, detectFigures, relevance } from "./classify";
 import { clusterArticles, dedupe, independentOutlets, type Cluster } from "./cluster";
 import { scoreImportance } from "./importance";
 import { fetchFeed, stableId, type RawArticle } from "./rss";
@@ -92,10 +92,15 @@ export function buildEvent(c: Cluster, g: GeneratedBriefing, now: Date): { event
   const words = text.split(/\s+/).length;
   briefing.readingMinutes = Math.max(1, Math.round(words / 150));
 
-  const countryIds = [g.primaryCountry, ...g.countries, ...c.countries].filter((x, i, a) => COUNTRY_IDS.has(x) && a.indexOf(x) === i);
+  // Countries and people detected in the feed articles are only tagged when the briefing itself
+  // mentions them: an unrelated article grouped into the cluster must not put its countries on the story.
+  const written = `${g.title} ${text}`;
+  const writtenCountries = new Set([...detectCountries(written), ...briefing.involved.flatMap((i) => (i.kind === "country" && i.ref ? [i.ref] : []))]);
+  const countryIds = [g.primaryCountry, ...g.countries, ...c.countries.filter((x) => writtenCountries.has(x))].filter((x, i, a) => COUNTRY_IDS.has(x) && a.indexOf(x) === i);
   if (!countryIds.length) return { reason: "no identifiable country" };
   const primary = COUNTRY.get(countryIds[0])!;
-  const figures = [...new Set([...g.figures, ...detectFigures(c.articles.map((a) => a.headline + " " + a.summary).join(" "))])].filter((f) => FIGURE_IDS.has(f));
+  const writtenFigures = new Set(detectFigures(written));
+  const figures = [...new Set([...g.figures, ...detectFigures(c.articles.map((a) => a.headline + " " + a.summary).join(" ")).filter((f) => writtenFigures.has(f))])].filter((f) => FIGURE_IDS.has(f));
   const signals = clusterSignals(c, now);
   const importance = scoreImportance({ ...signals, consequences: g.consequences, significance: g.significance, category: g.category as Category });
   const id = `ev-${stableId([...c.articles.map((a) => a.url)].sort().join("|"))}`;
@@ -144,7 +149,7 @@ export interface PreparedRun {
   reusedEvents: NewsEvent[];
   reusedQuizzes: Quiz[];
   articleEvent: [string, string][];
-  /** most important first */
+  /** every story without a current briefing, most important first (may be more than fit on the map) */
   todo: PendingCluster[];
 }
 
@@ -182,10 +187,11 @@ export async function prepareIngestion(store: Store, opts: { now?: Date; maxEven
   log(`[ingest] ${all.length} articles, ${relevantArticles.length} relevant, ${clusters.length} clusters`);
 
   // Rank clusters by a preliminary score (without AI signals); the most important come first.
+  // Nothing is cut off here: this score only guesses from headlines, so a writer may pick a story
+  // further down the list. The map's size limit is applied to the final scores, on publishing.
   const ranked = clusters
     .map((c) => ({ c, pre: scoreImportance({ ...clusterSignals(c, now), consequences: 0.5, significance: 0.5, category: categorize(c.articles[0].headline) }).score }))
-    .sort((a, b) => b.pre - a.pre)
-    .slice(0, maxEvents);
+    .sort((a, b) => b.pre - a.pre);
 
   // Stories whose reporting has not substantially changed keep their existing briefing, so a
   // briefing is not rewritten every time one more article joins a story.
@@ -363,6 +369,8 @@ export async function runIngestion(store: Store, opts: IngestOptions): Promise<I
   const log = opts.log ?? (() => {});
   const run = await prepareIngestion(store, { now, maxEvents: opts.maxEvents, log });
   const report = run.report;
+  // The server's own summarizer costs money per story: only brief the ones likely to reach the map.
+  run.todo = run.todo.slice(0, run.maxEvents);
   const built: BuiltStory[] = [];
   const summarizer = opts.summarizer;
   if (!summarizer) {

@@ -371,5 +371,73 @@ export const POWER: Course = {
         minWords: 45,
       },
     },
+    {
+      id: "pow-party-ban",
+      timely: "2026-12-19",
+      title: "Can a Democracy Ban a Party?",
+      minutes: 9,
+      hook: "In December 2026 the Alternative for Germany (AfD) became the first far-right party to run a German state since World War 2. Days later, 12 of Germany's 16 states voted to examine whether the party could be banned. Should a democracy ever outlaw a party that millions of people vote for?",
+      sections: [
+        {
+          heading: "The democratic dilemma",
+          paras: [
+            "Democracy rests on 2 ideas that can collide. Voters should be free to choose any party. But a party could use that freedom to win power and then take the freedom away. Germany lived through this: the Nazi party won seats in free elections, Adolf Hitler was legally appointed chancellor in January 1933, and within months every other party was gone.",
+            "Democracies answer the dilemma in different ways. The United States protects even extreme political speech and relies on voters, courts and the separation of powers. West Germany chose what scholars call \"militant democracy\": its 1949 constitution, the Basic Law, lets the state act against groups that try to destroy the democratic order from within.",
+          ],
+        },
+        {
+          heading: "How a ban works in Germany",
+          paras: [
+            "Politicians cannot ban a rival by themselves. The federal government, the Bundestag (the lower house of parliament) or the Bundesrat (the upper house, where the 16 states sit) can ask for a ban, but only the Federal Constitutional Court in Karlsruhe can order one.",
+            "The bar is very high. Holding extreme views is not enough: the court must find that a party wants to undermine the free democratic order and acts on that aim in a militant and aggressive way. Only 2 parties have been banned since World War 2: the Socialist Reich Party, a successor to the Nazis, in 1952, and the Communist Party of Germany in 1956.",
+            "In 2017 the court refused to ban the far-right NPD. It found that the party's aims were unconstitutional, but that it was too weak to have a real chance of achieving them. Germany later changed its constitution to allow a milder step: cutting off a party's state funding. The court did that to the same party, by then renamed Die Heimat, in 2024.",
+          ],
+        },
+        {
+          heading: "The AfD reaches power",
+          paras: [
+            "The AfD was founded in 2013 as a party critical of the euro. It now focuses on deporting migrants without settled status, ending support for Ukraine and rebuilding ties with Russia. In September 2026 it won 43.8% of the vote in Saxony-Anhalt, an eastern state of about 2 million people. That gave it 39 of 83 seats, 3 short of a majority.",
+            "In December its candidate Ulrich Siegmund was elected state premier in a secret ballot with 44 votes, so 5 members from outside the AfD backed him. That broke the \"firewall\" (Brandmauer in German), the long-standing policy of mainstream parties not to work with the far right. Chancellor Friedrich Merz denied that his Christian Democrats were behind the 5 votes.",
+            "Domestic intelligence agencies class the AfD as right-wing extremist in 5 states, including Saxony-Anhalt. The party rejects the label, and a court has temporarily stopped the national agency from using it. Nationally, the AfD leads opinion polls with about 28%.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "The commission of December 2026",
+        paras: [
+          "The Bundesrat voted to set up a working group of the federal government and the states. It will review whether there are legal grounds for a ban and look at other measures, such as removing state funding. It must report by 1 November 2027. Bavaria and Saxony-Anhalt voted against it.",
+          "The arguments cut across party lines. Many Social Democrat leaders support a ban; Manuela Schwesig, who governs a northern state, sees signs that the AfD is \"a danger to our democracy\". Merz, a conservative, doubts that a ban would succeed or solve the problem, and wants to win the party's voters back. Bavaria's premier Markus Söder warned that \"you can't simply ban something you don't like\". Siegmund called the review \"a political manoeuvre\" and a danger to freedom of expression.",
+          "There is a risk in every direction. A ban could protect the constitution, or convince millions of voters that the system is rigged. A failed attempt could hand the AfD a court victory. Doing nothing could look like the mistake of the 1930s, or like normal democratic patience.",
+        ],
+      },
+      keyTerms: [
+        { term: "Militant democracy", meaning: "The idea that a democracy may limit the rights of groups that aim to abolish democracy itself." },
+        { term: "Basic Law", meaning: "Germany's constitution, adopted in 1949 in West Germany after the fall of the Nazi regime." },
+        { term: "Federal Constitutional Court", meaning: "Germany's highest court on constitutional questions, in Karlsruhe. Only it can ban a party." },
+        { term: "Bundesrat", meaning: "The upper house of Germany's parliament, where the governments of the 16 states are represented." },
+        { term: "Firewall (Brandmauer)", meaning: "The policy of Germany's mainstream parties not to cooperate with the far right." },
+      ],
+      takeaways: [
+        "Militant democracy lets a state act against parties that want to destroy democracy, but the tool itself limits political freedom.",
+        "In Germany politicians can only ask for a party ban. The Constitutional Court decides, and it has done so just 2 times, in 1952 and 1956.",
+        "A review is not a ban: the 2026 working group reports by November 2027 and could recommend milder steps or none.",
+      ],
+      questions: [
+        q("recall", "Who can order a ban on a political party in Germany?", ["The chancellor", "The Federal Constitutional Court", "The domestic intelligence agency", "The Bundesrat"], 1, "The government, the Bundestag and the Bundesrat can apply for a ban, but only the court in Karlsruhe can order it."),
+        q("recall", "Why did the court refuse to ban the NPD in 2017?", ["It found the party's aims were democratic", "It judged the party too weak to have a real chance of achieving its aims", "The party had already dissolved", "Only the police can ban parties"], 1, "The court called the party's aims unconstitutional but saw no real prospect of success."),
+        q("inference", "Following the court's reasoning in 2017, how does the AfD's size affect a possible case against it?", ["Its size makes a ban automatic", "It could not be dismissed as too weak, but the court would still need proof that it acts against the democratic order", "Large parties cannot be banned under the Basic Law", "Its size has no bearing on the case"], 1, "Strength removes the reason the NPD survived, but winning votes is not evidence of unconstitutional aims. Those must be proven separately."),
+        q("inference", "Siegmund got 44 votes and his party holds 39 seats. What does this suggest about his government?", ["It has a solid majority of its own", "It depends on outside votes and may struggle to pass laws", "It can change the federal constitution", "It must share power with the Social Democrats"], 1, "With 39 of 83 seats the AfD is 3 short of a majority, and the 5 outsiders who backed him in a secret ballot may not support every plan."),
+        q("critical", "A post online says \"Germany is banning its most popular party\". What is the most accurate correction?", ["It is true: the ban was approved in December 2026", "A working group will review whether a ban is legally possible; any ban would need a separate application and a court ruling", "It is false, because Germany has no law that allows party bans", "It is false, because the AfD has little support"], 1, "The Bundesrat approved a review that reports by 1 November 2027. No application for a ban has been made in this story."),
+      ],
+      exercise: {
+        prompt: "Should a democracy be able to ban a party? Give the strongest argument on each side, then say what evidence you would want to see before deciding. Use Germany as your example.",
+        concepts: [
+          { label: "the case for a ban", stems: ["protect", "defend", "nazi", "1933", "destroy", "undermin", "danger", "militant", "threat"] },
+          { label: "the case against a ban", stems: ["voter", "freedom", "free speech", "choice", "backfire", "rigged", "martyr", "expression", "persecut"] },
+          { label: "evidence or the legal test", stems: ["court", "evidence", "proof", "prove", "aggressive", "constitution", "aim", "karlsruhe"] },
+        ],
+        minWords: 50,
+      },
+    },
   ],
 };

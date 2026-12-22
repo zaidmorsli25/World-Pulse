@@ -133,6 +133,11 @@ export const POST = handler({ limit: 10, body: Body }, async ({ req, body }) => 
     if ((await store.getMeta<PreparedRun>(PENDING_RUN_KEY))?.createdAt === run.createdAt) await store.setMeta(PENDING_RUN_KEY, null);
     invalidateContent();
     const live = (await store.getLiveNews())?.events ?? [];
+    // The map holds a limited number of stories: say so when a valid briefing scored too low to get on it.
+    for (const b of built) {
+      const note = notes.find((n) => n.id === b.clusterId);
+      if (note && !live.some((e) => e.id === b.event.id)) note.result += " (but not on the map: it scored below the stories already live)";
+    }
     return json({ ...report, stories: notes, possibleDuplicates: possibleDuplicates(built.map((b) => b.event), live) });
   } catch (e) {
     console.error("[publish] failed", e);

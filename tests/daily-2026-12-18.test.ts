@@ -7,9 +7,8 @@ describe("Philippines impeachment lesson", () => {
   const power = COURSES.find((c) => c.id === "power-and-elections")!;
   const lesson = power.lessons.find((l) => l.id === "pow-impeachment-philippines")!;
 
-  it("is the last power lesson, marked as news, with 5 questions", () => {
+  it("is a power lesson marked as news, with 5 questions", () => {
     expect(lesson).toBeDefined();
-    expect(power.lessons.at(-1)!.id).toBe("pow-impeachment-philippines");
     expect(lesson.timely).toBe("2026-12-17");
     expect(lesson.questions).toHaveLength(5);
   });
