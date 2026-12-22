@@ -1,13 +1,16 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { createBackClose } from "@/lib/client/backClose";
 import { sound } from "@/lib/client/sound";
 import { NavIcon } from "./icons";
 
-// Open layers (modals, photo viewers) in the order they opened. Only the top one answers Escape,
-// so closing a layer over a briefing never closes the briefing (or loses its quiz) as well.
+// Open layers (modals, photo viewers) in the order they opened. Only the top one answers Escape
+// and the Back button, so closing a layer over a briefing never closes the briefing (or loses its
+// quiz) as well.
 let nextLayer = 0;
-const layers: number[] = [];
+const layers: { id: number; close: () => void }[] = [];
+let backClose: ReturnType<typeof createBackClose> | null = null;
 
 /** Registers an open layer. Returns its stacking depth (0 = first) and whether it is on top. */
 export function useLayer(open: boolean, onEscape: () => void) {
@@ -17,17 +20,19 @@ export function useLayer(open: boolean, onEscape: () => void) {
   useEffect(() => {
     if (!open) return;
     const id = ++nextLayer;
-    layers.push(id);
+    layers.push({ id, close: () => cb.current() });
     setDepth(layers.length - 1);
+    backClose ??= createBackClose(window, () => layers.length, () => layers[layers.length - 1]?.close());
+    backClose.ensureMarker();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape" || layers[layers.length - 1] !== id) return;
+      if (e.key !== "Escape" || layers[layers.length - 1]?.id !== id) return;
       e.stopPropagation();
       cb.current();
     };
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      const i = layers.indexOf(id);
+      const i = layers.findIndex((l) => l.id === id);
       if (i >= 0) layers.splice(i, 1);
     };
   }, [open]);
