@@ -216,7 +216,7 @@ function Intro({ ch, echoLine, onGo }: { ch: Chapter; echoLine: string | null; o
           <p className="mt-3 text-xs text-white/50">{ch.settingNote}</p>
         </div>
         <GoalChips ch={ch} />
-        <button onClick={onGo} className="btn-primary mt-auto w-full !py-3.5 font-display text-lg">
+        <button onClick={onGo} className="btn btn-primary mt-auto w-full !py-3.5 font-display text-lg">
           Take the chair →
         </button>
       </div>
@@ -267,12 +267,12 @@ function WarmupStage({ ch, warm, setWarm, onDone }: { ch: Chapter; warm: { picke
         )}
         <div className="mt-auto flex gap-2">
           {!answered && (
-            <button onClick={() => setWarm({ picked: "", correct: false })} className="btn-dark flex-1 !text-white/70">
+            <button onClick={() => setWarm({ picked: "", correct: false })} className="btn btn-dark flex-1 !text-white/70">
               Skip
             </button>
           )}
           {answered && (
-            <button onClick={onDone} className="btn-primary flex-1 !py-3 font-display text-lg">
+            <button onClick={onDone} className="btn btn-primary flex-1 !py-3 font-display text-lg">
               Into the situation room →
             </button>
           )}
@@ -426,7 +426,7 @@ function RoundStage({
             ))}
           </div>
           <p className="mt-2 text-xs text-white/45">There is no right answer. Every option helps someone and hurts someone.</p>
-          <button disabled={!sel} onClick={() => sel && onDecide(sel)} className="btn-primary mt-3 w-full !py-3.5 font-display text-lg disabled:opacity-40">
+          <button disabled={!sel} onClick={() => sel && onDecide(sel)} className="btn btn-primary mt-3 w-full !py-3.5 font-display text-lg disabled:opacity-40">
             {sel ? "Make the call" : "Choose an option"}
           </button>
         </section>
@@ -452,7 +452,7 @@ function ResultStage({ ch, choice, meters, before, mapState, headlines, last, on
           {choice.outcome}
         </motion.p>
         <Meters meters={ch.meters} values={meters} before={before} />
-        <button onClick={onNext} className="btn-primary mt-auto w-full !py-3.5 font-display text-lg">
+        <button onClick={onNext} className="btn btn-primary mt-auto w-full !py-3.5 font-display text-lg">
           {last ? "Debrief →" : "Weeks pass… →"}
         </button>
       </div>
@@ -575,7 +575,7 @@ function DebriefStage({ ch, picked, meters, onNext }: { ch: Chapter; picked: Sto
         {d.caveat}
       </div>
 
-      <button onClick={onNext} className="btn-primary w-full !py-3.5 font-display text-lg">
+      <button onClick={onNext} className="btn btn-primary w-full !py-3.5 font-display text-lg">
         One last question →
       </button>
     </div>
@@ -733,18 +733,18 @@ function SummaryStage({ ch, outcome, onClose, onReplay, onNext }: { ch: Chapter;
 
       <div className="grid gap-2 sm:grid-cols-3">
         {next && next.id !== ch.id ? (
-          <button onClick={() => onNext(next.id)} className="btn-primary !py-3 font-display sm:col-span-1">
+          <button onClick={() => onNext(next.id)} className="btn btn-primary !py-3 font-display sm:col-span-1">
             Next: {next.title} →
           </button>
         ) : (
-          <button onClick={onClose} className="btn-primary !py-3 font-display">
+          <button onClick={onClose} className="btn btn-primary !py-3 font-display">
             Back to the campaign
           </button>
         )}
-        <button onClick={onReplay} className="btn-dark !py-3 !text-white">
+        <button onClick={onReplay} className="btn btn-dark !py-3 !text-white">
           Replay with other choices
         </button>
-        <button onClick={onClose} className="btn-dark !py-3 !text-white/70">
+        <button onClick={onClose} className="btn btn-dark !py-3 !text-white/70">
           Done for now
         </button>
       </div>

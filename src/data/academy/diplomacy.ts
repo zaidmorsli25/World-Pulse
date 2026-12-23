@@ -70,6 +70,73 @@ export const DIPLOMACY: Course = {
       },
     },
     {
+      id: "dip-un-leader",
+      timely: "2026-12-22",
+      title: "Who Picks the UN's Leader?",
+      minutes: 8,
+      hook: "António Guterres leaves the UN's top job on 31 December 2026, and after 11 rounds of voting nobody has been chosen to replace him. Here is how 5 countries can hold up the choice for 193.",
+      sections: [
+        {
+          heading: "The job",
+          paras: [
+            "The Secretary-General runs the UN's staff and speaks for the organisation. The UN Charter calls the holder its \"chief administrative officer\", but the role is also political: mediating in wars, warning about crises and pushing countries to act.",
+            "The power is mostly persuasion. A Secretary-General has no army and cannot force a country to do anything. A term lasts 5 years and can be renewed, and by custom nobody serves more than 2.",
+          ],
+        },
+        {
+          heading: "How the choice is made",
+          paras: [
+            "The Charter gives the choice to 2 bodies. The Security Council recommends 1 name, and the General Assembly, where all 193 members sit, appoints that person. In practice the Council decides.",
+            "Council members hold secret straw polls. For each candidate they mark \"encourage\", \"discourage\" or \"no opinion\". To win, a candidate needs at least 9 of the 15 votes and no veto from the 5 permanent members (P5): China, France, Russia, the UK and the US.",
+            "Informal rules matter too. Many countries expect the job to rotate between regions, and Latin American states say it is their turn. No woman has ever been chosen for the post.",
+          ],
+        },
+        {
+          heading: "The deadlock of 2026",
+          paras: [
+            "The front-runner, Rebeca Grynspan of Costa Rica, has the most support but is opposed by the US and Russia. Lana Nusseibeh of the United Arab Emirates is blocked by the UK and is short of 9 votes. Some groups protest against her because she denies UN experts' findings that her country arms a paramilitary force in Sudan's war.",
+            "On 21 December the Council recommended a stopgap: Catherine Pollard of Guyana, who joined the UN in 1989 and runs its management department. The plan is for her to serve as caretaker from 1 January to 28 February 2027, once the General Assembly approves. She would have the full powers of the office but is not expected to launch big projects, and she will not be considered for the permanent job.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "1996: 14 votes to 1",
+        paras: [
+          "In 1996 Boutros Boutros-Ghali of Egypt wanted a second term. In the Security Council 14 of the 15 members voted for him. The US, which had clashed with him over peacekeeping and UN reform, voted against. As a permanent member its vote was a veto, and he was out.",
+          "African countries still wanted an African to serve the region's second term, and the Council settled on Kofi Annan of Ghana, a career UN official. The episode shows the pattern: the winner is often not the most popular candidate but the one that none of the 5 powers strongly objects to.",
+          "The last leadership gap was in 1961, when Dag Hammarskjöld died in a plane crash in Africa. The Cold War rivals took weeks to agree on U Thant of Burma as acting leader.",
+        ],
+      },
+      keyTerms: [
+        { term: "Secretary-General", meaning: "The head of the UN's staff and its most visible diplomat, appointed for 5 years at a time." },
+        { term: "Straw poll", meaning: "An unofficial vote that shows how much support each candidate has before a formal decision." },
+        { term: "Veto", meaning: "The power of each of the 5 permanent Security Council members to block a decision alone." },
+        { term: "Caretaker", meaning: "Someone who runs an office for a short time until a permanent leader is chosen." },
+        { term: "Regional rotation", meaning: "The informal idea that top UN jobs should move between parts of the world." },
+      ],
+      takeaways: [
+        "The General Assembly appoints the Secretary-General, but only after the Security Council agrees on a name.",
+        "Any of the 5 permanent members can block a candidate, so the least objectionable person often beats the most popular.",
+        "A caretaker keeps the UN running but has little political weight to start anything new.",
+      ],
+      questions: [
+        q("recall", "What does a candidate need to win the Security Council's backing?", ["A simple majority of all 193 UN members", "At least 9 votes and no veto from a permanent member", "All 15 votes", "The support of the outgoing Secretary-General"], 1, "The Council has 15 members. 9 must be in favour and none of the 5 permanent members may block the candidate."),
+        q("recall", "What was the Security Council's stopgap in December 2026?", ["Giving António Guterres a third term", "Recommending Catherine Pollard as caretaker for 2 months", "Leaving the post empty", "Letting the General Assembly pick alone"], 1, "Pollard was recommended to serve from 1 January to 28 February 2027."),
+        q("inference", "Rebeca Grynspan has the most support. Why isn't that enough?", ["She has no diplomatic experience", "2 permanent members, the US and Russia, oppose her, and either could block her alone", "Costa Rica is not a UN member", "The General Assembly rejected her"], 1, "Broad support cannot overcome a veto. She must change the minds of both governments, or they must drop their objection."),
+        q("inference", "What kind of candidate does this system tend to favour?", ["The loudest critic of the great powers", "Someone none of the 5 permanent members strongly objects to", "The leader of the largest country", "The youngest candidate"], 1, "Since each of the 5 can say no, a cautious compromise figure often survives longest."),
+        q("critical", "A headline says \"The world has elected a new UN chief\". Based on how the process works, what is misleading?", ["Nothing: people around the world vote", "The key choice is made by 15 governments in private, and 5 of them can block it", "The Secretary-General is chosen by the UN's staff", "The job is only ceremonial, so there is no choice"], 1, "All 193 members formally appoint the winner, but they are handed a single name agreed in the Security Council."),
+      ],
+      exercise: {
+        prompt: "Should the General Assembly, rather than the Security Council, have the main say over who leads the UN? Give 1 argument for keeping the veto and 1 against, then say what you would change.",
+        concepts: [
+          { label: "why great-power agreement helps", stems: ["great power", "p5", "permanent", "cooperat", "support", "agree", "work with"] },
+          { label: "the problem with the veto", stems: ["veto", "block", "deadlock", "unfair", "democra", "secret", "transparen"] },
+          { label: "a change", stems: ["general assembly", "vote", "majority", "reform", "deadline", "public", "rotat", "limit"] },
+        ],
+        minWords: 45,
+      },
+    },
+    {
       id: "dip-sovereignty",
       title: "Sovereignty, Recognition and the Law of the Sea",
       minutes: 8,
