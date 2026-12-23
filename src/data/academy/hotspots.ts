@@ -9,7 +9,7 @@ export const HOTSPOTS: Course = {
   id: "world-hotspots",
   desk: "security",
   title: "World Hotspots",
-  tagline: "The 7 regions that dominate the headlines, and the history you need to read them.",
+  tagline: "The 8 hotspots that dominate the headlines, and the history you need to read them.",
   level: "Advanced",
   cover: "globe",
   lessons: [
@@ -376,6 +376,73 @@ export const HOTSPOTS: Course = {
           { label: "an argument for", stems: ["fraud", "stolen", "democra", "repress", "dictator", "free"] },
           { label: "an argument against", stems: ["sovereign", "precedent", "interven", "international law", "monroe", "force"] },
           { label: "what to watch", stems: ["election", "vote", "tall", "machado", "gonzález", "gonzalez", "rodríguez", "rodriguez", "oil"] },
+        ],
+        minWords: 50,
+      },
+    },
+    {
+      id: "hs-cuba",
+      timely: "2026-12-22",
+      title: "Cuba: How Far Can Pressure Go?",
+      minutes: 10,
+      hook: "Cuba lies 90 miles (145 km) from Florida and has been at odds with Washington since 1959. In 2026 the US cut off most of its oil, charged a former president with murder and trained troops nearby. What is the goal, and can pressure alone reach it?",
+      sections: [
+        {
+          heading: "Neighbours with a long memory",
+          paras: [
+            "The US fought Spain in Cuba in 1898 and then held heavy influence over the new republic. It has kept a naval base at Guantanamo Bay since 1903. In 1959 Fidel Castro overthrew a US-backed government, took over American-owned businesses and turned to the Soviet Union.",
+            "Washington answered with a trade embargo in the early 1960s, a failed CIA-backed invasion at the Bay of Pigs in 1961, and the 1962 missile crisis. A 1996 law, the Helms-Burton Act, wrote the embargo into US law, so a president cannot simply end it: Congress has to act. A short thaw brought embassies back in 2015 under Barack Obama and Raúl Castro, but it did not last.",
+          ],
+        },
+        {
+          heading: "2026: maximum pressure",
+          paras: [
+            "Cuba burns imported oil to make much of its electricity. Venezuela sent about 35,000 barrels a day, roughly half of what the island needed. That ended in January 2026, when US forces seized Venezuela's leader Nicolás Maduro. President Trump then threatened tariffs on any country that sent Cuba oil, and the US seized a number of shipments.",
+            "The results were severe. Blackouts have lasted whole days, and by September the grid had failed partly or completely at least 6 times in the year. Hospitals, schools and tourism suffered, and food and medicine ran short. A Russian tanker was allowed through in March with about 730,000 barrels, which experts said would last only weeks.",
+            "The US also added sanctions on officials and state companies. In May it charged Raúl Castro, then 94, with murder over the shooting down of 2 civilian planes in 1996, which killed 4 people. Cuba called the case a political manoeuvre with no legal basis.",
+          ],
+        },
+        {
+          heading: "What each side says",
+          paras: [
+            "The Trump administration calls Cuba a national security threat with ties to Russia, China and Iran, and blames the energy crisis on bad management by a corrupt elite. Secretary of State Marco Rubio, whose parents came from Cuba, says the system has failed and must change.",
+            "President Miguel Díaz-Canel says the US is trying to suffocate the economy, and his foreign minister calls the measures \"collective punishment\". Cuba has also offered talks and announced 176 economic reforms, such as looser limits on private firms. In December it announced pardons for 709 prisoners, a step Pope Leo welcomed, though opposition media could confirm only a handful of releases at first.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "Would the Venezuela plan work in Cuba?",
+        paras: [
+          "In December 2026 US forces held training exercises near Cuban waters. Trump said some governments \"are going to topple\", and Díaz-Canel said Cuba would be \"hell on earth for any invader\". BBC Verify found no obvious build-up of US ships or aircraft on public tracking sites.",
+          "Some US politicians want a raid like the one that captured Maduro. Many experts doubt it would work the same way. In Venezuela the vice-president took over and dealt with Washington. In Cuba 1 party has ruled for more than 60 years, the military runs much of the economy, and there is no obvious successor. Cuba also has no oil to sell to pay for rebuilding.",
+          "Politics in Washington matters too. The Constitution gives Congress the power to declare war, though presidents have often ordered limited operations without a vote. Democrats take control of both chambers on 3 January 2027. Senator Jack Reed, who will chair the Armed Services Committee, called an attack \"an invitation to disaster\" and compared it to the occupation of Iraq.",
+        ],
+      },
+      keyTerms: [
+        { term: "Embargo", meaning: "A government's ban on its own people and companies trading with another country." },
+        { term: "Blockade", meaning: "Stopping goods from reaching a country, including goods from others. In the strict legal sense it uses military force and counts as an act of war." },
+        { term: "Coercion", meaning: "Using threats or pain, economic or military, to make another government change what it does." },
+        { term: "Regime change", meaning: "Replacing another country's government or system, not just its policies." },
+        { term: "Guantanamo Bay", meaning: "A US naval base on Cuban soil since 1903. Cuba wants it back." },
+      ],
+      takeaways: [
+        "The embargo is more than 60 years old. What changed in 2026 is that the US also worked to stop other countries' oil.",
+        "Pressure works best when the target can see a deal it could survive. If the goal is regime change, leaders have little reason to give in.",
+        "A plan that worked in 1 country may fail in the next: Cuba lacks Venezuela's oil income and an obvious successor.",
+      ],
+      questions: [
+        q("recall", "Why did Cuba lose about half of its oil supply in January 2026?", ["Its own oil wells ran dry", "Shipments from Venezuela stopped after the US seized Nicolás Maduro", "Russia raised its prices", "A hurricane destroyed its ports"], 1, "Venezuela had been sending about 35,000 barrels a day, roughly half of Cuba's needs."),
+        q("recall", "Why can't a US president simply end the Cuba embargo?", ["The UN controls it", "A 1996 law wrote it into US law, so Congress has to act", "Cuba has to agree first", "The Supreme Court ordered it to stay"], 1, "The Helms-Burton Act of 1996 turned the embargo into law. A president can ease parts of it but not end it alone."),
+        q("inference", "How do tariff threats against oil suppliers go further than the older embargo?", ["They only affect American companies", "They push other countries to stop trading with Cuba too", "They lower the price of oil for Cubans", "They need approval from Cuba"], 1, "An embargo limits a country's own trade. Threatening others with tariffs spreads the pressure to their trade as well."),
+        q("inference", "Why might Cuba's leaders refuse to give in even as the economy collapses?", ["They are not affected by blackouts", "If they believe the goal is to remove them, giving in offers them no safe way out", "They expect the embargo to end by itself", "The constitution bans talks with the US"], 1, "Coercion needs a believable reward for giving in. Leaders who expect to be toppled either way tend to hold on."),
+        q("critical", "A post says \"A US invasion of Cuba has begun\", showing a photo of warships. What is the best first check?", ["Share it quickly so others know", "Look for confirmation from several reliable outlets, and find out when and where the photo was taken", "Trust it, because exercises were reported", "Dismiss it, because the US never uses force"], 1, "Exercises near Cuba were real, but BBC Verify found no obvious build-up on public tracking sites. An old photo or an exercise is easily passed off as an invasion."),
+      ],
+      exercise: {
+        prompt: "You advise a US senator. Can economic pressure alone change Cuba's government? Give 1 reason it might, 1 reason it might not, and 1 cost for ordinary Cubans.",
+        concepts: [
+          { label: "how pressure could work", stems: ["pressure", "sanction", "oil", "embargo", "blockade", "deal", "reform", "talk"] },
+          { label: "why leaders may resist", stems: ["resist", "surviv", "regime", "military", "successor", "party", "refus", "topple"] },
+          { label: "the cost for ordinary people", stems: ["blackout", "food", "medicine", "hospital", "electric", "humanitarian", "suffer", "migra"] },
         ],
         minWords: 50,
       },

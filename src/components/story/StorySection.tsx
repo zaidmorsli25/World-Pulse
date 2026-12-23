@@ -76,7 +76,7 @@ function Campaign({ onPlay }: { onPlay: (id: string) => void }) {
               <p className="mt-2 text-xs text-white/55">
                 You are: <span className="font-semibold text-white/85">{next.role}</span> · {next.minutes}
               </p>
-              <button onClick={() => onPlay(next.id)} className="btn-primary mt-4 w-full !py-3.5 font-display text-lg sm:w-auto sm:px-10">
+              <button onClick={() => onPlay(next.id)} className="btn btn-primary mt-4 w-full !py-3.5 font-display text-lg sm:w-auto sm:px-10">
                 {done ? "Continue the campaign →" : "Take the chair →"}
               </button>
             </>

@@ -628,7 +628,7 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
             <button onClick={() => setTimed((t) => !t)} aria-pressed={!timed} className="mt-5 flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white/80 hover:bg-white/15">
               <NavIcon.clock size={16} /> {timed ? `Timer on: ${art.time} seconds a question` : "Timer off: take as long as you like"}
             </button>
-            <button onClick={start} className="btn-gold mt-6 px-10 py-3 text-lg">
+            <button onClick={start} className="btn btn-gold mt-6 px-10 py-3 text-lg">
               Start
             </button>
           </div>
@@ -727,7 +727,7 @@ function RunnerBody({ drill, onClose }: { drill: Drill; onClose: () => void }) {
             )}
             {result?.best && <div className="mt-3 rounded-full bg-gold-400 px-4 py-1 font-display text-sm font-bold text-navy-900">New personal best!</div>}
             <div className="mt-8 flex gap-3">
-              <button onClick={start} className="btn-gold px-6 py-2.5">
+              <button onClick={start} className="btn btn-gold px-6 py-2.5">
                 Play again
               </button>
               <button onClick={onClose} className="rounded-2xl bg-white/10 px-6 py-2.5 font-semibold hover:bg-white/20">

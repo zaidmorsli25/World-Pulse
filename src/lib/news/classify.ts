@@ -45,6 +45,9 @@ const ALIASES: Record<string, string[]> = {
   VEN: ["venezuela", "venezuelan", "caracas"],
   AUS: ["australia", "australian", "canberra"],
   COD: ["congo", "drc", "kinshasa"],
+  CUB: ["cuba", "cuban", "cubans", "havana"],
+  BEL: ["belgium", "belgian", "belgians", "brussels"],
+  SRB: ["serbia", "serbian", "serbians", "serbs", "belgrade"],
   AFG: ["afghanistan", "afghan", "taliban", "kabul"],
 };
 
@@ -58,7 +61,9 @@ interface Matcher {
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 const COUNTRY_MATCHERS: Matcher[] = (countries as CountryRec[]).map((c) => {
-  const names = new Set([c.name.toLowerCase(), ...(ALIASES[c.id] ?? []).filter((a) => !STOP_ALIAS.has(a))]);
+  const aliases = (ALIASES[c.id] ?? []).filter((a) => !STOP_ALIAS.has(a));
+  // "Iranian" should also match "Iranians", "Israeli" also "Israelis"
+  const names = new Set([c.name.toLowerCase(), ...aliases, ...aliases.filter((a) => /(an|i)$/.test(a)).map((a) => `${a}s`)]);
   if (c.capital && c.capital.length > 4) names.add(c.capital.toLowerCase());
   return { id: c.id, re: new RegExp(`\\b(${[...names].map(esc).join("|")})\\b`, "i") };
 });
@@ -95,6 +100,12 @@ const CATEGORY_KEYWORDS: [Category, RegExp][] = [
   ["leadership", /\b(prime minister|president|resign\w*|cabinet|coalition|parliament|impeach\w*|coup|sworn in|successor)\b/i],
 ];
 
+/**
+ * Rights and civil-society stories (protests, executions, jailed dissidents). They count toward
+ * relevance only: they have no map category of their own, so categorize() ignores them.
+ */
+const RIGHTS = /\b(protest(s|ers?|ing)?|demonstrators?|human rights|tortur(e|ed|ing)|executions?|crackdowns?|dissidents?|activists?|pro-democracy|political prisoners?|calls? for (the )?release|press freedom|censorship|deport(s|ed|ations?)?|extradit(e|ed|ion)|asylum|migrants?)\b/i;
+
 const EXCLUDE = /\b(celebrity|oscars?|grammys?|box office|recipe|fashion week|premier league|nfl|nba|world cup squad|transfer window|horoscope|royal baby|reality tv|album|movie review|tv review)\b/i;
 
 /** Very cheap geopolitical relevance score (0..1) used to drop off-topic items before clustering. */
@@ -102,6 +113,7 @@ export function relevance(text: string): number {
   if (EXCLUDE.test(text)) return 0;
   let hits = 0;
   for (const [, re] of CATEGORY_KEYWORDS) if (re.test(text)) hits++;
+  if (RIGHTS.test(text)) hits++;
   const geo = detectCountries(text).length > 0 ? 1 : 0;
   return Math.min(1, hits * 0.25 + geo * 0.35);
 }
