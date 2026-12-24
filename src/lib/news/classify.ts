@@ -48,6 +48,25 @@ const ALIASES: Record<string, string[]> = {
   CUB: ["cuba", "cuban", "cubans", "havana"],
   BEL: ["belgium", "belgian", "belgians", "brussels"],
   SRB: ["serbia", "serbian", "serbians", "serbs", "belgrade"],
+  ECU: ["ecuador", "ecuadorean", "ecuadorian", "quito"],
+  PER: ["peru", "peruvian"],
+  COL: ["colombia", "colombian", "bogota", "bogotá"],
+  CHL: ["chile", "chilean"],
+  BGD: ["bangladesh", "bangladeshi", "dhaka"],
+  THA: ["thailand", "thai", "thais", "bangkok"],
+  KEN: ["kenya", "kenyan", "nairobi"],
+  SOM: ["somalia", "somali", "mogadishu"],
+  LBY: ["libya", "libyan", "tripoli"],
+  ETH: ["ethiopia", "ethiopian", "addis ababa"],
+  VNM: ["vietnam", "vietnamese", "hanoi"],
+  PHL: ["philippines", "philippine", "filipino", "filipinos", "manila"],
+  IDN: ["indonesia", "indonesian", "jakarta"],
+  MYS: ["malaysia", "malaysian", "kuala lumpur"],
+  IRQ: ["iraq", "iraqi", "baghdad"],
+  HUN: ["hungary", "hungarian", "budapest"],
+  ROU: ["romania", "romanian", "bucharest"],
+  GRC: ["greece", "greek", "greeks", "athens"],
+  NLD: ["netherlands", "dutch", "the hague"],
   AFG: ["afghanistan", "afghan", "taliban", "kabul"],
 };
 
@@ -106,6 +125,18 @@ const CATEGORY_KEYWORDS: [Category, RegExp][] = [
  */
 const RIGHTS = /\b(protest(s|ers?|ing)?|demonstrators?|human rights|tortur(e|ed|ing)|executions?|crackdowns?|dissidents?|activists?|pro-democracy|political prisoners?|calls? for (the )?release|press freedom|censorship|deport(s|ed|ations?)?|extradit(e|ed|ion)|asylum|migrants?)\b/i;
 
+/**
+ * More story types that count toward relevance only, one point per group. Without them a deadly
+ * landslide, an Ebola update or naval drills scored as "names a country, nothing else" and were dropped.
+ */
+const EXTRA_TOPICS: RegExp[] = [
+  /\b(landslides?|mudslides?|wildfires?|heatwaves?|droughts?|typhoons?|hurricanes?|tsunamis?|volcan\w+|el ni[ñn]o|la ni[ñn]a)\b/i,
+  /\b(ebola|mers|mpox|measles|polio|outbreaks?|epidemics?|pandemic)\b/i,
+  /\b(attacks|cyber-?attacks?|drones|missiles|paramilitar(y|ies)|insurgen(ts?|cy)|separatists?|rebels?|fighter jets?|warplanes?|warships?|submarines?|(maritime|naval|military|live-fire) (drills?|exercises?)|arms sales?|smuggl(ed|ers?|ing)|trafficking)\b/i,
+  /\b(oust(ed|ing|er)|(in|from|into) exile|death (sentence|penalty)|sentenced to death|spy chief|snap poll)\b/i,
+  /\b(rare earths?|critical minerals?|copper|lithium|mining|foreign investments?|government bonds?|harvests?|rate (hikes?|cuts?|rises?))\b/i,
+];
+
 const EXCLUDE = /\b(celebrity|oscars?|grammys?|box office|recipe|fashion week|premier league|nfl|nba|world cup squad|transfer window|horoscope|royal baby|reality tv|album|movie review|tv review)\b/i;
 
 /** Very cheap geopolitical relevance score (0..1) used to drop off-topic items before clustering. */
@@ -114,6 +145,7 @@ export function relevance(text: string): number {
   let hits = 0;
   for (const [, re] of CATEGORY_KEYWORDS) if (re.test(text)) hits++;
   if (RIGHTS.test(text)) hits++;
+  for (const re of EXTRA_TOPICS) if (re.test(text)) hits++;
   const geo = detectCountries(text).length > 0 ? 1 : 0;
   return Math.min(1, hits * 0.25 + geo * 0.35);
 }

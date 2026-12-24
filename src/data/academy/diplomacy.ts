@@ -74,7 +74,7 @@ export const DIPLOMACY: Course = {
       timely: "2026-12-22",
       title: "Who Picks the UN's Leader?",
       minutes: 8,
-      hook: "António Guterres leaves the UN's top job on 31 December 2026, and after 11 rounds of voting nobody has been chosen to replace him. Here is how 5 countries can hold up the choice for 193.",
+      hook: "António Guterres leaves the UN's top job on 31 December 2026, and after 11 rounds of voting there is still no permanent replacement. Here is how 5 countries can hold up the choice for 193.",
       sections: [
         {
           heading: "The job",
@@ -95,7 +95,7 @@ export const DIPLOMACY: Course = {
           heading: "The deadlock of 2026",
           paras: [
             "The front-runner, Rebeca Grynspan of Costa Rica, has the most support but is opposed by the US and Russia. Lana Nusseibeh of the United Arab Emirates is blocked by the UK and is short of 9 votes. Some groups protest against her because she denies UN experts' findings that her country arms a paramilitary force in Sudan's war.",
-            "On 21 December the Council recommended a stopgap: Catherine Pollard of Guyana, who joined the UN in 1989 and runs its management department. The plan is for her to serve as caretaker from 1 January to 28 February 2027, once the General Assembly approves. She would have the full powers of the office but is not expected to launch big projects, and she will not be considered for the permanent job.",
+            "On 21 December the Council recommended a stopgap: Catherine Pollard of Guyana, who joined the UN in 1989 and runs its management department. The General Assembly appointed her on 23 December. She serves as caretaker from 1 January to 28 February 2027. She has the full powers of the office but is not expected to launch big projects, and she will not be considered for the permanent job.",
           ],
         },
       ],
@@ -121,7 +121,7 @@ export const DIPLOMACY: Course = {
       ],
       questions: [
         q("recall", "What does a candidate need to win the Security Council's backing?", ["A simple majority of all 193 UN members", "At least 9 votes and no veto from a permanent member", "All 15 votes", "The support of the outgoing Secretary-General"], 1, "The Council has 15 members. 9 must be in favour and none of the 5 permanent members may block the candidate."),
-        q("recall", "What was the Security Council's stopgap in December 2026?", ["Giving António Guterres a third term", "Recommending Catherine Pollard as caretaker for 2 months", "Leaving the post empty", "Letting the General Assembly pick alone"], 1, "Pollard was recommended to serve from 1 January to 28 February 2027."),
+        q("recall", "What was the Security Council's stopgap in December 2026?", ["Giving António Guterres a third term", "Recommending Catherine Pollard as caretaker for 2 months", "Leaving the post empty", "Letting the General Assembly pick alone"], 1, "The Council recommended Pollard, and the General Assembly then appointed her, from 1 January to 28 February 2027."),
         q("inference", "Rebeca Grynspan has the most support. Why isn't that enough?", ["She has no diplomatic experience", "2 permanent members, the US and Russia, oppose her, and either could block her alone", "Costa Rica is not a UN member", "The General Assembly rejected her"], 1, "Broad support cannot overcome a veto. She must change the minds of both governments, or they must drop their objection."),
         q("inference", "What kind of candidate does this system tend to favour?", ["The loudest critic of the great powers", "Someone none of the 5 permanent members strongly objects to", "The leader of the largest country", "The youngest candidate"], 1, "Since each of the 5 can say no, a cautious compromise figure often survives longest."),
         q("critical", "A headline says \"The world has elected a new UN chief\". Based on how the process works, what is misleading?", ["Nothing: people around the world vote", "The key choice is made by 15 governments in private, and 5 of them can block it", "The Secretary-General is chosen by the UN's staff", "The job is only ceremonial, so there is no choice"], 1, "All 193 members formally appoint the winner, but they are handed a single name agreed in the Security Council."),
@@ -283,7 +283,7 @@ export const DIPLOMACY: Course = {
           heading: "Deals on the sidelines",
           paras: [
             "Much of a summit's business happens in side meetings. In Miami the US signed interim trade agreements with India and Vietnam. The India deal aims to lift trade between the 2 countries to $500 billion a year by 2030, while India kept protections for farm products such as dairy and corn. Vietnam agreed to cut tariffs on most US goods and to buy US farm products and Boeing planes.",
-            "Trump and China's President Xi Jinping also met for the 4th time in 2026. Their main open issue was a trade truce due to expire on 10 January 2027, alongside disputes over chip export rules, critical minerals and Taiwan. The UK takes over the G20 presidency next and will host the 2027 summit in Manchester.",
+            "Trump and China's President Xi Jinping also met for the 4th time in 2026. Their main open issue was a trade truce due to expire on 10 January 2027, alongside disputes over chip export rules, critical minerals and Taiwan. On 23 December the 2 countries extended the truce to 10 July 2027. The UK takes over the G20 presidency next and will host the 2027 summit in Manchester.",
           ],
         },
       ],

@@ -213,7 +213,8 @@ export const TECH: Course = {
         },
         {
           heading: "Commercial space goes to war",
-          paras: ["SpaceX's Starlink network has given Ukraine resilient communications since 2022. It also showed a new dependency: a private company, and its owner, can shape a war by deciding where service works."],
+          paras: ["SpaceX's Starlink network has given Ukraine resilient communications since 2022. It also showed a new dependency: a private company, and its owner, can shape a war by deciding where service works.",
+            "In October 2026 SpaceX slowed Starlink in Ukraine, saying drone use had broken the terms of its contract with the US government. Ukraine said it had understood that use was allowed and had received no warning. SpaceX later lifted the limits, except in Russian-occupied areas, and a US senator opened an inquiry into how much the government depends on the company."],
         },
       ],
       caseStudy: {
@@ -245,6 +246,77 @@ export const TECH: Course = {
           { label: "resilience", stems: ["resilien", "redundan", "backup", "repair", "patrol", "diversif", "protect"] },
         ],
         minWords: 40,
+      },
+    },
+    {
+      id: "tech-chip-law",
+      timely: "2026-12-24",
+      title: "Chips for Rare Earths: The Standoff of December 2026",
+      minutes: 9,
+      hook: "On 21 December 2026 the US Congress voted to tighten limits on AI chips for China. 2 days later the US and China extended their trade truce. How can both happen in 1 week?",
+      sections: [
+        {
+          heading: "What Congress passed",
+          paras: [
+            "The Senate passed the bill unanimously and the House followed by 331 votes to 0. In a divided Washington that is rare. It came after US prosecutors charged 3 men with secretly sending servers containing Nvidia chips to China, worth more than $2.5 billion, and after Nvidia's own chief executive told Congress he believes chips are being smuggled there.",
+            "Selling the most advanced AI chips to China has been banned since 2022. The new bill goes after the gaps in that ban:",
+          ],
+          bullets: [
+            "Companies must track their chips, to make smuggling harder",
+            "Penalties for breaking export rules go up",
+            "Allies are pressed to limit sales of chipmaking machines to China, including older models and their repair",
+          ],
+        },
+        {
+          heading: "Why allies are angry",
+          paras: [
+            "The last point hits ASML, the Dutch company that makes the world's most advanced chipmaking machines. Its top models were never sold to China, but older ones were. ASML says the law could disrupt supply chains, and the EU says it will take \"necessary steps\" to protect its economy.",
+            "This is called extraterritorial reach: 1 country's law shaping what companies in other countries may do. It works because so much of the chip industry depends on American technology. It also costs goodwill with friends.",
+          ],
+        },
+        {
+          heading: "China's card: rare earths",
+          paras: [
+            "China refines about 90% of the world's rare earths, metals used in electric cars, phones, fighter jets and missiles. In 2025 it restricted exports of them during the tariff fight, when US tariffs on Chinese goods reached 145%. The truce agreed in South Korea in October 2025 lowered tariffs and suspended those limits.",
+            "On 23 December 2026 the truce, due to end on 10 January, was extended to 10 July 2027. So each side holds something the other needs. The US controls top AI chips; China controls refined rare earths. Analysts call this mutual dependence: hurting the other side also invites pain at home.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "Can the rules be enforced?",
+        paras: [
+          "Malaysia and Singapore are at the centre of the smuggling cases. Lawyers and researchers there told BBC News that enforcement will be very hard. Chips travel inside pre-assembled server racks as heavy as a car, customs officers rely on what the sender declares, and checks are random or follow tip-offs. Malaysian customs twice seized advanced chips labelled as computer spare parts.",
+          "There is a second gap. A company does not need to own a chip to use it: it can rent computing power from a data centre abroad. A US rule from November 2026 limits that for Chinese companies, but it is hard to check which customer is using which chip.",
+          "The bill also needed 1 more step. A president can sign a bill or veto it, and Congress can override a veto with a two-thirds vote in both chambers. By 24 December President Trump had not said what he would do.",
+        ],
+      },
+      keyTerms: [
+        { term: "Rare earths", meaning: "A group of 17 metals used in magnets, electronics and weapons. China refines most of the world's supply." },
+        { term: "Extraterritorial reach", meaning: "When a country's law affects what people or companies in other countries can do." },
+        { term: "Veto override", meaning: "A two-thirds vote in both chambers of the US Congress that turns a bill into law despite the president's veto." },
+        { term: "Loophole", meaning: "A gap in a rule that lets people avoid it without openly breaking it." },
+        { term: "Mutual dependence", meaning: "When 2 rivals each rely on something the other supplies, which gives both of them leverage." },
+      ],
+      takeaways: [
+        "Export controls are only as strong as their weakest gap: smuggling, rented computing power or an ally that does not join.",
+        "The US has leverage through chips and China has leverage through rare earths, which is a reason for both to keep a truce.",
+        "A trade truce pauses a conflict. It does not settle what the 2 sides disagree about.",
+      ],
+      questions: [
+        q("recall", "What does China have that gives it leverage in the chip dispute?", ["Most of the world's oil", "About 90% of the world's rare earth refining", "Control of ASML", "A veto in the US Congress"], 1, "Rare earths go into cars, phones and weapons, and China refines about 90% of them."),
+        q("recall", "Until when was the US-China trade truce extended?", ["10 January 2027", "10 July 2027", "The end of 2028", "It has no end date"], 1, "The truce was due to end on 10 January 2027 and now runs to 10 July 2027."),
+        q("inference", "Why does a US law matter so much to a Dutch company like ASML?", ["ASML is owned by the US government", "The law presses allies to limit machine sales to China, a market for ASML's older models", "ASML makes Nvidia's chips", "The Netherlands has no trade laws of its own"], 1, "ASML's most advanced machines were never sold to China. The new rules would reach older machines and their servicing as well."),
+        q("inference", "A Chinese company rents computing power from a data centre in another country. Why does this worry US officials?", ["It makes electricity cheaper in China", "The company gains the power of banned chips without ever importing them", "It proves the chips were smuggled", "It breaks the trade truce"], 1, "A ban on buying chips means less if the same computing power can be rented abroad. That is the gap the November 2026 rule tries to close."),
+        q("critical", "A headline says \"Trade truce extended: US-China tech rivalry is over\". What is the best response?", ["Agree, because both governments confirmed the truce", "Disagree: the truce covers tariffs and rare earths, while Congress was tightening chip limits the same week", "Agree, because truces are permanent", "Disagree, because no truce was signed"], 1, "The truce is real, but it is temporary and leaves the technology dispute open. China threatened countermeasures over the chip bill."),
+      ],
+      exercise: {
+        prompt: "You advise the government of Malaysia, which wants investment from both the US and China. Should it strictly enforce US chip rules? Give 1 benefit, 1 risk and 1 practical step.",
+        concepts: [
+          { label: "a benefit of enforcing", stems: ["access", "trust", "nvidia", "invest", "relation", "avoid", "washington", "united states"] },
+          { label: "a risk", stems: ["china", "beijing", "retaliat", "lose", "cost", "contract", "depend", "sovereign"] },
+          { label: "a practical step", stems: ["customs", "inspect", "track", "check", "licen", "audit", "report", "monitor", "train"] },
+        ],
+        minWords: 45,
       },
     },
   ],

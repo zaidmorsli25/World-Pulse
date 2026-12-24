@@ -206,7 +206,7 @@ export const GUIDES: Guide[] = [
     id: "trump-s-new-tariffs-over-excess-capacity",
     title: "Trump's tariffs and the fight over world trade",
     dek: "What tariffs are, why the Supreme Court struck down Trump's first wave, and why the new 'excess capacity' tariffs target China, Europe and 12 other economies.",
-    asOf: "2026-11-28",
+    asOf: "2026-12-24",
     minutes: 12,
     chapters: [
       {
@@ -242,7 +242,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "The reactions",
         paragraphs: [
-          "Trading partners responded in different ways. China warned it could retaliate, which puts pressure on the US-China trade truce reached in 2025, due to expire on 10 January, the Wall Street Journal reports. Japan and Singapore sought lower rates; others reacted with anger, the BBC and Bloomberg report.",
+          "Trading partners responded in different ways. China warned it could retaliate, which put pressure on the US-China trade truce reached in 2025, the Wall Street Journal reported. On 23 December the 2 countries extended that truce by 6 months, to 10 July 2027. Japan and Singapore sought lower rates; others reacted with anger, the BBC and Bloomberg report.",
           "In Washington, Democrats in Congress oppose the plan. Senator Tim Kaine told NPR he is backing bills to limit the president's tariff powers, arguing tariffs raise prices for American families.",
         ],
       },
@@ -270,7 +270,7 @@ export const GUIDES: Guide[] = [
     ],
     watch: [
       "The public consultation and any legal challenges to the new tariffs.",
-      "Whether China retaliates, and what happens to the truce on 10 January.",
+      "Whether China retaliates, and what happens when the truce ends on 10 July 2027.",
       "Deals that lower rates for individual countries.",
       "Bills in Congress to limit the president's tariff powers.",
     ],
@@ -280,6 +280,7 @@ export const GUIDES: Guide[] = [
       { publication: "NPR", headline: "Trump administration proposes new tariffs on major trading partners", url: "https://www.npr.org/2026/11/26/nx-s1-6054103/trump-administration-proposes-new-tariffs-on-goods-from-major-u-s-trading-partners" },
       { publication: "The Wall Street Journal", headline: "U.S. set to raise tariffs on China, EU and others", url: "https://www.wsj.com/economy/trade/u-s-set-to-raise-tariffs-on-china-eu-and-others-e991efdb" },
       { publication: "The Wall Street Journal", headline: "New tariffs on China could undermine trade truce", url: "https://www.wsj.com/world/new-tariffs-on-china-could-undermine-trade-truce-with-u-s-bf43adcf" },
+      { publication: "BBC News", headline: "US and China agree to extend trade truce by six months", url: "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o" },
       { publication: "NPR", headline: "Sen. Tim Kaine shares why he opposes Trump's proposed tariffs", url: "https://www.npr.org/2026/11/26/nx-s1-6053944/sen-tim-kaine-d-va-shares-why-he-opposes-trumps-proposed-tariffs" },
       { publication: "Bloomberg", headline: "Trading partners respond to Trump tariff plans", url: "https://www.bloomberg.com/news/newsletters/2026-11-26/trading-partners-respond-to-trump-tariff-plans" },
     ],
@@ -288,14 +289,14 @@ export const GUIDES: Guide[] = [
     id: "the-ai-chip-race",
     title: "The AI chip race",
     dek: "Why a few kinds of computer chip have become as strategic as oil, how the US tries to keep them from China, and how Nvidia ended up at the centre of a spy scandal.",
-    asOf: "2026-11-28",
-    minutes: 12,
+    asOf: "2026-12-24",
+    minutes: 14,
     chapters: [
       {
         heading: "The short version",
         paragraphs: [
           "Modern artificial intelligence runs on specialised chips, above all the graphics processors (GPUs) made by the US company Nvidia. Demand for them has exploded, making Nvidia one of the most valuable companies in the world and turning AI spending into a driver of growth from Germany to Asia.",
-          "Because these chips are so powerful, the US treats them as a national security asset. It limits sales of the most advanced ones to China, and keeps tightening the rules as Chinese firms find ways around them. In November 2026 that fight produced a new US rule on chip sales in Southeast Asia, a criminal investigation into chip smuggling, and the departure of Nvidia's famous chief executive amid an espionage scandal.",
+          "Because these chips are so powerful, the US treats them as a national security asset. It limits sales of the most advanced ones to China, and keeps tightening the rules as Chinese firms find ways around them. In November 2026 that fight produced a new US rule on chip sales in Southeast Asia, a criminal investigation into chip smuggling, and the brief departure of Nvidia's famous chief executive amid an espionage scandal. In December the US Congress passed the toughest chip export bill so far.",
         ],
       },
       {
@@ -323,7 +324,15 @@ export const GUIDES: Guide[] = [
         heading: "The Nvidia scandal",
         paragraphs: [
           "The investigation reached the top of Nvidia. Jensen Huang, the co-founder who led Nvidia for more than 30 years, resigned as chief executive in mid-November amid a board investigation into allegations involving Alice Huang (no relation), whom unnamed US officials described in media reports as linked to Chinese intelligence. China called the spying claims groundless. Nvidia's shares fell sharply.",
-          "Then President Trump intervened, pressing Nvidia's board to bring Jensen Huang back despite the security concerns, the New York Times reports. Huang has long criticised US limits on chip sales to China, arguing they help China build a rival chip industry. The episode shows how tightly business, national security and politics are now wound together in the chip industry.",
+          "Then President Trump intervened, pressing Nvidia's board to bring Jensen Huang back despite the security concerns. The board reinstated him on 23 November, less than 2 weeks after he left. In December he told Congress he believes computers with Nvidia chips are being smuggled into China, but not by Nvidia or its direct customers. Huang has long criticised US limits on chip sales to China, arguing they help China build a rival chip industry. The episode shows how tightly business, national security and politics are now wound together in the chip industry.",
+        ],
+      },
+      {
+        heading: "December 2026: Congress steps in",
+        paragraphs: [
+          "On 8 December US prosecutors made public charges against 3 men accused of diverting servers with Nvidia chips to China, worth more than $2.5 billion in total. Prosecutors say the buyer behind the deals was Megaspeed, and that 'dummy' servers were used to fool inspectors. Megaspeed says the man accused of acting for it was never authorised to do so. On 24 December Bloomberg reported that Singapore will bring its own criminal charges in the case.",
+          "Congress then acted almost without dissent. The Senate passed a package of tougher controls unanimously, and the House followed on 21 December by 331 votes to 0. It would make companies track their chips, raise penalties, and press allies to limit sales of chipmaking machines to China. That last part hits ASML of the Netherlands, and the EU has objected strongly.",
+          "President Trump had not said by 24 December whether he would sign it. China called the rules 'egregious' and promised countermeasures. 2 days after the vote, the US and China still extended their trade truce to 10 July 2027, which keeps tariffs lower and Chinese rare earths flowing. Both sides now have something the other needs: chips on one side, rare earths on the other.",
         ],
       },
       {
@@ -336,9 +345,9 @@ export const GUIDES: Guide[] = [
     ],
     players: [
       { name: "Nvidia", role: "The leading maker of AI chips and one of the world's most valuable companies." },
-      { name: "Jensen Huang", role: "Nvidia's co-founder and long-time chief executive; resigned in November 2026, with Trump pushing for his return." },
+      { name: "Jensen Huang", role: "Nvidia's co-founder and chief executive; resigned on 12 November 2026 and was reinstated on 23 November." },
       { name: "US Commerce Department", role: "Writes and enforces the export rules on chips, including the new Southeast Asia licence rule." },
-      { name: "Megaspeed", role: "A Singapore-based data-centre company under US criminal investigation for allegedly diverting chips to China." },
+      { name: "Megaspeed", role: "A Singapore-based data-centre company, on the US blacklist since November, accused of diverting chips to China, which it denies." },
       { name: "China and Huawei", role: "China is building its own AI chips, with Huawei the leading supplier." },
       { name: "Singapore, Malaysia, Thailand, Indonesia", role: "Data-centre hubs now covered by the US licence requirement." },
     ],
@@ -351,14 +360,20 @@ export const GUIDES: Guide[] = [
     ],
     watch: [
       "How strictly the new licence rule is enforced, and how Southeast Asian countries respond.",
-      "The Megaspeed investigation and any charges.",
-      "Who leads Nvidia, and whether Jensen Huang returns.",
+      "Whether Trump signs or vetoes the chip bill, and whether Congress overrides a veto.",
+      "China's response, especially any new limits on rare earths.",
+      "The criminal cases over chip smuggling in the US and Singapore.",
       "Whether AI investment keeps growing, or starts to cool.",
     ],
     sources: [
       { publication: "The New York Times", headline: "Nvidia halts sales in Southeast Asia after new US rule", url: "https://www.nytimes.com/2026/11/26/business/nvidia-southeast-asia-sales.html" },
       { publication: "The New York Times", headline: "Trump backs Jensen Huang's return to Nvidia", url: "https://www.nytimes.com/2026/11/24/world/nvidia-trump-stocks-china-books.html" },
       { publication: "Bloomberg", headline: "Blackwell chips found at Alice Huang-linked China site", url: "https://www.bloomberg.com/news/videos/2026-11-27/blackwell-chips-found-at-alice-huang-linked-china-site-video" },
+      { publication: "BBC News", headline: "China and EU criticise US move to restrict AI chip exports", url: "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o" },
+      { publication: "BBC News", headline: "Executive linked to Megaspeed charged with diverting Nvidia chips worth billions to China", url: "https://www.bbc.co.uk/news/articles/cm3wg2131z7yo" },
+      { publication: "BBC News", headline: "Trump faces backlash after he 'convinced' Nvidia to reinstate Jensen Huang", url: "https://www.bbc.co.uk/news/articles/cq5y1k8ez407o" },
+      { publication: "Bloomberg", headline: "Singapore to bring criminal charges in Megaspeed probe", url: "https://www.bloomberg.com/news/articles/2026-12-24/singapore-to-bring-criminal-charges-in-megaspeed-probe" },
+      { publication: "NPR", headline: "U.S. and China agree to extend their trade truce for 6 months until July", url: "https://www.npr.org/2026/12/24/nx-s1-6091110/u-s-china-extend-trade-truce" },
       { publication: "Bloomberg", headline: "AI boom hands lifeline to German industry rocked by car slump", url: "https://www.bloomberg.com/news/articles/2026-11-27/ai-boom-hands-lifeline-to-german-industry-rocked-by-car-slump" },
     ],
   },
