@@ -287,7 +287,7 @@ export const TECH: Course = {
         paras: [
           "Malaysia and Singapore are at the centre of the smuggling cases. Lawyers and researchers there told BBC News that enforcement will be very hard. Chips travel inside pre-assembled server racks as heavy as a car, customs officers rely on what the sender declares, and checks are random or follow tip-offs. Malaysian customs twice seized advanced chips labelled as computer spare parts.",
           "There is a second gap. A company does not need to own a chip to use it: it can rent computing power from a data centre abroad. A US rule from November 2026 limits that for Chinese companies, but it is hard to check which customer is using which chip.",
-          "The bill also needed 1 more step. A president can sign a bill or veto it, and Congress can override a veto with a two-thirds vote in both chambers. By 24 December President Trump had not said what he would do.",
+          "The bill also needed 1 more step. A president can sign a bill or veto it, and Congress can override a veto with a two-thirds vote in both chambers. On 24 December President Trump said he would sign it despite his doubts, and that he would use the choice it leaves him over which chips can be sold. Until he signs, it is not law.",
         ],
       },
       keyTerms: [

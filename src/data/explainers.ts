@@ -289,7 +289,7 @@ export const GUIDES: Guide[] = [
     id: "the-ai-chip-race",
     title: "The AI chip race",
     dek: "Why a few kinds of computer chip have become as strategic as oil, how the US tries to keep them from China, and how Nvidia ended up at the centre of a spy scandal.",
-    asOf: "2026-12-24",
+    asOf: "2026-12-25",
     minutes: 14,
     chapters: [
       {
@@ -332,7 +332,7 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "On 8 December US prosecutors made public charges against 3 men accused of diverting servers with Nvidia chips to China, worth more than $2.5 billion in total. Prosecutors say the buyer behind the deals was Megaspeed, and that 'dummy' servers were used to fool inspectors. Megaspeed says the man accused of acting for it was never authorised to do so. On 24 December Bloomberg reported that Singapore will bring its own criminal charges in the case.",
           "Congress then acted almost without dissent. The Senate passed a package of tougher controls unanimously, and the House followed on 21 December by 331 votes to 0. It would make companies track their chips, raise penalties, and press allies to limit sales of chipmaking machines to China. That last part hits ASML of the Netherlands, and the EU has objected strongly.",
-          "President Trump had not said by 24 December whether he would sign it. China called the rules 'egregious' and promised countermeasures. 2 days after the vote, the US and China still extended their trade truce to 10 July 2027, which keeps tariffs lower and Chinese rare earths flowing. Both sides now have something the other needs: chips on one side, rare earths on the other.",
+          "President Trump said on 24 December that he would sign it despite his reservations, and that he would decide which chips can be sold. China called the rules 'egregious' and promised countermeasures. 2 days after the vote, the US and China still extended their trade truce to 10 July 2027, which keeps tariffs lower and Chinese rare earths flowing. Both sides now have something the other needs: chips on one side, rare earths on the other.",
         ],
       },
       {
@@ -360,12 +360,13 @@ export const GUIDES: Guide[] = [
     ],
     watch: [
       "How strictly the new licence rule is enforced, and how Southeast Asian countries respond.",
-      "Whether Trump signs or vetoes the chip bill, and whether Congress overrides a veto.",
+      "When Trump signs the chip bill, as he has promised, and which chip sales he still allows.",
       "China's response, especially any new limits on rare earths.",
       "The criminal cases over chip smuggling in the US and Singapore.",
       "Whether AI investment keeps growing, or starts to cool.",
     ],
     sources: [
+      { publication: "Associated Press", headline: "Trump says he will sign a bill curbing China's access to advanced US computing chips", url: "https://apnews.com/article/trump-china-ai-chip-controls-congress-315ba62255081296ea4ecfecb404d7b1" },
       { publication: "The New York Times", headline: "Nvidia halts sales in Southeast Asia after new US rule", url: "https://www.nytimes.com/2026/11/26/business/nvidia-southeast-asia-sales.html" },
       { publication: "The New York Times", headline: "Trump backs Jensen Huang's return to Nvidia", url: "https://www.nytimes.com/2026/11/24/world/nvidia-trump-stocks-china-books.html" },
       { publication: "Bloomberg", headline: "Blackwell chips found at Alice Huang-linked China site", url: "https://www.bloomberg.com/news/videos/2026-11-27/blackwell-chips-found-at-alice-huang-linked-china-site-video" },
