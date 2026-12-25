@@ -289,7 +289,7 @@ export const GUIDES: Guide[] = [
     id: "the-ai-chip-race",
     title: "The AI chip race",
     dek: "Why a few kinds of computer chip have become as strategic as oil, how the US tries to keep them from China, and how Nvidia ended up at the centre of a spy scandal.",
-    asOf: "2026-12-24",
+    asOf: "2026-12-25",
     minutes: 14,
     chapters: [
       {
@@ -332,7 +332,7 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "On 8 December US prosecutors made public charges against 3 men accused of diverting servers with Nvidia chips to China, worth more than $2.5 billion in total. Prosecutors say the buyer behind the deals was Megaspeed, and that 'dummy' servers were used to fool inspectors. Megaspeed says the man accused of acting for it was never authorised to do so. On 24 December Bloomberg reported that Singapore will bring its own criminal charges in the case.",
           "Congress then acted almost without dissent. The Senate passed a package of tougher controls unanimously, and the House followed on 21 December by 331 votes to 0. It would make companies track their chips, raise penalties, and press allies to limit sales of chipmaking machines to China. That last part hits ASML of the Netherlands, and the EU has objected strongly.",
-          "President Trump had not said by 24 December whether he would sign it. China called the rules 'egregious' and promised countermeasures. 2 days after the vote, the US and China still extended their trade truce to 10 July 2027, which keeps tariffs lower and Chinese rare earths flowing. Both sides now have something the other needs: chips on one side, rare earths on the other.",
+          "President Trump said on 24 December that he would sign it despite his reservations, and that he would decide which chips can be sold. China called the rules 'egregious' and promised countermeasures. 2 days after the vote, the US and China still extended their trade truce to 10 July 2027, which keeps tariffs lower and Chinese rare earths flowing. Both sides now have something the other needs: chips on one side, rare earths on the other.",
         ],
       },
       {
@@ -360,12 +360,13 @@ export const GUIDES: Guide[] = [
     ],
     watch: [
       "How strictly the new licence rule is enforced, and how Southeast Asian countries respond.",
-      "Whether Trump signs or vetoes the chip bill, and whether Congress overrides a veto.",
+      "When Trump signs the chip bill, as he has promised, and which chip sales he still allows.",
       "China's response, especially any new limits on rare earths.",
       "The criminal cases over chip smuggling in the US and Singapore.",
       "Whether AI investment keeps growing, or starts to cool.",
     ],
     sources: [
+      { publication: "Associated Press", headline: "Trump says he will sign a bill curbing China's access to advanced US computing chips", url: "https://apnews.com/article/trump-china-ai-chip-controls-congress-315ba62255081296ea4ecfecb404d7b1" },
       { publication: "The New York Times", headline: "Nvidia halts sales in Southeast Asia after new US rule", url: "https://www.nytimes.com/2026/11/26/business/nvidia-southeast-asia-sales.html" },
       { publication: "The New York Times", headline: "Trump backs Jensen Huang's return to Nvidia", url: "https://www.nytimes.com/2026/11/24/world/nvidia-trump-stocks-china-books.html" },
       { publication: "Bloomberg", headline: "Blackwell chips found at Alice Huang-linked China site", url: "https://www.bloomberg.com/news/videos/2026-11-27/blackwell-chips-found-at-alice-huang-linked-china-site-video" },
@@ -464,7 +465,7 @@ export const GUIDES: Guide[] = [
     id: "climate-change",
     title: "Climate change: record heat and a world divided",
     dek: "Why 2026 and 2027 are on course to break heat records, what the record-breaking El Niño has to do with it, why the COP31 climate summit collapsed, and how the energy contest between the US and China shapes what happens next.",
-    asOf: "2026-12-15",
+    asOf: "2026-12-25",
     minutes: 12,
     chapters: [
       {
@@ -479,14 +480,14 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "As COP31 opened on 9 November 2026, the US research group Berkeley Earth said it was 95% confident that 2026 would beat the record set in 2024. The UN's World Meteorological Organization (WMO), more cautious, said 2026 would be among the 4 warmest years on record. The EU's Copernicus climate service confirmed that October 2026 was the hottest October on record, and in December that November was the first month ever in which global temperatures averaged more than 2C above pre-industrial levels.",
           "The Met Office forecasts that 2027 will average about 1.7C above pre-industrial levels, somewhere between 1.58C and 1.82C. That would be 0.15C above the 2024 record. It may sound small, but for the whole planet over a whole year it is a huge jump: annual records usually rise by about a tenth of that. The scientist who leads the forecast said some colleagues were 'truly shocked'.",
-          "The heat is already costing lives. BBC News reported wildfires across Europe, a sudden glacier collapse in Nepal that killed more than 1,000 people, and an estimated 5,258 deaths linked to hot weather in England in summer 2026, by far the highest since monitoring began in 2016.",
+          "The heat is already costing lives. BBC News reported wildfires across Europe, a collapse of rock and glacier ice in Nepal in August that set off floods killing more than 5,000 people, and an estimated 5,258 deaths linked to hot weather in England in summer 2026, by far the highest since monitoring began in 2016.",
         ],
       },
       {
         heading: "El Niño: the natural swing on top of the trend",
         paragraphs: [
           "Part of the extra heat comes from El Niño, a natural pattern in the Pacific Ocean. Normally, trade winds push warm surface water west towards Asia, and colder water rises in the east, off South America. Every 2 to 7 years those winds weaken or reverse, warm water sloshes back east, and the ocean releases heat into the atmosphere. Its cooler opposite is called La Niña. The name, Spanish for 'the Christ Child', comes from Peruvian fishermen who noticed the warming peaked around Christmas.",
-          "The 2026 El Niño is, by some measures, the strongest in decades and possibly centuries. Sea surface temperatures in the main monitoring area of the Pacific have topped 30C for the first time on record, more than 3C above average. It is expected to peak around the turn of the year and could last until mid-2027. It has already fuelled fires in Indonesia and drought in Central America, where wells and rivers have run dry.",
+          "On 3 December 2026 the WMO declared this El Niño the strongest since records began. Sea surface temperatures in the main monitoring area of the Pacific have topped 30C for the first time on record, more than 3C above average. It is expected to peak around the turn of the year and could last until mid-2027. It has already fuelled fires in Indonesia and drought in Central America, where wells and rivers have run dry. In December, rain linked to it set off 2 landslides in Peru within a week that killed at least 79 people, while Fiji extended a state of disaster because of drought.",
           "A helpful way to picture it: if El Niño is a jump on a trampoline, global warming raises the trampoline. The same jump now reaches higher. The WMO notes that El Niño does not add new heat to the planet; it releases heat stored in the oceans, which have absorbed about 90% of the extra heat trapped by greenhouse gases. As the WMO's chief put it, there is simply more heat available to release.",
           "Scientists disagree about one big question: is climate change making El Niño itself stronger? The WMO's official position is that there is no evidence it changes how often or how strongly El Niño happens. But studies of ancient corals in the Galápagos suggest El Niño swings over the past 40 years have been much stronger than before 1850, and some climate models agree. Other researchers say the modern record holds too few strong events to be sure. This is a good example of science that is still open, and worth reading carefully.",
         ],
@@ -545,6 +546,9 @@ export const GUIDES: Guide[] = [
       { publication: "BBC News", headline: "El Niño pushes world towards record heat as COP31 opens", url: "https://www.bbc.co.uk/news/articles/c6pvgg7mdvdvo" },
       { publication: "BBC News", headline: "What failure of COP31 reveals about a divided world", url: "https://www.bbc.co.uk/news/articles/cky970n83rvjo" },
       { publication: "BBC News", headline: "Why this super El Niño is raising new questions about our changing climate", url: "https://www.bbc.co.uk/news/articles/cv36g2y2pl0po" },
+      { publication: "BBC News", headline: "Record-breaking El Niño pushes global temperatures to new heights", url: "https://www.bbc.co.uk/news/articles/cklyexwdev96o" },
+      { publication: "BBC News", headline: "Peru landslide death toll jumps as rescue efforts continue", url: "https://www.bbc.co.uk/news/articles/c84gg2pgvzgzo" },
+      { publication: "BBC News", headline: "Fiji extends state of disaster as El Niño fuels severe drought", url: "https://www.bbc.co.uk/news/articles/cknv4v5pg1leo" },
       { publication: "BBC News", headline: "Why Met Office scientists 'truly shocked' by record 2027 heat forecast", url: "https://www.bbc.co.uk/news/articles/cmp3v6yr055no" },
       { publication: "BBC News", headline: "The superpower battle over energy, and the impact on your bills", url: "https://www.bbc.co.uk/news/articles/cw62y2z53pg1o" },
       { publication: "BBC News", headline: "Carney admits Canada will miss climate targets as major projects Bill C-39 passes in the House", url: "https://www.bbc.co.uk/news/articles/cmdx1jkl51wlo" },

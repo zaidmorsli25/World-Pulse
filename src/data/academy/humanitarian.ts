@@ -6,7 +6,7 @@ export const HUMANITARIAN: Course = {
   id: "crises-and-response",
   desk: "humanitarian",
   title: "Crises and Humanitarian Response",
-  tagline: "Refugees, famine, the laws of war and how aid really works.",
+  tagline: "Refugees, famine, the laws of war, El Niño and how aid really works.",
   level: "Core",
   cover: "dove",
   lessons: [
@@ -254,6 +254,77 @@ export const HUMANITARIAN: Course = {
           { label: "who could change it", stems: ["pressure", "negotiat", "donor", "government", "ceasefire", "corridor", "allow"] },
         ],
         minWords: 40,
+      },
+    },
+    {
+      id: "hum-el-nino",
+      timely: "2026-12-25",
+      title: "El Niño: The Disaster You Can See Coming",
+      minutes: 9,
+      hook: "An earthquake gives no warning. El Niño gives months. So why did the record El Niño of 2026 still catch so many places unprotected?",
+      sections: [
+        {
+          heading: "What El Niño does",
+          paras: [
+            "Normally, trade winds push warm surface water across the tropical Pacific from the Americas towards Asia. Every 2 to 7 years those winds weaken or reverse. Warm water spreads back east, and rain, heat and drought shift around the world. An event usually lasts about 12 months.",
+            "On 3 December 2026 the UN's World Meteorological Organization (WMO) said this El Niño was the strongest since records began. Sea temperatures in the main monitoring area were more than 3C above average. The same event does opposite things in different places:",
+          ],
+          bullets: [
+            "Too much rain: Peru, Ecuador and Bolivia. A landslide in Peru's Puno region on 21 December killed at least 54 people",
+            "Too little rain: Central America, southern Africa and Fiji, where a national state of disaster runs until at least 16 January",
+            "Fire and smoke: Indonesia, where smoke from burning forests and peatland spread to Malaysia, Singapore and the Philippines",
+          ],
+        },
+        {
+          heading: "From weather to hunger",
+          paras: [
+            "A dry season does not empty shelves at once. Crops fail first, then food prices rise, then poor families sell animals and tools, eat less or leave home. This chain takes months, so hunger often peaks long after the weather made the news.",
+            "In November 2026 the UN's Food and Agriculture Organization (FAO) put parts of southern Africa and Central America on its list of \"hunger hotspots\". It said millions of people in Zimbabwe, Malawi, Mozambique and Guatemala faced high levels of acute food insecurity in the months ahead.",
+          ],
+        },
+        {
+          heading: "Acting before the disaster",
+          paras: [
+            "Aid has traditionally arrived after a disaster. Because El Niño can be forecast, there is another option called anticipatory action: agree on a plan and a budget in advance, choose a trigger, such as a rainfall forecast passing a set level, and release the money when the trigger is met.",
+            "That money can pay for drought-resistant seeds, cleared drains, stored food or cash for families while they still have choices. It usually costs less than emergency aid. The hard part is political: leaders must spend on something that has not happened yet, and if the forecast is wrong, the money can look wasted.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "Nairobi gets ready",
+        paras: [
+          "In 1997 and 1998 a strong El Niño brought floods that killed 2,000 people in Somalia and caused widespread damage in Kenya. In September 2026 a regional forecast gave an 81% chance of a very strong El Niño between October and December.",
+          "Kenya used the warning. Work crews cleared rubbish from Nairobi's rivers and drains, and the city chose 167 sites where people could shelter and receive food. But a city official said the drains were built 30 years ago for about 2.5 million residents, and more than 5 million now sleep there. Upgrading them would cost up to $192 million, which neither the city nor the country had.",
+          "By early November the heavy rain had not come. That does not make the forecast a mistake: 81% also means about a 1 in 5 chance that it does not happen. And clean drains help in any rainy season.",
+        ],
+      },
+      keyTerms: [
+        { term: "El Niño", meaning: "A natural warming of the tropical Pacific every 2 to 7 years that shifts rain, heat and drought around the world." },
+        { term: "La Niña", meaning: "The cooler opposite of El Niño." },
+        { term: "Early warning system", meaning: "Forecasts plus a way to get them to people in time to act." },
+        { term: "Anticipatory action", meaning: "Releasing money and help before a forecast disaster hits, when an agreed trigger is met." },
+        { term: "Acute food insecurity", meaning: "A lack of food serious enough to put lives or livelihoods in immediate danger." },
+      ],
+      takeaways: [
+        "El Niño is natural and can be forecast months ahead. Global warming adds to its heat and can make its floods and droughts worse.",
+        "The same event can cause floods in 1 region and drought in another.",
+        "A warning only saves lives if money, plans and working drains are ready.",
+      ],
+      questions: [
+        q("recall", "What did the WMO say about the 2026 El Niño on 3 December?", ["It had ended", "It was the strongest since records began", "It was caused by a volcano", "It was weaker than the one in 2015"], 1, "Sea temperatures in the main monitoring area were more than 3C above average."),
+        q("recall", "What is anticipatory action?", ["Sending troops before a war", "Releasing money and help before a forecast disaster, when a trigger is met", "Rebuilding after a flood", "Blaming a government for a disaster"], 1, "The plan, the budget and the trigger are agreed in advance."),
+        q("inference", "Rains fail in southern Africa in December. When is hunger most likely to be at its worst?", ["The same week", "Months later, after harvests fail and prices rise", "Never, because rain returns", "Before the rains fail"], 1, "Crops fail first, then prices rise and families run out of ways to cope."),
+        q("inference", "Kenya had good warning of possible floods. What still limited its protection?", ["Nobody believed in El Niño", "Old drains built for a much smaller city, and no money to replace them", "The forecast was secret", "The UN banned the work"], 1, "The drains were designed for about 2.5 million residents. A warning does not pay for new ones."),
+        q("critical", "A forecast gives an 81% chance of a very strong El Niño. The heavy rain expected in 1 city has not come by November. A columnist writes: \"The scientists were wrong and the money was wasted.\" What is the best reply?", ["Agree, because a forecast is a promise", "A chance is not a certainty, the season was not over, and cleared drains are useful anyway", "Disagree, because forecasts are never wrong", "Agree, because El Niño is a myth"], 1, "Judge a decision by what was known at the time and by its cost compared with the damage it could prevent."),
+      ],
+      exercise: {
+        prompt: "You advise a government that has just been warned of a severe drought in 6 months. It can afford 1 early step. Say what you would do, what trigger would release the money, and how you would answer critics if the drought never comes.",
+        concepts: [
+          { label: "an early step", stems: ["seed", "store", "stock", "cash", "well", "water", "irrigat", "reserve", "food"] },
+          { label: "a trigger", stems: ["trigger", "forecast", "rainfall", "level", "threshold", "percent", "%", "below"] },
+          { label: "an answer to critics", stems: ["insurance", "cheaper", "cost", "risk", "chance", "probab", "certain", "still useful", "anyway"] },
+        ],
+        minWords: 45,
       },
     },
   ],

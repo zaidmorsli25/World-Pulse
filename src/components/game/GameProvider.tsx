@@ -6,13 +6,13 @@ import { CATALOG_BY_ID } from "@/lib/game/catalog";
 import type { CareerAction } from "@/lib/game/careerActions";
 import type { PublicCourse } from "@/lib/learn/types";
 import { useSettings, type Settings } from "@/lib/client/settings";
+import { sectionFromHash, type Section } from "@/lib/client/sections";
 import { sound } from "@/lib/client/sound";
 import type { PublicTrend } from "@/lib/trends";
 import type { PublicChallenge } from "@/data/challenges";
 import type { GameEvents, LessonDepth, NewsEvent, PlayerState } from "@/lib/types";
 
-export type Section = "map" | "briefing" | "story" | "play" | "academy" | "reading" | "figures" | "hq" | "shop" | "achievements" | "profile" | "settings";
-export const SECTIONS: Section[] = ["map", "briefing", "story", "play", "academy", "reading", "figures", "hq", "shop", "achievements", "profile", "settings"];
+export type { Section };
 export type AcademyTab = "career" | "courses" | "cards" | "drills" | "reports";
 
 export interface Toast {
@@ -117,9 +117,7 @@ export const useGame = () => {
 };
 
 function readHash(): Section {
-  if (typeof window === "undefined") return "map";
-  const h = window.location.hash.replace(/^#\/?/, "").split("?")[0];
-  return (SECTIONS as string[]).includes(h) ? (h as Section) : "map";
+  return typeof window === "undefined" ? "map" : sectionFromHash(window.location.hash);
 }
 
 export function GameProvider({ backend, initial, onLogout, children }: { backend: Backend; initial: Me; onLogout: () => void; children: React.ReactNode }) {
@@ -149,9 +147,29 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
   const [challenges, setChallenges] = useState<PublicChallenge[]>([]);
   const toastId = useRef(0);
 
+  const shown = useRef<Section>("map");
   useEffect(() => {
-    setSection(readHash());
-    const onHash = () => setSection(readHash());
+    const first = readHash();
+    shown.current = first;
+    setSection(first);
+    const onHash = () => {
+      const next = readHash();
+      if (next === shown.current) return; // go() already showed it, and may have opened a window there
+      // The address changed some other way (typed, a link, Back or Forward). Close what was open,
+      // or it would keep covering the section the player just went to.
+      shown.current = next;
+      setSection(next);
+      setLessonId(null);
+      setReportEventId(null);
+      setNewsLesson(null);
+      setMissionOpen(false);
+      setOpenEventId(null);
+      setPendingChapter(null);
+      setCountryId(null);
+      setFigureId(null);
+      setBigPictureId(null);
+      setBookId(null);
+    };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
@@ -254,6 +272,7 @@ export function GameProvider({ backend, initial, onLogout, children }: { backend
   const go = useCallback((s: Section) => {
     sound.play("click");
     window.location.hash = s === "map" ? "/map" : `/${s}`;
+    shown.current = s;
     setSection(s);
   }, []);
 
