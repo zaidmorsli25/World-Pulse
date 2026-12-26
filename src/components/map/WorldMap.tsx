@@ -5,7 +5,7 @@ import "d3-transition";
 import { zoom as d3zoom, zoomIdentity, type ZoomBehavior, type ZoomTransform } from "d3-zoom";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { COUNTRY_BY_ID, useWorld } from "@/lib/client/world";
-import { labelPoint } from "@/lib/client/labelPoint";
+import { focusBounds, labelPoint } from "@/lib/client/labelPoint";
 import type { NewsEvent } from "@/lib/types";
 import { NavIcon } from "../ui/icons";
 import type { PublicTrend } from "@/lib/trends";
@@ -190,16 +190,7 @@ function WorldMapInner(p: MapProps) {
     if (!p.focus || !world) return;
     const f = world.byId.get(p.focus.id);
     if (!f) return;
-    // Use the largest polygon's bounds for countries with far-flung territories.
-    const b = path.bounds(f);
-    const wide = b[1][0] - b[0][0] > size.w * 0.5;
-    if (wide) {
-      const c = projection(geoCentroid(f)) ?? [size.w / 2, size.h / 2];
-      zoomToBounds([
-        [c[0] - 60, c[1] - 40],
-        [c[0] + 60, c[1] + 40],
-      ]);
-    } else zoomToBounds(b, 10);
+    zoomToBounds(focusBounds(f, path), 10);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [p.focus?.nonce, world]);
 

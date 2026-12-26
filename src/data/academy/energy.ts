@@ -6,7 +6,7 @@ export const ENERGY: Course = {
   id: "energy-and-resources",
   desk: "energy",
   title: "Energy, Chokepoints and Resources",
-  tagline: "Oil, gas, minerals, water and food: the physical base of power.",
+  tagline: "Oil, gas, power grids, minerals, water and food: the physical base of power.",
   level: "Core",
   cover: "barrel",
   lessons: [
@@ -310,6 +310,81 @@ export const ENERGY: Course = {
           { label: "dependence", stems: ["depend", "rely", "import", "downstream", "upstream"] },
           { label: "leverage or risk", stems: ["leverage", "risk", "conflict", "tension", "shortage", "price"] },
           { label: "an agreement or policy", stems: ["treaty", "agreement", "deal", "mediat", "corridor", "policy", "cooperat"] },
+        ],
+        minWords: 45,
+      },
+    },
+    {
+      id: "en-power-grids",
+      timely: "2026-12-26",
+      title: "Power Grids: The Target Everyone Depends On",
+      minutes: 9,
+      hook: "In December 2026 blackouts hit Kyiv after missile strikes and all of Nigeria after power lines failed. Why is the grid so easy to break, and how do you find out who or what broke it?",
+      sections: [
+        {
+          heading: "A machine that must stay in balance",
+          paras: [
+            "A power grid links power stations to homes and businesses. High-voltage lines carry electricity over long distances, and substations lower the voltage so that it can be used safely.",
+            "Large grids store very little electricity, so supply has to match demand at every moment. If a big line or power station suddenly fails, the balance is lost. Safety switches then disconnect equipment to protect it, which puts more strain on the rest. This chain reaction is called a cascading failure, and it can black out a whole country within seconds.",
+          ],
+        },
+        {
+          heading: "3 ways a grid goes dark",
+          paras: ["A blackout looks the same from your window whatever caused it. The causes are very different:"],
+          bullets: [
+            "It fails by itself. On 28 April 2025 Spain and Portugal lost power for hours. Spain's government blamed poor planning by the grid operator and failures by power companies to control voltage, and found no evidence of a cyberattack",
+            "It is worn out. Nigeria had 2 nationwide blackouts in 2 days on 16 and 17 December 2026. It has power stations that could supply 13,625 megawatts, but in 2024 they produced only 4,223 on average, because of old equipment, poor maintenance and gas shortages",
+            "It is attacked. Russian strikes left 360,000 families in Kyiv without power on 23 December 2026",
+          ],
+        },
+        {
+          heading: "Attacks without a war",
+          paras: [
+            "Grids are also attacked in countries at peace. The UK and the EU blame Russia's FSB intelligence service for a cyberattack on Poland's grid in December 2025. The UK says it could have cut off 500,000 people in winter if it had worked. The UK also blames the FSB for an attack on a small British energy target in June 2026. Russia calls the British claim baseless.",
+            "But not every attacker is a foreign state. In January 2026 a fire on a cable bridge cut power to about 45,000 homes in Berlin, some for 5 days. A far-left group said it did it. In September 2026 German police arrested a man suspected of firing wires over high-voltage lines to cause short circuits. Letters claiming responsibility were sent in his name.",
+          ],
+        },
+        {
+          heading: "How to make a grid harder to break",
+          paras: [
+            "No country can guard every kilometre of cable. So planners aim for resilience: the ability to take a hit and recover quickly. That means spare lines, so power can take another route. It means spare transformers, because a large new one can take more than a year to build. It means links to neighbours who can send power, and generators for hospitals and water pumps.",
+            "Each of these costs money in every quiet year. That is the political problem: voters notice a higher bill, but they do not notice a blackout that never happened.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "The Baltic states change grids",
+        paras: [
+          "After leaving the Soviet Union, Estonia, Latvia and Lithuania joined the EU and NATO. But their electricity still ran on a shared grid controlled almost entirely from Moscow. They had stopped buying Russian electricity in 2022, yet they still depended on Russia to keep the system stable.",
+          "In February 2025 they disconnected. For 1 day they ran alone as an \"energy island\" while engineers tested the system. Then they joined the European grid through Poland. People were told to charge their devices and store food and water in case something went wrong.",
+          "Lithuania's energy minister said this removed Russia's ability to use electricity for \"geopolitical blackmail\". The change did not remove every risk. In the 18 months before the switch, at least 11 cables under the Baltic Sea had been damaged, and the new links also run through cables and lines that need protection.",
+        ],
+      },
+      keyTerms: [
+        { term: "Power grid", meaning: "The network of lines and substations that carries electricity from power stations to users." },
+        { term: "Substation", meaning: "A site where the voltage of electricity is raised or lowered on its way to users." },
+        { term: "Cascading failure", meaning: "A chain reaction in which 1 failure overloads other parts of a system until much of it shuts down." },
+        { term: "Resilience", meaning: "The ability to absorb damage and recover quickly." },
+        { term: "Attribution", meaning: "Working out, with evidence, who was behind an attack." },
+      ],
+      takeaways: [
+        "A grid must balance supply and demand at every moment, so 1 failure can spread within seconds.",
+        "A blackout can come from bad planning, old equipment or an attack. Wait for evidence before you name a cause.",
+        "Nobody can guard everything. Spare parts, spare routes and links to neighbours matter as much as guards.",
+      ],
+      questions: [
+        q("recall", "What did Spain's government say about the April 2025 blackout?", ["Russia caused it with a cyberattack", "Poor planning and voltage control were to blame, with no evidence of a cyberattack", "Protesters cut the cables", "The country had run out of gas"], 1, "It blamed the grid operator and private power companies."),
+        q("recall", "What is a cascading failure?", ["A slow rise in electricity prices", "A chain reaction in which 1 failure overloads other parts of the system", "A flood at a hydropower dam", "A planned power cut at night"], 1, "Each part that shuts down puts more strain on the parts that are left."),
+        q("inference", "Nigeria's power stations could supply far more electricity than they do. What does this suggest about fixing its blackouts?", ["Nigeria mainly needs many more power stations", "Repairing lines, maintenance and gas supply may matter as much as building new power stations", "Blackouts there cannot be fixed", "Demand for electricity is too low"], 1, "The country used less than a third of its installed capacity in 2024. Extra stations help little if fuel and lines fail."),
+        q("inference", "Why did the Baltic states leave the grid they shared with Russia even though they had already stopped buying Russian electricity?", ["Russian electricity was too cheap", "Moscow still controlled the system that kept their power stable", "The EU banned electricity trade", "They wanted to stop using electricity from Poland"], 1, "Whoever runs the shared system has leverage, even without selling any power."),
+        q("critical", "A blackout hits a large city. Within 1 hour, a politician says a foreign state did it. What would a careful analyst say?", ["It must be true, because grids are often attacked", "It is possible, but technical faults and local attackers cause blackouts too, so wait for evidence", "It must be false, because politicians always lie", "The cause does not matter once the power is back"], 1, "Spain, Nigeria and Berlin all show other causes. The cause matters because each one needs a different response."),
+      ],
+      exercise: {
+        prompt: "You advise a small country that has money for 1 big step to protect its power grid. Say what you would choose, which danger it protects against, and what danger would remain.",
+        concepts: [
+          { label: "a protective step", stems: ["spare", "transformer", "link", "neighbour", "neighbor", "generator", "guard", "backup", "batter", "repair", "mainten", "cyber"] },
+          { label: "the danger it reduces", stems: ["attack", "sabotage", "missile", "drone", "fail", "storm", "fault", "blackout", "hack", "overload"] },
+          { label: "what risk remains", stems: ["still", "remain", "however", "but", "cannot", "can't", "risk", "not protect"] },
         ],
         minWords: 45,
       },

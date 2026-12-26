@@ -196,7 +196,7 @@ function GuideView({ g }: { g: Guide }) {
     <article className="space-y-5 text-[17px] leading-relaxed text-navy-900">
       <p className="text-navy-700">{g.dek}</p>
       <p className="text-xs text-navy-700/70">
-        {g.minutes} min read · facts checked {g.asOf}
+        {g.minutes} min read · facts checked {fmtDay(`${g.asOf}T12:00:00`)}
       </p>
       {g.chapters.map((c) => (
         <section key={c.heading}>

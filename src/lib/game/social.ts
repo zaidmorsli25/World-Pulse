@@ -8,7 +8,7 @@ import { CHALLENGES } from "@/data/challenges";
 import { seeded, shuffled } from "../learn/newsLesson";
 import type { LedgerEntry, PlayerState } from "../types";
 import { addDeskXp, career, logWeek, tally } from "./career";
-import { BY_ID, LEADERS, place, STATES, type DailyQuestion } from "./daily";
+import { BY_ID, CAPITAL_STATES, LEADERS, place, STATES, type DailyQuestion } from "./daily";
 import { dayKey, entry, GameError, settle, type EngineResult } from "./engine";
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
@@ -35,7 +35,7 @@ type Rnd = () => number;
 const pickOne = <T>(list: T[], rnd: Rnd) => list[Math.floor(rnd() * list.length)];
 
 function capitalQ(rnd: Rnd, used: Set<string>): DailyQuestion | null {
-  const c = pickOne(STATES.filter((x) => !used.has(x.id)), rnd);
+  const c = pickOne(CAPITAL_STATES.filter((x) => !used.has(x.id)), rnd);
   if (!c) return null;
   used.add(c.id);
   const same = shuffled(STATES.filter((x) => x.id !== c.id && x.region === c.region && x.capital !== c.capital), rnd);

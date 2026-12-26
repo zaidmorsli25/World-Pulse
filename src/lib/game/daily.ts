@@ -3,6 +3,7 @@
  * and 2 analyst challenges), and the weekly league that ranks players by the XP they earned.
  * Questions are built from the day's date alone, so the server and the offline demo agree.
  */
+import { capitalGivesItselfAway } from "./capitals";
 import countries from "@/data/generated/countries.json";
 import { CHALLENGES } from "@/data/challenges";
 import { FIGURES } from "@/data/figures";
@@ -46,6 +47,8 @@ interface CountryRow {
 }
 export const ALL = countries as CountryRow[];
 export const STATES = ALL.filter((c) => c.independent !== false && c.unMember !== false && c.capital);
+/** countries fit for a capital question: the capital is not in the country's own name */
+export const CAPITAL_STATES = STATES.filter((c) => !capitalGivesItselfAway(c));
 export const BY_ID = new Map(ALL.map((c) => [c.id, c]));
 const LEADER_ROLES = new Set(["head_of_state", "head_of_government", "head_of_state_and_government", "monarch"]);
 export const LEADERS = FIGURES.filter((f) => LEADER_ROLES.has(f.role) && f.country && BY_ID.has(f.country));
@@ -62,7 +65,7 @@ export function dailyQuiz(day: string): DailyQuestion[] {
   const out: DailyQuestion[] = [];
 
   // 1. capital
-  const c = pick(STATES);
+  const c = pick(CAPITAL_STATES);
   const sameRegion = shuffled(STATES.filter((x) => x.id !== c.id && x.region === c.region && x.capital !== c.capital), rnd);
   const cap = place(c.capital!, sameRegion.map((x) => x.capital!), rnd);
   out.push({ kind: "capital", label: "Capitals", prompt: `What is the capital of ${c.name}?`, ...cap, why: `${c.capital} is the capital of ${c.name}.`, desk: "diplomacy", country: c.id });

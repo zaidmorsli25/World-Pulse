@@ -122,13 +122,13 @@ export const GUIDES: Guide[] = [
     id: "russia-s-war-in-ukraine",
     title: "Russia's war in Ukraine",
     dek: "Why Russia invaded, how the war turned into a grinding fight over land, power plants and long-range strikes, and what is blocking a peace deal.",
-    asOf: "2026-11-28",
+    asOf: "2026-12-26",
     minutes: 13,
     chapters: [
       {
         heading: "The short version",
         paragraphs: [
-          "On 24 February 2022 Russia launched a full-scale invasion of Ukraine. It is the largest war in Europe since 1945. More than 4 and a half years later, Russia holds roughly a fifth of Ukraine's territory, mostly in the east and south, and the front line moves slowly at enormous human cost. Estimates reported by the BBC put Ukrainian deaths at about 100,000 troops and 18,000 civilians, probably more; Russian losses are believed to be far higher.",
+          "On 24 February 2022 Russia launched a full-scale invasion of Ukraine. It is the largest war in Europe since 1945. Almost 5 years later, Russia holds roughly a fifth of Ukraine's territory, mostly in the east and south, and the front line moves slowly at enormous human cost. Estimates reported by the BBC put Ukrainian deaths at about 100,000 troops and 18,000 civilians, probably more; Russian losses are believed to be far higher.",
           "Today the war is fought on 3 fronts at once: the ground war in the east, an air war in which Russia pounds Ukraine's power grid and Ukraine strikes deep into Russia, and a diplomatic contest in which the US is trying to broker a peace deal that both sides can accept.",
         ],
       },
@@ -147,10 +147,10 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
-        heading: "The energy war and the 4th winter",
+        heading: "The energy war",
         paragraphs: [
-          "Every winter Russia targets Ukraine's power stations, substations and heating systems with missiles and drones, trying to leave civilians without light, heat or water and to wear down the will to fight. Ukraine is now entering its 4th winter of full-scale war in those conditions, the BBC reports. In mid-November Russia also hit Kyiv with ballistic missiles that disabled 2 of the 9 bridges over the Dnipro river.",
-          "Ukraine has hit back with its own long-range campaign. It struck the Kerch bridge linking Russia to occupied Crimea in November, and, as the New York Times reports, it is widening strikes on Russian oil refineries, fuel depots, weapons plants and ships to cut off the fuel, weapons and money Russia uses to wage the war. In late November a Ukrainian drone strike on Russian ships off Libya drew threats from Libya's eastern forces and a rebuke from Italy's prime minister, Giorgia Meloni, a sign of how far the war now reaches.",
+          "Every winter Russia targets Ukraine's power stations, substations and heating systems with missiles and drones, trying to leave civilians without light, heat or water and to wear down the will to fight. Because pumps need electricity, a strike on the grid often cuts off water too. In mid-November 2026 Russia also hit Kyiv with ballistic missiles that disabled 2 of the 9 bridges over the Dnipro river. On 23 December strikes left 360,000 families in Kyiv without power.",
+          "Ukraine has hit back with its own long-range campaign. In November it destroyed a road section and 1 of the 2 arches of the Kerch bridge, which links Russia to occupied Crimea, and more strikes on 19 and 20 December stopped trains for a time. Also, as the New York Times reports, it is widening strikes on Russian oil refineries, fuel depots, weapons plants and ships to cut off the fuel, weapons and money Russia uses to wage the war. In late November a Ukrainian drone strike on Russian ships off Libya drew threats from Libya's eastern forces and a rebuke from Italy's prime minister, Giorgia Meloni, a sign of how far the war now reaches.",
         ],
       },
       {
@@ -158,7 +158,8 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "Since returning to office in January 2025 President Trump has pushed to end the war. In November 2025 the US put forward a 28-point peace plan, later cut to about 20 points, along with separate documents on security guarantees and rebuilding Ukraine. In 2026 US envoys, including Steve Witkoff and Jared Kushner, have hosted talks between Ukrainian and Russian officials, several of them in Abu Dhabi. The most tangible results so far have been prisoner exchanges.",
           "The core disputes are simple to state and very hard to solve. Territory: Russia demands all of the Donbas, including parts Ukraine still holds, as a condition for peace, and Ukraine refuses to give up land it has defended. Security: Ukraine wants firm guarantees, ideally from the US and Europe, that Russia will not attack again after a ceasefire; Russia rejects Western troops in Ukraine and Ukraine joining NATO. Sequence: Ukraine and Europe want a ceasefire first, Russia wants a full settlement on its terms first.",
-          "The latest Abu Dhabi round made no clear progress. In a BBC interview on 27 November President Zelensky said the US was not pressing Russia hard enough. Talks are expected to resume in December, and EU leaders are due to decide on a large loan for Ukraine at their summit in mid-December.",
+          "The Abu Dhabi round in November made no clear progress, but the 2 sides did agree on the largest prisoner exchange of the war. On 15 and 16 December they swapped 2,004 prisoners in Belarus, out of a planned 3,404. At the G20 summit in Miami that week, European leaders blamed Putin for the war going on, while President Trump said that Zelensky had to work on a deal as well.",
+          "The US also brokered 3 truces of 48 hours each, for Christmas, New Year and Orthodox Christmas on 7 January. The first began on the evening of 23 December. Both leaders said it largely held, though each army accused the other of thousands of violations. Ukraine and its European allies asked for 1 continuous truce, and Russia refused. A little over an hour after it ended, Russian missiles hit Kyiv, killing 1 person and leaving the east bank of the city without water.",
         ],
       },
       {
@@ -179,7 +180,7 @@ export const GUIDES: Guide[] = [
       { name: "Volodymyr Zelensky", role: "Ukraine's president. Says the US is not pressing Russia hard enough in talks." },
       { name: "Donald Trump", role: "US president, pushing for a deal and backing the peace process through his envoys." },
       { name: "Steve Witkoff and Jared Kushner", role: "Trump's envoys, who have run the US-brokered talks." },
-      { name: "European Union", role: "Ukraine's largest financial backer; weighing a big new loan in December 2026." },
+      { name: "European Union", role: "Ukraine's largest financial backer; its members have been divided over an extra €45 billion loan." },
       { name: "Giorgia Meloni", role: "Italy's prime minister, who rebuked Ukraine over the strike off Libya." },
     ],
     terms: [
@@ -189,13 +190,19 @@ export const GUIDES: Guide[] = [
       { term: "Security guarantees", meaning: "Commitments by other countries to help defend Ukraine if Russia attacks again after a ceasefire." },
     ],
     watch: [
-      "Whether peace talks resume in December, and whether Europe joins them.",
-      "How Ukraine's power grid holds up through the winter.",
-      "The EU summit on 17 and 18 December and the proposed loan for Ukraine.",
-      "Ukraine's long-range strikes on Russian oil and the US reaction to them.",
+      "Whether the New Year and Orthodox Christmas truces hold, and whether they lead to a longer one.",
+      "How Ukraine's power grid and water supply hold up through the winter.",
+      "Whether all 27 EU countries can agree on the extra €45 billion loan for Ukraine.",
+      "Ukraine's long-range strikes on Russian oil and the Kerch bridge, and how Russia responds.",
     ],
     sources: [
-      { publication: "BBC News", headline: "Ukraine braces for a 4th winter of war", url: "https://www.bbc.co.uk/news/articles/c3pw4yrr8kz9o" },
+      { publication: "BBC News", headline: "Russia strikes leave much of Kyiv without water after Christmas truce ends, says mayor", url: "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo" },
+      { publication: "BBC News", headline: "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches", url: "https://www.bbc.co.uk/news/articles/cqgkk722013zo" },
+      { publication: "BBC News", headline: "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic", url: "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo" },
+      { publication: "BBC News", headline: "US envoys Kushner and Witkoff attend largest Ukraine-Russia prisoner swap", url: "https://www.bbc.co.uk/news/articles/cwdr18prkzj2o" },
+      { publication: "BBC News", headline: "Donald Trump says 'it takes two to tango' to end war in Ukraine", url: "https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko" },
+      { publication: "BBC News", headline: "EU leaders fail to bridge budget splits as talks stall", url: "https://www.bbc.co.uk/news/articles/cw4gnm3m9deno" },
+      { publication: "BBC News", headline: "Ukraine is bowed but still unbroken as freezing weather sets in", url: "https://www.bbc.co.uk/news/articles/c3pw4yrr8kz9o" },
       { publication: "BBC News", headline: "Zelensky criticises US focus in peace talks", url: "https://www.bbc.co.uk/news/articles/c820q9wgrpyyo" },
       { publication: "The New York Times", headline: "Italy's Meloni rebukes Ukraine over strike on Russian ships off Libya", url: "https://www.nytimes.com/2026/11/25/world/middleeast/libya-ukraine-russia-haftar.html" },
       { publication: "The New York Times", headline: "Russia removes memorials to Gulag victims", url: "https://www.nytimes.com/2026/11/27/world/europe/russia-gulag-memory.html" },

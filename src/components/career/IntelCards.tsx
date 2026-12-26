@@ -96,9 +96,10 @@ export function IntelCardsTab() {
               <div key={i} className="absolute inset-0 rounded-xl ring-1 ring-white/30" style={{ transform: `rotate(${(i - 1) * 7}deg) translateX(${(i - 1) * 6}px)`, background: FOIL(i === 0 ? 5 : i === 1 ? 3 : 1).bg }} />
             ))}
           </div>
-          <div className="min-w-0 flex-1">
+          {/* full width on phones: beside the card stack and the button, the text was squeezed to 1 word a line */}
+          <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
             <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#8ff0e4]">Spaced review</div>
-            <h3 className="font-display text-xl font-bold">{due.length ? `${due.length} cards due today` : "All caught up"}</h3>
+            <h3 className="font-display text-xl font-bold">{due.length ? `${due.length} ${due.length === 1 ? "card" : "cards"} due today` : "All caught up"}</h3>
             <p className="mt-1 text-sm text-white/70">
               Every key term, leader and capital you meet becomes a card. Review it just before you&apos;d forget it: each correct answer pushes the next review further away (1, 2, 4, 8, 16, then 35 days). Wrong answers start the card over. Cards in box 5 are mastered and turn gold.
             </p>
@@ -111,7 +112,7 @@ export function IntelCardsTab() {
             </div>
           </div>
           <button className="btn btn-primary" disabled={!due.length} onClick={() => setSession(due.slice(0, 20))}>
-            {due.length ? `Review ${Math.min(20, due.length)} cards` : "Nothing due"}
+            {due.length ? `Review ${Math.min(20, due.length)} ${due.length === 1 ? "card" : "cards"}` : "Nothing due"}
           </button>
         </div>
       </GlassCard>
