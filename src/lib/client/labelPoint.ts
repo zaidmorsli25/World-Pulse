@@ -27,6 +27,39 @@ export function mainPart<P>(f: Feature<Geometry, P>): Feature<Geometry, P> {
   return { ...f, geometry: { type: "Polygon", coordinates: best } };
 }
 
+/**
+ * The box to zoom to when flying to a country: its largest piece plus sizeable pieces close to it
+ * (both halves of Malaysia, New Zealand's 2 islands). Far-away territory is left out, because a box
+ * around the Netherlands and its Caribbean islands is centred on the Atlantic Ocean.
+ */
+export function focusBounds(f: Feature<Geometry>, path: GeoPath): [[number, number], [number, number]] {
+  const g = f.geometry;
+  const main = path.bounds(mainPart(f));
+  if (g?.type !== "MultiPolygon") return main;
+  const mainArea = path.area(mainPart(f));
+  const [[left], [right]] = path.bounds({ type: "Sphere" });
+  const near = (right - left) * 0.07; // about 25 degrees of longitude
+  // Russia crosses the 180° line, so its box runs along both edges of the map: centre on its middle instead.
+  if (main[1][0] - main[0][0] > (right - left) / 2) {
+    const [cx, cy] = path.centroid(mainPart(f));
+    const half = (right - left) * 0.12;
+    return [[cx - half, cy - half / 2], [cx + half, cy + half / 2]];
+  }
+  const mid = (b: [[number, number], [number, number]]) => [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2];
+  const [mx, my] = mid(main);
+  const box: [[number, number], [number, number]] = [[...main[0]], [...main[1]]];
+  for (const coordinates of g.coordinates) {
+    const part = { type: "Polygon" as const, coordinates };
+    if (path.area(part) < mainArea * 0.02) continue;
+    const b = path.bounds(part);
+    const [x, y] = mid(b);
+    if (Math.hypot(x - mx, y - my) > near) continue;
+    box[0] = [Math.min(box[0][0], b[0][0]), Math.min(box[0][1], b[0][1])];
+    box[1] = [Math.max(box[1][0], b[1][0]), Math.max(box[1][1], b[1][1])];
+  }
+  return box;
+}
+
 export function labelPoint(f: Feature<Geometry>, path: GeoPath, projection: GeoProjection): [number, number] {
   const main = mainPart(f);
   // Usually the middle of the main piece reads best, and it is what people expect.

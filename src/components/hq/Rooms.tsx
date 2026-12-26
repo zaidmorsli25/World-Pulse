@@ -1,6 +1,7 @@
 "use client";
 // What you can do inside each floor of the HQ building. Every room is a small, honest learning activity.
 import { useMemo, useState } from "react";
+import { capitalGivesItselfAway } from "@/lib/game/capitals";
 import { CATALOG, MAX_DISPLAY, RARITY_STYLE, SLOT_LABEL } from "@/lib/game/catalog";
 import { sound } from "@/lib/client/sound";
 import { COUNTRIES, type CountryInfo } from "@/lib/client/world";
@@ -456,7 +457,7 @@ interface CapQ {
 const CAPITAL_POOL = COUNTRIES.filter((c) => c.capital && c.independent && c.unMember && c.region);
 
 function dealCapitals(region: string | null): CapQ[] {
-  const pool = CAPITAL_POOL.filter((c) => !region || c.region === region);
+  const pool = CAPITAL_POOL.filter((c) => (!region || c.region === region) && !capitalGivesItselfAway(c));
   return shuffle(pool)
     .slice(0, ROOF_ROUND)
     .map((c) => {

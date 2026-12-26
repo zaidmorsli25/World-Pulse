@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { geoMercator, geoNaturalEarth1, geoPath } from "d3-geo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { capitalGivesItselfAway } from "@/lib/game/capitals";
 import { careerOf, DRILL_PAID_RUNS, DRILLS, type DrillId } from "@/lib/game/career";
 import { DESKS_BY_ID, type DeskId } from "@/lib/game/desks";
 import { COUNTRIES, COUNTRY_BY_ID, useWorld } from "@/lib/client/world";
@@ -82,7 +83,7 @@ const cname = (id: string) => {
 const SOVEREIGN = COUNTRIES.filter((c) => c.independent && c.unMember && c.capital);
 
 function capitalRush(n: number): Question[] {
-  return pick(SOVEREIGN, n).map((c) => {
+  return pick(SOVEREIGN.filter((c) => !capitalGivesItselfAway(c)), n).map((c) => {
     const same = SOVEREIGN.filter((o) => o.id !== c.id && o.region === c.region && o.capital !== c.capital);
     const others = pick(same.length >= 3 ? same : SOVEREIGN.filter((o) => o.id !== c.id), 3);
     return {
