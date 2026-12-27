@@ -254,12 +254,12 @@ function WarmupStage({ ch, warm, setWarm, onDone }: { ch: Chapter; warm: { picke
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-white/70">Map warm-up</span>
-          <span className={`font-display text-2xl font-bold tabular-nums ${left <= 10 && !answered ? "text-[#ff8a8a]" : "text-gold-300"}`}>0:{String(left).padStart(2, "0")}</span>
+          <span className={`font-display text-2xl font-bold tabular-nums ${left <= 10 && !answered ? "text-[#ff8a8a]" : "text-gold-300"}`}>{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span>
         </div>
         <p className="text-lg font-semibold leading-snug">{ch.warmup.prompt}</p>
         {answered ? (
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={`rounded-2xl p-4 ring-1 ${warm.correct ? "bg-[#4ade80]/10 ring-[#4ade80]/30" : "bg-white/5 ring-white/10"}`}>
-            <div className="font-display text-lg font-bold">{warm.correct ? "Spot on." : warm.picked === "" ? "Time's up." : "Not quite."}</div>
+            <div className="font-display text-lg font-bold">{warm.correct ? "Spot on." : warm.picked !== "" ? "Not quite." : left === 0 ? "Time's up." : "Here is the answer."}</div>
             <p className="mt-1 text-sm leading-relaxed text-white/80">{ch.warmup.explain}</p>
           </motion.div>
         ) : (

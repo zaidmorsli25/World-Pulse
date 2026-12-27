@@ -411,7 +411,7 @@ export function DrillsTab({ bare = false }: { bare?: boolean }) {
     <div className="space-y-4">
       {bare && <h2 className="font-display text-xl font-bold text-white">Training drills</h2>}
       <GlassCard className={`p-5 ${bare ? "hidden" : ""}`}>
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4">
           <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/10 text-gold-300" aria-hidden>
             <NavIcon.play size={30} />
           </div>

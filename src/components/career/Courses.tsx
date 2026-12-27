@@ -121,6 +121,7 @@ function CourseView({ course, onBack }: { course: PublicCourse; onBack: () => vo
   const c = careerOf(g.player);
   const d = DESKS_BY_ID.get(course.desk as DeskId)!;
   const done = course.lessons.filter((l) => c.lessons[l.id]).length;
+  useLayer(true, onBack); // Back returns to the list of courses
   return (
     <div className="space-y-4">
       <button className="text-sm font-semibold text-white/70 hover:text-white" onClick={onBack}>

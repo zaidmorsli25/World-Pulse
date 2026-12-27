@@ -7,6 +7,7 @@ import { careerOf, countryStars, MASTERY_ASPECTS } from "@/lib/game/career";
 import { FigureBadge } from "../figures/FigureBadge";
 import { useGame } from "../game/GameProvider";
 import { CATEGORY_META, CategoryIcon, NavIcon } from "../ui/icons";
+import { useLayer } from "../ui/Modal";
 import { TIER_LABEL } from "./Markers";
 
 const fmtPop = (n: number) => (n >= 1e9 ? `${(n / 1e9).toFixed(2)} billion` : n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e7 ? 0 : 1)} million` : n.toLocaleString());
@@ -58,6 +59,8 @@ export function CountryPanel() {
   const { countryId, openCountry, news, openEvent, openFigure, flyToCountry, player, setUsMode } = useGame();
   const c = countryId ? COUNTRY_BY_ID.get(countryId) : undefined;
   const profile = c ? COUNTRY_PROFILES[c.id] : undefined;
+  // Back (and Escape) close the panel instead of leaving the map or the whole game.
+  useLayer(!!c, () => openCountry(null));
   const usCount = (news?.usEvents?.length ?? 0) + (news?.events ?? []).filter((e) => e.countries[0] === "USA").length;
   const events = c ? (news?.events ?? []).filter((e) => e.countries.includes(c.id)).sort((a, b) => b.importance.score - a.importance.score) : [];
   // Head of state and government first, then everyone else from this country in the directory.

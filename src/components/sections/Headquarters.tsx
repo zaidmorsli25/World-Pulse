@@ -14,6 +14,7 @@ import { useGame } from "../game/GameProvider";
 import { Building, FLOOR_ORDER, RoomDiorama, type FloorState, type RoomId } from "../hq/Building";
 import { BriefingRoom, LibraryRoom, OfficeRoom, ROOM_INFO, RooftopRoom, SituationRoom } from "../hq/Rooms";
 import { SectionPanel } from "../ui/bits";
+import { useLayer } from "../ui/Modal";
 import { BriefingScene, LibraryScene, OfficeScene, RooftopScene, SituationScene } from "../hq/Scenes";
 import { Actor, RoomStage } from "../hq/Stage";
 
@@ -40,6 +41,7 @@ const ROOM_VIEW: Record<RoomId, () => React.ReactElement> = {
 export function HeadquartersSection() {
   const { player, backend, run, go, trends, toast, news, openBook, openEvent } = useGame();
   const [room, setRoom] = useState<RoomId | null>(null);
+  useLayer(!!room, () => setRoom(null)); // Back leaves the room, not the building
   const [hover, setHover] = useState<RoomId | null>(null);
   const [busy, setBusy] = useState(false);
   const [askN, setAsk] = useState(0);
