@@ -31,7 +31,7 @@ export const BLOCS: Bloc[] = [
   {
     id: "g7",
     name: "the G7",
-    about: "Seven large advanced democracies that coordinate economic policy. The EU also attends; Russia was suspended from the G8 in 2014.",
+    about: "7 large advanced democracies that coordinate economic policy. The EU also attends; Russia was suspended from the G8 in 2014.",
     members: ["USA", "CAN", "GBR", "FRA", "DEU", "ITA", "JPN"],
     near: ["CHN", "RUS", "IND", "BRA", "KOR", "AUS", "ESP", "NLD"],
   },
@@ -45,7 +45,7 @@ export const BLOCS: Bloc[] = [
   {
     id: "gcc",
     name: "the Gulf Cooperation Council",
-    about: "Six Arab monarchies of the Persian Gulf that coordinate on security and economics.",
+    about: "6 Arab monarchies of the Persian Gulf that coordinate on security and economics.",
     members: ["SAU", "ARE", "KWT", "QAT", "BHR", "OMN"],
     near: ["IRN", "IRQ", "JOR", "YEM", "EGY", "SYR"],
   },
@@ -59,7 +59,7 @@ export const BLOCS: Bloc[] = [
   {
     id: "p5",
     name: "the UN Security Council's permanent five",
-    about: "The five permanent members, each holding a veto: the main victors of the Second World War.",
+    about: "The 5 permanent members, each holding a veto: the main victors of the Second World War.",
     members: ["USA", "GBR", "FRA", "RUS", "CHN"],
     near: ["DEU", "JPN", "IND", "BRA", "ZAF"],
   },
@@ -136,7 +136,7 @@ export const CLAIMS: ClaimItem[] = [
   { text: "The national statistics office reported that inflation rose to 4.1% in October.", kind: "fact", why: "An official figure, attributed to the body that publishes it." },
   { text: "The ceasefire took effect at midnight, officials on both sides confirmed.", kind: "fact", why: "Both parties confirm the same observable event." },
   { text: "The UN Security Council has 15 members, 5 of them permanent.", kind: "fact", why: "Set out in the UN Charter." },
-  { text: "The two leaders met for three hours in Geneva, according to footage released by both governments.", kind: "fact", why: "An event documented by both sides." },
+  { text: "The two leaders met for 3 hours in Geneva, according to footage released by both governments.", kind: "fact", why: "An event documented by both sides." },
   { text: "The central bank raised its main interest rate by a quarter point.", kind: "fact", why: "A published policy decision." },
   { text: "Satellite images published by several outlets show new trenches along the border.", kind: "fact", why: "Independently checkable imagery from multiple sources." },
   { text: "The opposition accused the electoral commission of inflating turnout figures.", kind: "allegation", why: "An accusation by an interested party, not yet proven." },

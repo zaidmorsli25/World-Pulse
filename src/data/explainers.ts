@@ -29,14 +29,14 @@ export const GUIDES: Guide[] = [
     id: "the-us-israel-war-with-iran",
     title: "The US-Israel war with Iran",
     dek: "How a decades-long standoff over Iran's nuclear programme became open war, why a narrow strip of sea matters so much, and why the fighting reaches your energy bill.",
-    asOf: "2026-11-28",
-    minutes: 14,
+    asOf: "2026-12-27",
+    minutes: 15,
     chapters: [
       {
         heading: "The short version",
         paragraphs: [
           "On 28 February 2026 the United States and Israel launched large, coordinated air strikes on Iran, aimed at destroying its military and nuclear capabilities. Iran's Supreme Leader, Ayatollah Ali Khamenei, was killed in the opening strikes along with several of the country's top commanders. Iran answered by firing missiles and drones at Israel and at the Gulf Arab states that host American troops, and by asserting control over the Strait of Hormuz, the sea lane that carries a large share of the world's oil and gas.",
-          "Since then the war has moved through ceasefires, an interim deal, a collapse back into fighting, and a long, grinding standoff. By late November 2026 talks had stalled, the US was enforcing a naval blockade of Iranian ports, and Iranian drones were still hitting targets in the Gulf. The effects are felt far away: in higher gas prices in Europe, in a reignited war in Yemen, and in the nervousness of every country that depends on shipping through the Gulf.",
+          "Since then the war has moved through ceasefires, an interim deal, a collapse back into fighting, and a long, grinding standoff. By late December 2026 the heavy bombing had stopped but the war had not ended. Talks had stalled, the US was enforcing a naval blockade of Iranian ports, and Iran was attacking ships at a record rate. The effects are felt far away: in higher gas prices in Europe, in a reignited war in Yemen, and in the nervousness of every country that depends on shipping through the Gulf.",
         ],
       },
       {
@@ -73,14 +73,31 @@ export const GUIDES: Guide[] = [
       {
         heading: "Where things stand now",
         paragraphs: [
-          "By late November 2026 the war had settled into a dangerous standoff rather than a full-scale air campaign, but it was far from over. Talks to end it had stalled. The US was enforcing its blockade, and on 27 November US forces struck a vessel trying to run it, as the Wall Street Journal reported. Iranian drone and missile attacks on Gulf states that host US forces continued: on 26 November 2 Italian technicians were killed in a drone strike in Kuwait that Kuwait and Italy blamed on Iran, which denied it.",
-          "The war also spread through Iran's allies. Israel fought Hezbollah in southern Lebanon from early March, making its deepest incursion in more than 25 years, before the two countries began their first direct talks in decades. In Yemen, the Iran-backed Houthis took advantage of the chaos to push against Saudi-backed government forces, and struck a skyscraper in the Saudi capital, Riyadh, the New York Times reports.",
+          "By late December 2026 the war was a standoff that one oil analyst called \"no war, no peace\". The all-out bombing was over, but the US and Iran still exchanged strikes from time to time. In November US jets hit a missile site on Iran's Qeshm Island, and Iranian drones flew at Kuwait for the first time in 2 months. On 26 November 2 Italian technicians were killed in a drone strike in Kuwait that Kuwait and Italy blamed on Iran, which denied it. A US F-16 went down near the strait on 4 December; its pilot was rescued, and the cause was still being investigated.",
+          "The main fight is now over shipping. At least 13 vessels were attacked in and around the Strait of Hormuz between 14 and 20 December, the most in any week of the war, BBC Verify found. Experts say Iran wants to break the blockade, which has stopped its own oil exports. Yet oil kept moving. The US military was helping about 33 ships a day through the strait, and crude flows were at about 68% of their pre-war level.",
+          "Politics has shifted too. Republicans lost control of Congress in the November midterm elections, which Vice President JD Vance partly blamed on the war. On 10 December the US House backed a resolution to stop the fighting unless Congress approves it. On the same day Gadi Eisenkot replaced Benjamin Netanyahu as Israel's prime minister. After the 2 leaders met on 22 December, Trump said he was not planning any immediate military action. Iran says its 7 conditions for reopening the strait are not negotiable. They reportedly include an end to the blockade and the release of frozen money.",
+        ],
+      },
+      {
+        heading: "The wider war: Lebanon, Yemen and Iraq",
+        paragraphs: [
+          "The war also spread through Iran's allies. Israel fought Hezbollah in southern Lebanon from early March, before the 2 countries began their first direct talks in decades. Lebanon's government has told Hezbollah to give up its weapons, and the group's supporters have protested for weeks. On 26 December an Israeli strike near Beirut killed Bilal Abu Issa, Hezbollah's top military commander.",
+          "In Yemen, a 4-year informal ceasefire fell apart in July. The Iran-backed Houthis attacked Saudi airports, oil sites and tankers, and advanced along the Red Sea coast. This threatens the route that Saudi Arabia uses to export oil without passing Hormuz. The Academy lesson \"Yemen: How a Local War Shakes World Trade\" explains why.",
+          "In Iraq, militias backed by Iran have attacked US and Saudi targets. The government has promised to disarm them, and in late December it ordered 3 militia brigades to disband.",
+        ],
+      },
+      {
+        heading: "Life inside Iran",
+        paragraphs: [
+          "Ordinary Iranians are paying a high price. Official inflation reached 80.1% in December, the highest since the Second World War. Iran has the world's second-largest gas reserves, but it closed offices for a day in December to save fuel and slow a flu outbreak. Officials say attacks on gas facilities cut production by about 15%. Shortages existed before the war as well, after years of sanctions and low investment.",
+          "Rights groups say the state has become harsher. The US-based group Hrana has identified more than 7,000 people killed in the January crackdown, most of them protesters. The UN says at least 74 people were executed on national security grounds in the 9 months to December. Many activists say the war lets the authorities justify repression as defence against foreign enemies. Iran's embassy in London has said that its law bans torture.",
+          "The nuclear question is still open. Before the June 2025 strikes Iran had about 441 kg of uranium enriched to 60%, close to weapons grade. UN inspectors have not been able to check where it is now, and their agency calls this a matter of \"serious proliferation concern\". Iran says its programme is peaceful.",
         ],
       },
       {
         heading: "Why it matters far from the Gulf",
         paragraphs: [
-          "The clearest ripple is energy. In March an Iranian strike hit Qatar's giant Ras Laffan gas plant, one of the world's most important sources of liquefied natural gas. Qatar's exports were badly disrupted, and gas prices jumped around the world. In Britain, wholesale gas prices more than doubled; the energy regulator Ofgem announced on 25 November that the cap on household energy bills will rise 26% in January, mainly because of the conflict, the BBC reports.",
+          "The clearest ripple is energy. In March an Iranian strike hit Qatar's giant Ras Laffan gas plant, one of the world's most important sources of liquefied natural gas. Qatar's exports were badly disrupted, and gas prices jumped around the world. Oil has been less extreme: Brent crude was about $87 a barrel on 21 December, close to its lowest since August but still above the $72 or so it cost before the war. In Britain, wholesale gas prices more than doubled; the energy regulator Ofgem announced on 25 November that the cap on household energy bills will rise 26% in January, mainly because of the conflict, the BBC reports.",
           "Higher energy prices feed into inflation, which affects interest rates, food prices and politics in countries that are nowhere near the fighting. That is why analysts say the path of energy prices depends heavily on whether the war escalates or eases.",
           "There is also a bigger strategic question. Iran's leadership has been gutted and its economy squeezed, but it has shown it can impose huge costs through the strait and through its allies. Whether a weakened Iran ends up more willing to make a deal, or more determined to rebuild its nuclear programme as insurance, is one of the most important open questions in world politics.",
         ],
@@ -89,7 +106,8 @@ export const GUIDES: Guide[] = [
     players: [
       { name: "Donald Trump", role: "US president. Ordered the strikes with Israel, signed the June interim deal, then declared the ceasefire over in July. Wants the strait open and toll-free." },
       { name: "JD Vance", role: "US vice president, a lead voice in the summer negotiations." },
-      { name: "Benjamin Netanyahu", role: "Israel's prime minister when the war began; he co-launched it and fought Iran's ally Hezbollah in Lebanon. He was replaced by Gadi Eisenkot on 10 December 2026." },
+      { name: "Benjamin Netanyahu", role: "Israel's prime minister when the war began; he co-launched it and fought Iran's ally Hezbollah in Lebanon." },
+      { name: "Gadi Eisenkot", role: "Israel's prime minister since 10 December 2026. He says stopping an Iranian nuclear weapon is his top priority, but calls making regime change a war aim a \"strategic mistake\"." },
       { name: "Mojtaba Khamenei", role: "Iran's Supreme Leader since 8 March 2026, son of Ali Khamenei. Not seen in public since the war began." },
       { name: "Revolutionary Guards (IRGC)", role: "Iran's most powerful military force. Runs the attacks on shipping and on Gulf states." },
       { name: "Qatar and Pakistan", role: "The main mediators. Qatar is also a target: its gas plant was hit and it has been attacked again." },
@@ -104,14 +122,26 @@ export const GUIDES: Guide[] = [
       { term: "Axis of resistance", meaning: "Iran's name for its network of allied armed groups across the Middle East." },
     ],
     watch: [
+      "What the new US Congress, controlled by Democrats from 3 January 2027, does to limit the war.",
       "Whether negotiations restart, and who mediates them.",
       "Whether Iranian attacks on Gulf states and on shipping continue, or ease.",
       "Any agreement on who controls the Strait of Hormuz and whether ships pay tolls.",
+      "Whether UN inspectors get back to Iran's nuclear sites.",
       "Energy prices this winter, especially gas in Europe.",
       "Signs of who really holds power in Tehran.",
     ],
     sources: [
       { publication: "NPR", headline: "The U.S. and Iran blow past red lines as they lurch back toward all-out war", url: "https://www.npr.org/2026/07/18/nx-s1-5898916/us-iran-escalate-strikes" },
+      { publication: "BBC News", headline: "Strait of Hormuz ship attacks reach new weekly record", url: "https://www.bbc.co.uk/news/articles/cmn002vzxyg9o" },
+      { publication: "BBC News", headline: "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting", url: "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o" },
+      { publication: "BBC News", headline: "Oil price falls to lowest since August on Iran war peace hopes", url: "https://www.bbc.co.uk/news/articles/c3vg2qy2v857o" },
+      { publication: "BBC News", headline: "Pilot rescued after US fighter jet downed in Strait of Hormuz", url: "https://www.bbc.co.uk/news/articles/ck868y92xjy6o" },
+      { publication: "BBC News", headline: "Kuwait says it repelled first Iranian attack in two months after US strikes island", url: "https://www.bbc.co.uk/news/articles/cw4gn9jeqjq7o" },
+      { publication: "BBC News", headline: "Iran in public shutdown over flu outbreak and gas shortages", url: "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o" },
+      { publication: "BBC News", headline: "'Traumatising a generation': Iranians tell of escalating torture and executions", url: "https://www.bbc.co.uk/news/articles/c9vg2rj3erdmo" },
+      { publication: "BBC News", headline: "UN watchdog 'increasingly concerned' over uninspected Iran nuclear site", url: "https://www.bbc.co.uk/news/articles/cm75261e3pdko" },
+      { publication: "BBC News", headline: "Hezbollah's top military commander killed in Israeli air strike", url: "https://www.bbc.co.uk/news/articles/cw5yy4l24873o" },
+      { publication: "BBC News", headline: "Who are the Houthis in Yemen and what do they want?", url: "https://www.bbc.co.uk/news/articles/cqy7z228kee3o" },
       { publication: "BBC News", headline: "UK household energy bills to rise 26% in January", url: "https://www.bbc.co.uk/news/articles/cv1j6wk020p8o" },
       { publication: "BBC News", headline: "Two Italian technicians killed in drone strike in Kuwait", url: "https://www.bbc.co.uk/news/articles/c39w9y5dx4k5o" },
       { publication: "The Wall Street Journal", headline: "U.S. strikes vessel attempting blockade run near Iran", url: "https://www.wsj.com/world/middle-east/u-s-strikes-vessel-attempting-blockade-run-near-iran-338439e4" },

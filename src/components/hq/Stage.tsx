@@ -9,6 +9,7 @@ import { CATALOG_BY_ID } from "@/lib/game/catalog";
 import { sound } from "@/lib/client/sound";
 import type { PlayerState } from "@/lib/types";
 import { AvatarStanding } from "../ui/Avatar";
+import { useLayer } from "../ui/Modal";
 import { NavIcon } from "../ui/icons";
 import { ItemArt } from "./ItemArt";
 
@@ -177,14 +178,11 @@ export function RoomStage({
     return () => document.removeEventListener("fullscreenchange", onChange);
   }, []);
 
-  useEffect(() => {
-    if (!full) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !document.fullscreenElement) setFull(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [full]);
+  // A layer above the room, so Back and Escape leave full screen first and the room second.
+  useLayer(full, () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else setFull(false);
+  });
 
   useEffect(() => {
     if (!openPanel) return;

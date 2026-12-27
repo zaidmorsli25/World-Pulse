@@ -4,12 +4,12 @@ const q = (skill: LessonQuestion["skill"], prompt: string, choices: string[], an
 
 // Facts checked on 2026-12-02 (Venezuela lesson: 2026-12-04, from BBC News reporting; Middle East 2026 section: 2026-12-05, from the
 // Reading Room guide's approved-outlet reporting). Each lesson sticks to the long-running structure of a region and
-// dated milestones, so it stays useful as the daily news moves on.
+// dated milestones, so it stays useful as the daily news moves on. Yemen lesson: 2026-12-27, from BBC News and NPR/AP reporting.
 export const HOTSPOTS: Course = {
   id: "world-hotspots",
   desk: "security",
   title: "World Hotspots",
-  tagline: "The 8 hotspots that dominate the headlines, and the history you need to read them.",
+  tagline: "The 9 hotspots that dominate the headlines, and the history you need to read them.",
   level: "Advanced",
   cover: "globe",
   lessons: [
@@ -45,7 +45,7 @@ export const HOTSPOTS: Course = {
           paras: [
             "On 28 February 2026 the US and Israel launched large air strikes on Iran. Supreme Leader Ali Khamenei was killed in the opening strikes, and his son Mojtaba Khamenei was named the new Supreme Leader on 8 March. Iran fired missiles and drones at Israel and at Gulf Arab states that host US troops.",
             "Iran's strongest weapon turned out to be geography. It asserted control over the Strait of Hormuz, the only sea route out of the Persian Gulf, and made shipping there dangerous. A ceasefire in April and an interim deal in June both broke down, and by late 2026 the US was enforcing a naval blockade of Iranian ports while talks stalled.",
-            "The war spread through Iran's allies: Israel fought Hezbollah in southern Lebanon, and Yemen's Houthis stepped up attacks on Saudi Arabia. Read the Reading Room guide \"The US-Israel war with Iran\" for the full story.",
+            "The war spread through Iran's allies: Israel fought Hezbollah in southern Lebanon, and Yemen's Houthis went back to war with Saudi Arabia, which has its own lesson in this course. Read the Reading Room guide \"The US-Israel war with Iran\" for the full story.",
           ],
         },
       ],
@@ -445,6 +445,86 @@ export const HOTSPOTS: Course = {
           { label: "the cost for ordinary people", stems: ["blackout", "food", "medicine", "hospital", "electric", "humanitarian", "suffer", "migra"] },
         ],
         minWords: 50,
+      },
+    },
+    {
+      id: "hs-yemen",
+      timely: "2026-12-27",
+      title: "Yemen: How a Local War Shakes World Trade",
+      minutes: 10,
+      hook: "In December 2026 missiles aimed at Saudi Arabia's capital came from 1 of the poorest countries in the Middle East. How did an armed group from Yemen's mountains gain the power to push up the price of oil?",
+      sections: [
+        {
+          heading: "1 country, several powers",
+          paras: [
+            "North and South Yemen united in 1990, but no government has controlled the whole country since 2014. To read the news from Yemen, first ask which Yemen is speaking:",
+          ],
+          bullets: [
+            "The Houthis hold the capital, Sanaa, and much of the north-west. That is between a quarter and a third of the land, but about three-quarters of the people live there. They come from the Zaidi minority, a branch of Shia Islam, and Abdul Malik al-Houthi has led them since 2004",
+            "The internationally recognised government sits in the southern port of Aden. A Presidential Leadership Council led by Rashad al-Alimi runs it, with Saudi money and air power behind it",
+            "Southern separatists want South Yemen back. They fought the Houthis too, but in January 2026 the council expelled their leader and accused him of treason",
+          ],
+        },
+        {
+          heading: "From civil war to uneasy truce",
+          paras: [
+            "The Houthis fought several rebellions against the government in the 2000s. In 2014 they captured Sanaa. In 2015 Saudi Arabia, afraid that its rival Iran would gain a foothold on its border, led a group of Arab states into the war. Years of air strikes did not drive the Houthis out.",
+            "The fighting has reportedly killed more than 150,000 people. The UN says more than 22 million need aid. A truce in 2022 stopped most of the fighting, and an informal ceasefire held for about 4 years.",
+            "In those years the Houthis grew stronger. From late 2023 they attacked ships in the Red Sea, saying they were supporting Palestinians in Gaza. UN experts said in 2024 that weapons, money and training from Iran and its allies had turned them into a powerful military force. Iran says it supports them only politically.",
+          ],
+        },
+        {
+          heading: "2026: the truce breaks",
+          paras: [
+            "After the US and Israel attacked Iran in February 2026, the region's old conflicts heated up again. In July the Houthis declared a \"maritime embargo\" on Saudi Arabia and began firing at its airports, oil sites and tankers. They said they were answering a Saudi blockade of their ports and an air strike on Sanaa's airport.",
+            "In September they raced down the Red Sea coast and took land overlooking the Bab al-Mandab Strait. Government forces said they won it back in October. In November they pulled out again to defend Aden, and Houthi media said the group had moved in.",
+            "Both sides now hit cities. A missile killed 13 people at Riyadh's airport on 10 October, and falling debris killed 2 women in the city on 26 December. Saudi-led forces have carried out hundreds of air strikes on Houthi areas. The Houthis say these have killed hundreds of civilians, while the government counted 2,785 deaths in its own areas between July and late December. Each side counts mainly its own dead, so no single number tells the whole story.",
+          ],
+        },
+        {
+          heading: "Why 1 strait matters so much",
+          paras: [
+            "Bab al-Mandab is the narrow southern gate of the Red Sea. In normal times about 12% of world trade passes through it, on the way to or from the Suez Canal.",
+            "In 2026 it mattered even more. When Iran choked off the Strait of Hormuz, Saudi Arabia switched to its backup plan. It pumped oil across the country by pipeline to Yanbu, a port on the Red Sea, and loaded tankers there. Ships from Yanbu to Asia sail south, straight past Yemen. So the Houthi advance put the backup route in danger as well, and oil prices jumped.",
+            "The Houthis say every ship is safe except Saudi ones. A threat does not have to stop all traffic to work. It only has to make owners and insurers doubt whether the trip is worth the risk.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "Taiz: a city under siege",
+        paras: [
+          "Taiz is Yemen's third-largest city and lies on the road to Aden. Between 600,000 and 1 million people live there, under government control. In October 2026 Houthi forces surrounded it completely.",
+          "In November the BBC reached 7 people inside. They said very little food could get in and that prices of rice, sugar and cooking oil had doubled or tripled. The governor said hospitals had lost 70% of their capacity and 120 health centres had closed. The BBC could not check his figures independently. The Houthi leader has said that routes into the city are open for food and medicine, which people inside dispute.",
+          "The war hurts people far from the front too. Aid groups have left Houthi areas after staff were detained and equipment was seized, and donors have cut money. The Houthis accused aid workers of spying, which the UN rejects.",
+        ],
+      },
+      keyTerms: [
+        { term: "Houthis", meaning: "An armed political and religious movement from northern Yemen, officially called Ansar Allah, that has held the capital since 2014." },
+        { term: "Bab al-Mandab", meaning: "The narrow strait between Yemen and the Horn of Africa that links the Red Sea to the Indian Ocean." },
+        { term: "Internationally recognised government", meaning: "The government that most countries and the UN treat as legal, even if it does not control the whole country." },
+        { term: "Siege", meaning: "Surrounding a place and cutting off its supplies to force it to give in." },
+        { term: "Proxy", meaning: "A group that fights with support from an outside power and serves some of its aims." },
+      ],
+      takeaways: [
+        "Being recognised and being in control are different things. Yemen's recognised government does not hold the capital.",
+        "A backup route helps only if it does not depend on another weak point. Saudi Arabia swapped Hormuz for Bab al-Mandab.",
+        "Iran backs the Houthis, but they also have their own history and goals. Calling them only a proxy hides half of the story.",
+      ],
+      questions: [
+        q("recall", "Who controls Yemen's capital, Sanaa?", ["The internationally recognised government", "The Houthis, since 2014", "Saudi Arabia", "Southern separatists"], 1, "The Houthis captured Sanaa in 2014. The recognised government is based in Aden."),
+        q("recall", "What did Saudi Arabia do when Iran choked off the Strait of Hormuz?", ["It stopped selling oil", "It sent oil by pipeline to a port on the Red Sea", "It shipped oil through Iran", "It moved its oil by rail to Yemen"], 1, "The pipeline ends at Yanbu on the Red Sea, so tankers no longer had to pass Iran."),
+        q("inference", "Why did the Houthi advance in September 2026 push up oil prices?", ["The Houthis own large oil fields", "It threatened the route Saudi Arabia was using to avoid Hormuz", "Yemen is the world's biggest oil exporter", "It closed the Suez Canal"], 1, "Tankers from the Red Sea port to Asia pass Bab al-Mandab, so 2 routes were at risk at once."),
+        q("inference", "The Houthis hold no more than a third of Yemen's land. Why does that figure understate their power?", ["They also control Aden", "About three-quarters of Yemenis live in the areas they hold", "The rest of Yemen is under water", "The UN recognises them as the government"], 1, "Much of the land outside their control has few people. Population, the capital and the coast matter more than area."),
+        q("critical", "A strike kills 17 people in Sanaa. The Houthis blame Saudi aircraft. Yemen's government says a Houthi missile fell there. How should you report it?", ["Blame Saudi Arabia, because the Houthis were closer to the scene", "Say that people were killed, give both claims with their sources, and say that neither is confirmed", "Blame the Houthis, because the government is recognised", "Leave the story out until a court decides"], 1, "This happened on 22 December 2026. Both sides have a reason to blame the other, so name who says what and look for independent evidence."),
+      ],
+      exercise: {
+        prompt: "You advise a shipping company whose tankers sail from the Red Sea to Asia. The Houthis say that only Saudi ships are targets. Would you keep using the route? Give your choice, the main risk and 1 thing you would watch.",
+        concepts: [
+          { label: "a clear choice", stems: ["keep", "continue", "avoid", "reroute", "stop", "wait", "use the route", "around africa", "would"] },
+          { label: "the main risk", stems: ["attack", "missile", "drone", "crew", "insur", "mistak", "risk", "cost", "delay"] },
+          { label: "a sign to watch", stems: ["watch", "sign", "truce", "ceasefire", "talks", "strike", "if ", "monitor", "statement"] },
+        ],
+        minWords: 45,
       },
     },
     {
