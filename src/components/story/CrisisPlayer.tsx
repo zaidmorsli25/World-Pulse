@@ -514,7 +514,7 @@ function DebriefStage({ ch, picked, meters, onNext }: { ch: Chapter; picked: Sto
       </div>
 
       <div>
-        <h3 className="mb-2 font-display text-lg font-semibold">Three lenses on what just happened</h3>
+        <h3 className="mb-2 font-display text-lg font-semibold">3 lenses on what just happened</h3>
         <div className="grid gap-3 md:grid-cols-3">
           {lenses.map((l, i) => (
             <motion.div key={l.k} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 * i }} className="rounded-2xl bg-white/[0.05] p-4 ring-1" style={{ boxShadow: `inset 0 3px 0 ${l.color}`, borderColor: l.color }}>

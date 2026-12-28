@@ -1067,7 +1067,7 @@
    "Bulgarian"
   ],
   "currencies": [
-   "Bulgarian lev (BGN)"
+   "Euro (EUR)"
   ],
   "latlng": [
    43,
@@ -1616,7 +1616,6 @@
    "Spanish"
   ],
   "currencies": [
-   "Cuban convertible peso (CUC)",
    "Cuban peso (CUP)"
   ],
   "latlng": [
@@ -1646,7 +1645,7 @@
    "Papiamento"
   ],
   "currencies": [
-   "Netherlands Antillean guilder (ANG)"
+   "Caribbean guilder (XCG)"
   ],
   "latlng": [
    12.116667,
@@ -2071,7 +2070,7 @@
   "name": "Eswatini",
   "official": "Kingdom of Eswatini",
   "flag": "🇸🇿",
-  "capital": "Lobamba",
+  "capital": "Mbabane",
   "region": "Africa",
   "subregion": "Southern Africa",
   "areaKm2": 17364,
@@ -5951,7 +5950,7 @@
    "English"
   ],
   "currencies": [
-   "Sierra Leonean leone (SLL)"
+   "Sierra Leonean leone (SLE)"
   ],
   "latlng": [
    8.5,
@@ -6013,7 +6012,7 @@
    "Dutch"
   ],
   "currencies": [
-   "Netherlands Antillean guilder (ANG)"
+   "Caribbean guilder (XCG)"
   ],
   "latlng": [
    18.033333,
@@ -7228,7 +7227,7 @@
    "Spanish"
   ],
   "currencies": [
-   "Venezuelan bolívar soberano (VES)"
+   "Venezuelan bolívar (VES)"
   ],
   "latlng": [
    8,
@@ -7432,15 +7431,8 @@
    "Zimbabwean Sign Language"
   ],
   "currencies": [
-   "Botswana pula (BWP)",
-   "Chinese yuan (CNY)",
-   "Euro (EUR)",
-   "British pound (GBP)",
-   "Indian rupee (INR)",
-   "Japanese yen (JPY)",
-   "United States dollar (USD)",
-   "South African rand (ZAR)",
-   "Zimbabwean bonds (ZWB)"
+   "Zimbabwe Gold (ZWG)",
+   "United States dollar (USD)"
   ],
   "latlng": [
    -20,

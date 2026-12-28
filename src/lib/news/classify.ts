@@ -130,12 +130,15 @@ const RIGHTS = /\b(protest(s|ers?|ing)?|demonstrators?|human rights|tortur(e|ed|
  * landslide, an Ebola update or naval drills scored as "names a country, nothing else" and were dropped.
  */
 const EXTRA_TOPICS: RegExp[] = [
-  /\b(landslides?|mudslides?|wildfires?|heatwaves?|droughts?|typhoons?|hurricanes?|tsunamis?|volcan\w+|el ni[ñn]o|la ni[ñn]a)\b/i,
+  /\b(landslides?|mudslides?|avalanches?|blizzards?|snowfall|record (snow|rain)(fall)?|heavy (snow|rain)(fall)?|wildfires?|heatwaves?|droughts?|typhoons?|hurricanes?|tsunamis?|volcan\w+|el ni[ñn]o|la ni[ñn]a)\b/i,
   /\b(ebola|mers|mpox|measles|polio|outbreaks?|epidemics?|pandemic)\b/i,
   /\b(attacks|cyber-?attacks?|drones|missiles|paramilitar(y|ies)|insurgen(ts?|cy)|separatists?|rebels?|fighter jets?|warplanes?|warships?|submarines?|(maritime|naval|military|live-fire) (drills?|exercises?)|arms sales?|smuggl(ed|ers?|ing)|trafficking)\b/i,
   /\b(oust(ed|ing|er)|(in|from|into) exile|death (sentence|penalty)|sentenced to death|spy chief|snap poll)\b/i,
   /\b(rare earths?|critical minerals?|copper|lithium|mining|foreign investments?|government bonds?|harvests?|rate (hikes?|cuts?|rises?))\b/i,
 ];
+
+/** Places bigger than 1 country. "Himalayan snow kills 12" names no country, but it is still a story about somewhere. */
+const REGIONS = /\b(himalayas?|himalayan|kashmir|caribbean|balkans?|sahel|middle east|west africa|east africa|horn of africa|central asia|southeast asia|south asia|latin america|central america|baltics?|baltic sea|black sea|red sea|south china sea|arctic|lake chad|persian gulf|strait of hormuz)\b/i;
 
 const EXCLUDE = /\b(celebrity|oscars?|grammys?|box office|recipe|fashion week|premier league|nfl|nba|world cup squad|transfer window|horoscope|royal baby|reality tv|album|movie review|tv review)\b/i;
 
@@ -146,7 +149,7 @@ export function relevance(text: string): number {
   for (const [, re] of CATEGORY_KEYWORDS) if (re.test(text)) hits++;
   if (RIGHTS.test(text)) hits++;
   for (const re of EXTRA_TOPICS) if (re.test(text)) hits++;
-  const geo = detectCountries(text).length > 0 ? 1 : 0;
+  const geo = detectCountries(text).length > 0 || REGIONS.test(text) ? 1 : 0;
   return Math.min(1, hits * 0.25 + geo * 0.35);
 }
 

@@ -117,7 +117,7 @@ function Campaign({ onPlay }: { onPlay: (id: string) => void }) {
           </div>
         </section>
       ))}
-      <p className="text-xs text-white/45">Every crisis serves the learning goals in the design brief: geography, ripple effects, the three lenses, statecraft, domestic politics, data, institutions and seeing other capitals. Fictional countries are labelled as fictional; real facts carry their source and year.</p>
+      <p className="text-xs text-white/45">Every crisis serves the learning goals in the design brief: geography, ripple effects, the 3 lenses, statecraft, domestic politics, data, institutions and seeing other capitals. Fictional countries are labelled as fictional; real facts carry their source and year.</p>
     </div>
   );
 }

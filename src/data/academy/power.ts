@@ -439,5 +439,78 @@ export const POWER: Course = {
         minWords: 50,
       },
     },
+    {
+      id: "pow-war-powers",
+      timely: "2026-12-28",
+      title: "Who Decides When a Country Goes to War?",
+      minutes: 10,
+      hook: "On 28 December 2026 US jets struck Havana on the president's order. The day before, a senior member of Congress said lawmakers had not been told of any plan. The US Constitution gives Congress the power to declare war, so who really decides?",
+      sections: [
+        {
+          heading: "A power split on purpose",
+          paras: [
+            "The authors of the US Constitution did not want 1 person to be able to start a war alone. So they split the job. Congress declares war and controls the money. The president is commander in chief and directs the armed forces.",
+            "In practice the balance moved towards the president. Congress last formally declared war in 1942. Since then the US has fought in Korea, Vietnam, Iraq, Afghanistan and elsewhere without a declaration. Sometimes Congress voted for an \"authorisation to use force\" instead, as it did before the 1991 and 2003 wars with Iraq. Sometimes it did not vote at all, as with Korea in 1950.",
+            "Presidents of both parties argue that they can order limited action to protect the country without asking first. The hard question is where \"limited\" ends.",
+          ],
+        },
+        {
+          heading: "The 1973 rule: 48 hours and 60 days",
+          paras: [
+            "During the Vietnam War, Congress tried to take some of its power back. It passed the War Powers Resolution in 1973, overriding President Richard Nixon's veto. The law sets 3 main steps:",
+          ],
+          bullets: [
+            "The president must report to Congress within 48 hours of sending forces into fighting",
+            "The fighting must stop after 60 days unless Congress approves it",
+            "The president can take up to 30 more days to bring troops out safely",
+          ],
+        },
+        {
+          heading: "Why the rule is hard to enforce",
+          paras: [
+            "Presidents have found ways around the clock. In 2011 Barack Obama's government said its air campaign in Libya did not count as \"hostilities\", because US troops were not in sustained fighting. In 2026 Donald Trump's government said a ceasefire with Iran had stopped the 60-day clock. Some legal experts rejected both arguments.",
+            "Courts usually avoid these disputes and treat them as a matter for the other 2 branches. Congress can pass a binding law to end a war, but the president can veto it, and overriding a veto takes a two-thirds vote in both chambers.",
+            "That leaves the strongest tool: money. Congress can refuse to pay for a war. But members rarely want to be accused of cutting off troops who are already in danger.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "2026: Iran, then Cuba",
+        paras: [
+          "The US and Israel attacked Iran on 28 February 2026 without a vote in Congress. In March the Senate rejected a measure to stop the war by 53 votes to 47. On day 60 Trump wrote to Congress that hostilities had \"terminated\" because of the April ceasefire. In June both chambers told him to end the war or ask for approval: the House by 215 votes to 208, the Senate by 50 to 48. It was the first time since 1973 that both had passed such a measure.",
+          "Yet little changed. It was a concurrent resolution, which states the view of Congress but is never sent to the president to become law. Trump called it \"meaningless\". 1 analyst called it \"more of a slap on a wrist than a handcuff\". Its weight was political: some members of the president's own party had voted against him. The ceasefire collapsed in July, and the war went on.",
+          "Then came Cuba. On 27 December Representative Jim Himes, 1 of the 8 leaders who are supposed to hear about secret operations, said Congress had not been notified of any plan. Republican Senator Bill Cassidy said Congress should approve any attack the US starts. The strike came hours later. Trump says Cuban drones threatened the US. Democrats take control of both chambers on 3 January 2027, which gives them the power to hold hearings and to block money.",
+          "Other democracies draw the line elsewhere. In Germany the Bundestag must approve sending troops into armed missions abroad. In France the president can act alone but must inform parliament within 3 days, and needs a vote to go beyond 4 months. In the UK the prime minister decides, though governments have often asked parliament first. In 2013 David Cameron lost such a vote on striking Syria and called it off.",
+        ],
+      },
+      keyTerms: [
+        { term: "Commander in chief", meaning: "The person with the highest authority over the armed forces. In the US that is the president." },
+        { term: "War Powers Resolution", meaning: "A 1973 US law that requires a report to Congress within 48 hours and limits fighting without approval to 60 days." },
+        { term: "Authorisation to use force", meaning: "A vote by Congress that allows military action without a formal declaration of war." },
+        { term: "Concurrent resolution", meaning: "A statement passed by both chambers of Congress that does not go to the president and is not a binding law." },
+        { term: "Power of the purse", meaning: "A parliament's control over public money, which it can use to limit what a government does." },
+      ],
+      takeaways: [
+        "The US Constitution splits war powers: Congress declares and pays for war, and the president commands the forces.",
+        "The War Powers Resolution sets a 48-hour report and a 60-day limit, but presidents have argued their way around both.",
+        "A vote can matter politically even when it is not binding. Ask 2 questions about any vote: is it law, and who broke ranks?",
+      ],
+      questions: [
+        q("recall", "Under the 1973 War Powers Resolution, how long can fighting go on without approval from Congress?", ["48 hours", "30 days", "1 year", "60 days, plus up to 30 days to withdraw"], 3, "The 48 hours is the deadline for reporting to Congress. The limit on the fighting itself is 60 days, with up to 30 more to bring troops out."),
+        q("recall", "When did the US Congress last formally declare war?", ["1942", "1964", "1991", "2003"], 0, "Every US war since World War 2 has been fought without a formal declaration, though Congress sometimes voted to authorise force."),
+        q("inference", "Both chambers voted in June 2026 to tell the president to end the Iran war. Why did the war not have to stop?", ["The Supreme Court cancelled the vote", "Too few members took part", "It was a concurrent resolution, which is not a binding law", "Iran rejected it"], 2, "A concurrent resolution never goes to the president, so it does not become law. A binding measure can be vetoed, and overriding a veto takes two-thirds of both chambers."),
+        q("inference", "Why is control of money a strong tool for Congress that it still rarely uses against a war?", ["Only the president can write a budget", "It can really limit a war, but members fear being blamed for abandoning troops in danger", "Wars are paid for by allies", "Courts have banned it"], 1, "Without money an operation cannot last. The political cost of cutting off troops already in the field makes members careful."),
+        q("critical", "After a strike, 1 politician says \"This was illegal\" and another says \"The president can always do this\". What is the most careful reading?", ["The first is right, because every use of force needs a vote", "The second is right, because the president commands the forces", "The law here is disputed: ask what legal reason was given, whether Congress was told, and how long the fighting lasts", "Neither matters, because courts will settle it quickly"], 2, "Presidents have some power to act alone, and its limits are argued over. Courts usually stay out, so the facts about reasons, reports and time matter most."),
+      ],
+      exercise: {
+        prompt: "Should a leader need a vote in parliament before ordering a military strike? Give 1 reason for, 1 reason against, and a rule you would choose. Use at least 1 country from the lesson.",
+        concepts: [
+          { label: "a reason for a vote", stems: ["democra", "account", "check", "debate", "mistake", "people", "consent", "cost"] },
+          { label: "a reason against", stems: ["speed", "fast", "quick", "secre", "surprise", "emergen", "urgent", "delay"] },
+          { label: "a rule with a limit", stems: ["60", "48", "days", "hours", "approv", "report", "limit", "notif"] },
+        ],
+        minWords: 50,
+      },
+    },
   ],
 };

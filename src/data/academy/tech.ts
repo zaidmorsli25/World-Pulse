@@ -250,7 +250,7 @@ export const TECH: Course = {
     },
     {
       id: "tech-chip-law",
-      timely: "2026-12-24",
+      timely: "2026-12-28",
       title: "Chips for Rare Earths: The Standoff of December 2026",
       minutes: 9,
       hook: "On 21 December 2026 the US Congress voted to tighten limits on AI chips for China. 2 days later the US and China extended their trade truce. How can both happen in 1 week?",
@@ -285,15 +285,16 @@ export const TECH: Course = {
       caseStudy: {
         title: "Can the rules be enforced?",
         paras: [
-          "Malaysia and Singapore are at the centre of the smuggling cases. Lawyers and researchers there told BBC News that enforcement will be very hard. Chips travel inside pre-assembled server racks as heavy as a car, customs officers rely on what the sender declares, and checks are random or follow tip-offs. Malaysian customs twice seized advanced chips labelled as computer spare parts.",
+          "Malaysia and Singapore are at the centre of the smuggling cases. Lawyers and researchers there told BBC News that enforcement will be very hard. Chips travel inside pre-assembled server racks as heavy as a car, customs officers rely on what the sender declares, and checks are random or follow tip-offs. Malaysian customs twice seized advanced chips labelled as computer spare parts. On 28 December Singapore became the first country to bring criminal charges against Megaspeed, the company at the centre of the case, over 576 servers worth about $162 million.",
           "There is a second gap. A company does not need to own a chip to use it: it can rent computing power from a data centre abroad. A US rule from November 2026 limits that for Chinese companies, but it is hard to check which customer is using which chip.",
-          "The bill also needed 1 more step. A president can sign a bill or veto it, and Congress can override a veto with a two-thirds vote in both chambers. On 24 December President Trump said he would sign it despite his doubts, and that he would use the choice it leaves him over which chips can be sold. Until he signs, it is not law.",
+          "The bill also needed 1 more step. A president can sign a bill or veto it, and Congress can override a veto with a two-thirds vote in both chambers. There is also a third way: if the president does nothing for 10 days (Sundays not counted) while Congress is in session, the bill becomes law without a signature. On 24 December President Trump said he would sign it. On 27 December he changed his mind: he called the bill \"hostile and insulting\" to China and said he would let it become law unsigned. The Associated Press reported that it takes effect on 1 January 2027.",
         ],
       },
       keyTerms: [
         { term: "Rare earths", meaning: "A group of 17 metals used in magnets, electronics and weapons. China refines most of the world's supply." },
         { term: "Extraterritorial reach", meaning: "When a country's law affects what people or companies in other countries can do." },
         { term: "Veto override", meaning: "A two-thirds vote in both chambers of the US Congress that turns a bill into law despite the president's veto." },
+        { term: "Law without signature", meaning: "A US bill the president neither signs nor vetoes. It normally becomes law after 10 days, not counting Sundays." },
         { term: "Loophole", meaning: "A gap in a rule that lets people avoid it without openly breaking it." },
         { term: "Mutual dependence", meaning: "When 2 rivals each rely on something the other supplies, which gives both of them leverage." },
       ],

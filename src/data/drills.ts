@@ -66,7 +66,7 @@ export const BLOCS: Bloc[] = [
   {
     id: "quad",
     name: "the Quad",
-    about: "The Quadrilateral Security Dialogue, an Indo-Pacific grouping of four democracies.",
+    about: "The Quadrilateral Security Dialogue, an Indo-Pacific grouping of 4 democracies.",
     members: ["USA", "JPN", "IND", "AUS"],
     near: ["KOR", "GBR", "CHN", "NZL", "PHL"],
   },
