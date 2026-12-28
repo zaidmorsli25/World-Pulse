@@ -382,10 +382,10 @@ export const HOTSPOTS: Course = {
     },
     {
       id: "hs-cuba",
-      timely: "2026-12-22",
+      timely: "2026-12-28",
       title: "Cuba: How Far Can Pressure Go?",
       minutes: 10,
-      hook: "Cuba lies 90 miles (145 km) from Florida and has been at odds with Washington since 1959. In 2026 the US cut off most of its oil, charged a former president with murder and trained troops nearby. What is the goal, and can pressure alone reach it?",
+      hook: "Cuba lies 90 miles (145 km) from Florida and has been at odds with Washington since 1959. In 2026 the US cut off most of its oil, charged a former president with murder and, on 28 December, bombed a shipyard in Havana. What is the goal, and can force or pressure reach it?",
       sections: [
         {
           heading: "Neighbours with a long memory",
@@ -409,13 +409,21 @@ export const HOTSPOTS: Course = {
             "President Miguel Díaz-Canel says the US is trying to suffocate the economy, and his foreign minister calls the measures \"collective punishment\". Cuba has also offered talks and announced 176 economic reforms, such as looser limits on private firms. In December it announced pardons for 709 prisoners, a step Pope Leo welcomed, though opposition media could confirm only a handful of releases at first.",
           ],
         },
+        {
+          heading: "28 December: from pressure to force",
+          paras: [
+            "At 2 a.m. Florida time on 28 December, US F-35 jets struck a naval shipyard in the port of Havana. It was the first US attack on Cuba since the Bay of Pigs in 1961. Trump said the site was used to build and test attack drones that could threaten the United States, and that it had been destroyed.",
+            "Those are the attacker's claims. The first pictures from Havana showed smoke over a warehouse on a navy base, which supports the claim that it was hit. They do not show what was stored inside. In the first hours there was no confirmed count of deaths and no public reply from Cuba's government. Hours earlier Foreign Minister Bruno Rodríguez had accused the US of inventing \"pretexts\" and said Cuba had a \"legitimate right\" to defend itself.",
+            "US officials told CBS News the operation was limited and no more strikes were planned. Trump warned of a \"much more powerful\" attack if Cuba responds. Only 6 days earlier he had said no \"immediate situation\" required military action.",
+          ],
+        },
       ],
       caseStudy: {
         title: "Would the Venezuela plan work in Cuba?",
         paras: [
-          "In December 2026 US forces held training exercises near Cuban waters. Trump said some governments \"are going to topple\", and Díaz-Canel said Cuba would be \"hell on earth for any invader\". BBC Verify found no obvious build-up of US ships or aircraft on public tracking sites.",
-          "Some US politicians want a raid like the one that captured Maduro. Many experts doubt it would work the same way. In Venezuela the vice-president took over and dealt with Washington. In Cuba 1 party has ruled for more than 60 years, the military runs much of the economy, and there is no obvious successor. Cuba also has no oil to sell to pay for rebuilding.",
-          "Politics in Washington matters too. The Constitution gives Congress the power to declare war, though presidents have often ordered limited operations without a vote. Democrats take control of both chambers on 3 January 2027. Senator Jack Reed, who will chair the Armed Services Committee, called an attack \"an invitation to disaster\" and compared it to the occupation of Iraq.",
+          "Before the strike, US forces held training exercises near Cuban waters. Trump said some governments \"are going to topple\", and Díaz-Canel said Cuba would be \"hell on earth for any invader\". BBC Verify found no obvious build-up of US ships or aircraft on public tracking sites. The strike that followed used jets firing from outside Cuban airspace, which needs no such build-up.",
+          "A strike on 1 site is not regime change. Some US politicians want a raid like the one that captured Maduro. Many experts doubt it would work the same way. In Venezuela the vice-president took over and dealt with Washington. In Cuba 1 party has ruled for more than 60 years, the military runs much of the economy, and there is no obvious successor. Cuba also has no oil to sell to pay for rebuilding.",
+          "Politics in Washington matters too. The Constitution gives Congress the power to declare war, though presidents have often ordered limited operations without a vote. Democrats take control of both chambers on 3 January 2027. Senator Jack Reed, who will chair the Armed Services Committee, had warned that military action would be \"an invitation to disaster\" and compared it to the occupation of Iraq. The lesson \"Who Decides When a Country Goes to War?\" covers that argument.",
         ],
       },
       keyTerms: [
@@ -435,7 +443,7 @@ export const HOTSPOTS: Course = {
         q("recall", "Why can't a US president simply end the Cuba embargo?", ["The UN controls it", "A 1996 law wrote it into US law, so Congress has to act", "Cuba has to agree first", "The Supreme Court ordered it to stay"], 1, "The Helms-Burton Act of 1996 turned the embargo into law. A president can ease parts of it but not end it alone."),
         q("inference", "How do tariff threats against oil suppliers go further than the older embargo?", ["They only affect American companies", "They push other countries to stop trading with Cuba too", "They lower the price of oil for Cubans", "They need approval from Cuba"], 1, "An embargo limits a country's own trade. Threatening others with tariffs spreads the pressure to their trade as well."),
         q("inference", "Why might Cuba's leaders refuse to give in even as the economy collapses?", ["They are not affected by blackouts", "If they believe the goal is to remove them, giving in offers them no safe way out", "They expect the embargo to end by itself", "The constitution bans talks with the US"], 1, "Coercion needs a believable reward for giving in. Leaders who expect to be toppled either way tend to hold on."),
-        q("critical", "A post says \"A US invasion of Cuba has begun\", showing a photo of warships. What is the best first check?", ["Share it quickly so others know", "Look for confirmation from several reliable outlets, and find out when and where the photo was taken", "Trust it, because exercises were reported", "Dismiss it, because the US never uses force"], 1, "Exercises near Cuba were real, but BBC Verify found no obvious build-up on public tracking sites. An old photo or an exercise is easily passed off as an invasion."),
+        q("critical", "After the 28 December strike, a post says \"Cuba's drone threat has been proven and wiped out\". What is the most careful reading?", ["It is settled, because the US president announced it", "The strike is confirmed, but what was stored there and how much was destroyed are still US claims", "The strike never happened, because Cuba had not replied", "It is settled, because pictures showed smoke"], 1, "Pictures of smoke support the claim that a warehouse was hit. They cannot show what was inside. Separate the event, which is confirmed, from the attacker's description of it."),
       ],
       exercise: {
         prompt: "You advise a US senator. Can economic pressure alone change Cuba's government? Give 1 reason it might, 1 reason it might not, and 1 cost for ordinary Cubans.",

@@ -326,7 +326,7 @@ export const GUIDES: Guide[] = [
     id: "the-ai-chip-race",
     title: "The AI chip race",
     dek: "Why a few kinds of computer chip have become as strategic as oil, how the US tries to keep them from China, and how Nvidia ended up at the centre of a spy scandal.",
-    asOf: "2026-12-25",
+    asOf: "2026-12-28",
     minutes: 14,
     chapters: [
       {
@@ -367,9 +367,9 @@ export const GUIDES: Guide[] = [
       {
         heading: "December 2026: Congress steps in",
         paragraphs: [
-          "On 8 December US prosecutors made public charges against 3 men accused of diverting servers with Nvidia chips to China, worth more than $2.5 billion in total. Prosecutors say the buyer behind the deals was Megaspeed, and that 'dummy' servers were used to fool inspectors. Megaspeed says the man accused of acting for it was never authorised to do so. On 24 December Bloomberg reported that Singapore will bring its own criminal charges in the case.",
+          "On 8 December US prosecutors made public charges against 3 men accused of diverting servers with Nvidia chips to China, worth more than $2.5 billion in total. Prosecutors say the buyer behind the deals was Megaspeed, and that 'dummy' servers were used to fool inspectors. Megaspeed says the man accused of acting for it was never authorised to do so. On 28 December Singapore became the first country to charge the company itself: 2 charges linked to 576 servers with Nvidia chips, worth about $162 million.",
           "Congress then acted almost without dissent. The Senate passed a package of tougher controls unanimously, and the House followed on 21 December by 331 votes to 0. It would make companies track their chips, raise penalties, and press allies to limit sales of chipmaking machines to China. That last part hits ASML of the Netherlands, and the EU has objected strongly.",
-          "President Trump said on 24 December that he would sign it despite his reservations, and that he would decide which chips can be sold. China called the rules 'egregious' and promised countermeasures. 2 days after the vote, the US and China still extended their trade truce to 10 July 2027, which keeps tariffs lower and Chinese rare earths flowing. Both sides now have something the other needs: chips on one side, rare earths on the other.",
+          "President Trump first said he would sign it. On 27 December he reversed course, calling the bill 'hostile and insulting' to China, but said he would let it become law without his signature. The Associated Press reported that this happens on 1 January 2027. China called the rules 'egregious' and promised countermeasures. 2 days after the vote, the US and China still extended their trade truce to 10 July 2027, which keeps tariffs lower and Chinese rare earths flowing. Both sides now have something the other needs: chips on one side, rare earths on the other.",
         ],
       },
       {
@@ -384,7 +384,7 @@ export const GUIDES: Guide[] = [
       { name: "Nvidia", role: "The leading maker of AI chips and one of the world's most valuable companies." },
       { name: "Jensen Huang", role: "Nvidia's co-founder and chief executive; resigned on 12 November 2026 and was reinstated on 23 November." },
       { name: "US Commerce Department", role: "Writes and enforces the export rules on chips, including the new Southeast Asia licence rule." },
-      { name: "Megaspeed", role: "A Singapore-based data-centre company, on the US blacklist since November, accused of diverting chips to China, which it denies." },
+      { name: "Megaspeed", role: "A Singapore-based data-centre company, on the US blacklist since November, accused of diverting chips to China, which it denies. Charged in Singapore on 28 December 2026." },
       { name: "China and Huawei", role: "China is building its own AI chips, with Huawei the leading supplier." },
       { name: "Singapore, Malaysia, Thailand, Indonesia", role: "Data-centre hubs now covered by the US licence requirement." },
     ],
@@ -397,13 +397,14 @@ export const GUIDES: Guide[] = [
     ],
     watch: [
       "How strictly the new licence rule is enforced, and how Southeast Asian countries respond.",
-      "When Trump signs the chip bill, as he has promised, and which chip sales he still allows.",
+      "How strictly the Trump administration enforces a law the president dislikes, and which chip sales it still allows.",
       "China's response, especially any new limits on rare earths.",
       "The criminal cases over chip smuggling in the US and Singapore.",
       "Whether AI investment keeps growing, or starts to cool.",
     ],
     sources: [
-      { publication: "Associated Press", headline: "Trump says he will sign a bill curbing China's access to advanced US computing chips", url: "https://apnews.com/article/trump-china-ai-chip-controls-congress-315ba62255081296ea4ecfecb404d7b1" },
+      { publication: "BBC News", headline: "Trump says he will not sign bill that puts tight limits on AI chip exports", url: "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo" },
+      { publication: "BBC News", headline: "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal", url: "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo" },
       { publication: "The New York Times", headline: "Nvidia halts sales in Southeast Asia after new US rule", url: "https://www.nytimes.com/2026/11/26/business/nvidia-southeast-asia-sales.html" },
       { publication: "The New York Times", headline: "Trump backs Jensen Huang's return to Nvidia", url: "https://www.nytimes.com/2026/11/24/world/nvidia-trump-stocks-china-books.html" },
       { publication: "Bloomberg", headline: "Blackwell chips found at Alice Huang-linked China site", url: "https://www.bloomberg.com/news/videos/2026-11-27/blackwell-chips-found-at-alice-huang-linked-china-site-video" },
@@ -419,7 +420,7 @@ export const GUIDES: Guide[] = [
     id: "the-war-in-gaza-and-its-aftermath",
     title: "The war in Gaza and its aftermath",
     dek: "How the 7 October attack led to a 2-year war, what the US-brokered ceasefire actually settled, why it has stalled on one question, and how Israel's new government could shape what comes next.",
-    asOf: "2026-12-15",
+    asOf: "2026-12-28",
     minutes: 12,
     chapters: [
       {
@@ -432,15 +433,15 @@ export const GUIDES: Guide[] = [
       {
         heading: "What the ceasefire deal says",
         paragraphs: [
-          "The deal is a trade carried out in stages. Hamas agreed to give up governing Gaza and to hand over its weapons. In return, Israeli troops would pull back in phases from the roughly 60% of Gaza they still hold, and a transitional government would take over the running of the territory.",
-          "2 outside bodies are meant to make this work. The Board of Peace is a US-led body set up to oversee the plan. An International Stabilisation Force of foreign troops is meant to provide security inside Gaza, as a buffer between Israeli forces and Palestinians. Israel approved a first, pilot deployment of that force at the end of November 2026, with troops expected from countries including Uganda and Morocco.",
+          "The deal is a trade carried out in stages. Hamas agreed to give up governing Gaza and to hand over its weapons. In return, Israeli troops would pull back in phases from the parts of Gaza they still hold, which is most of the territory, and a transitional government would take over the running of the territory.",
+          "2 outside bodies are meant to make this work. The Board of Peace is a US-led body set up to oversee the plan. An International Stabilisation Force of foreign troops is meant to provide security inside Gaza, as a buffer between Israeli forces and Palestinians. Israel approved a first, pilot deployment of that force at the end of November 2026, with troops expected from countries including Uganda and Morocco. On 17 December the Board of Peace and Egypt agreed that Egypt will train a new civilian police force for Gaza. No date was given for sending it in.",
         ],
       },
       {
         heading: "Why it is stuck: disarmament first, or withdrawal first?",
         paragraphs: [
           "The plan has stalled on the order of events. Israel insists that Hamas must fully disarm before its troops withdraw any further, and says Hamas bears direct responsibility for Gaza's hardship and for the failure to start rebuilding. In July 2026 Hamas accepted a Board of Peace plan to give up its weapons in exchange for a phased Israeli withdrawal, but it has not disarmed, and it blames Israel's restrictions and strikes for the delays. With each side blaming the other, the next stages of the plan are stalled.",
-          "Meanwhile the violence continues at a lower level. The health ministry says more than 1,700 people have been killed in Gaza since the ceasefire began; as of November, Israel said 6 of its soldiers had been killed there in the same period. Israel says it is targeting Hamas fighters and commanders. On 6 December 2026 the Israeli military said it had killed Nafiz Sabih, the head of Hamas's military wing and the 5th person to lead it since the war began; his 2 predecessors were both killed in Israeli air strikes earlier in 2026. Some strikes are disputed: in late November Israel said 2 men it killed at a clinic run by the medical charity MSF were Hamas fighters, while MSF said they were its watchmen.",
+          "Meanwhile the violence continues at a lower level. The health ministry says more than 1,700 people have been killed in Gaza since the ceasefire began; as of November, Israel said 6 of its soldiers had been killed there in the same period. Israel says it is targeting Hamas fighters and commanders. On 6 December 2026 the Israeli military said it had killed Nafiz Sabih, the head of Hamas's military wing and the 5th person to lead it since the war began; his 2 predecessors were both killed in Israeli air strikes earlier in 2026. On 26 December a strike near Gaza City killed Shakib al-Awiwi, who Israel said ran Hamas's headquarters for the West Bank. Some strikes are disputed: in late November Israel said 2 men it killed at a clinic run by the medical charity MSF were Hamas fighters, while MSF said they were its watchmen.",
         ],
       },
       {
@@ -454,8 +455,8 @@ export const GUIDES: Guide[] = [
       {
         heading: "Israel's politics and Gaza's future",
         paragraphs: [
-          "Israel held a general election in October 2026 that left no side with a majority. After 6 weeks of talks, former army chief Gadi Eisenkot won a Knesset confidence vote by 58 votes to 50 on 10 December 2026 and replaced Benjamin Netanyahu as prime minister. His coalition mixes secular and ultra-Orthodox, left, centrist and right-wing parties. It is a minority government: it survives because Arab-led parties, which won a record 19 seats, back it from outside the cabinet. Netanyahu, whose Likud is still the largest party, has vowed to bring it down.",
-          "The new government has promised a change of approach more than a reversal. Eisenkot backs the US-led 20-point peace plan and still vows to dismantle Hamas, and Israeli strikes in Gaza continued in his first days in office. But his coalition has dropped the previous government's talk of annexing the West Bank, promised to crack down on violent settlers, and on 14 December approved a state commission of inquiry into the 7 October attack and the war, something Netanyahu had long resisted. New foreign minister Yair Lapid called the suffering of Gaza's civilians a 'human tragedy', while saying a Palestinian state would not be set up in the coming years.",
+          "Israel held a general election in October 2026 that left no side with a majority. After 6 weeks of talks, former army chief Gadi Eisenkot won a Knesset confidence vote by 58 votes to 50 on 10 December 2026 and replaced Benjamin Netanyahu as prime minister. His coalition mixes secular and ultra-Orthodox, left, centrist and right-wing parties. It is a minority government: it survives because Arab-led parties, which won a record 19 seats, back it from outside the cabinet. Netanyahu, whose Likud is still the largest party, has vowed to bring it down. His supporters have rallied for several weekends; on 26 December medics treated 123 people, including 37 officers, after clashes with police in Tel Aviv.",
+          "The new government has promised a change of approach more than a reversal. Eisenkot backs the US-led 20-point peace plan and still vows to dismantle Hamas, and Israeli strikes in Gaza have continued: Palestinian health officials counted at least 57 deaths between his first day and 27 December, while Israel says it killed at least 24 militants in that time. But his coalition has dropped the previous government's talk of annexing the West Bank, promised to crack down on violent settlers, and on 14 December approved a state commission of inquiry into the 7 October attack and the war, something Netanyahu had long resisted. New foreign minister Yair Lapid called the suffering of Gaza's civilians a 'human tragedy', while saying a Palestinian state would not be set up in the coming years.",
         ],
       },
     ],
@@ -485,6 +486,8 @@ export const GUIDES: Guide[] = [
       "Whether Israel keeps targeting Hamas leaders, and how Hamas responds.",
     ],
     sources: [
+      { publication: "BBC News", headline: "Funeral held for Hezbollah commander killed in Israeli strike", url: "https://www.bbc.co.uk/news/articles/cw5yy4l24873o" },
+      { publication: "BBC News", headline: "Scores injured as pro-Netanyahu protesters clash with Israeli police", url: "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo" },
       { publication: "BBC News", headline: "Hamas military chief killed in overnight Gaza strike, says IDF", url: "https://www.bbc.co.uk/news/articles/cmkgk17zkgqeo" },
       { publication: "BBC News", headline: "Boy drowns and thousands displaced in Gaza as heavy rain causes more flooding", url: "https://www.bbc.co.uk/news/articles/ckx28y0zd5ero" },
       { publication: "BBC News", headline: "Board of Peace says Israel's aid response after Gaza floods 'insufficent'", url: "https://www.bbc.co.uk/news/articles/cw4g1g4ll5m1o" },

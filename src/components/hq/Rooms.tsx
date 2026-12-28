@@ -423,7 +423,7 @@ export function BriefingRoom() {
         )}
       </Card>
       <Card>
-        <h3 className="mb-2 font-display text-lg font-bold text-navy-900">The five labels</h3>
+        <h3 className="mb-2 font-display text-lg font-bold text-navy-900">The 5 labels</h3>
         <ul className="grid gap-2 text-sm">
           {SORT_KINDS.map((k) => (
             <li key={k} className="flex items-start gap-2">

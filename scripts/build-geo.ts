@@ -35,6 +35,19 @@ const DISPUTED_NOTES: Record<string, string> = {
   XKX: SPECIAL.Kosovo.note,
 };
 
+/** world-countries lags behind: currencies that changed since its last update. */
+const CURRENCY_FIXES: Record<string, string[]> = {
+  BGR: ["Euro (EUR)"], // joined the euro on 1 January 2026
+  CUB: ["Cuban peso (CUP)"], // the convertible peso was abolished in 2021
+  CUW: ["Caribbean guilder (XCG)"], // replaced the Antillean guilder in 2025
+  SLE: ["Sierra Leonean leone (SLE)"], // redenominated in 2022
+  SXM: ["Caribbean guilder (XCG)"],
+  VEN: ["Venezuelan bolívar (VES)"],
+  ZWE: ["Zimbabwe Gold (ZWG)", "United States dollar (USD)"], // since April 2024
+};
+/** Eswatini's government sits in Mbabane; Lobamba is the royal and legislative seat. */
+const CAPITAL_FIXES: Record<string, string> = { SWZ: "Mbabane" };
+
 const flag = (cca2: string) =>
   cca2 && cca2.length === 2 && /^[A-Z]{2}$/.test(cca2)
     ? String.fromCodePoint(...[...cca2].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65))
@@ -69,12 +82,12 @@ for (const g of topo.objects.countries.geometries) {
     name: special?.name ?? c?.name?.common ?? name,
     official: c?.name?.official ?? special?.name ?? name,
     flag: c ? flag(c.cca2 === "XK" ? "XK" : c.cca2) : "🏳️",
-    capital: c?.capital?.[0] ?? null,
+    capital: CAPITAL_FIXES[c?.cca3 ?? ""] ?? c?.capital?.[0] ?? null,
     region: c?.region ?? (special?.parent ? byIso3.get(special.parent)?.region : null) ?? (id === "SIA" ? "Asia" : null),
     subregion: c?.subregion ?? (special?.parent ? byIso3.get(special.parent)?.subregion : null) ?? (id === "SIA" ? "Southern Asia" : null),
     areaKm2: c?.area ?? null,
     languages: c ? Object.values(c.languages ?? {}) : [],
-    currencies: c ? Object.entries(c.currencies ?? {}).map(([code, v]: any) => `${v.name} (${code})`) : [],
+    currencies: CURRENCY_FIXES[c?.cca3 ?? ""] ?? (c ? Object.entries(c.currencies ?? {}).map(([code, v]: any) => `${v.name} (${code})`) : []),
     latlng: c?.latlng ?? null,
     borders: c?.borders ?? [],
     unMember: !!c?.unMember,

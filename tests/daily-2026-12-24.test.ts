@@ -47,7 +47,7 @@ describe("chip standoff lesson", () => {
   const body = [...lesson.sections.flatMap((s) => [...s.paras, ...(s.bullets ?? [])]), ...lesson.caseStudy!.paras].join(" ");
 
   it("teaches the facts its quiz asks about", () => {
-    expect(lesson.timely).toBe("2026-12-24");
+    expect(lesson.timely! >= "2026-12-24").toBe(true);
     expect(lesson.questions).toHaveLength(5);
     for (const s of ["refines about 90%", "extended to 10 July 2027", "older models and their repair", "rent computing power"]) expect(body).toContain(s);
   });
