@@ -4,6 +4,7 @@
  * Questions are built from the day's date alone, so the server and the offline demo agree.
  */
 import { capitalGivesItselfAway } from "./capitals";
+import { neighboursOf } from "./neighbours";
 import countries from "@/data/generated/countries.json";
 import { CHALLENGES } from "@/data/challenges";
 import { FIGURES } from "@/data/figures";
@@ -51,7 +52,8 @@ export const STATES = ALL.filter((c) => c.independent !== false && c.unMember !=
 export const CAPITAL_STATES = STATES.filter((c) => !capitalGivesItselfAway(c));
 export const BY_ID = new Map(ALL.map((c) => [c.id, c]));
 const LEADER_ROLES = new Set(["head_of_state", "head_of_government", "head_of_state_and_government", "monarch"]);
-export const LEADERS = FIGURES.filter((f) => LEADER_ROLES.has(f.role) && f.country && BY_ID.has(f.country));
+/** leaders fit for "Who holds this office?": "King of X" gives itself away when only 1 choice is called King */
+export const LEADERS = FIGURES.filter((f) => LEADER_ROLES.has(f.role) && f.country && BY_ID.has(f.country) && !/^(King|Queen) /.test(f.name));
 
 export function place<T>(right: T, wrong: T[], rnd: () => number): { choices: T[]; answer: number } {
   const choices = shuffled([right, ...wrong.slice(0, 3)], rnd);
@@ -77,7 +79,7 @@ export function dailyQuiz(day: string): DailyQuestion[] {
   if (neighbour) {
     const not = shuffled(STATES.filter((x) => x.id !== b.id && !b.borders.includes(x.id) && x.region === b.region), rnd);
     const br = place(neighbour.name, not.map((x) => x.name), rnd);
-    out.push({ kind: "border", label: "Neighbours", prompt: `Which of these countries shares a border with ${b.name}?`, ...br, why: `${neighbour.name} borders ${b.name}. ${b.name} has ${b.borders.length} land neighbours.`, desk: "diplomacy", country: b.id });
+    out.push({ kind: "border", label: "Neighbours", prompt: `Which of these countries shares a border with ${b.name}?`, ...br, why: `${neighbour.name} borders ${b.name}. ${b.name} has ${neighboursOf(b, BY_ID).length} land neighbours.`, desk: "diplomacy", country: b.id });
   }
 
   // 3. leader

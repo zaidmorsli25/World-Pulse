@@ -4,6 +4,8 @@ import { geoMercator, geoNaturalEarth1, geoPath } from "d3-geo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { capitalGivesItselfAway } from "@/lib/game/capitals";
+import { flagTwins } from "@/lib/game/flags";
+import { neighboursOf } from "@/lib/game/neighbours";
 import { careerOf, DRILL_PAID_RUNS, DRILLS, type DrillId } from "@/lib/game/career";
 import { DESKS_BY_ID, type DeskId } from "@/lib/game/desks";
 import { COUNTRIES, COUNTRY_BY_ID, useWorld } from "@/lib/client/world";
@@ -160,8 +162,8 @@ function mapBlitz(n: number): Question[] {
 
 function flagFrenzy(n: number): Question[] {
   return pick(SOVEREIGN, n).map((c) => {
-    const same = SOVEREIGN.filter((o) => o.id !== c.id && o.region === c.region);
-    const others = pick(same.length >= 3 ? same : SOVEREIGN.filter((o) => o.id !== c.id), 3);
+    const same = SOVEREIGN.filter((o) => o.id !== c.id && o.region === c.region && !flagTwins(o.id, c.id));
+    const others = pick(same.length >= 3 ? same : SOVEREIGN.filter((o) => o.id !== c.id && !flagTwins(o.id, c.id)), 3);
     return { prompt: c.flag, sub: "Whose flag is this?", choices: shuffle([c, ...others]).map((o) => ({ id: o.id, label: o.name })), answer: c.id, why: `${c.flag} ${c.name}: capital ${c.capital}.`, big: true };
   });
 }
@@ -173,7 +175,7 @@ function borderPatrol(n: number): Question[] {
     const yes = pick(c.borders.filter((b) => ids.has(b)), 1)[0];
     const near = SOVEREIGN.filter((o) => o.id !== c.id && !c.borders.includes(o.id) && o.region === c.region);
     const no = pick(near.length >= 3 ? near : SOVEREIGN.filter((o) => o.id !== c.id && !c.borders.includes(o.id)), 3);
-    const names = c.borders.map((b) => COUNTRY_BY_ID.get(b)?.name).filter(Boolean);
+    const names = neighboursOf(c, COUNTRY_BY_ID).map((o) => o.name);
     return { prompt: `${c.flag} ${c.name}`, sub: "Which of these shares a land border with it?", choices: shuffle([COUNTRY_BY_ID.get(yes)!, ...no]).map((o) => ({ id: o.id, label: `${o.flag} ${o.name}` })), answer: yes, why: `${c.name} borders ${names.length} ${names.length === 1 ? "country" : "countries"}: ${names.join(", ")}.` };
   });
 }

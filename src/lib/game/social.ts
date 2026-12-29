@@ -9,6 +9,7 @@ import { seeded, shuffled } from "../learn/newsLesson";
 import type { LedgerEntry, PlayerState } from "../types";
 import { addDeskXp, career, logWeek, tally } from "./career";
 import { BY_ID, CAPITAL_STATES, LEADERS, place, STATES, type DailyQuestion } from "./daily";
+import { flagTwins } from "./flags";
 import { dayKey, entry, GameError, settle, type EngineResult } from "./engine";
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x));
@@ -46,7 +47,7 @@ function flagQ(rnd: Rnd, used: Set<string>): DailyQuestion | null {
   const c = pickOne(STATES.filter((x) => !used.has(x.id) && x.flag), rnd);
   if (!c) return null;
   used.add(c.id);
-  const same = shuffled(STATES.filter((x) => x.id !== c.id && x.region === c.region), rnd);
+  const same = shuffled(STATES.filter((x) => x.id !== c.id && x.region === c.region && !flagTwins(x.id, c.id)), rnd);
   return { kind: "flag", label: "Flags", big: c.flag, prompt: "Which country flies this flag?", ...place(c.name, same.map((x) => x.name), rnd), why: `That is the flag of ${c.name}.`, desk: "diplomacy", country: c.id };
 }
 

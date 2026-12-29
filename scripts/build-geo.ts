@@ -89,7 +89,8 @@ for (const g of topo.objects.countries.geometries) {
     languages: c ? Object.values(c.languages ?? {}) : [],
     currencies: CURRENCY_FIXES[c?.cca3 ?? ""] ?? (c ? Object.entries(c.currencies ?? {}).map(([code, v]: any) => `${v.name} (${code})`) : []),
     latlng: c?.latlng ?? null,
-    borders: c?.borders ?? [],
+    // the source calls Kosovo UNK and counts the sea shoals between Sri Lanka and India as a land border
+    borders: c?.cca3 === "LKA" ? [] : (c?.borders ?? []).map((b: string) => (b === "UNK" ? "XKX" : b)),
     unMember: !!c?.unMember,
     independent: !!c?.independent,
     note: DISPUTED_NOTES[id] ?? special?.note ?? null,

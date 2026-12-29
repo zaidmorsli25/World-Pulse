@@ -86,7 +86,7 @@
    "MNE",
    "GRC",
    "MKD",
-   "UNK"
+   "XKX"
   ],
   "unMember": true,
   "independent": true,
@@ -4314,7 +4314,7 @@
    "ALB",
    "BIH",
    "HRV",
-   "UNK",
+   "XKX",
    "SRB"
   ],
   "unMember": true,
@@ -4842,7 +4842,7 @@
    "ALB",
    "BGR",
    "GRC",
-   "UNK",
+   "XKX",
    "SRB"
   ],
   "unMember": true,
@@ -5876,7 +5876,7 @@
    "BGR",
    "HRV",
    "HUN",
-   "UNK",
+   "XKX",
    "MKD",
    "MNE",
    "ROU"
@@ -6359,9 +6359,7 @@
    7,
    81
   ],
-  "borders": [
-   "IND"
-  ],
+  "borders": [],
   "unMember": true,
   "independent": true,
   "note": null,

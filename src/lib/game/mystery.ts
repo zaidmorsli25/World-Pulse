@@ -3,6 +3,7 @@
  * wrong guess reveals another clue and shows how far (and in which direction) the guess was
  * from the answer, so every miss teaches a little geography.
  */
+import { neighboursOf } from "./neighbours";
 import countries from "@/data/generated/countries.json";
 import type { PlayerState } from "../types";
 import { addDeskXp, career } from "./career";
@@ -88,10 +89,10 @@ function sizeRank(area: number) {
 export function mysteryClues(day: string): { icon: string; label: string; text: string }[] {
   const t = mysteryTarget(day);
   const area = t.areaKm2 ?? 0;
-  const neighbours = t.borders.map((b) => BY_ID.get(b)?.name).filter(Boolean) as string[];
+  const neighbours = neighboursOf(t, BY_ID).map((c) => c.name);
   return [
     { icon: "🌍", label: "Region", text: t.subregion && t.subregion !== t.region ? `${t.subregion} (${t.region})` : (t.region ?? "Unknown") },
-    { icon: "📐", label: "Size", text: `About ${area.toLocaleString("en-US")} km², larger than ${sizeRank(area)}% of countries in the puzzle. ${t.borders.length ? `It borders ${t.borders.length} ${t.borders.length === 1 ? "country" : "countries"}.` : "It has no land borders."}` },
+    { icon: "📐", label: "Size", text: `About ${area.toLocaleString("en-US")} km², larger than ${sizeRank(area)}% of countries in the puzzle. ${neighbours.length ? `It borders ${neighbours.length} ${neighbours.length === 1 ? "country" : "countries"}.` : "It has no land borders."}` },
     { icon: "🗣️", label: "Languages", text: t.languages.slice(0, 4).join(", ") },
     { icon: "💱", label: "Currency", text: t.currencies.slice(0, 2).join(", ") },
     { icon: "🧭", label: "Neighbours", text: neighbours.length ? neighbours.slice(0, 8).join(", ") : "None: it is an island nation or has no land borders." },
