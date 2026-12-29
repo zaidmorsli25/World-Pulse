@@ -5,11 +5,12 @@ const q = (skill: LessonQuestion["skill"], prompt: string, choices: string[], an
 // Facts checked on 2026-12-02 (Venezuela lesson: 2026-12-04, from BBC News reporting; Middle East 2026 section: 2026-12-05, from the
 // Reading Room guide's approved-outlet reporting). Each lesson sticks to the long-running structure of a region and
 // dated milestones, so it stays useful as the daily news moves on. Yemen lesson: 2026-12-27, from BBC News and NPR/AP reporting.
+// Sudan lesson: 2026-12-29, from BBC News reporting.
 export const HOTSPOTS: Course = {
   id: "world-hotspots",
   desk: "security",
   title: "World Hotspots",
-  tagline: "The 9 hotspots that dominate the headlines, and the history you need to read them.",
+  tagline: "The 10 hotspots that dominate the headlines, and the history you need to read them.",
   level: "Advanced",
   cover: "globe",
   lessons: [
@@ -125,10 +126,10 @@ export const HOTSPOTS: Course = {
       takeaways: ["Taiwan's status was left unresolved by the Chinese civil war in 1949.", "US strategic ambiguity aims to deter both an attack and a declaration of independence.", "Taiwan's chip industry makes any conflict a global economic shock."],
       questions: [
         q("recall", "When did the Republic of China government retreat to Taiwan?", ["1911", "1949", "1979", "1996"], 1, "It retreated after losing the civil war in 1949."),
-        q("recall", "What does the 1979 Taiwan Relations Act allow?", ["A US military base on Taiwan", "Arms sales for Taiwan's self-defence", "Taiwan's UN membership", "A free-trade area"], 1, "It provides for arms sales so Taiwan can defend itself."),
-        q("inference", "Why might the US prefer ambiguity over a clear promise to defend Taiwan?", ["It has no navy in Asia", "A clear promise might embolden Taipei to declare independence and provoke Beijing", "Congress banned any statement", "Taiwan asked it to say nothing"], 1, "Ambiguity aims to restrain both sides at once."),
+        q("recall", "What does the 1979 Taiwan Relations Act allow?", ["A US military base on Taiwan", "Arms sales for Taiwan's self-defence", "US recognition of Taiwan as an independent country", "A free-trade area"], 1, "It provides for arms sales so Taiwan can defend itself."),
+        q("inference", "Why might the US prefer ambiguity over a clear promise to defend Taiwan?", ["It has no navy in Asia", "A clear promise might embolden Taipei to declare independence and provoke Beijing", "A clear promise is banned by the 1979 act, which stops any president from discussing the use of force", "Taiwan asked it to say nothing"], 1, "Ambiguity aims to restrain both sides at once."),
         q("inference", "Why did China invest heavily in missiles and a navy after 1996?", ["To join NATO", "To make it harder for US carriers to intervene near Taiwan in a future crisis", "To protect fishing boats only", "Because the US asked it to"], 1, "The 1996 carrier deployment showed China it could not keep US forces away; it built the means to do so."),
-        q("critical", "A report says war over Taiwan is 'inevitable by 2027'. What is the best analytic response?", ["Treat it as fact", "Ask what evidence supports the timeline and use estimative language instead of certainty", "Ignore all reports about Taiwan", "Assume the opposite is certain"], 1, "Few future events are certain; good analysts ask for the evidence and state likelihoods."),
+        q("critical", "A report says war over Taiwan is 'inevitable by 2027'. What is the best analytic response?", ["Treat it as fact", "Ask what evidence supports the timeline and use estimative language instead of certainty", "Accept the date, because analysts who name an exact year must have seen secret plans", "Assume the opposite is certain"], 1, "Few future events are certain; good analysts ask for the evidence and state likelihoods."),
       ],
       exercise: {
         prompt: "Explain why a crisis over Taiwan would matter to someone who has never followed Asian politics.",
@@ -215,14 +216,14 @@ export const HOTSPOTS: Course = {
         {
           heading: "A new bloc",
           paras: [
-            "In 2023 Mali, Burkina Faso and Niger formed the Alliance of Sahel States (AES), a mutual-defence pact, and announced they were leaving ECOWAS, the West African regional bloc that had threatened to intervene after Niger's coup. Their exit took effect in January 2025.",
+            "In September 2023 Mali, Burkina Faso and Niger formed the Alliance of Sahel States (AES), a mutual-defence pact. In January 2024 they announced they were leaving ECOWAS, the West African regional bloc that had threatened to intervene after Niger's coup. Their exit took effect in January 2025.",
             "The split weakened one of Africa's most active regional organisations and showed how quickly old alignments can shift when governments change by force.",
           ],
         },
         {
           heading: "The Horn of Africa",
           paras: [
-            "Across the continent, Ethiopia fought a brutal war in its Tigray region from 2020 until the Pretoria peace agreement of November 2022. Sudan has been at war since April 2023, between its army and the Rapid Support Forces, producing one of the world's largest displacement crises.",
+            "Across the continent, Ethiopia fought a brutal war in its Tigray region from 2020 until the Pretoria peace agreement of November 2022. Sudan has been at war since April 2023, between its army and the Rapid Support Forces, producing one of the world's largest displacement crises. The lesson \"Sudan: The War the World Overlooks\" covers it in depth.",
             "The Horn sits beside the Bab el-Mandeb strait, so outside powers compete there: tiny Djibouti hosts military bases of the US, France, Japan and others, and China opened its first overseas military base there in 2017. Ethiopia's giant dam on the Blue Nile, completed in 2025, remains a source of tension with Egypt, which depends on the Nile for almost all its fresh water.",
           ],
         },
@@ -366,9 +367,9 @@ export const HOTSPOTS: Course = {
       questions: [
         q("recall", "Who ran as the opposition's candidate in Venezuela's July 2024 election after María Corina Machado was barred?", ["Delcy Rodríguez", "Edmundo González", "Hugo Chávez", "Jorge Rodríguez"], 1, "Edmundo González stood in Machado's place after she was barred from running."),
         q("recall", "Who became Venezuela's interim president after US forces seized Nicolás Maduro in January 2026?", ["María Corina Machado", "Edmundo González", "Delcy Rodríguez, Maduro's vice president", "Lula da Silva"], 2, "Delcy Rodríguez, Maduro's vice president, took over as interim president."),
-        q("inference", "Why did the opposition's decision to upload voting tallies matter so much in 2024?", ["Tallies let outsiders check the result the government declared without publishing its own", "Tallies decide who gets oil contracts", "Uploading them was required by the UN", "Tallies replace the need for an election"], 0, "Without published tallies, the official result could not be checked; the opposition's copies were the main evidence for its claim."),
-        q("inference", "Why might many Latin American governments criticise the 2026 raid even if they did not support Maduro?", ["They wanted Venezuela's oil for themselves", "They fear a precedent of a powerful neighbour removing leaders by force, with a long regional history behind it", "They were all allied with Russia", "The raid broke a trade agreement"], 1, "Sovereignty and the memory of past US interventions, such as Panama in 1989, shape how the region sees such actions."),
-        q("critical", "A post says Venezuela \"is now a democracy\" because Maduro is gone. What is the most careful response?", ["Agree: removing a leader is the same as democracy", "Ask whether a date has been set for free elections and whether the electoral body has been reformed", "Assume nothing has changed at all", "Wait for the Nobel committee to decide"], 1, "A change of leader is not the same as a democratic transition; look for concrete steps like an election date and a trusted electoral authority."),
+        q("inference", "Why did the opposition's decision to upload voting tallies matter so much in 2024?", ["Tallies let outsiders check the result the government declared without publishing its own", "Tallies decide who gets oil contracts", "Tallies are the only votes that count under Venezuelan law, so uploading them changed the official result", "Tallies replace the need for an election"], 0, "Without published tallies, the official result could not be checked; the opposition's copies were the main evidence for its claim."),
+        q("inference", "Why might many Latin American governments criticise the 2026 raid even if they did not support Maduro?", ["They believed that Maduro had won the 2024 election fairly and wanted him to finish the term that voters had given him", "They fear a precedent of a powerful neighbour removing leaders by force, with a long regional history behind it", "They were all allied with Russia", "The raid broke a trade agreement"], 1, "Sovereignty and the memory of past US interventions, such as Panama in 1989, shape how the region sees such actions."),
+        q("critical", "A post says Venezuela \"is now a democracy\" because Maduro is gone. What is the most careful response?", ["Agree, because the leader who blocked free elections has gone and an interim president has taken over", "Ask whether a date has been set for free elections and whether the electoral body has been reformed", "Assume nothing has changed at all", "Wait for the Nobel committee to decide"], 1, "A change of leader is not the same as a democratic transition; look for concrete steps like an election date and a trusted electoral authority."),
       ],
       exercise: {
         prompt: "Imagine you advise a Latin American government. Explain the main argument for and against welcoming the US removal of Maduro, and say what you would watch for next in Venezuela.",
@@ -382,7 +383,7 @@ export const HOTSPOTS: Course = {
     },
     {
       id: "hs-cuba",
-      timely: "2026-12-28",
+      timely: "2026-12-29",
       title: "Cuba: How Far Can Pressure Go?",
       minutes: 10,
       hook: "Cuba lies 90 miles (145 km) from Florida and has been at odds with Washington since 1959. In 2026 the US cut off most of its oil, charged a former president with murder and, on 28 December, bombed a shipyard in Havana. What is the goal, and can force or pressure reach it?",
@@ -413,15 +414,16 @@ export const HOTSPOTS: Course = {
           heading: "28 December: from pressure to force",
           paras: [
             "At 2 a.m. Florida time on 28 December, US F-35 jets struck a naval shipyard in the port of Havana. It was the first US attack on Cuba since the Bay of Pigs in 1961. Trump said the site was used to build and test attack drones that could threaten the United States, and that it had been destroyed.",
-            "Those are the attacker's claims. The first pictures from Havana showed smoke over a warehouse on a navy base, which supports the claim that it was hit. They do not show what was stored inside. In the first hours there was no confirmed count of deaths and no public reply from Cuba's government. Hours earlier Foreign Minister Bruno Rodríguez had accused the US of inventing \"pretexts\" and said Cuba had a \"legitimate right\" to defend itself.",
-            "US officials told CBS News the operation was limited and no more strikes were planned. Trump warned of a \"much more powerful\" attack if Cuba responds. Only 6 days earlier he had said no \"immediate situation\" required military action.",
+            "Those are the attacker's claims. The first pictures from Havana showed smoke over a warehouse on a navy base, which supports the claim that it was hit. They do not show what was stored inside. Weapons experts doubt that Cuba's drones could seriously threaten the US mainland, and senior Democrats who were briefed said they saw no evidence of an immediate threat. Cuba says 1 person was injured and denies that it had any weapons aimed at the US.",
+            "Cuba answered with diplomacy, not force. It cut diplomatic relations with Washington, ordered US diplomats to leave and called for an emergency meeting of the UN Security Council, where the US can veto any decision. Díaz-Canel said Cuba would do everything possible to avoid an escalation. Trump said he wanted a \"free Cuba\", offered talks for a \"short period\" and warned: \"We're not finished.\"",
+            "Other governments split. France and the UN's leader said the strike broke international law, the UK said it could not support it, and Brazil, Canada and Mexico together called for restraint. Colombia and Argentina praised it.",
           ],
         },
       ],
       caseStudy: {
         title: "Would the Venezuela plan work in Cuba?",
         paras: [
-          "Before the strike, US forces held training exercises near Cuban waters. Trump said some governments \"are going to topple\", and Díaz-Canel said Cuba would be \"hell on earth for any invader\". BBC Verify found no obvious build-up of US ships or aircraft on public tracking sites. The strike that followed used jets firing from outside Cuban airspace, which needs no such build-up.",
+          "Before the strike, US forces held training exercises near Cuban waters. Trump said some governments \"are going to topple\", and Díaz-Canel said Cuba would be \"hell on earth for any invader\". BBC Verify found no obvious build-up of US ships or aircraft on public tracking sites. The strike that followed used jets firing from outside Cuban airspace, and Bloomberg reported that ships and spy planes had moved into place quietly. No public sign of a build-up does not mean that nothing is coming.",
           "A strike on 1 site is not regime change. Some US politicians want a raid like the one that captured Maduro. Many experts doubt it would work the same way. In Venezuela the vice-president took over and dealt with Washington. In Cuba 1 party has ruled for more than 60 years, the military runs much of the economy, and there is no obvious successor. Cuba also has no oil to sell to pay for rebuilding.",
           "Politics in Washington matters too. The Constitution gives Congress the power to declare war, though presidents have often ordered limited operations without a vote. Democrats take control of both chambers on 3 January 2027. Senator Jack Reed, who will chair the Armed Services Committee, had warned that military action would be \"an invitation to disaster\" and compared it to the occupation of Iraq. The lesson \"Who Decides When a Country Goes to War?\" covers that argument.",
         ],
@@ -440,10 +442,10 @@ export const HOTSPOTS: Course = {
       ],
       questions: [
         q("recall", "Why did Cuba lose about half of its oil supply in January 2026?", ["Its own oil wells ran dry", "Shipments from Venezuela stopped after the US seized Nicolás Maduro", "Russia raised its prices", "A hurricane destroyed its ports"], 1, "Venezuela had been sending about 35,000 barrels a day, roughly half of Cuba's needs."),
-        q("recall", "Why can't a US president simply end the Cuba embargo?", ["The UN controls it", "A 1996 law wrote it into US law, so Congress has to act", "Cuba has to agree first", "The Supreme Court ordered it to stay"], 1, "The Helms-Burton Act of 1996 turned the embargo into law. A president can ease parts of it but not end it alone."),
-        q("inference", "How do tariff threats against oil suppliers go further than the older embargo?", ["They only affect American companies", "They push other countries to stop trading with Cuba too", "They lower the price of oil for Cubans", "They need approval from Cuba"], 1, "An embargo limits a country's own trade. Threatening others with tariffs spreads the pressure to their trade as well."),
+        q("recall", "Why can't a US president simply end the Cuba embargo?", ["The UN controls it", "A 1996 law wrote it into US law, so Congress has to act", "The embargo is part of a treaty, so Cuba and the UN would both have to agree", "The Supreme Court ordered it to stay"], 1, "The Helms-Burton Act of 1996 turned the embargo into law. A president can ease parts of it but not end it alone."),
+        q("inference", "How do tariff threats against oil suppliers go further than the older embargo?", ["They only affect American companies", "They push other countries to stop trading with Cuba too", "They lower the price of oil for Cubans", "They limit what American companies may sell, while the embargo covers only Cuban goods"], 1, "An embargo limits a country's own trade. Threatening others with tariffs spreads the pressure to their trade as well."),
         q("inference", "Why might Cuba's leaders refuse to give in even as the economy collapses?", ["They are not affected by blackouts", "If they believe the goal is to remove them, giving in offers them no safe way out", "They expect the embargo to end by itself", "The constitution bans talks with the US"], 1, "Coercion needs a believable reward for giving in. Leaders who expect to be toppled either way tend to hold on."),
-        q("critical", "After the 28 December strike, a post says \"Cuba's drone threat has been proven and wiped out\". What is the most careful reading?", ["It is settled, because the US president announced it", "The strike is confirmed, but what was stored there and how much was destroyed are still US claims", "The strike never happened, because Cuba had not replied", "It is settled, because pictures showed smoke"], 1, "Pictures of smoke support the claim that a warehouse was hit. They cannot show what was inside. Separate the event, which is confirmed, from the attacker's description of it."),
+        q("critical", "After the 28 December strike, a post says \"Cuba's drone threat has been proven and wiped out\". What is the most careful reading?", ["It is settled, because the US president announced it", "The strike is confirmed, but what was stored there and how much was destroyed are still US claims", "The strike never happened, because Cuba had not replied", "It is settled, because pictures of smoke over a navy base show that drones and missiles were stored there and were destroyed"], 1, "Pictures of smoke support the claim that a warehouse was hit. They cannot show what was inside. Separate the event, which is confirmed, from the attacker's description of it."),
       ],
       exercise: {
         prompt: "You advise a US senator. Can economic pressure alone change Cuba's government? Give 1 reason it might, 1 reason it might not, and 1 cost for ordinary Cubans.",
@@ -533,6 +535,83 @@ export const HOTSPOTS: Course = {
           { label: "a sign to watch", stems: ["watch", "sign", "truce", "ceasefire", "talks", "strike", "if ", "monitor", "statement"] },
         ],
         minWords: 45,
+      },
+    },
+    {
+      id: "hs-sudan",
+      timely: "2026-12-29",
+      title: "Sudan: The War the World Overlooks",
+      minutes: 10,
+      hook: "Since April 2023 a war between 2 generals has driven about 12 million people from their homes, the largest displacement crisis in the world. In December 2026 it reached the border with Ethiopia. How did it start, and why is it so hard to stop?",
+      sections: [
+        {
+          heading: "2 generals, 1 country",
+          paras: [
+            "In 2019 huge street protests ended the 30-year rule of Omar al-Bashir. The army removed him, then agreed to share power with civilians. In October 2021 it took full control in a coup led by 2 men: General Abdel Fattah al-Burhan, head of the army, and his deputy, General Mohamed Hamdan Dagalo, known as Hemedti.",
+            "Hemedti leads the Rapid Support Forces (RSF), a paramilitary force of about 100,000. It grew out of the Janjaweed, militias accused of genocide in the western region of Darfur in the 2000s. The 2 generals fell out over a plan to merge the RSF into the army: how it would happen, and who would command the new force. Shooting began on 15 April 2023. Who fired first is disputed.",
+          ],
+        },
+        {
+          heading: "A country cut in 2",
+          paras: [
+            "The RSF seized most of the capital, Khartoum. The government fled to Port Sudan on the Red Sea, and the army won Khartoum back in March 2025. In the west the opposite happened. After an 18-month siege the RSF captured El Fasher, the army's last big city in Darfur, in October 2025. A UN report says more than 6,000 people were killed in 3 days. The RSF admits \"violations\" but says the scale is exaggerated.",
+          ],
+          bullets: [
+            "The army holds most of the north and east, including Khartoum and Port Sudan",
+            "The RSF holds almost all of Darfur in the west and has set up its own rival government",
+            "Kordofan, in the centre, has oil and gold and links the 2 halves. It became the main front in 2026",
+          ],
+        },
+        {
+          heading: "Outside hands",
+          paras: [
+            "Neither side makes all its own weapons. The army accuses the United Arab Emirates (UAE) of arming the RSF, and UN experts and rights groups have made similar claims. The UAE denies it. Egypt, which shares the Nile with Sudan, is seen as the army's main backer, and the army flies Turkish-made drones.",
+            "Gold matters too. Hemedti controls gold mines, and gold can be sold abroad to pay for a war. When both sides have income and suppliers, neither is forced to stop.",
+          ],
+        },
+        {
+          heading: "December 2026: the war reaches Ethiopia's border",
+          paras: [
+            "On 27 December Sudan called Ethiopia an \"aggressor state\" and called its ambassador home. It says it has evidence that Ethiopia lets RSF fighters attack from its land. Ethiopia denies this. About 5,000 people fled the border town of Gallabat in 1 day.",
+            "The UN's leader warned that a wider war would be devastating for civilians across the Horn of Africa. The area was already fragile: Gedaref, the Sudanese state under attack, shelters more than 55,000 refugees and 150,000 people displaced from other parts of Sudan.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "Why ceasefires keep failing",
+        paras: [
+          "In September 2025 the US, Saudi Arabia, Egypt and the UAE proposed a 3-month humanitarian truce, then a permanent ceasefire and a return to civilian rule. In November, days after taking El Fasher, the RSF said yes. The army's side said it would stop only if the RSF broke up and gave up its weapons. A day after the RSF's statement, drones were reported over Khartoum.",
+          "Look at the incentives. The RSF had just won a city, so a truce would have protected its gains. For the army, a truce would have accepted a country cut in 2. Each side also thinks that losing means the end: in 2026 a court under the army's control sentenced Hemedti to death in his absence.",
+          "The mediators had a problem as well. The army sees 1 of the 4, the UAE, as its enemy's supplier. A mediator needs influence over the fighters, but the countries with the most influence are often those accused of taking part.",
+        ],
+      },
+      keyTerms: [
+        { term: "Paramilitary", meaning: "An armed force organised like an army but separate from the regular army." },
+        { term: "Rapid Support Forces (RSF)", meaning: "The paramilitary group led by Hemedti that has fought Sudan's army since April 2023." },
+        { term: "Darfur", meaning: "A region in western Sudan, about the size of France, where mass killings in the 2000s led to charges of genocide." },
+        { term: "Internally displaced people", meaning: "People forced from their homes who are still inside their own country." },
+        { term: "Humanitarian truce", meaning: "A pause in fighting, for a limited time, to let aid reach civilians." },
+      ],
+      takeaways: [
+        "The war began as a power struggle between 2 generals who had carried out a coup together.",
+        "Outside weapons and gold money let both sides keep fighting, so pressure on their suppliers matters as much as pressure on them.",
+        "A truce that freezes the map helps whoever has just gained ground. Ask who benefits from stopping today.",
+      ],
+      questions: [
+        q("recall", "What was the main dispute that turned the 2 generals against each other in 2023?", ["How the RSF would be merged into the army, and who would command it", "Whether Sudan should let South Sudan become an independent country", "How to divide the income from ships that use Port Sudan on the Red Sea", "Whether to join Ethiopia's war"], 0, "The plan would have ended the RSF as a separate force. Neither general wanted to lose power."),
+        q("recall", "Which area does the RSF control almost completely?", ["Port Sudan and the Red Sea coast", "Khartoum, the capital", "Darfur, in the west", "The Nile valley near Egypt"], 2, "It captured El Fasher, the army's last big city in Darfur, in October 2025. The army holds Khartoum and most of the north and east."),
+        q("inference", "The RSF accepted a truce days after it captured El Fasher. The army's side did not. What best explains the difference?", ["The RSF had run out of fighters and could not have continued the war for another week", "A truce would lock in the RSF's gains, while the army would have to accept a divided country", "The army had not been told about the proposal", "The army had already won the war in Darfur and saw no reason to talk"], 1, "Whoever has just gained ground has the most to win from freezing the map."),
+        q("inference", "Why do gold mines and foreign suppliers make this war longer?", ["They make both sides richer than their neighbours", "They let each side replace lost weapons and pay fighters, so neither is forced to stop", "They mean that most Sudanese people support the war because it creates jobs in mining", "They bring in UN peacekeepers"], 1, "Wars often end when 1 side can no longer pay or arm its fighters. Outside income delays that moment."),
+        q("critical", "Sudan says it has evidence that Ethiopia lets the RSF attack from its land. Ethiopia denies it. How should an analyst report this?", ["\"Ethiopia has invaded Sudan\", because Sudan's government has evidence and called its ambassador home", "\"Sudan made up the story\", because Ethiopia denied it", "\"Sudan accuses Ethiopia of helping the RSF. Ethiopia denies it\", then look for independent proof", "Leave the story out until 1 side admits it"], 2, "Both governments have reasons to say what they say. Report who claims what, then look for evidence from others, such as satellite pictures or UN investigators."),
+      ],
+      exercise: {
+        prompt: "You advise a mediator who wants a truce in Sudan. Explain why 1 side might refuse, name 1 outside country or source of money you would put pressure on, and say how you would protect civilians while talks go on.",
+        concepts: [
+          { label: "why a side might refuse", stems: ["gain", "territor", "lose", "power", "trust", "divid", "weapon", "win", "surviv"] },
+          { label: "outside pressure", stems: ["uae", "emirates", "egypt", "ethiopia", "gold", "arms", "suppl", "sanction", "turk"] },
+          { label: "protecting civilians", stems: ["aid", "civilian", "corridor", "food", "hospital", "convoy", "safe", "monitor"] },
+        ],
+        minWords: 50,
       },
     },
     {

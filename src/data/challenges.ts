@@ -32,7 +32,7 @@ const RAW: Raw[] = [
     question: "What is the most likely effect inside Norvale in the first year?",
     choices: [
       "Washing machines cost shoppers more, and local makers gain room to raise prices or sell more",
-      "Foreign exporters pay the whole tariff, so prices in Norvale's shops do not change",
+      "Foreign exporters pay the whole tariff out of their profits, so prices in Norvale's shops do not change at all",
       "Washing machines get cheaper because there is less foreign competition",
       "Norvale's exports of washing machines rise sharply",
     ],
@@ -47,7 +47,7 @@ const RAW: Raw[] = [
     choices: [
       "Make borrowing dearer so spending cools and price rises slow down",
       "Make borrowing cheaper so businesses invest more",
-      "Raise more tax revenue for the government",
+      "Raise more money for the government, which receives the extra interest that borrowers pay",
       "Force shops to cut prices by law",
     ],
     why: "Higher interest rates make loans and mortgages cost more, so households and firms borrow and spend less. Weaker demand takes pressure off prices. The cost is slower growth and, often, higher unemployment for a time.",
@@ -60,7 +60,7 @@ const RAW: Raw[] = [
     question: "Who inside Kaldor is hurt most directly?",
     choices: [
       "Drivers and anyone buying imported fuel, which now costs far more in local money",
-      "Coffee exporters, whose dollar earnings are now worth less at home",
+      "Coffee exporters, because the dollars they earn abroad are now worth less when they change them at home",
       "Foreign tourists visiting Kaldor",
       "Nobody: exchange rates only matter to banks",
     ],
@@ -74,7 +74,7 @@ const RAW: Raw[] = [
     question: "What does this tell an analyst about the sanctions?",
     choices: [
       "They cut Varesh's income per barrel but will not stop its exports unless more buyers join",
-      "They have completely failed and cost Varesh nothing",
+      "They have failed completely, because Varesh sells the same number of barrels and so loses nothing",
       "They have worked: Varesh can no longer sell oil",
       "They prove the 2 buyers are military allies of Varesh",
     ],
@@ -88,7 +88,7 @@ const RAW: Raw[] = [
     question: "What does the IMF typically require in return?",
     choices: [
       "A programme of policy changes, such as cutting the deficit, meant to make the debt payable",
-      "Control of Maruvia's army",
+      "Ownership of Maruvia's ports and mines until the last payment on the loan has been made",
       "That Maruvia hand over territory as security",
       "Nothing: IMF loans are grants",
     ],
@@ -103,7 +103,7 @@ const RAW: Raw[] = [
     question: "Which risk rises most for Ostrava?",
     choices: [
       "The supplier can use gas as leverage, and a cut-off would leave Ostrava with few quick alternatives",
-      "Gas will become too cheap for Ostrava's producers",
+      "The neighbour will send more gas than Ostrava can use, which will push its own gas producers out of business",
       "Ostrava will be forced to export gas",
       "None: pipelines cannot be shut for political reasons",
     ],
@@ -117,7 +117,7 @@ const RAW: Raw[] = [
     question: "What happens to oil prices in countries far from the fighting?",
     choices: [
       "They tend to rise, because oil is traded on a world market and supply has become riskier",
-      "Nothing, because those countries buy oil elsewhere",
+      "Nothing changes, because countries that buy their oil elsewhere are not touched by events in the strait",
       "They fall, because tankers stay in port",
       "They are fixed by OPEC and cannot move",
     ],
@@ -133,7 +133,7 @@ const RAW: Raw[] = [
       "Each member gains by selling more at the higher price while the others hold back, so cheating is tempting",
       "Pumping less oil is technically impossible",
       "International law forbids any production cuts",
-      "Higher prices always reduce every member's income",
+      "Higher prices make buyers stop using oil within weeks, so every member that keeps the deal loses money at once",
     ],
     why: "A production cut works only if members stick to it. But the best position for any single member is to let the others cut while it sells more at the raised price. That incentive to free-ride is why quota discipline is the central struggle inside producer groups.",
   },
@@ -145,7 +145,7 @@ const RAW: Raw[] = [
     question: "Where does the real supply risk sit for battery makers elsewhere?",
     choices: [
       "In refining: Corvania could restrict exports even though the ore comes from many places",
-      "In mining: there is not enough lithium in the ground",
+      "In mining: the ore comes from so many countries that no buyer can be sure of its quality",
       "Nowhere: mined ore can be used in batteries directly",
       "In shipping: lithium cannot be moved by sea",
     ],
@@ -160,7 +160,7 @@ const RAW: Raw[] = [
     choices: [
       "Cutting the subsidy saves the budget but raises prices at the pump and risks protests",
       "Cutting the subsidy would lower petrol prices",
-      "Keeping the subsidy costs nothing because oil is domestic",
+      "Keeping the subsidy is free for a country with its own oil, but voters dislike cheap petrol",
       "There is no dilemma: subsidies pay for themselves",
     ],
     why: "Fuel subsidies are popular and expensive. When world prices jump, the bill balloons, but removing them hits living costs at once. Many governments have faced unrest after cutting fuel subsidies, so reforms are often gradual and paired with direct help for poorer households.",
@@ -174,7 +174,7 @@ const RAW: Raw[] = [
     question: "How is this meant to keep the peace?",
     choices: [
       "It raises the expected cost of attacking, so the neighbour is less likely to try",
-      "It makes Brenmark's army larger than the neighbour's",
+      "It gives Brenmark enough troops to defeat the neighbour alone, so it no longer needs allies",
       "It legally obliges the neighbour to disarm",
       "It removes the cause of the dispute",
     ],
@@ -189,7 +189,7 @@ const RAW: Raw[] = [
     choices: [
       "A security dilemma: steps one side takes to feel safer make the other feel threatened",
       "A proxy war: both sides are fighting through third parties",
-      "Collective security: both sides are protected by the same alliance",
+      "Collective security: both sides buy weapons because they belong to the same alliance and share its costs",
       "Appeasement: each side is giving in to the other",
     ],
     why: "Because states cannot be sure of each other's intentions, defensive preparations can look offensive from the other side. Each response confirms the other's fears. Arms control, transparency and hotlines are attempts to break that loop.",
@@ -202,7 +202,7 @@ const RAW: Raw[] = [
     question: "What has actually been agreed?",
     choices: [
       "A ceasefire: the fighting pauses, but the dispute itself is not settled",
-      "A peace treaty: the war is legally over",
+      "A peace treaty: the war is legally over, and the details of borders and prisoners follow automatically",
       "An armistice that makes Halden the winner",
       "A surrender by Rovia",
     ],
@@ -217,7 +217,7 @@ const RAW: Raw[] = [
     choices: [
       "They can weaken a rival's position while limiting their own casualties and the risk of direct war",
       "It guarantees the war will end quickly",
-      "International law requires wars to be fought through third parties",
+      "International law lets states arm others freely, but it bans them from ever sending their own troops abroad",
       "It costs them nothing",
     ],
     why: "Backing local forces lets a power pursue its aims at lower cost and with deniability. The price is paid locally: outside support tends to prolong wars, because each side can be resupplied whenever it starts to lose.",
@@ -231,7 +231,7 @@ const RAW: Raw[] = [
     choices: [
       "Applying coercion below the threshold of open war, daring others to be the first to use force",
       "Carrying out a routine customs check with no political meaning",
-      "Declaring war on Pell under international law",
+      "Making a formal declaration of war on Pell, which every ship's captain must be told about before the search",
       "Protecting Pell's shipping from pirates",
     ],
     why: "Quarantines, inspections and blockades squeeze a target while leaving the decision to escalate to someone else. This 'grey zone' pressure is hard to answer: responding with force looks like starting the war, while not responding lets the squeeze work.",
@@ -245,7 +245,7 @@ const RAW: Raw[] = [
     question: "What happens to the resolution?",
     choices: [
       "It fails: a 'no' from any permanent member blocks it, whatever the majority",
-      "It passes, because it has more than 9 votes",
+      "It passes, because it has more than the 9 votes needed and a single 'no' cannot stop a large majority",
       "It passes but applies only to the 13 countries that voted for it",
       "It goes to the International Court of Justice to decide",
     ],
@@ -260,7 +260,7 @@ const RAW: Raw[] = [
     choices: [
       "Both trust it enough to pass on proposals, and neither loses face by 'talking to the enemy' directly",
       "It has the power to force both sides to sign",
-      "It decides which side is legally right",
+      "It studies the evidence from both sides and then decides which of them is legally right, as a court would",
       "It replaces the 2 governments at the table",
     ],
     why: "Mediators lower the cost of talking. They carry messages, test ideas neither side wants to propose openly, and give leaders cover at home. A mediator has influence, not command: the parties still have to agree.",
@@ -273,7 +273,7 @@ const RAW: Raw[] = [
     question: "Why does recognition by other states matter so much to the new government?",
     choices: [
       "Without it, joining international organisations, signing treaties and trading normally are all much harder",
-      "Recognition by any 3 countries makes it a full UN member automatically",
+      "Once 3 countries recognise it, it becomes a full UN member, and the other states must then accept its passports",
       "Recognition decides who wins militarily",
       "It does not matter: declaring independence is enough",
     ],
@@ -288,7 +288,7 @@ const RAW: Raw[] = [
     choices: [
       "Whether Veyra's leader can get the deal through at home, since a signed deal is not yet a deal in force",
       "Nothing: once leaders sign, the agreement is in force",
-      "Only Olmstead's reaction, because Veyra has already agreed",
+      "Only the reaction in Olmstead, because the signature of Veyra's leader already binds Veyra's parliament and courts",
       "Whether the UN Secretary-General approves the deal",
     ],
     why: "Leaders negotiate with each other and with their own politics at the same time. Many agreements are signed and then stall in ratification. The distinction between announced, signed, ratified and implemented is one of the most useful an analyst can keep.",
@@ -301,7 +301,7 @@ const RAW: Raw[] = [
     question: "What kind of deal design usually breaks this deadlock?",
     choices: [
       "Step-by-step: each side makes a small, verifiable move in return for a matching move",
-      "One side gives up everything first to show good faith",
+      "One side gives up everything first to show good faith, and trusts the other to answer later",
       "Both sides drop the talks and try again in 10 years",
       "A third country decides who goes first by lottery",
     ],
@@ -316,7 +316,7 @@ const RAW: Raw[] = [
     question: "What usually happens next in a parliamentary system?",
     choices: [
       "Parties negotiate to form a coalition that together commands a majority",
-      "The largest party governs alone and no vote can stop it",
+      "The largest party governs alone for a full term, because it won more seats than any other",
       "The election is automatically rerun until one party wins 50%",
       "The head of state rules by decree",
     ],
@@ -331,7 +331,7 @@ const RAW: Raw[] = [
     choices: [
       "If a majority votes against the government, it falls and a new one must be formed or an election held",
       "Nothing binding: it is a symbolic protest",
-      "The opposition leader automatically becomes president",
+      "If a majority votes against the government, the opposition leader becomes president for the rest of the term",
       "The courts decide whether the government may continue",
     ],
     why: "A government that loses the confidence of parliament cannot continue. The result is a new coalition, a caretaker government or an early election, depending on the country's rules. Coalition arithmetic is therefore a constant source of political risk.",
@@ -344,7 +344,7 @@ const RAW: Raw[] = [
     question: "Why do analysts treat this as a warning sign for a democracy?",
     choices: [
       "Term limits are a check on entrenched power; removing them for a sitting leader weakens that check",
-      "Constitutions can never legally be amended",
+      "A constitution can never be changed legally, so any proposal to amend one is already an attack on democracy",
       "It means an election will not be held",
       "It always leads to a military coup",
     ],
@@ -358,7 +358,7 @@ const RAW: Raw[] = [
     question: "What is the most careful way to describe the result?",
     choices: [
       "The measure passed, but a boycott means the 95% does not show how the whole public feels",
-      "95% of Ostrel's people support the measure",
+      "The measure is backed by 95% of Ostrel's people, since those who stayed at home would have voted the same way",
       "The result is automatically invalid",
       "Most of the public opposed the measure",
     ],
@@ -372,7 +372,7 @@ const RAW: Raw[] = [
     question: "What would normally be expected of the outgoing government?",
     choices: [
       "To handle routine business and leave major new commitments to the incoming government",
-      "To sign as many long-term deals as it can before leaving",
+      "To sign as many long-term deals as it can, so that the next government cannot undo its work",
       "To dissolve parliament and cancel the negotiations",
       "To hand power to the army until talks end",
     ],
@@ -388,7 +388,7 @@ const RAW: Raw[] = [
     choices: [
       "Heavy investment in building its own chip industry, even at high cost",
       "Giving up on advanced computing altogether",
-      "An immediate end to all trade between the 2 countries",
+      "Dropping its own research, because buying older chips is always cheaper than building factories",
       "No response, because chips are easy to substitute",
     ],
     why: "Export controls slow a rival in the short term but give it a strong reason to become self-sufficient. The open question is always how long the lead lasts, and whether allies who make similar technology apply the same controls.",
@@ -401,7 +401,7 @@ const RAW: Raw[] = [
     question: "How should a careful analyst record this?",
     choices: [
       "As an allegation by Pellan's government, pending technical evidence or independent confirmation",
-      "As a confirmed attack by the neighbouring state",
+      "As a confirmed attack by the neighbouring state, because a government would not accuse another without proof",
       "As proof that no state was involved",
       "As an act of war under international law",
     ],
@@ -416,7 +416,7 @@ const RAW: Raw[] = [
     choices: [
       "Banking, trade and government communications all ride on those cables, with satellites able to carry only a fraction",
       "Undersea cables carry only television",
-      "It does not: almost all international data travels by satellite",
+      "It hardly does: almost all international data already travels by satellite, so the cables are only kept as a spare",
       "Cables are owned by the UN, which will repair them at once",
     ],
     why: "Nearly all intercontinental data, including financial transactions, moves through undersea fibre-optic cables. Cuts are usually accidents (anchors, fishing), but their concentration at a few landing points makes them a strategic vulnerability.",
@@ -429,7 +429,7 @@ const RAW: Raw[] = [
     question: "Which trade-off does this create?",
     choices: [
       "More legal control over the data for Kestrel, but higher costs for firms and possibly fewer services",
-      "Better privacy with no costs to anyone",
+      "Better privacy for everyone at no cost, because where data is stored makes no difference to the companies",
       "Faster internet for everyone in Kestrel",
       "An end to all foreign investment by law",
     ],
@@ -444,7 +444,7 @@ const RAW: Raw[] = [
     choices: [
       "The same product has peaceful and military uses, so banning it also hits ordinary trade",
       "Drones cannot physically be used by armies",
-      "Agricultural products are exempt from all laws",
+      "Trade rules cover only weapons sold by governments, so a private company can never be asked for a licence",
       "It is not hard: civilian goods can never be restricted",
     ],
     why: "Dual-use goods serve both civilian and military ends. Controls have to judge the buyer and the likely use, not just the item, which is why they rely on licences, end-user checks and lists that are constantly argued over.",
@@ -458,7 +458,7 @@ const RAW: Raw[] = [
     question: "How are these 2 groups described under international law?",
     choices: [
       "The 300,000 are internally displaced people; the 100,000 who crossed a border may be refugees",
-      "All 400,000 are refugees",
+      "All 400,000 are refugees, because anyone who has to leave home during a war has that legal status",
       "All 400,000 are economic migrants",
       "Only people living in camps count as refugees",
     ],
@@ -473,7 +473,7 @@ const RAW: Raw[] = [
     choices: [
       "Measured thresholds for hunger, child malnutrition and deaths were crossed, according to the evidence gathered",
       "The UN Security Council voted to call it a famine",
-      "Food prices rose above a fixed level",
+      "Food prices in Dantar's markets rose above a fixed level, which sets off the famine label automatically",
       "The government of Dantar asked for the label",
     ],
     why: "Famine is a technical classification (IPC Phase 5) with thresholds for extreme food shortage, acute malnutrition and mortality. By the time it is declared, many deaths have already happened, which is why 'risk of famine' warnings matter.",
@@ -487,7 +487,7 @@ const RAW: Raw[] = [
     choices: [
       "Access: aid exists but cannot reach people without the consent of those who control the territory",
       "Supply: there is not enough food in the world",
-      "Funding: nobody has paid for the food",
+      "Funding: the food in the warehouses has not been paid for, so the agencies are not allowed to hand it out",
       "Weather: convoys cannot drive in the dry season",
     ],
     why: "Modern famines are mostly about access and conflict, not global shortage. Aid agencies negotiate with whoever holds the ground. Under the laws of war, parties must allow rapid passage of relief for civilians in need.",
@@ -500,7 +500,7 @@ const RAW: Raw[] = [
     question: "What does international humanitarian law require of the attacker?",
     choices: [
       "To weigh expected civilian harm against the military gain and take feasible precautions; excessive harm makes the attack unlawful",
-      "Nothing: any building used by the enemy may be destroyed without limit",
+      "Nothing more: once the enemy uses a building, the attacker may destroy it by any means, and all harm to civilians there is the enemy's responsibility alone",
       "Never to attack any building that contains a civilian",
       "To get permission from the UN before each strike",
     ],
@@ -515,7 +515,7 @@ const RAW: Raw[] = [
     choices: [
       "Its access depends on all sides trusting that it takes no part in the fighting",
       "Aid organisations are barred from talking to governments",
-      "Clinics are military targets and must be hidden",
+      "Clinics in rebel areas count as military targets, so naming them would be a crime",
       "It would have to pay tax on the information",
     ],
     why: "Humanitarian work rests on neutrality, impartiality and independence. If one side sees aid workers as helping its enemy, they lose access and become targets. Guarding that trust can mean refusing requests that look harmless.",
@@ -529,7 +529,7 @@ const RAW: Raw[] = [
     question: "What exactly has been confirmed?",
     choices: [
       "That the ministry made the claim. The number of drones shot down is still unverified",
-      "That 40 drones were shot down",
+      "That 40 drones were shot down, because reporters repeated the ministry's number in their stories",
       "That no drones were shot down",
       "That the reporters are biased",
     ],
@@ -543,7 +543,7 @@ const RAW: Raw[] = [
     question: "How much does the 2 million shares add to its reliability?",
     choices: [
       "Nothing: it is still one unverified source, repeated",
-      "A great deal: that many people cannot be wrong",
+      "A great deal: 2 million people would not all share something without checking it first",
       "It proves the post is false",
       "It makes it a confirmed fact once it passes 1 million",
     ],
@@ -557,7 +557,7 @@ const RAW: Raw[] = [
     question: "What is the sound analytic judgement?",
     choices: [
       "The tax may be one cause, but timing alone cannot separate it from the other triggers",
-      "The tax is the only cause, because it came first",
+      "The tax is the main cause, because the protests began soon after it and a minister confirmed the link",
       "The tax played no part, because other things also happened",
       "Protests never have causes",
     ],
@@ -571,7 +571,7 @@ const RAW: Raw[] = [
     question: "Was the analyst wrong?",
     choices: [
       "Not necessarily: 'likely' leaves real room for the other outcome. Judge the reasoning and the record over many forecasts",
-      "Yes: any forecast that does not come true was wrong",
+      "Yes: the ceasefire collapsed, so the forecast was wrong, and the analyst should have used a word that leaves no room for a second outcome",
       "No: forecasts cannot be evaluated at all",
       "Yes, and the analyst should have said 'certain' to be safe",
     ],
