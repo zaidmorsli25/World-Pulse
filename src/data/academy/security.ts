@@ -113,8 +113,8 @@ export const SECURITY: Course = {
       questions: [
         q("recall", "Which countries are recognised as nuclear-weapon states under the NPT?", ["US, Russia, UK, France, China", "US, Russia, India, Pakistan, Israel", "Every country with nuclear power plants", "US, UK, France only"], 0, "The NPT recognises the 5 states that had tested before 1967."),
         q("recall", "Which country announced its withdrawal from the NPT in 2003?", ["Iran", "North Korea", "Israel", "India"], 1, "North Korea announced its withdrawal in 2003 and later tested weapons."),
-        q("inference", "Why are submarines so important to nuclear deterrence?", ["They carry the most warheads", "They are hard to find and destroy, so they guarantee a second strike", "They are the cheapest", "They can't be detected by satellites in port"], 1, "Survivability is what makes a second strike credible."),
-        q("inference", "What does the IAEA mainly do under the NPT?", ["Builds nuclear weapons", "Inspects nuclear programmes to check they stay peaceful", "Votes on wars", "Sets oil prices"], 1, "IAEA safeguards verify that nuclear material isn't diverted to weapons."),
+        q("inference", "Why are submarines so important to nuclear deterrence?", ["They carry more warheads than all the missiles based on land", "They are hard to find and destroy, so they guarantee a second strike", "They are the cheapest", "They can't be detected by satellites in port"], 1, "Survivability is what makes a second strike credible."),
+        q("inference", "What does the IAEA mainly do under the NPT?", ["Builds nuclear weapons", "Inspects nuclear programmes to check they stay peaceful", "Decides which countries may own nuclear weapons", "Sets oil prices"], 1, "IAEA safeguards verify that nuclear material isn't diverted to weapons."),
         q("critical", "A state builds missile defences it says will stop a rival's second strike. Why might this worry arms-control experts?", ["Defences are illegal under the NPT", "If one side thinks it can escape retaliation, mutual vulnerability weakens and a first strike may look tempting", "Defences always work perfectly", "It makes nuclear energy impossible"], 1, "Threatening the other side's second strike undermines the logic of mutual deterrence."),
       ],
       exercise: {
@@ -273,7 +273,7 @@ export const SECURITY: Course = {
       caseStudy: {
         title: "Dayton, 1995",
         paras: [
-          "The Bosnian War ended with talks at a US air base in Dayton, Ohio, in November 1995. Two things had changed: NATO air strikes and battlefield losses had shifted the balance, and the US was willing to guarantee the deal with tens of thousands of NATO troops.",
+          "The Bosnian War ended with talks at a US air base in Dayton, Ohio, in November 1995. 2 things had changed: NATO air strikes and battlefield losses had shifted the balance, and the US was willing to guarantee the deal with tens of thousands of NATO troops.",
           "The Dayton Agreement stopped the war but built a complex state divided along ethnic lines, which still struggles to function. It shows a common trade-off: settlements that end killing quickly may lock in divisions.",
         ],
       },
@@ -306,7 +306,7 @@ export const SECURITY: Course = {
       timely: "2026-12-18",
       title: "Japan Rearms: The End of a Low-Defence Era",
       minutes: 9,
-      hook: "On 18 December 2026 Japan approved its biggest defence plan since World War Two: 66.3 trillion yen over 5 years, and a goal of spending 3% of its economy on security by 2031. For a country whose constitution renounces war, that is a turning point.",
+      hook: "On 18 December 2026 Japan approved its biggest defence plan since World War 2: 66.3 trillion yen over 5 years, and a goal of spending 3% of its economy on security by 2031. For a country whose constitution renounces war, that is a turning point.",
       sections: [
         {
           heading: "A constitution that renounces war",
@@ -428,8 +428,8 @@ export const SECURITY: Course = {
       ],
       questions: [
         q("recall", "Which 3 Black Sea coastal states are NATO members?", ["Turkey, Romania and Bulgaria", "Ukraine, Georgia and Turkey", "Romania, Russia and Bulgaria", "Georgia, Bulgaria and Ukraine"], 0, "Turkey, Romania and Bulgaria are NATO members; Ukraine and Georgia are not."),
-        q("recall", "What does the 1936 Montreux Convention do?", ["Splits the Black Sea between Russia and Ukraine", "Gives Turkey control of the Bosporus and Dardanelles and lets it limit warships", "Created NATO's Black Sea fleet", "Banned grain exports by sea"], 1, "Turkey used it in 2022 to close the straits to warships of the countries at war."),
-        q("inference", "Why did Romania wait before blaming Russia directly for earlier attacks?", ["It had no ships in the Black Sea", "Attribution needs evidence, and wrongly accusing a nuclear power is costly", "NATO forbade it", "Russia had admitted the attacks"], 1, "Romania named Russia once surveillance, flight paths and drone fragments gave it evidence."),
+        q("recall", "What does the 1936 Montreux Convention do?", ["Splits the Black Sea into equal zones for Russia, Ukraine, Romania and Turkey", "Gives Turkey control of the Bosporus and Dardanelles and lets it limit warships", "Created NATO's Black Sea fleet", "Banned grain exports by sea"], 1, "Turkey used it in 2022 to close the straits to warships of the countries at war."),
+        q("inference", "Why did Romania wait before blaming Russia directly for earlier attacks?", ["It had no ships in the Black Sea", "Attribution needs evidence, and wrongly accusing a nuclear power is costly", "NATO rules forbid a member to blame another country without a vote", "Russia had admitted the attacks"], 1, "Romania named Russia once surveillance, flight paths and drone fragments gave it evidence."),
         q("inference", "Russia says it targets ships carrying weapons. Which reported fact most weakens that claim?", ["The ships were in Romanian waters", "Most ships struck in the past 10 weeks were listed as empty", "A Romanian F-16 shot down a drone", "The EU condemned the attacks"], 1, "Empty ships carry no weapons, which undercuts the stated reason for the strikes."),
         q("critical", "A cyber-attack hits a European power grid and a government blames Russia within an hour. What should a careful analyst do?", ["Accept it, since Russia has done this before", "Reject it, since Russia denies it", "Look for the evidence behind the claim, such as technical traces, a known unit or a pattern, before judging", "Ignore it, since hybrid attacks don't matter"], 2, "A pattern makes a claim more likely, but attribution should rest on evidence, not assumption."),
       ],

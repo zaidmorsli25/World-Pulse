@@ -194,6 +194,8 @@ export function GameShell() {
 
   return (
     <div className="relative h-dvh w-full overflow-hidden">
+      {/* Behind another section the map is only a backdrop: keep the Tab key and screen readers out of it. */}
+      <div inert={section !== "map"}>
       <AnimatePresence initial={false}>
         {usMode ? (
           <motion.div key="us" className="absolute inset-0" initial={{ opacity: 0, scale: 0.55 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.6 }} transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}>
@@ -223,6 +225,7 @@ export function GameShell() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
 
       {/* ---------------- HUD ---------------- */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 p-2 sm:p-3">

@@ -17,7 +17,7 @@ const grain: Chapter = {
   requires: ["gas", "vote"],
   situation: [
     "Almira, a North African country of 40 million people, imports most of its wheat, and most of that comes across the Black Sea.",
-    "War has broken out between the two big Black Sea grain exporters. Ports are blockaded and insurers have stopped covering ships.",
+    "War has broken out between the 2 big Black Sea grain exporters. Ports are blockaded and insurers have stopped covering ships.",
     "World wheat prices are climbing by the day, and bread is the centre of every family's budget.",
   ],
   echo: {
@@ -70,7 +70,7 @@ const grain: Chapter = {
   ],
   intel: [
     { id: "lanes", title: "Shipping lanes", body: "All Black Sea grain exits through the Bosphorus and the Dardanelles, both inside Turkey. Any reopening will run through Istanbul.", pattern: "chokepoint" },
-    { id: "suppliers", title: "Supplier map", body: "Before the war, the two Black Sea exporters supplied about 70% of Almira's wheat. Other exporters (in the Americas, the EU and Australia) are farther away and already booked by richer buyers.", pattern: "diversify" },
+    { id: "suppliers", title: "Supplier map", body: "Before the war, the 2 Black Sea exporters supplied about 70% of Almira's wheat. Other exporters (in the Americas, the EU and Australia) are farther away and already booked by richer buyers.", pattern: "diversify" },
     { id: "un", title: "UN talks", body: "The UN Secretary-General and Turkey are trying to broker a deal that would let grain ships sail under inspection. Neither warring side trusts the other to inspect." },
   ],
   rounds: [
@@ -94,7 +94,7 @@ const grain: Chapter = {
       },
       question: "The corridor is open, but fragile. How do you plan ahead?",
       choices: [
-        { id: "longterm", label: "Sign long-term contracts with distant suppliers", upside: "Insures against the deal collapsing", cost: "Locks in higher prices for years", tools: ["economic"], effects: { flour: 14, bread: 6, budget: -10, calm: 4 }, headline: "Almira signs 5-year wheat deals with Atlantic exporters", outcome: "Your supply is now spread across 4 regions. It costs more every year, but when the corridor wobbles, your bakeries barely notice.", map: { on: ["atlantic", "black"], cut: [], caption: "Two routes now feed Almira" } },
+        { id: "longterm", label: "Sign long-term contracts with distant suppliers", upside: "Insures against the deal collapsing", cost: "Locks in higher prices for years", tools: ["economic"], effects: { flour: 14, bread: 6, budget: -10, calm: 4 }, headline: "Almira signs 5-year wheat deals with Atlantic exporters", outcome: "Your supply is now spread across 4 regions. It costs more every year, but when the corridor wobbles, your bakeries barely notice.", map: { on: ["atlantic", "black"], cut: [], caption: "2 routes now feed Almira" } },
         { id: "cheap", label: "Buy cheap corridor grain while it lasts", upside: "Prices fall fast", cost: "Back to depending on one fragile route", tools: ["economic"], effects: { flour: -6, bread: -10, budget: 8, calm: 10 }, headline: "Bread prices ease as Black Sea grain returns", outcome: "Bread gets cheaper within weeks and the streets calm. A year later, one side quits the deal. Your stores were never rebuilt, and you are back to a single fragile route.", map: { on: ["black"], cut: [], caption: "Cheap grain flows, for now" } },
         { id: "silos", label: "Build strategic grain reserves", upside: "A buffer for the next shock", cost: "Silos take years and money; nothing changes this month", tools: ["economic"], effects: { flour: 8, bread: 0, budget: -14, calm: 2 }, headline: "Almira launches national grain reserve plan", outcome: "Construction begins on silos to hold 6 months of wheat. Critics say it is money spent for tomorrow while families pay today.", map: { on: ["black"], cut: [], pulse: ["almira"], caption: "Silos under construction" } },
         { id: "farms", label: "Push to grow more wheat at home", upside: "Less dependence on any sea lane", cost: "Water is scarce; yields are low; takes years", tools: ["economic", "information"], effects: { flour: 2, bread: 2, budget: -8, calm: 6 }, headline: "'Bread from our own fields' campaign launched", outcome: "Farmers welcome support and the slogan is popular. But Almira's dry climate means home wheat can cover only a small share of demand.", map: { on: ["black"], cut: [], pulse: ["almira"], caption: "Home farms expand, slowly" } },
@@ -149,7 +149,7 @@ const strait: Chapter = {
   act: 2,
   n: 5,
   title: "Strait Lines",
-  hook: "Nine of every 10 barrels your island burns come from one direction.",
+  hook: "9 of every 10 barrels your island burns come from one direction.",
   role: "Energy security adviser of Kaimara",
   setting: "fictional",
   settingNote: "Kaimara is a fictional island state. The debrief links to the real 1980s Tanker War and the 2026 Hormuz shutdown.",
@@ -224,7 +224,7 @@ const strait: Chapter = {
   rounds: [
     {
       id: "r1",
-      setup: "Two tankers are hit near the strait. Insurers cancel cover for Gulf voyages. 14 tankers bound for Kaimara are waiting at anchor.",
+      setup: "2 tankers are hit near the strait. Insurers cancel cover for Gulf voyages. 14 tankers bound for Kaimara are waiting at anchor.",
       question: "First move?",
       choices: [
         { id: "escort", label: "Send the navy to escort Kaimara's tankers", upside: "Protects your ships directly", cost: "Raises the risk of being pulled into the fighting", tools: ["military"], effects: { supply: 14, price: -4, tension: 14, ties: 4 }, headline: "Kaimara dispatches destroyers to the Gulf", outcome: "Your tankers move in escorted convoys, but one regional government calls it a provocation and a drone shadows your ships. Allies are glad to share the burden.", map: { on: ["gulfRoute"], cut: [], pulse: ["hormuz"], caption: "Escorted convoys run the strait" } },

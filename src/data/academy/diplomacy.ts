@@ -6,7 +6,7 @@ export const DIPLOMACY: Course = {
   id: "how-diplomacy-works",
   desk: "diplomacy",
   title: "How Diplomacy Works",
-  tagline: "The UN, international law, summits, treaties and the clubs states join.",
+  tagline: "The UN, when force is legal, summits, treaties and the clubs states join.",
   level: "Foundations",
   cover: "laurel",
   lessons: [
@@ -54,8 +54,8 @@ export const DIPLOMACY: Course = {
       takeaways: ["The General Assembly speaks; the Security Council can bind.", "Any P5 veto blocks Council action.", "The ICJ judges states; the ICC prosecutes individuals."],
       questions: [
         q("recall", "How many members does the UN Security Council have?", ["5", "10", "15", "193"], 2, "5 permanent plus 10 elected members make 15."),
-        q("recall", "What does the International Criminal Court do?", ["Settles border disputes between states", "Prosecutes individuals for the gravest international crimes", "Approves new UN members", "Sets trade rules"], 1, "The ICC tries individuals; the ICJ handles disputes between states."),
-        q("inference", "A resolution gets 13 votes in favour, 1 against from France, and 1 abstention. Does it pass?", ["Yes, 13 votes is more than 9", "No, France is a permanent member so its no vote is a veto", "Only if the General Assembly agrees", "Yes, abstentions don't count"], 1, "A no vote from any P5 member is a veto, whatever the count."),
+        q("recall", "What does the International Criminal Court do?", ["Settles border and treaty disputes between states that accept its rulings", "Prosecutes individuals for the gravest international crimes", "Approves new UN members", "Sets trade rules"], 1, "The ICC tries individuals; the ICJ handles disputes between states."),
+        q("inference", "A resolution gets 13 votes in favour, 1 against from France, and 1 abstention. Does it pass?", ["Yes, because 13 votes is well above the 9 needed to pass", "No, France is a permanent member so its no vote is a veto", "Only if the General Assembly agrees", "Yes, abstentions don't count"], 1, "A no vote from any P5 member is a veto, whatever the count."),
         q("inference", "Why was the 2022 General Assembly vote on Ukraine significant despite being non-binding?", ["It authorised military force", "It showed the scale of international opposition, and its limits", "It expelled Russia", "It created a new court"], 1, "Its value was political: 141 votes, but notable abstentions."),
         q("critical", "A country says it will ask the ICC to prosecute a rival government for invading it. What's the key thing to check?", ["Whether the ICC can judge states", "Whether the ICC has jurisdiction, for example because the crimes happened on a member state's territory or the Security Council referred them", "Whether the ICJ approves", "Nothing: the ICC can judge anyone"], 1, "The ICC tries individuals and needs jurisdiction, through membership, acceptance or a Security Council referral."),
       ],
@@ -134,6 +134,78 @@ export const DIPLOMACY: Course = {
           { label: "a change", stems: ["general assembly", "vote", "majority", "reform", "deadline", "public", "rotat", "limit"] },
         ],
         minWords: 45,
+      },
+    },
+    {
+      id: "dip-use-of-force",
+      timely: "2026-12-30",
+      title: "When Is It Legal to Use Force?",
+      minutes: 9,
+      hook: "On 29 December 2026 the UN Security Council met about the US strike on Havana. The UN's leader said it broke international law. The US ambassador said President Trump was \"damn right\" to order it. What does the law say, and who gets to decide?",
+      sections: [
+        {
+          heading: "The rule: no force, with 2 exceptions",
+          paras: [
+            "For most of history a ruler could start a war as a normal tool of politics. After World War 2 the UN Charter changed that. Article 2(4) says members must not threaten or use force against another country's territory or independence.",
+            "The Charter names 2 exceptions:",
+          ],
+          bullets: [
+            "Self-defence: under Article 51 a country may defend itself, or help an ally, \"if an armed attack occurs\". It must report what it does to the Security Council straight away",
+            "Security Council approval: the Council can allow force to restore peace, as it did in 1990 after Iraq invaded Kuwait",
+          ],
+        },
+        {
+          heading: "Can you strike first?",
+          paras: [
+            "This is where most arguments start. What if an attack has not happened yet, but looks certain? Lawyers often go back to 1837, when British forces crossed from Canada into the US and burned the Caroline, a steamboat that was supplying rebels. US Secretary of State Daniel Webster answered that striking first is justified only when the need is \"instant, overwhelming\", with no other choice and \"no moment for deliberation\".",
+            "Many lawyers still use that test. It allows a strike against a threat that is imminent, meaning about to happen. Others say the Charter allows no first strike at all. Very few accept a preventive strike, which is aimed at a danger that might grow later.",
+            "Even lawful self-defence has limits. The force must be necessary, because nothing else would work, and proportionate, meaning no more than is needed to stop the threat.",
+          ],
+        },
+        {
+          heading: "Who decides?",
+          paras: [
+            "No world police force can arrest a country. The Security Council can condemn or approve the use of force, but each of its 5 permanent members can veto a resolution, including 1 about its own actions. The International Court of Justice in The Hague can rule between countries, but usually only if both accept its power.",
+            "In 1986 that court ruled that the US had broken international law by supporting armed rebels in Nicaragua and laying mines in its harbours. The US rejected the ruling, then vetoed a Security Council resolution that called on it to comply.",
+            "So does the law matter? Governments behave as if it does: almost every one that uses force claims a legal reason. A weak reason costs allies, trust and support at home, and it gives rivals an argument to use later.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "Havana, December 2026",
+        paras: [
+          "Trump said the shipyard was used to build drones and missiles that threatened the US. At the UN, US ambassador Mike Waltz said the drones could reach Florida and shipping lanes. The BBC reported that he offered no new evidence. Trump said not everything the US knows had been made public, and that America would \"never seek permission to defend itself\". Cuba says it has no weapons meant to attack the US and calls the strike unprovoked.",
+          "Now apply the test. The US did not say that Cuba had attacked it, so the question is whether an attack was imminent. Democrats who were briefed said they saw no evidence of that. UN Secretary-General António Guterres and France said the strike broke international law. Germany said it did not have enough information to call it lawful. The UK said it had seen no evidence to justify it and could not support it, but did not use the word \"illegal\". Colombia and Argentina backed the strike.",
+          "Russia and China condemned it too. Ukraine's president called Russia's criticism cynical, because Russia is still carrying out its own invasion of Ukraine. A country can be right about the law and break it at the same time, so judge the argument and the speaker separately.",
+        ],
+      },
+      keyTerms: [
+        { term: "UN Charter", meaning: "The 1945 treaty that created the UN. It bans the use of force between countries, with 2 exceptions." },
+        { term: "Article 51", meaning: "The part of the Charter that protects a country's right to defend itself if it is attacked." },
+        { term: "Imminent threat", meaning: "An attack that is about to happen, with no time for any other answer." },
+        { term: "Preventive strike", meaning: "An attack on a danger that might grow in the future. Few lawyers accept it as self-defence." },
+        { term: "Proportionate", meaning: "No more force than is needed to stop the threat." },
+      ],
+      takeaways: [
+        "The UN Charter bans force except in self-defence or with Security Council approval.",
+        "The hardest cases are first strikes. Ask how close the attack was, and what evidence has been shown.",
+        "No court or police can force a great power to obey, but breaking the rules still costs trust and allies.",
+      ],
+      questions: [
+        q("recall", "Which 2 exceptions does the UN Charter make to its ban on using force?", ["Self-defence, and approval by the Security Council", "Protecting trade routes, and punishing a government that breaks a treaty", "A vote in the General Assembly, and a request from an ally's parliament", "Civil wars, and border disputes"], 0, "Article 51 protects self-defence, and the Security Council can allow force to restore peace."),
+        q("recall", "What did the 1837 Caroline case give international law?", ["A ban on burning ships in a foreign harbour during peacetime", "The right of every country to patrol rivers along its border", "A test for striking first: the need must be instant, with no other choice", "The veto in the Security Council"], 2, "Daniel Webster's words, \"instant, overwhelming\" and \"no moment for deliberation\", are still used to judge whether a threat was imminent."),
+        q("inference", "A country bombs a factory because its neighbour might build dangerous weapons there in 5 years. How would most lawyers see this?", ["As lawful, because every country may remove a future danger before it grows too strong", "As a preventive strike, which few accept as self-defence", "As lawful, if the factory is destroyed at night and nobody is hurt in the attack", "As a matter for the neighbour's courts"], 1, "A danger 5 years away is not imminent, so there is time for other answers such as talks, inspections or the Security Council."),
+        q("inference", "Why was the Security Council unlikely to pass a resolution against the US strike on Cuba?", ["Cuba is not a member of the UN, so the Council cannot discuss an attack on its territory", "The Council may only discuss wars that have lasted for more than 60 days", "The US can veto it", "No other member of the Council had criticised the strike"], 2, "Each of the 5 permanent members can block a resolution alone, even 1 about its own actions."),
+        q("critical", "Russia says the US strike on Cuba breaks international law. What is the most careful reaction?", ["Reject the claim, because Russia has invaded Ukraine and so nothing it says about law can be true", "Accept the claim, because Russia is a permanent member of the Security Council and knows the law", "Ignore the law, since powerful countries never pay a price", "Judge the legal argument on its own, and also note Russia's motives and record"], 3, "A biased speaker can still make a correct argument. Check it against the Charter and the evidence, then report who is saying it and why."),
+      ],
+      exercise: {
+        prompt: "A government says it bombed a neighbour's base \"in self-defence\". You advise a country that must decide whether to support it. Name the rule you would apply, 2 pieces of evidence you would ask for, and what you would say in public.",
+        concepts: [
+          { label: "the rule", stems: ["charter", "article 51", "self-defence", "self-defense", "self defence", "self defense", "security council", "imminent"] },
+          { label: "evidence to ask for", stems: ["evidence", "intelligence", "proof", "satellite", "photo", "attack plan", "about to", "independent"] },
+          { label: "a public position", stems: ["support", "condemn", "concern", "restraint", "calm", "de-escalat", "talks", "statement", "say"] },
+        ],
+        minWords: 50,
       },
     },
     {
@@ -363,10 +435,10 @@ export const DIPLOMACY: Course = {
       ],
       takeaways: ["Signature shows intent; ratification creates obligation.", "Executive agreements are easier to make and easier to undo.", "Watch for withdrawal clauses and enforcement mechanisms."],
       questions: [
-        q("recall", "What does ratification do?", ["Starts negotiations", "Makes a state legally bound by a treaty it signed", "Cancels a treaty", "Publishes the text"], 1, "Ratification is the domestic approval that creates the legal obligation."),
+        q("recall", "What does ratification do?", ["Opens a new round of negotiations on the text", "Makes a state legally bound by a treaty it signed", "Cancels a treaty", "Publishes the text"], 1, "Ratification is the domestic approval that creates the legal obligation."),
         q("recall", "What majority does the US Senate need to approve a treaty?", ["Simple majority", "2-thirds", "3-quarters", "Unanimity"], 1, "The Constitution requires 2-thirds of senators present."),
-        q("inference", "A leader signs a treaty, but the parliament refuses to ratify it. Is the country bound by the treaty?", ["Yes, fully", "No, though it shouldn't act to defeat the treaty's purpose", "Only for 5 years", "Only if the UN says so"], 1, "Signature alone doesn't bind a state to the treaty's obligations."),
-        q("inference", "Why might a president prefer an executive agreement to a treaty?", ["It's more permanent", "It avoids the hard 2-thirds Senate vote", "It's required for trade deals", "It binds all future presidents"], 1, "It's easier to make, though also easier for a successor to undo."),
+        q("inference", "A leader signs a treaty, but the parliament refuses to ratify it. Is the country bound by the treaty?", ["Yes, fully, because a leader's signature is binding under international law", "No, though it shouldn't act to defeat the treaty's purpose", "Only for 5 years", "Only if the UN says so"], 1, "Signature alone doesn't bind a state to the treaty's obligations."),
+        q("inference", "Why might a president prefer an executive agreement to a treaty?", ["It's more permanent", "It avoids the hard 2-thirds Senate vote", "It's required for trade deals", "It binds every future president for good"], 1, "It's easier to make, though also easier for a successor to undo."),
         q("critical", "A headline says \"40 countries sign new treaty banning X\". What should you check before concluding X is now banned?", ["How many have ratified it and whether it has entered into force", "Whether the signing ceremony was televised", "Whether the text is long", "Nothing: signing makes it law"], 0, "Until enough ratifications bring it into force, the ban isn't legally active."),
       ],
       exercise: {
@@ -421,8 +493,8 @@ export const DIPLOMACY: Course = {
       questions: [
         q("recall", "How many member states does the EU have?", ["25", "27", "28", "32"], 1, "27 since the UK's departure in January 2020."),
         q("recall", "Which country became ASEAN's 11th member in October 2025?", ["Papua New Guinea", "Timor-Leste", "Sri Lanka", "Bangladesh"], 1, "Timor-Leste joined in October 2025."),
-        q("inference", "Why can one EU member delay a sanctions package?", ["It controls the Commission", "Foreign policy and sanctions decisions generally need unanimity", "Sanctions need a referendum", "It holds a UN veto"], 1, "Unanimity gives every member a potential veto."),
-        q("inference", "Why has ASEAN struggled to respond strongly to crises in member states?", ["It has no members in the region", "Its consensus and non-interference norms make tough collective action hard", "It's banned from diplomacy", "It only deals with trade with Europe"], 1, "The ASEAN way keeps unity but limits pressure on members."),
+        q("inference", "Why can one EU member delay a sanctions package?", ["It controls the Commission", "Foreign policy and sanctions decisions generally need unanimity", "Sanctions need a referendum in every member state before they start", "It holds a UN veto"], 1, "Unanimity gives every member a potential veto."),
+        q("inference", "Why has ASEAN struggled to respond strongly to crises in member states?", ["It has no members in the region", "Its consensus and non-interference norms make tough collective action hard", "It's banned from diplomacy", "Its founding treaty lets it deal only with trade, tariffs and customs rules"], 1, "The ASEAN way keeps unity but limits pressure on members."),
         q("critical", "A headline says a bloc \"failed to agree a joint statement\". What should you ask first?", ["Who wrote the headline", "What the bloc's decision rule is and who blocked it", "Whether the meeting was long", "Whether the statement was translated"], 1, "Decision rules tell you whether 1 holdout or a broad split is to blame."),
       ],
       exercise: {

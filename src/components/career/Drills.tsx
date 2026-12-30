@@ -16,7 +16,7 @@ import { BLOCS, CHOKEPOINTS, CLAIMS, type ClaimKind } from "@/data/drills";
 import { GROUPS, HEADLINES, MOMENTS, RESOURCES } from "@/data/drills2";
 import type { NewsEvent } from "@/lib/types";
 import { useGame } from "../game/GameProvider";
-import { useLayer } from "../ui/Modal";
+import { useFocusTrap, useLayer } from "../ui/Modal";
 import { Confetti } from "../ui/bits";
 import { Coin, NavIcon, XpIcon } from "../ui/icons";
 import { MysteryCard } from "./Mystery";
@@ -475,11 +475,13 @@ type Stage = "intro" | "play" | "done";
 
 export function DrillRunner({ drill, onClose }: { drill: Drill | null; onClose: () => void }) {
   useLayer(!!drill, onClose);
+  const box = useRef<HTMLDivElement>(null);
+  useFocusTrap(!!drill, box);
   if (typeof document === "undefined") return null;
   return createPortal(
     <AnimatePresence>
       {drill && (
-        <motion.div key={drill.id} className="fixed inset-0 z-[70] flex flex-col bg-[#070f1c] text-white" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} role="dialog" aria-modal="true" aria-label={drill.name}>
+        <motion.div ref={box} tabIndex={-1} key={drill.id} className="fixed inset-0 z-[70] flex flex-col bg-[#070f1c] text-white outline-none" initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} role="dialog" aria-modal="true" aria-label={drill.name}>
           <RunnerBody drill={drill} onClose={onClose} />
         </motion.div>
       )}

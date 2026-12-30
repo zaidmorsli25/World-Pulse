@@ -136,7 +136,7 @@ export const CLAIMS: ClaimItem[] = [
   { text: "The national statistics office reported that inflation rose to 4.1% in October.", kind: "fact", why: "An official figure, attributed to the body that publishes it." },
   { text: "The ceasefire took effect at midnight, officials on both sides confirmed.", kind: "fact", why: "Both parties confirm the same observable event." },
   { text: "The UN Security Council has 15 members, 5 of them permanent.", kind: "fact", why: "Set out in the UN Charter." },
-  { text: "The two leaders met for 3 hours in Geneva, according to footage released by both governments.", kind: "fact", why: "An event documented by both sides." },
+  { text: "The 2 leaders met for 3 hours in Geneva, according to footage released by both governments.", kind: "fact", why: "An event documented by both sides." },
   { text: "The central bank raised its main interest rate by a quarter point.", kind: "fact", why: "A published policy decision." },
   { text: "Satellite images published by several outlets show new trenches along the border.", kind: "fact", why: "Independently checkable imagery from multiple sources." },
   { text: "The opposition accused the electoral commission of inflating turnout figures.", kind: "allegation", why: "An accusation by an interested party, not yet proven." },

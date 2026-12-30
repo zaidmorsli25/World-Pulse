@@ -4,7 +4,7 @@ import type { Concept, GoalId, ToolId } from "@/lib/story/types";
 export const GOALS: Record<GoalId, { short: string; text: string }> = {
   1: { short: "Geography", text: "How geography shapes a country's options: chokepoints, borders, terrain, ports and resources." },
   2: { short: "Ripple effects", text: "How one shock ripples through energy, food, prices and politics." },
-  3: { short: "Three lenses", text: "Reading a crisis through realism, liberalism and constructivism." },
+  3: { short: "3 lenses", text: "Reading a crisis through realism, liberalism and constructivism." },
   4: { short: "Statecraft", text: "Weighing diplomacy, sanctions, aid, alliances, military signals and information campaigns." },
   5: { short: "Domestic politics", text: "How elections, public opinion, budgets and interest groups limit foreign policy." },
   6: { short: "Data", text: "Using real data (trade, energy imports, defence spending, GDP) to size up strengths and weak spots." },
@@ -21,7 +21,7 @@ export const CONCEPTS: Concept[] = [
   { id: "domestic", name: "Domestic constraints", icon: "🗳️", goal: 5, short: "Leaders bargain abroad and at home at once (the two-level game). A deal that voters, budgets or lobbies reject is no deal." },
   { id: "veto", name: "The veto", icon: "✋", goal: 7, short: "Any of the 5 permanent Security Council members can block a substantive resolution, so the Council often cannot act on crises they care about." },
   { id: "hedging", name: "Hedging", icon: "⚖️", goal: 8, short: "Middle powers often avoid fully siding with any great power, keeping security ties with one and trade ties with another." },
-  { id: "lenses", name: "Three lenses", icon: "🔭", goal: 3, short: "Realism looks at power and security, liberalism at trade and institutions, constructivism at identity and ideas. Each predicts different things." },
+  { id: "lenses", name: "3 lenses", icon: "🔭", goal: 3, short: "Realism looks at power and security, liberalism at trade and institutions, constructivism at identity and ideas. Each predicts different things." },
   { id: "brokers", name: "Institutions as brokers", icon: "🤝", goal: 7, short: "Institutions rarely force anyone, but they can host talks, verify deals and give rivals a face-saving way to cooperate." },
   { id: "audit", name: "Dependence audit", icon: "📊", goal: 6, short: "Sizing up a country with data: who it buys from, what share one supplier holds, and how long its reserves last." },
   { id: "deterrence", name: "Signals and deterrence", icon: "🛡️", goal: 4, short: "Military moves send messages. A signal can deter an attack, or be read as a threat and start an escalation spiral." },

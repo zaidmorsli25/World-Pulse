@@ -89,7 +89,7 @@ export const HOTSPOTS: Course = {
       hook: "An island of about 23 million people makes most of the world's most advanced chips and sits at the centre of the world's most dangerous great-power rivalry.",
       sections: [
         {
-          heading: "Two governments, one name",
+          heading: "2 governments, 1 name",
           paras: [
             "When the Chinese Communist Party won the civil war in 1949, the defeated Republic of China government retreated to Taiwan. Beijing says Taiwan is part of China and has not ruled out using force to take it; Taiwan has governed itself ever since and became a democracy in the 1990s.",
             "Few countries formally recognise Taiwan, because Beijing demands a choice. In 1971 the UN seat passed from the Republic of China to the People's Republic. Lai Ching-te of the Democratic Progressive Party, which Beijing distrusts, has been Taiwan's president since May 2024.",
@@ -184,10 +184,10 @@ export const HOTSPOTS: Course = {
       ],
       takeaways: ["The war's roots run through 1991, 1994 and 2014, not just 2022.", "The war expanded NATO rather than shrinking it.", "Energy, sanctions and frozen assets are part of the battlefield."],
       questions: [
-        q("recall", "What did Ukraine give up in the 1994 Budapest Memorandum?", ["Crimea", "The nuclear weapons on its soil", "Its seat at the UN", "Its gas pipelines"], 1, "Ukraine gave up the Soviet nuclear arsenal on its territory in exchange for assurances."),
+        q("recall", "What did Ukraine give up in the 1994 Budapest Memorandum?", ["Crimea", "The nuclear weapons on its soil", "Its seat at the UN", "Its claim to the Black Sea Fleet's ships"], 1, "Ukraine gave up the Soviet nuclear arsenal on its territory in exchange for assurances."),
         q("recall", "Which 2 countries joined NATO after Russia's full-scale invasion?", ["Austria and Ireland", "Finland and Sweden", "Ukraine and Georgia", "Switzerland and Serbia"], 1, "Finland joined in 2023 and Sweden in 2024."),
-        q("inference", "Why might the Budapest Memorandum make other states reluctant to give up nuclear weapons?", ["It banned nuclear energy", "Ukraine's assurances did not prevent invasion, so promises may seem unreliable", "It gave Russia Ukraine's weapons", "It required joining NATO"], 1, "If assurances failed to protect Ukraine, others may judge weapons safer than promises."),
-        q("inference", "Russia's goal included stopping NATO's spread. Judged by that goal, what was an unintended result of the 2022 invasion?", ["NATO dissolved", "NATO gained 2 new members with a long border with Russia", "Ukraine joined NATO in 2022", "Europe bought more Russian gas"], 1, "Finland's accession more than doubled NATO's land border with Russia."),
+        q("inference", "Why might the Budapest Memorandum make other states reluctant to give up nuclear weapons?", ["It banned nuclear energy", "Ukraine's assurances did not prevent invasion, so promises may seem unreliable", "It gave Russia Ukraine's weapons", "It required every country that signed it to join NATO and host its troops"], 1, "If assurances failed to protect Ukraine, others may judge weapons safer than promises."),
+        q("inference", "Russia's goal included stopping NATO's spread. Judged by that goal, what was an unintended result of the 2022 invasion?", ["NATO dissolved", "NATO gained 2 new members with a long border with Russia", "Ukraine joined NATO in 2022 with the support of every member", "Europe bought more Russian gas"], 1, "Finland's accession more than doubled NATO's land border with Russia."),
         q("critical", "Moscow calls NATO expansion a betrayal; NATO calls it the free choice of sovereign states. How should an analyst treat these claims?", ["Pick the side you like", "Report both framings, attribute each, and examine the evidence behind them", "Ignore both", "Treat the newer claim as true"], 1, "Competing framings should be attributed and weighed, not adopted wholesale."),
       ],
       exercise: {
@@ -246,7 +246,7 @@ export const HOTSPOTS: Course = {
         q("recall", "Which 3 countries formed the Alliance of Sahel States?", ["Nigeria, Ghana and Senegal", "Mali, Burkina Faso and Niger", "Chad, Sudan and Libya", "Ethiopia, Eritrea and Djibouti"], 1, "Mali, Burkina Faso and Niger formed the AES in 2023."),
         q("recall", "Where did China open its first overseas military base in 2017?", ["Sudan", "Djibouti", "Kenya", "Egypt"], 1, "China's first overseas base is in Djibouti."),
         q("inference", "Why would ECOWAS's threat to intervene in Niger lose credibility when Mali and Burkina Faso backed Niger?", ["They are richer than ECOWAS", "An intervention would risk a wider regional war, raising its cost", "They control ECOWAS", "ECOWAS has no members"], 1, "A threat that would trigger a much bigger war is less believable."),
-        q("inference", "Why does a dam on the Blue Nile alarm Egypt?", ["Egypt wants to build it", "Egypt depends on the Nile for almost all its fresh water, so upstream control is a vital concern", "The dam blocks ships to Suez", "It will flood Cairo"], 1, "Control of water upstream can affect a downstream country's survival."),
+        q("inference", "Why does a dam on the Blue Nile alarm Egypt?", ["Egypt wants to build it", "Egypt depends on the Nile for almost all its fresh water, so upstream control is a vital concern", "The dam blocks the ships that travel between the upper Nile and the Suez Canal every week", "It will flood Cairo"], 1, "Control of water upstream can affect a downstream country's survival."),
         q("critical", "A junta says it seized power because the elected government failed on security. How should you treat that?", ["As a proven fact", "As a self-serving justification to weigh against evidence like attack data", "As irrelevant", "As an opinion from ECOWAS"], 1, "Those who seized power have strong motives; weigh their claims against independent evidence."),
       ],
       exercise: {
@@ -303,8 +303,8 @@ export const HOTSPOTS: Course = {
       takeaways: ["The Korean War ended in an armistice, not peace.", "North Korea's nuclear weapons are central to its regime's security.", "Its alignment with Russia ties the Korean peninsula to the war in Europe."],
       questions: [
         q("recall", "How did the fighting in the Korean War stop in 1953?", ["A peace treaty", "An armistice", "A UN vote", "North Korea's surrender"], 1, "An armistice stopped the fighting; no peace treaty was signed."),
-        q("recall", "What did North Korea and Russia sign in June 2024?", ["A trade ban", "A treaty with a mutual-defence clause", "A nuclear disarmament deal", "An agreement to reunify Korea"], 1, "The 2024 treaty includes mutual defence."),
-        q("inference", "Why is North Korea unlikely to give up nuclear weapons for sanctions relief alone?", ["It doesn't need money", "Its leaders see the weapons as the ultimate guarantee of the regime's survival", "China forbids it", "It has already given them up"], 1, "When weapons are seen as existential insurance, economic offers are rarely enough."),
+        q("recall", "What did North Korea and Russia sign in June 2024?", ["A trade ban", "A treaty with a mutual-defence clause", "A nuclear disarmament deal", "An agreement to reunify Korea within 10 years"], 1, "The 2024 treaty includes mutual defence."),
+        q("inference", "Why is North Korea unlikely to give up nuclear weapons for sanctions relief alone?", ["It doesn't need money", "Its leaders see the weapons as the ultimate guarantee of the regime's survival", "China forbids it, because the weapons protect Chinese cities from attack", "It has already given them up in secret"], 1, "When weapons are seen as existential insurance, economic offers are rarely enough."),
         q("inference", "How does North Korea benefit from supplying Russia's war?", ["It joins NATO", "It can gain money, technology or diplomatic cover from a permanent UN Security Council member", "It loses all sanctions automatically", "It ends the Korean War"], 1, "A powerful partner with a Security Council veto is valuable to an isolated state."),
         q("critical", "After Hanoi, each side blamed the other for the collapse. What would help you judge?", ["Only the US statement", "Comparing both sides' accounts of the offers and any independent reporting on them", "Only North Korean state media", "Neither: it doesn't matter"], 1, "Compare competing accounts and look for independent detail on what was offered."),
       ],
@@ -383,7 +383,7 @@ export const HOTSPOTS: Course = {
     },
     {
       id: "hs-cuba",
-      timely: "2026-12-29",
+      timely: "2026-12-30",
       title: "Cuba: How Far Can Pressure Go?",
       minutes: 10,
       hook: "Cuba lies 90 miles (145 km) from Florida and has been at odds with Washington since 1959. In 2026 the US cut off most of its oil, charged a former president with murder and, on 28 December, bombed a shipyard in Havana. What is the goal, and can force or pressure reach it?",
@@ -415,8 +415,9 @@ export const HOTSPOTS: Course = {
           paras: [
             "At 2 a.m. Florida time on 28 December, US F-35 jets struck a naval shipyard in the port of Havana. It was the first US attack on Cuba since the Bay of Pigs in 1961. Trump said the site was used to build and test attack drones that could threaten the United States, and that it had been destroyed.",
             "Those are the attacker's claims. The first pictures from Havana showed smoke over a warehouse on a navy base, which supports the claim that it was hit. They do not show what was stored inside. Weapons experts doubt that Cuba's drones could seriously threaten the US mainland, and senior Democrats who were briefed said they saw no evidence of an immediate threat. Cuba says 1 person was injured and denies that it had any weapons aimed at the US.",
-            "Cuba answered with diplomacy, not force. It cut diplomatic relations with Washington, ordered US diplomats to leave and called for an emergency meeting of the UN Security Council, where the US can veto any decision. Díaz-Canel said Cuba would do everything possible to avoid an escalation. Trump said he wanted a \"free Cuba\", offered talks for a \"short period\" and warned: \"We're not finished.\"",
-            "Other governments split. France and the UN's leader said the strike broke international law, the UK said it could not support it, and Brazil, Canada and Mexico together called for restraint. Colombia and Argentina praised it.",
+            "Cuba answered with diplomacy, not force. It cut diplomatic relations with Washington, ordered US diplomats to leave and asked for an emergency meeting of the UN Security Council, where the US can veto any decision. Díaz-Canel said Cuba would do everything possible to avoid an escalation. Trump said he wanted a \"free Cuba\", offered talks for a \"short period\" and warned: \"We're not finished.\"",
+            "Other governments split. France and the UN's leader said the strike broke international law, the UK said it could not support it, and Brazil, Canada and Mexico together called for restraint. Colombia and Argentina praised it. The Security Council met on 29 December. Russia and China condemned the strike, and US ambassador Mike Waltz defended it without new evidence. The lesson \"When Is It Legal to Use Force?\" covers that debate.",
+            "Contacts may continue in private. On 29 December Trump said Rubio was holding \"extremely good talks\" with people in Cuba every day, and warned that US patience has limits. The BBC's report includes no confirmation from Cuba.",
           ],
         },
       ],
@@ -522,8 +523,8 @@ export const HOTSPOTS: Course = {
       ],
       questions: [
         q("recall", "Who controls Yemen's capital, Sanaa?", ["The internationally recognised government", "The Houthis, since 2014", "Saudi Arabia", "Southern separatists"], 1, "The Houthis captured Sanaa in 2014. The recognised government is based in Aden."),
-        q("recall", "What did Saudi Arabia do when Iran choked off the Strait of Hormuz?", ["It stopped selling oil", "It sent oil by pipeline to a port on the Red Sea", "It shipped oil through Iran", "It moved its oil by rail to Yemen"], 1, "The pipeline ends at Yanbu on the Red Sea, so tankers no longer had to pass Iran."),
-        q("inference", "Why did the Houthi advance in September 2026 push up oil prices?", ["The Houthis own large oil fields", "It threatened the route Saudi Arabia was using to avoid Hormuz", "Yemen is the world's biggest oil exporter", "It closed the Suez Canal"], 1, "Tankers from the Red Sea port to Asia pass Bab al-Mandab, so 2 routes were at risk at once."),
+        q("recall", "What did Saudi Arabia do when Iran choked off the Strait of Hormuz?", ["It stopped selling oil until the war was over", "It sent oil by pipeline to a port on the Red Sea", "It paid Iran a fee to let its tankers through the strait", "It moved its oil by rail to Yemen"], 1, "The pipeline ends at Yanbu on the Red Sea, so tankers no longer had to pass Iran."),
+        q("inference", "Why did the Houthi advance in September 2026 push up oil prices?", ["The Houthis had captured the largest oil fields in Saudi Arabia", "It threatened the route Saudi Arabia was using to avoid Hormuz", "Yemen is the world's biggest oil exporter", "It closed the Suez Canal"], 1, "Tankers from the Red Sea port to Asia pass Bab al-Mandab, so 2 routes were at risk at once."),
         q("inference", "The Houthis hold no more than a third of Yemen's land. Why does that figure understate their power?", ["They also control Aden", "About three-quarters of Yemenis live in the areas they hold", "The rest of Yemen is under water", "The UN recognises them as the government"], 1, "Much of the land outside their control has few people. Population, the capital and the coast matter more than area."),
         q("critical", "A strike kills 17 people in Sanaa. The Houthis blame Saudi aircraft. Yemen's government says a Houthi missile fell there. How should you report it?", ["Blame Saudi Arabia, because the Houthis were closer to the scene", "Say that people were killed, give both claims with their sources, and say that neither is confirmed", "Blame the Houthis, because the government is recognised", "Leave the story out until a court decides"], 1, "This happened on 22 December 2026. Both sides have a reason to blame the other, so name who says what and look for independent evidence."),
       ],
@@ -655,12 +656,12 @@ export const HOTSPOTS: Course = {
         { term: "Line of Actual Control", meaning: "The loosely defined, disputed border between India and China." },
         { term: "Escalation ladder", meaning: "The steps by which a conflict can intensify, from threats to limited strikes to full war." },
       ],
-      takeaways: ["Kashmir has driven 3 wars and many crises between India and Pakistan.", "Nuclear weapons raise the stakes of every India–Pakistan crisis.", "China ties the two rivalries together as Pakistan's partner and India's rival."],
+      takeaways: ["Kashmir has driven 3 wars and many crises between India and Pakistan.", "Nuclear weapons raise the stakes of every India–Pakistan crisis.", "China ties the 2 rivalries together as Pakistan's partner and India's rival."],
       questions: [
         q("recall", "In what year did India and Pakistan both test nuclear weapons?", ["1947", "1974", "1998", "2025"], 2, "Both tested in 1998 (India's first test of a device was in 1974)."),
         q("recall", "What did India do to the Indus Waters Treaty in 2025?", ["Signed it for the first time", "Put it in abeyance", "Gave it to China", "Expanded it"], 1, "India put the treaty in abeyance after the Pahalgam attack."),
-        q("inference", "Why do outside powers rush to mediate India–Pakistan crises?", ["To sell weapons", "Because escalation between 2 nuclear powers could be catastrophic", "Because both are in NATO", "Because Kashmir is a UN territory"], 1, "Nuclear risk makes even limited fighting a global concern."),
-        q("inference", "How does China's partnership with Pakistan affect India's strategy?", ["India must prepare for pressure on 2 fronts and looks for partners like the Quad", "India joins the Belt and Road", "It has no effect", "India leaves the UN"], 0, "Facing 2 rivals that cooperate pushes India toward partners of its own."),
+        q("inference", "Why do outside powers rush to mediate India–Pakistan crises?", ["To sell weapons", "Because escalation between 2 nuclear powers could be catastrophic", "Because both are NATO members, so the alliance would have to join in", "Because Kashmir is a UN territory"], 1, "Nuclear risk makes even limited fighting a global concern."),
+        q("inference", "How does China's partnership with Pakistan affect India's strategy?", ["India must prepare for pressure on 2 fronts and looks for partners like the Quad", "India joins the Belt and Road", "It has no effect, because the Himalayas keep the 3 countries apart", "India leaves the UN"], 0, "Facing 2 rivals that cooperate pushes India toward partners of its own."),
         q("critical", "After the May 2025 clashes, both governments claimed victory. What is the most careful reading?", ["Both are right", "Treat both claims as self-serving and look for independent evidence like satellite imagery", "Believe the larger country", "Believe whoever spoke first"], 1, "Victory claims after a short war are political messaging until independently checked."),
       ],
       exercise: {

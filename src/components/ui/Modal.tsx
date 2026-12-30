@@ -2,6 +2,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { createBackClose } from "@/lib/client/backClose";
+import { trapTarget } from "@/lib/client/focusTrap";
 import { sound } from "@/lib/client/sound";
 import { NavIcon } from "./icons";
 
@@ -39,6 +40,42 @@ export function useLayer(open: boolean, onEscape: () => void) {
   return depth;
 }
 
+const CONTROLS = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const dialogs: React.RefObject<HTMLElement | null>[] = [];
+
+/**
+ * For a window that covers the screen: focus moves in when it opens, Tab stays inside, and focus
+ * goes back to where it was on close. With several windows open, only the last one opened traps.
+ */
+export function useFocusTrap(open: boolean, ref: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.activeElement as HTMLElement | null;
+    dialogs.push(ref);
+    const t = setTimeout(() => {
+      if (!ref.current?.contains(document.activeElement)) ref.current?.focus({ preventScroll: true });
+    }, 30);
+    const onKey = (e: KeyboardEvent) => {
+      const box = ref.current;
+      if (e.key !== "Tab" || !box || dialogs[dialogs.length - 1] !== ref) return;
+      const controls = [...box.querySelectorAll<HTMLElement>(CONTROLS)].filter((el) => el.getClientRects().length > 0);
+      const active = document.activeElement as HTMLElement | null;
+      const target = trapTarget(controls, active, box.contains(active) && (active !== box || !e.shiftKey), e.shiftKey);
+      if (!target && controls.length) return;
+      e.preventDefault();
+      (target ?? box).focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("keydown", onKey);
+      const i = dialogs.lastIndexOf(ref);
+      if (i >= 0) dialogs.splice(i, 1);
+      if (prev?.isConnected) prev.focus({ preventScroll: true });
+    };
+  }, [open, ref]);
+}
+
 /** Accessible modal: focus moves in, Escape closes, focus is restored on close. */
 export function Modal({
   open,
@@ -60,32 +97,7 @@ export function Modal({
     sound.play("close");
     onClose();
   });
-  useEffect(() => {
-    if (!open) return;
-    const prev = document.activeElement as HTMLElement | null;
-    const t = setTimeout(() => ref.current?.focus(), 30);
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Tab" && ref.current && ref.current.contains(document.activeElement)) {
-        const f = ref.current.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-        if (!f.length) return;
-        const first = f[0];
-        const last = f[f.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => {
-      clearTimeout(t);
-      window.removeEventListener("keydown", onKey);
-      prev?.focus?.();
-    };
-  }, [open, onClose]);
+  useFocusTrap(open, ref);
 
   return (
     <AnimatePresence>

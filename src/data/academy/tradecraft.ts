@@ -55,9 +55,9 @@ export const TRADECRAFT: Course = {
       takeaways: ["Lead with the conclusion, not the background.", "A bottom line answers \"so what?\" in 1 sentence.", "Description reports events; analysis judges what they mean."],
       questions: [
         q("recall", "What does BLUF stand for?", ["Brief Leaders Using Facts", "Bottom Line Up Front", "Background, Logic, Update, Forecast", "Best Likely Understanding First"], 1, "BLUF means Bottom Line Up Front: put the conclusion first."),
-        q("recall", "In the inverted pyramid, what comes first?", ["The historical background", "A list of sources", "The most important conclusion", "Quotes from officials"], 2, "The pyramid is inverted so the most important point sits at the top."),
-        q("inference", "Which sentence is analysis rather than description?", ["The summit took place in Brussels on Monday.", "27 leaders attended the summit.", "The summit's failure to agree on funding makes a spring budget crisis likely.", "The summit lasted 2 days."], 2, "Only that option contains a judgment about consequences that someone could dispute."),
-        q("inference", "Why do intelligence briefs avoid building up to the conclusion?", ["Conclusions are classified", "Readers may stop after the first sentence", "Evidence is usually unreliable", "It is a legal requirement"], 1, "Senior readers have little time; if they stop early they must still get the point."),
+        q("recall", "In the inverted pyramid, what comes first?", ["The historical background to the event", "A list of sources", "The most important conclusion", "Quotes from officials"], 2, "The pyramid is inverted so the most important point sits at the top."),
+        q("inference", "Which sentence is analysis rather than description?", ["The summit took place in Brussels on Monday.", "27 leaders attended the summit.", "The summit's failure to agree on funding makes a spring budget crisis likely.", "The summit lasted 2 days, and leaders met in 3 sessions before a joint press conference."], 2, "Only that option contains a judgment about consequences that someone could dispute."),
+        q("inference", "Why do intelligence briefs avoid building up to the conclusion?", ["Conclusions are classified", "Readers may stop after the first sentence", "The evidence usually turns out to be unreliable", "It is a legal requirement"], 1, "Senior readers have little time; if they stop early they must still get the point."),
         q("critical", "A draft opens: \"Many things happened in the region this week, and experts have different views.\" What is the best fix?", ["Add more background history", "Replace it with a specific conclusion naming the actor and consequence", "Add more experts' names", "Make it longer to show effort"], 1, "The opening gives the reader nothing to act on. A bottom line should be specific and judgmental."),
       ],
       exercise: {
@@ -115,13 +115,13 @@ export const TRADECRAFT: Course = {
         { term: "Circular reporting", meaning: "When several reports appear to confirm a claim but all trace back to the same original source." },
         { term: "Attribution", meaning: "Stating who made a claim (\"officials said\"), which signals how much weight it can bear." },
       ],
-      takeaways: ["Separate facts, allegations, disputed claims, opinions and predictions.", "Ask about access, track record, motive and corroboration.", "Five reports of one source is still one source."],
+      takeaways: ["Separate facts, allegations, disputed claims, opinions and predictions.", "Ask about access, track record, motive and corroboration.", "5 reports of 1 source is still 1 source."],
       questions: [
-        q("recall", "What is circular reporting?", ["Reporting that repeats every 24 hours", "Several reports that all trace back to one source", "News from countries in a circle of alliances", "A report that contradicts itself"], 1, "Circular reporting makes one source look like many."),
-        q("recall", "In the Iraq case, why was Curveball's information so weak?", ["He was a journalist", "He was a single, uncorroborated source", "He spoke only in public", "He worked for the UN"], 1, "One informant, never interviewed by US analysts and doubted by his handlers, carried far too much weight."),
+        q("recall", "What is circular reporting?", ["Reporting that repeats every 24 hours", "Several reports that all trace back to one source", "News from countries in a circle of alliances", "A report that contradicts itself between its first and last page"], 1, "Circular reporting makes one source look like many."),
+        q("recall", "In the Iraq case, why was Curveball's information so weak?", ["He was a journalist who refused to name his source", "He was a single, uncorroborated source", "He spoke only in public", "He worked for the UN"], 1, "One informant, never interviewed by US analysts and doubted by his handlers, carried far too much weight."),
         q("inference", "A ministry at war announces the enemy lost 5,000 soldiers last week. How should an analyst label this until it is confirmed?", ["Fact", "Opinion", "Allegation", "Prediction"], 2, "It's a claim from a party with a motive, not independently verified: an allegation."),
         q("critical", "3 websites report the same new statistic. All 3 link to one anonymous social media post. What do you have?", ["Strong corroboration", "1 unverified source", "A confirmed fact", "An expert consensus"], 1, "The reports aren't independent, so they add no confirmation."),
-        q("critical", "Which detail most increases your confidence in a claim?", ["It's repeated loudly", "It's very precise", "An independent monitor with on-the-ground access confirms it", "It fits what you already believed"], 2, "Independent confirmation by a source with access is the strongest test. Precision and fit with your beliefs prove nothing."),
+        q("critical", "Which detail most increases your confidence in a claim?", ["It's repeated loudly", "It's very precise", "An independent monitor with on-the-ground access confirms it", "It fits what you already believed and is repeated by people you trust"], 2, "Independent confirmation by a source with access is the strongest test. Precision and fit with your beliefs prove nothing."),
       ],
       exercise: {
         prompt: "Find a claim in a briefing labelled as an allegation or disputed. Explain who is making it, what motive they might have, and what evidence would confirm or refute it.",
@@ -275,7 +275,7 @@ export const TRADECRAFT: Course = {
         {
           heading: "Constructivism: ideas and identity",
           paras: [
-            "Constructivists argue that what states want depends on ideas, identities and norms. In a famous 1992 article, Alexander Wendt wrote that \"anarchy is what states make of it\": 500 British nuclear weapons worry the US far less than 5 North Korean ones, because of how the two countries see each other.",
+            "Constructivists argue that what states want depends on ideas, identities and norms. In a famous 1992 article, Alexander Wendt wrote that \"anarchy is what states make of it\": 500 British nuclear weapons worry the US far less than 5 North Korean ones, because of how the 2 countries see each other.",
             "This lens explains why norms, such as the taboo on using nuclear weapons or the norm against conquering territory, can shape behaviour even without enforcement.",
           ],
         },
@@ -295,10 +295,10 @@ export const TRADECRAFT: Course = {
       ],
       takeaways: ["Realism: power and security drive states.", "Liberalism: institutions, trade and domestic politics enable cooperation.", "Constructivism: ideas and identities shape what states want."],
       questions: [
-        q("recall", "What do international relations scholars mean by \"anarchy\"?", ["Constant chaos and violence", "No authority above sovereign states", "Countries without governments", "Rule by protesters"], 1, "Anarchy means there's no world government, not that there's disorder everywhere."),
+        q("recall", "What do international relations scholars mean by \"anarchy\"?", ["Constant chaos and violence between states", "No authority above sovereign states", "Countries without governments", "Rule by protesters"], 1, "Anarchy means there's no world government, not that there's disorder everywhere."),
         q("recall", "Who wrote that \"anarchy is what states make of it\"?", ["Kenneth Waltz", "Alexander Wendt", "Hans Morgenthau", "Sherman Kent"], 1, "Alexander Wendt, a leading constructivist, in a 1992 article."),
         q("inference", "Country A builds new missile defences to feel safe; Country B responds by building more missiles. Which idea is this?", ["Democratic peace", "The security dilemma", "Comparative advantage", "Mirror imaging"], 1, "A's defensive move made B feel less safe: the security dilemma."),
-        q("inference", "Which lens best explains why the UK's nuclear weapons don't alarm the US?", ["Realism, because the UK is weaker", "Constructivism, because of shared identity and friendship", "Liberalism, because of trade deficits", "None: they do alarm the US"], 1, "Capabilities alone don't explain threat; how states see each other does. That's the constructivist point."),
+        q("inference", "Which lens best explains why the UK's nuclear weapons don't alarm the US?", ["Realism, because the UK has far fewer weapons than the US", "Constructivism, because of shared identity and friendship", "Liberalism, because of trade deficits", "None: they do alarm the US"], 1, "Capabilities alone don't explain threat; how states see each other does. That's the constructivist point."),
         q("critical", "Why would an analyst use more than one lens?", ["To avoid making any judgment", "Each lens highlights different causes, reducing blind spots", "Only one lens is ever correct", "Lenses are required by law"], 1, "Using several lenses surfaces factors a single theory might miss."),
       ],
       exercise: {

@@ -255,7 +255,7 @@ const RAW: Raw[] = [
     id: "dip-mediator",
     desk: "diplomacy",
     concept: "Mediation",
-    scenario: "Two governments at war refuse to meet face to face. A small neutral state offers to carry messages between them and host talks.",
+    scenario: "2 governments at war refuse to meet face to face. A small neutral state offers to carry messages between them and host talks.",
     question: "What makes a mediator useful to both sides?",
     choices: [
       "Both trust it enough to pass on proposals, and neither loses face by 'talking to the enemy' directly",
@@ -411,7 +411,7 @@ const RAW: Raw[] = [
     id: "tec-cables",
     desk: "tech",
     concept: "Undersea cables",
-    scenario: "Two of the 3 undersea cables linking the island state of Tavi to the world are cut in the same week.",
+    scenario: "2 of the 3 undersea cables linking the island state of Tavi to the world are cut in the same week.",
     question: "Why does this matter far beyond slow video calls?",
     choices: [
       "Banking, trade and government communications all ride on those cables, with satellites able to carry only a fraction",
