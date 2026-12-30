@@ -1,7 +1,7 @@
 "use client";
 import { chapterFor, CONCEPT_LESSON } from "@/lib/game/storyLinks";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CHAPTER_BY_ID } from "@/data/story";
 import { CONCEPT_BY_ID, CONCEPT_LEVEL_NAMES, conceptLevel, GOALS, TOOL_BY_ID } from "@/data/story/concepts";
@@ -11,7 +11,7 @@ import type { Chapter, StoryChoice } from "@/lib/story/types";
 import { useGame } from "../game/GameProvider";
 import { Confetti } from "../ui/bits";
 import { Coin, NavIcon, XpIcon } from "../ui/icons";
-import { useLayer } from "../ui/Modal";
+import { useFocusTrap, useLayer } from "../ui/Modal";
 import { mapStateFor, StoryMap } from "./StoryMap";
 import { Chamber, Meters, RippleWeb, Ticker } from "./Visuals";
 
@@ -20,11 +20,13 @@ type Stage = "intro" | "warmup" | "round" | "result" | "debrief" | "reflect" | "
 export function CrisisPlayer({ chapterId, onClose, onNext }: { chapterId: string | null; onClose: () => void; onNext: (id: string) => void }) {
   const ch = chapterId ? CHAPTER_BY_ID.get(chapterId) ?? null : null;
   useLayer(!!ch, onClose);
+  const box = useRef<HTMLDivElement>(null);
+  useFocusTrap(!!ch, box);
   if (typeof document === "undefined") return null;
   return createPortal(
     <AnimatePresence>
       {ch && (
-        <motion.div key={ch.id} className="fixed inset-0 z-[55] flex flex-col bg-[#07101d] text-white" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} role="dialog" aria-modal="true" aria-label={ch.title}>
+        <motion.div ref={box} tabIndex={-1} key={ch.id} className="fixed inset-0 z-[55] flex flex-col bg-[#07101d] text-white outline-none" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.98 }} role="dialog" aria-modal="true" aria-label={ch.title}>
           <Player ch={ch} onClose={onClose} onNext={onNext} />
         </motion.div>
       )}

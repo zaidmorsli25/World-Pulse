@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { sound } from "@/lib/client/sound";
 import type { Confidence } from "@/lib/types";
-import { useLayer } from "../ui/Modal";
+import { useFocusTrap, useLayer } from "../ui/Modal";
 import { NavIcon } from "../ui/icons";
 
 /** True when the player (or their device) asked for less motion. */
@@ -40,17 +40,21 @@ export function FocusShell({
     sound.play("close");
     onClose();
   });
+  const box = useRef<HTMLDivElement>(null);
+  useFocusTrap(open, box);
   if (typeof document === "undefined") return null;
   const dark = tone === "dark";
   return createPortal(
     <AnimatePresence>
       {open && (
         <motion.div
+          ref={box}
+          tabIndex={-1}
           role="dialog"
           aria-modal="true"
           aria-label={label}
           style={{ zIndex: 56 + depth * 2 }}
-          className={`fixed inset-0 flex flex-col ${dark ? "bg-navy-950 text-white" : "bg-parchment-50 text-navy-900"}`}
+          className={`fixed inset-0 flex flex-col outline-none ${dark ? "bg-navy-950 text-white" : "bg-parchment-50 text-navy-900"}`}
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}

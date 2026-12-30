@@ -1,6 +1,6 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { CHESTS, careerOf, careerTitle, dossierTasks, dueCards, masteredCards, streakMultiplier, type ChestId, type DossierTask } from "@/lib/game/career";
 import { CATALOG } from "@/lib/game/catalog";
 import { DESKS, MAJOR_BONUS, MAJOR_COOLDOWN_DAYS, masteryOf, MASTERY_NAMES, REWARD_LEVELS, TIER_STYLE, type DeskId } from "@/lib/game/desks";
@@ -10,6 +10,7 @@ import { useGame, type AcademyTab } from "../game/GameProvider";
 import { AvatarFigure } from "../ui/Avatar";
 import { Confetti, resetTimeLocal } from "../ui/bits";
 import { Coin, XpIcon } from "../ui/icons";
+import { useFocusTrap, useLayer } from "../ui/Modal";
 import { ItemThumb } from "../hq/HQScene";
 import { CoursesTab } from "./Courses";
 import { DrillsTab } from "./Drills";
@@ -192,6 +193,9 @@ export function DossierCard({ compact }: { compact?: boolean }) {
   const c = careerOf(player);
   const mult = streakMultiplier(player);
   const [reveal, setReveal] = useState<{ chest: ChestId; coins: number; xp: number; item: string | null } | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  useLayer(!!reveal, () => setReveal(null));
+  useFocusTrap(!!reveal, box);
   const open = async (chest: ChestId) => {
     const r = await g.career({ action: "chest", chest });
     if (r) {
@@ -243,7 +247,7 @@ export function DossierCard({ compact }: { compact?: boolean }) {
       </ul>
       <AnimatePresence>
         {reveal && (
-          <motion.div className="fixed inset-0 z-[70] grid place-items-center bg-navy-950/75 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setReveal(null)}>
+          <motion.div ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label={CHESTS[reveal.chest].label} className="outline-none fixed inset-0 z-[70] grid place-items-center bg-navy-950/75 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setReveal(null)}>
             <motion.div initial={{ scale: 0.6, y: 40 }} animate={{ scale: 1, y: 0 }} transition={{ type: "spring", stiffness: 240, damping: 16 }} className="relative w-full max-w-sm overflow-hidden rounded-3xl bg-gradient-to-b from-navy-700 to-navy-900 p-7 text-center text-white ring-2 ring-gold-400" onClick={(e) => e.stopPropagation()}>
               <Confetti count={36} />
               <div className="mx-auto w-32">
@@ -335,6 +339,9 @@ function DeskBoard() {
   const { player } = g;
   const c = careerOf(player);
   const [confirm, setConfirm] = useState<DeskId | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+  useLayer(!!confirm, () => setConfirm(null));
+  useFocusTrap(!!confirm, box);
   const rewardsByDesk = useMemo(() => {
     const m = new Map<string, typeof CATALOG>();
     for (const it of CATALOG) if (it.deskReward) m.set(it.deskReward.desk, [...(m.get(it.deskReward.desk) ?? []), it]);
@@ -408,7 +415,7 @@ function DeskBoard() {
       </div>
       <AnimatePresence>
         {confirm && (
-          <motion.div className="fixed inset-0 z-[70] grid place-items-center bg-navy-950/70 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setConfirm(null)}>
+          <motion.div ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label={"Choose a specialisation"} className="outline-none fixed inset-0 z-[70] grid place-items-center bg-navy-950/70 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setConfirm(null)}>
             <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} className="w-full max-w-sm rounded-3xl bg-navy-800 p-6 text-white ring-1 ring-white/15" onClick={(e) => e.stopPropagation()}>
               {(() => {
                 const d = DESKS.find((x) => x.id === confirm)!;

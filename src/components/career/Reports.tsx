@@ -1,6 +1,6 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { careerOf } from "@/lib/game/career";
 import { deskOf, DESKS_BY_ID } from "@/lib/game/desks";
@@ -9,7 +9,7 @@ import type { ClaimKind, NewsEvent } from "@/lib/types";
 import { sound } from "@/lib/client/sound";
 import { useGame } from "../game/GameProvider";
 import { CLAIM_KIND } from "../briefing/BriefingModal";
-import { useLayer } from "../ui/Modal";
+import { useFocusTrap, useLayer } from "../ui/Modal";
 import { Confetti, fmtDay } from "../ui/bits";
 import { CategoryIcon, CATEGORY_META, Coin, NavIcon, XpIcon } from "../ui/icons";
 import { RubricList } from "./Courses";
@@ -136,11 +136,13 @@ export function FieldReportModal() {
   const g = useGame();
   const e = g.reportEventId ? g.eventsById.get(g.reportEventId) : undefined;
   useLayer(!!e, () => g.openReport(null));
+  const box = useRef<HTMLDivElement>(null);
+  useFocusTrap(!!e, box);
   if (typeof document === "undefined") return null;
   return createPortal(
     <AnimatePresence>
       {e && (
-        <motion.div key={e.id} className="fixed inset-0 z-[58] flex flex-col bg-[#08111f] text-white" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 30 }} role="dialog" aria-modal="true" aria-label={`Field report: ${e.title}`}>
+        <motion.div ref={box} tabIndex={-1} key={e.id} className="fixed inset-0 z-[58] flex flex-col bg-[#08111f] text-white outline-none" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 30 }} role="dialog" aria-modal="true" aria-label={`Field report: ${e.title}`}>
           <ReportForm e={e} onClose={() => g.openReport(null)} />
         </motion.div>
       )}

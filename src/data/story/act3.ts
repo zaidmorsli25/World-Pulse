@@ -7,7 +7,7 @@ const chips: Chapter = {
   act: 3,
   n: 7,
   title: "The Machine Makers",
-  hook: "Only your companies can build these machines. Two great powers want a say in who gets them.",
+  hook: "Only your companies can build these machines. 2 great powers want a say in who gets them.",
   role: "Trade and technology minister of Seren",
   setting: "fictional",
   settingNote: "Seren and both great powers are fictional. The real cases are the 2022–2023 chip export controls and China's metal export controls.",
@@ -271,7 +271,7 @@ const swing: Chapter = {
     caveat: "Real peacekeeping mandates are negotiated over weeks and depend on troop contributors and budgets. The game keeps only the vote politics.",
   },
   reflection: { prompt: "Does the veto help keep the peace, or stop the UN from acting?", options: ["Keeps great powers inside the UN", "Stops the UN from acting", "Both", "I'm not sure yet"] },
-  teaser: "One last cable: a small island state needs a port, and two powers are offering to build it.",
+  teaser: "One last cable: a small island state needs a port, and 2 powers are offering to build it.",
   concepts: [
     { id: "veto", kind: "again" },
     { id: "hedging", kind: "again" },
@@ -298,7 +298,7 @@ const port: Chapter = {
   requires: ["swing"],
   situation: [
     "Maravelle is a small island state beside one of the busiest shipping lanes in the Indian Ocean. It has no deep-water port.",
-    "Two great powers have offered to fund one: one with a big, fast loan from its state banks, the other with a smaller grant and private investors.",
+    "2 great powers have offered to fund one: one with a big, fast loan from its state banks, the other with a smaller grant and private investors.",
     "The country already owes a lot abroad, and the opposition says the port is a vanity project.",
   ],
   echo: {
@@ -370,7 +370,7 @@ const port: Chapter = {
       byPrev: {
         loan: "5 years on, the port is open but ships are fewer than forecast. Payments to the lender take a quarter of revenue. The lender proposes swapping debt for a 99-year lease.",
         grant: "5 years on, the small port is busy, but too small for the largest ships. The power you turned down offers a big expansion loan.",
-        split: "5 years on, the shared port works, but the two operators accuse each other of spying. One asks Maravelle to expel the other.",
+        split: "5 years on, the shared port works, but the 2 operators accuse each other of spying. One asks Maravelle to expel the other.",
         rules: "5 years on, the port is open and growing slowly. A warship asks to dock for 'emergency repairs', a test of your no-navy rule.",
       },
       question: "A hard choice arrives. What do you do?",

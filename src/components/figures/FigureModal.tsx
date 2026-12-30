@@ -5,11 +5,11 @@ import { COUNTRY_BY_ID } from "@/lib/client/world";
 import { useGame } from "../game/GameProvider";
 import { fmtDay } from "../ui/bits";
 import { CATEGORY_META, CategoryIcon, NavIcon } from "../ui/icons";
-import { Modal, useLayer } from "../ui/Modal";
+import { Modal, useFocusTrap, useLayer } from "../ui/Modal";
 import { usePortrait } from "@/lib/client/portraits";
 import { FigureBadge } from "./FigureBadge";
 import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Figure } from "@/data/figures";
 
 /** Wikimedia thumbnails are 320px wide; ask for a sharper copy when the photo is enlarged. */
@@ -21,7 +21,9 @@ function PhotoZoom({ f }: { f: Figure }) {
   const p = f.portrait ?? photo;
   const [open, setOpen] = useState(false);
   const [src, setSrc] = useState<string | null>(null);
+  const box = useRef<HTMLDivElement>(null);
   useLayer(open, () => setOpen(false));
+  useFocusTrap(open && !!src, box);
   if (!p) return <FigureBadge figure={f} size={76} />;
   return (
     <>
@@ -42,12 +44,15 @@ function PhotoZoom({ f }: { f: Figure }) {
       <AnimatePresence>
         {open && src && (
           <motion.div
-            className="fixed inset-0 z-[90] grid cursor-zoom-out place-items-center bg-navy-950/85 p-4 backdrop-blur-sm"
+            ref={box}
+            tabIndex={-1}
+            className="fixed inset-0 z-[90] grid cursor-zoom-out place-items-center bg-navy-950/85 p-4 outline-none backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
             role="dialog"
+            aria-modal="true"
             aria-label={`Photo of ${f.name}`}
           >
             <motion.figure initial={{ scale: 0.85 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }} transition={{ type: "spring", stiffness: 300, damping: 26 }} className="flex max-h-full flex-col items-center">

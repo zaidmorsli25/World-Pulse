@@ -51,7 +51,7 @@ export const GUIDES: Guide[] = [
         heading: "Why the war started in February 2026",
         paragraphs: [
           "Iran entered 2026 weakened. Large protests over inflation and the battered post-war economy spread in late 2025 and early 2026, and were met with a deadly crackdown and a days-long communications blackout. President Trump publicly encouraged the protesters.",
-          "In February 2026 the US and Iran held 3 rounds of indirect talks, mediated by Oman and hosted in Geneva. The two sides wanted different things. The US wanted limits on Iran's missiles and its support for armed groups, as well as its nuclear programme. Iran insisted the talks should cover only the nuclear issue. On 19 February Trump gave Iran 15 days to reach a deal. Before that deadline ran out, on 28 February, the US and Israel struck.",
+          "In February 2026 the US and Iran held 3 rounds of indirect talks, mediated by Oman and hosted in Geneva. The 2 sides wanted different things. The US wanted limits on Iran's missiles and its support for armed groups, as well as its nuclear programme. Iran insisted the talks should cover only the nuclear issue. On 19 February Trump gave Iran 15 days to reach a deal. Before that deadline ran out, on 28 February, the US and Israel struck.",
           "The opening strikes were devastating. Alongside Khamenei, they killed the commander of the Revolutionary Guards, the armed forces chief of staff and the defence minister. One Israeli strike hit an elementary school in the southern town of Minab, killing about 175 people, according to reporting at the time. On 8 March Iran named Khamenei's son, Mojtaba Khamenei, as the new Supreme Leader. He has not been seen in public since, and is believed to have been injured in the first strikes.",
         ],
       },
@@ -66,7 +66,7 @@ export const GUIDES: Guide[] = [
         heading: "Ceasefires, a deal, and its collapse",
         paragraphs: [
           "On 7 April 2026 the US and Iran agreed a 2-week ceasefire, which Trump later extended indefinitely. Face-to-face talks in Islamabad, Pakistan, on 12 April lasted hours but produced no agreement. Pakistan and Qatar became the main go-betweens.",
-          "In June the two sides reached an interim deal. Trump signed it on 17 June. It called for Iran to dilute its stockpile of highly enriched uranium, and in return waived US sanctions so Iran could sell its oil freely. It also called for the strait to be fully reopened, with wording suggesting Iran would manage traffic.",
+          "In June the 2 sides reached an interim deal. Trump signed it on 17 June. It called for Iran to dilute its stockpile of highly enriched uranium, and in return waived US sanctions so Iran could sell its oil freely. It also called for the strait to be fully reopened, with wording suggesting Iran would manage traffic.",
           "The deal did not hold. On 25 June an Iranian drone hit a cargo ship using the US-overseen alternative route, which Iran said broke the deal. The US struck Iranian missile and drone sites; Iran attacked another tanker and hit Kuwait and Bahrain. On 7 July, after more attacks on ships, the US struck more than 60 Revolutionary Guard boats and air-defence sites and brought back oil sanctions. On 8 July Trump declared the ceasefire over, while saying talks could continue. US strikes then widened to bridges and power stations, and the US reimposed its blockade of Iranian ports.",
         ],
       },

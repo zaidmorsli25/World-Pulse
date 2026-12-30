@@ -7,6 +7,7 @@ import { CATALOG, RARITY_STYLE } from "@/lib/game/catalog";
 import type { Rarity } from "@/lib/types";
 import { useGame } from "../game/GameProvider";
 import { Coin, NavIcon, XpIcon } from "./icons";
+import { useFocusTrap, useLayer } from "./Modal";
 import { RankBadge } from "./RankBadge";
 
 /** Number that counts up/down smoothly when it changes. */
@@ -110,10 +111,13 @@ export function CelebrationOverlay() {
   const gifts = promo ? CATALOG.filter((i) => i.minRank === idx && i.rankReward) : [];
   const opened = promo ? CATALOG.filter((i) => i.minRank === idx && !i.rankReward).length : 0;
   const next = promo ? RANKS[idx + 1] : null;
+  const box = useRef<HTMLDivElement>(null);
+  useLayer(!!celebration, clearCelebration); // Escape and Back close this, not the lesson behind it
+  useFocusTrap(!!celebration, box);
   return (
     <AnimatePresence>
       {celebration && (
-        <motion.div className="fixed inset-0 z-[80] grid place-items-center bg-navy-950/70 p-4" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={clearCelebration} role="alertdialog" aria-label={celebration.title}>
+        <motion.div ref={box} tabIndex={-1} className="fixed inset-0 z-[80] grid place-items-center bg-navy-950/70 p-4 outline-none" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={clearCelebration} role="alertdialog" aria-modal="true" aria-label={celebration.title}>
           <motion.div initial={{ scale: 0.6, y: 20 }} animate={{ scale: 1, y: 0 }} transition={{ type: "spring", stiffness: 240, damping: 16 }} className="panel relative w-full max-w-sm overflow-hidden p-7 text-center" onClick={(e) => e.stopPropagation()}>
             <Confetti />
             {promo ? (

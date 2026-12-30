@@ -1,13 +1,13 @@
 "use client";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { COURSE_COMPLETE, LESSON_REWARDS, MAX_EXERCISE_TRIES, careerOf } from "@/lib/game/career";
 import { DESKS_BY_ID, type DeskId } from "@/lib/game/desks";
 import type { Grade } from "@/lib/learn/grade";
 import type { PublicCourse, PublicLesson } from "@/lib/learn/types";
 import { sound } from "@/lib/client/sound";
-import { useLayer } from "../ui/Modal";
+import { useFocusTrap, useLayer } from "../ui/Modal";
 import { useGame } from "../game/GameProvider";
 import { Confetti } from "../ui/bits";
 import { Coin, NavIcon, XpIcon } from "../ui/icons";
@@ -192,11 +192,13 @@ export function LessonPlayer() {
     if (lessonId && !courses) g.loadCourses();
   }, [lessonId, courses, g]);
   useLayer(!!found, () => openLesson(null));
+  const box = useRef<HTMLDivElement>(null);
+  useFocusTrap(!!found, box);
   if (typeof document === "undefined") return null;
   return createPortal(
     <AnimatePresence>
       {found && (
-        <motion.div key={found.lesson.id} className="fixed inset-0 z-[70] flex flex-col bg-[#08111f] text-white" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 30 }} role="dialog" aria-modal="true" aria-label={found.lesson.title}>
+        <motion.div ref={box} tabIndex={-1} key={found.lesson.id} className="fixed inset-0 z-[70] flex flex-col bg-[#08111f] text-white outline-none" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 30 }} role="dialog" aria-modal="true" aria-label={found.lesson.title}>
           <Player course={found.course} lesson={found.lesson} next={found.next} onClose={() => openLesson(null)} />
         </motion.div>
       )}

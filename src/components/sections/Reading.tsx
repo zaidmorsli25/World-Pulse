@@ -1,11 +1,12 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { GUIDES, GUIDES_BY_ID, type Guide } from "@/data/explainers";
 import type { PublicTrend } from "@/lib/trends";
 import type { Claim, NewsEvent, SourceRef } from "@/lib/types";
 import { useGame } from "../game/GameProvider";
 import { fmtDay, SectionPanel } from "../ui/bits";
+import { useFocusTrap, useLayer } from "../ui/Modal";
 
 /**
  * Reading Room: a calm, no-quiz way to read the big trends and the stories behind them.
@@ -298,6 +299,9 @@ export function ReadingSection() {
   const { news } = useGame();
   const [tab, setTab] = useState<"guides" | "trends" | "stories">("guides");
   const [full, setFull] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  useLayer(full, () => setFull(false)); // Escape and Back leave full screen
+  useFocusTrap(full, box);
   const events = useMemo(() => [...(news?.events ?? [])].sort((a, b) => b.importance.score - a.importance.score), [news]);
   const byId = useMemo(() => new Map(events.map((e) => [e.id, e])), [events]);
   const trends = (news?.trends ?? []).filter((t) => t.status === "active");
@@ -334,7 +338,7 @@ export function ReadingSection() {
 
   if (full && typeof document !== "undefined")
     return createPortal(
-      <div className="fixed inset-0 z-[1000] overflow-y-auto bg-parchment-50 px-4 pb-10 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8">
+      <div ref={box} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Reading Room" className="fixed inset-0 z-[1000] overflow-y-auto outline-none bg-parchment-50 px-4 pb-10 pt-[max(1rem,env(safe-area-inset-top))] sm:px-8">
         <h1 className="mb-3 font-display text-2xl font-bold text-navy-900">Reading Room</h1>
         {body}
       </div>,

@@ -52,10 +52,10 @@ export const HUMANITARIAN: Course = {
       ],
       takeaways: ["Refugees cross borders; IDPs don't, and have fewer protections.", "Non-refoulement is the core of refugee law.", "Most refugees live in neighbouring, often poorer, countries."],
       questions: [
-        q("recall", "What does non-refoulement mean?", ["Refugees must be resettled within a year", "People must not be returned to a place where they face serious threats", "Refugees can't work", "Borders must be closed"], 1, "It's the cornerstone of refugee protection."),
+        q("recall", "What does non-refoulement mean?", ["Refugees must be resettled in a safe and rich country within a year of arriving", "People must not be returned to a place where they face serious threats", "Refugees can't work", "Borders must be closed"], 1, "It's the cornerstone of refugee protection."),
         q("recall", "Which agency serves Palestinian refugees?", ["UNHCR", "UNRWA", "WFP", "UNICEF"], 1, "UNRWA was created in 1949 specifically for Palestinian refugees."),
-        q("inference", "A family flees fighting in their city to another region of the same country. What are they?", ["Refugees", "Internally displaced persons", "Asylum seekers abroad", "Economic migrants"], 1, "They haven't crossed an international border."),
-        q("inference", "Why are IDPs often more vulnerable than refugees?", ["They have more legal rights", "Their own government, which may be causing the crisis, remains responsible for them", "They live in rich countries", "They have UN passports"], 1, "No convention gives them international protection status."),
+        q("inference", "A family flees fighting in their city to another region of the same country. What are they?", ["Refugees", "Internally displaced persons", "Asylum seekers under the 1951 convention", "Economic migrants"], 1, "They haven't crossed an international border."),
+        q("inference", "Why are IDPs often more vulnerable than refugees?", ["They have crossed a border, so no government is responsible for them any more", "Their own government, which may be causing the crisis, remains responsible for them", "They live in rich countries", "They have UN passports"], 1, "No convention gives them international protection status."),
         q("critical", "A politician says \"most refugees come to rich countries\". How would you check it?", ["Accept it", "Look at UNHCR data on where refugees are hosted", "Ask social media", "Count asylum headlines"], 1, "UNHCR data shows most are hosted in neighbouring low- and middle-income countries."),
       ],
       exercise: {
@@ -123,9 +123,9 @@ export const HUMANITARIAN: Course = {
       takeaways: ["Famine is a technical declaration with 3 thresholds.", "Famines come from lost access to food, not just lack of food.", "Today's famines are mostly driven by conflict.", "A famine classification can be lifted when access returns, and reimposed when it is cut."],
       questions: [
         q("recall", "How many phases does the IPC scale have?", ["3", "5", "7", "10"], 1, "From Phase 1 Minimal to Phase 5 Catastrophe/Famine."),
-        q("recall", "What did Amartya Sen observe about famines and democracies?", ["Democracies have more famines", "Functioning democracies with a free press have rarely suffered major famines", "Famines only happen in democracies", "There's no connection"], 1, "Accountability and a free press push governments to act."),
-        q("inference", "An area has severe hunger, but deaths are below 2 per 10,000 a day. Can famine be declared?", ["Yes", "No, all 3 thresholds must be met", "Only by the UN Secretary-General", "Only if the government agrees"], 1, "All 3 thresholds are required for a Phase 5 Famine classification."),
-        q("inference", "Food prices in a besieged city triple while warehouses outside are full. What does Sen's idea say about the cause?", ["A global food shortage", "Loss of access to food, not lack of food", "Bad weather only", "Overpopulation"], 1, "It's an entitlement and access failure."),
+        q("recall", "What did Amartya Sen observe about famines and democracies?", ["Democracies have more famines because leaders fear raising food prices", "Functioning democracies with a free press have rarely suffered major famines", "Famines only happen in democracies", "There's no connection"], 1, "Accountability and a free press push governments to act."),
+        q("inference", "An area has severe hunger, but deaths are below 2 per 10,000 a day. Can famine be declared?", ["Yes", "No, all 3 thresholds must be met", "Only by the UN Secretary-General", "Yes, if the government of the country agrees"], 1, "All 3 thresholds are required for a Phase 5 Famine classification."),
+        q("inference", "Food prices in a besieged city triple while warehouses outside are full. What does Sen's idea say about the cause?", ["A global shortage of food caused by bad weather", "Loss of access to food, not lack of food", "Bad weather only", "Overpopulation"], 1, "It's an entitlement and access failure."),
         q("critical", "A headline says \"famine is over\" in an area after the IPC stops classifying it as Phase 5. What is the most careful reading?", ["Nobody there is hungry any more", "Conditions improved below the famine thresholds, but many people may still face catastrophic hunger, and it could return if access is cut", "The IPC was wrong the first time", "Aid can now stop"], 1, "In Gaza in December 2025, no area was in famine, yet more than 100,000 people were still in catastrophic conditions."),
       ],
       exercise: {
@@ -147,7 +147,7 @@ export const HUMANITARIAN: Course = {
         {
           heading: "2 separate questions",
           paras: [
-            "International law asks 2 different questions about war. Jus ad bellum asks whether using force is lawful at all: the UN Charter bans the use of force except in self-defence or with Security Council authorisation. Jus in bello, also called international humanitarian law (IHL), asks how a war is fought, and applies equally to all sides whoever started it.",
+            "International law asks 2 different questions about war. Jus ad bellum asks whether using force is lawful at all: the UN Charter bans the use of force except in self-defence or with Security Council authorisation (the lesson \"When Is It Legal to Use Force?\" covers that question). Jus in bello, also called international humanitarian law (IHL), asks how a war is fought, and applies equally to all sides whoever started it.",
             "The core of IHL is the 4 Geneva Conventions of 1949, accepted by every state, plus Additional Protocols from 1977.",
           ],
         },
@@ -186,8 +186,8 @@ export const HUMANITARIAN: Course = {
       questions: [
         q("recall", "When were the 4 Geneva Conventions adopted?", ["1919", "1949", "1977", "1998"], 1, "1949, with Additional Protocols in 1977."),
         q("recall", "What does jus in bello govern?", ["Whether war is legal", "How war is fought", "Trade during war", "Elections after war"], 1, "Jus in bello is the law of conduct in war."),
-        q("inference", "A country fighting in self-defence deliberately shells a civilian market. Is that lawful because its war is defensive?", ["Yes", "No, IHL applies to all sides regardless of who started the war", "Only if the UN agrees", "Only in the first month"], 1, "Jus in bello applies equally to all parties."),
-        q("inference", "Why is genocide harder to prove than war crimes?", ["It requires a UN vote", "It requires proof of specific intent to destroy a group", "It only applies to wars between states", "It has no legal definition"], 1, "The intent requirement is demanding."),
+        q("inference", "A country fighting in self-defence deliberately shells a civilian market. Is that lawful because its war is defensive?", ["Yes, because the country that started the war is responsible for all harm", "No, IHL applies to all sides regardless of who started the war", "Only if the UN agrees", "Only in the first month"], 1, "Jus in bello applies equally to all parties."),
+        q("inference", "Why is genocide harder to prove than war crimes?", ["It requires a UN vote", "It requires proof of specific intent to destroy a group", "It only applies to wars between states", "It has no legal definition that courts can use"], 1, "The intent requirement is demanding."),
         q("critical", "A report says a strike killed many civilians. What else do you need before judging whether it broke IHL?", ["Nothing more", "What the target was, the expected military advantage, and what precautions were taken", "Only the attacker's nationality", "Only the casualty number"], 1, "Proportionality and precaution depend on these facts."),
       ],
       exercise: {
