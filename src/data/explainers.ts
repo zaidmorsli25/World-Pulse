@@ -29,7 +29,7 @@ export const GUIDES: Guide[] = [
     id: "the-us-israel-war-with-iran",
     title: "The US-Israel war with Iran",
     dek: "How a decades-long standoff over Iran's nuclear programme became open war, why a narrow strip of sea matters so much, and why the fighting reaches your energy bill.",
-    asOf: "2026-12-27",
+    asOf: "2026-12-31",
     minutes: 15,
     chapters: [
       {
@@ -52,44 +52,45 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "Iran entered 2026 weakened. Large protests over inflation and the battered post-war economy spread in late 2025 and early 2026, and were met with a deadly crackdown and a days-long communications blackout. President Trump publicly encouraged the protesters.",
           "In February 2026 the US and Iran held 3 rounds of indirect talks, mediated by Oman and hosted in Geneva. The 2 sides wanted different things. The US wanted limits on Iran's missiles and its support for armed groups, as well as its nuclear programme. Iran insisted the talks should cover only the nuclear issue. On 19 February Trump gave Iran 15 days to reach a deal. Before that deadline ran out, on 28 February, the US and Israel struck.",
-          "The opening strikes were devastating. Alongside Khamenei, they killed the commander of the Revolutionary Guards, the armed forces chief of staff and the defence minister. One Israeli strike hit an elementary school in the southern town of Minab, killing about 175 people, according to reporting at the time. On 8 March Iran named Khamenei's son, Mojtaba Khamenei, as the new Supreme Leader. He has not been seen in public since, and is believed to have been injured in the first strikes.",
+          "The opening strikes were devastating. Alongside Khamenei, they killed the commander of the Revolutionary Guards, the armed forces chief of staff and the defence minister. One Israeli strike hit an elementary school in the southern town of Minab, killing about 175 people, according to reporting at the time. On 8 March 2026 Iran named Khamenei's son, Mojtaba Khamenei, as the new Supreme Leader. He has not been seen in public since, and is believed to have been injured in the first strikes.",
         ],
       },
       {
         heading: "The Strait of Hormuz: the war's pressure point",
         paragraphs: [
           "The Strait of Hormuz is a narrow channel between Iran and Oman, the only sea route out of the Persian Gulf. Tankers carrying oil from Saudi Arabia, Iraq, Kuwait and the UAE, and liquefied natural gas from Qatar, must pass through it. That gives Iran a powerful weapon: it does not need to win battles to hurt its enemies, it only needs to make shipping through the strait dangerous.",
-          "Iran asserted control of the strait as soon as the war began. Through spring and summer it repeatedly attacked or threatened ships, while the US tried escorts, an alternative US-overseen shipping route and, from 13 April, a blockade of Iranian ports. Who controls the strait, and whether ships must pay Iran to use it, became the core issue in every negotiation. The US wants it open to all and toll-free, as before the war. Iran's military calls control of the strait an 'unbreakable red line'.",
+          "Iran asserted control of the strait as soon as the war began. Through spring and summer it repeatedly attacked or threatened ships, while the US tried escorts, an alternative US-overseen shipping route and, from 13 April 2026, a blockade of Iranian ports. Who controls the strait, and whether ships must pay Iran to use it, became the core issue in every negotiation. The US wants it open to all and toll-free, as before the war. Iran's military calls control of the strait an 'unbreakable red line'.",
         ],
       },
       {
         heading: "Ceasefires, a deal, and its collapse",
         paragraphs: [
           "On 7 April 2026 the US and Iran agreed a 2-week ceasefire, which Trump later extended indefinitely. Face-to-face talks in Islamabad, Pakistan, on 12 April lasted hours but produced no agreement. Pakistan and Qatar became the main go-betweens.",
-          "In June the 2 sides reached an interim deal. Trump signed it on 17 June. It called for Iran to dilute its stockpile of highly enriched uranium, and in return waived US sanctions so Iran could sell its oil freely. It also called for the strait to be fully reopened, with wording suggesting Iran would manage traffic.",
-          "The deal did not hold. On 25 June an Iranian drone hit a cargo ship using the US-overseen alternative route, which Iran said broke the deal. The US struck Iranian missile and drone sites; Iran attacked another tanker and hit Kuwait and Bahrain. On 7 July, after more attacks on ships, the US struck more than 60 Revolutionary Guard boats and air-defence sites and brought back oil sanctions. On 8 July Trump declared the ceasefire over, while saying talks could continue. US strikes then widened to bridges and power stations, and the US reimposed its blockade of Iranian ports.",
+          "In June 2026 the 2 sides reached an interim deal. Trump signed it on 17 June. It called for Iran to dilute its stockpile of highly enriched uranium, and in return waived US sanctions so Iran could sell its oil freely. It also called for the strait to be fully reopened, with wording suggesting Iran would manage traffic.",
+          "The deal did not hold. On 25 June 2026 an Iranian drone hit a cargo ship using the US-overseen alternative route, which Iran said broke the deal. The US struck Iranian missile and drone sites; Iran attacked another tanker and hit Kuwait and Bahrain. On 7 July, after more attacks on ships, the US struck more than 60 Revolutionary Guard boats and air-defence sites and brought back oil sanctions. On 8 July Trump declared the ceasefire over, while saying talks could continue. US strikes then widened to bridges and power stations, and the US reimposed its blockade of Iranian ports.",
         ],
       },
       {
         heading: "Where things stand now",
         paragraphs: [
           "By late December 2026 the war was a standoff that one oil analyst called \"no war, no peace\". The all-out bombing was over, but the US and Iran still exchanged strikes from time to time. In November US jets hit a missile site on Iran's Qeshm Island, and Iranian drones flew at Kuwait for the first time in 2 months. On 26 November 2 Italian technicians were killed in a drone strike in Kuwait that Kuwait and Italy blamed on Iran, which denied it. A US F-16 went down near the strait on 4 December; its pilot was rescued, and the cause was still being investigated.",
-          "The main fight is now over shipping. At least 13 vessels were attacked in and around the Strait of Hormuz between 14 and 20 December, the most in any week of the war, BBC Verify found. Experts say Iran wants to break the blockade, which has stopped its own oil exports. Yet oil kept moving. The US military was helping about 33 ships a day through the strait, and crude flows were at about 68% of their pre-war level.",
-          "Politics has shifted too. Republicans lost control of Congress in the November midterm elections, which Vice President JD Vance partly blamed on the war. On 10 December the US House backed a resolution to stop the fighting unless Congress approves it. On the same day Gadi Eisenkot replaced Benjamin Netanyahu as Israel's prime minister. After the 2 leaders met on 22 December, Trump said he was not planning any immediate military action. Iran says its 7 conditions for reopening the strait are not negotiable. They reportedly include an end to the blockade and the release of frozen money.",
+          "The main fight is now over shipping. At least 13 vessels were attacked in and around the Strait of Hormuz between 14 and 20 December 2026, the most in any week of the war, BBC Verify found. Experts say Iran wants to break the blockade, which has stopped its own oil exports. Yet oil kept moving. The US military was helping about 33 ships a day through the strait, and crude flows were at about 68% of their pre-war level.",
+          "Politics has shifted too. Republicans lost control of Congress in the November midterm elections, which Vice President JD Vance partly blamed on the war. On 10 December 2026 the US House backed a resolution to stop the fighting unless Congress approves it. On the same day Gadi Eisenkot replaced Benjamin Netanyahu as Israel's prime minister. After the 2 leaders met on 22 December, Trump said he was not planning any immediate military action. Iran says its 7 conditions for reopening the strait are not negotiable. They reportedly include an end to the blockade and the release of frozen money.",
+          "By the end of the month the mood had darkened again. On 30 December 2026 the New York Times and the Wall Street Journal reported that Trump was weighing a new round of major strikes, frustrated by stalled talks and by the attacks on ships. Both said he had not made a final decision.",
         ],
       },
       {
         heading: "The wider war: Lebanon, Yemen and Iraq",
         paragraphs: [
-          "The war also spread through Iran's allies. Israel fought Hezbollah in southern Lebanon from early March, before the 2 countries began their first direct talks in decades. Lebanon's government has told Hezbollah to give up its weapons, and the group's supporters have protested for weeks. On 26 December an Israeli strike near Beirut killed Bilal Abu Issa, Hezbollah's top military commander.",
-          "In Yemen, a 4-year informal ceasefire fell apart in July. The Iran-backed Houthis attacked Saudi airports, oil sites and tankers, and advanced along the Red Sea coast. This threatens the route that Saudi Arabia uses to export oil without passing Hormuz. The Academy lesson \"Yemen: How a Local War Shakes World Trade\" explains why.",
-          "In Iraq, militias backed by Iran have attacked US and Saudi targets. The government has promised to disarm them, and in late December it ordered 3 militia brigades to disband.",
+          "The war also spread through Iran's allies. Israel fought Hezbollah in southern Lebanon from early March 2026, before the 2 countries began their first direct talks in decades. Lebanon's government has told Hezbollah to give up its weapons, and the group's supporters have protested for weeks. On 26 December an Israeli strike near Beirut killed Bilal Abu Issa, Hezbollah's top military commander.",
+          "In Yemen, a 4-year informal ceasefire fell apart in July 2026. The Iran-backed Houthis attacked Saudi airports, oil sites and tankers, and advanced along the Red Sea coast. This threatens the route that Saudi Arabia uses to export oil without passing Hormuz. The Academy lesson \"Yemen: How a Local War Shakes World Trade\" explains why.",
+          "In Iraq, militias backed by Iran have attacked US and Saudi targets. The government has promised to disarm them, and in late December 2026 it ordered 3 militia brigades to disband.",
         ],
       },
       {
         heading: "Life inside Iran",
         paragraphs: [
-          "Ordinary Iranians are paying a high price. Official inflation reached 80.1% in December, the highest since the Second World War. Iran has the world's second-largest gas reserves, but it closed offices for a day in December to save fuel and slow a flu outbreak. Officials say attacks on gas facilities cut production by about 15%. Shortages existed before the war as well, after years of sanctions and low investment.",
+          "Ordinary Iranians are paying a high price. Official inflation reached 80.1% in December 2026, the highest since the Second World War. Iran has the world's second-largest gas reserves, but it closed offices for a day in December to save fuel and slow a flu outbreak. Officials say attacks on gas facilities cut production by about 15%. Shortages existed before the war as well, after years of sanctions and low investment.",
           "Rights groups say the state has become harsher. The US-based group Hrana has identified more than 7,000 people killed in the January crackdown, most of them protesters. The UN says at least 74 people were executed on national security grounds in the 9 months to December. Many activists say the war lets the authorities justify repression as defence against foreign enemies. Iran's embassy in London has said that its law bans torture.",
           "The nuclear question is still open. Before the June 2025 strikes Iran had about 441 kg of uranium enriched to 60%, close to weapons grade. UN inspectors have not been able to check where it is now, and their agency calls this a matter of \"serious proliferation concern\". Iran says its programme is peaceful.",
         ],
@@ -97,7 +98,7 @@ export const GUIDES: Guide[] = [
       {
         heading: "Why it matters far from the Gulf",
         paragraphs: [
-          "The clearest ripple is energy. In March an Iranian strike hit Qatar's giant Ras Laffan gas plant, one of the world's most important sources of liquefied natural gas. Qatar's exports were badly disrupted, and gas prices jumped around the world. Oil has been less extreme: Brent crude was about $87 a barrel on 21 December, close to its lowest since August but still above the $72 or so it cost before the war. In Britain, wholesale gas prices more than doubled; the energy regulator Ofgem announced on 25 November that the cap on household energy bills will rise 26% in January, mainly because of the conflict, the BBC reports.",
+          "The clearest ripple is energy. In March 2026 an Iranian strike hit Qatar's giant Ras Laffan gas plant, one of the world's most important sources of liquefied natural gas. Qatar's exports were badly disrupted, and gas prices jumped around the world. Oil has been less extreme: Brent crude was about $87 a barrel on 21 December, close to its lowest since August but still above the $72 or so it cost before the war. In Britain, wholesale gas prices more than doubled; the energy regulator Ofgem announced on 25 November that the cap on household energy bills will rise 26% in January, mainly because of the conflict, the BBC reports.",
           "Higher energy prices feed into inflation, which affects interest rates, food prices and politics in countries that are nowhere near the fighting. That is why analysts say the path of energy prices depends heavily on whether the war escalates or eases.",
           "There is also a bigger strategic question. Iran's leadership has been gutted and its economy squeezed, but it has shown it can impose huge costs through the strait and through its allies. Whether a weakened Iran ends up more willing to make a deal, or more determined to rebuild its nuclear programme as insurance, is one of the most important open questions in world politics.",
         ],
@@ -122,6 +123,7 @@ export const GUIDES: Guide[] = [
       { term: "Axis of resistance", meaning: "Iran's name for its network of allied armed groups across the Middle East." },
     ],
     watch: [
+      "Whether Trump orders the new strikes that he was weighing at the end of December 2026.",
       "What the new US Congress, controlled by Democrats from 3 January 2027, does to limit the war.",
       "Whether negotiations restart, and who mediates them.",
       "Whether Iranian attacks on Gulf states and on shipping continue, or ease.",
@@ -131,6 +133,7 @@ export const GUIDES: Guide[] = [
       "Signs of who really holds power in Tehran.",
     ],
     sources: [
+      { publication: "The New York Times", headline: "Trump weighing new round of major strikes against Iran", url: "https://www.nytimes.com/2026/12/30/us/politics/trump-iran-strikes.html" },
       { publication: "NPR", headline: "The U.S. and Iran blow past red lines as they lurch back toward all-out war", url: "https://www.npr.org/2026/07/18/nx-s1-5898916/us-iran-escalate-strikes" },
       { publication: "BBC News", headline: "Strait of Hormuz ship attacks reach new weekly record", url: "https://www.bbc.co.uk/news/articles/cmn002vzxyg9o" },
       { publication: "BBC News", headline: "No immediate plan for further military action in Iran, says Trump after Eisenkot meeting", url: "https://www.bbc.co.uk/news/articles/cj3vvk1e9wd4o" },
@@ -152,7 +155,7 @@ export const GUIDES: Guide[] = [
     id: "russia-s-war-in-ukraine",
     title: "Russia's war in Ukraine",
     dek: "Why Russia invaded, how the war turned into a grinding fight over land, power plants and long-range strikes, and what is blocking a peace deal.",
-    asOf: "2026-12-26",
+    asOf: "2026-12-31",
     minutes: 13,
     chapters: [
       {
@@ -180,7 +183,7 @@ export const GUIDES: Guide[] = [
         heading: "The energy war",
         paragraphs: [
           "Every winter Russia targets Ukraine's power stations, substations and heating systems with missiles and drones, trying to leave civilians without light, heat or water and to wear down the will to fight. Because pumps need electricity, a strike on the grid often cuts off water too. In mid-November 2026 Russia also hit Kyiv with ballistic missiles that disabled 2 of the 9 bridges over the Dnipro river. On 23 December strikes left 360,000 families in Kyiv without power.",
-          "Ukraine has hit back with its own long-range campaign. In November it destroyed a road section and 1 of the 2 arches of the Kerch bridge, which links Russia to occupied Crimea, and more strikes on 19 and 20 December stopped trains for a time. Also, as the New York Times reports, it is widening strikes on Russian oil refineries, fuel depots, weapons plants and ships to cut off the fuel, weapons and money Russia uses to wage the war. In late November a Ukrainian drone strike on Russian ships off Libya drew threats from Libya's eastern forces and a rebuke from Italy's prime minister, Giorgia Meloni, a sign of how far the war now reaches.",
+          "Ukraine has hit back with its own long-range campaign. In November 2026 it destroyed a road section and 1 of the 2 arches of the Kerch bridge, which links Russia to occupied Crimea, and more strikes on 19 and 20 December stopped trains for a time. Also, as the New York Times reports, it is widening strikes on Russian oil refineries, fuel depots, weapons plants and ships to cut off the fuel, weapons and money Russia uses to wage the war. In late November a Ukrainian drone strike on Russian ships off Libya drew threats from Libya's eastern forces and a rebuke from Italy's prime minister, Giorgia Meloni, a sign of how far the war now reaches.",
         ],
       },
       {
@@ -188,8 +191,9 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "Since returning to office in January 2025 President Trump has pushed to end the war. In November 2025 the US put forward a 28-point peace plan, later cut to about 20 points, along with separate documents on security guarantees and rebuilding Ukraine. In 2026 US envoys, including Steve Witkoff and Jared Kushner, have hosted talks between Ukrainian and Russian officials, several of them in Abu Dhabi. The most tangible results so far have been prisoner exchanges.",
           "The core disputes are simple to state and very hard to solve. Territory: Russia demands all of the Donbas, including parts Ukraine still holds, as a condition for peace, and Ukraine refuses to give up land it has defended. Security: Ukraine wants firm guarantees, ideally from the US and Europe, that Russia will not attack again after a ceasefire; Russia rejects Western troops in Ukraine and Ukraine joining NATO. Sequence: Ukraine and Europe want a ceasefire first, Russia wants a full settlement on its terms first.",
-          "The Abu Dhabi round in November made no clear progress, but the 2 sides did agree on the largest prisoner exchange of the war. On 15 and 16 December they swapped 2,004 prisoners in Belarus, out of a planned 3,404. At the G20 summit in Miami that week, European leaders blamed Putin for the war going on, while President Trump said that Zelensky had to work on a deal as well.",
-          "The US also brokered 3 truces of 48 hours each, for Christmas, New Year and Orthodox Christmas on 7 January. The first began on the evening of 23 December. Both leaders said it largely held, though each army accused the other of thousands of violations. Ukraine and its European allies asked for 1 continuous truce, and Russia refused. A little over an hour after it ended, Russian missiles hit Kyiv, killing 1 person and leaving the east bank of the city without water.",
+          "The Abu Dhabi round in November 2026 made no clear progress, but the 2 sides did agree on the largest prisoner exchange of the war. On 15 and 16 December they swapped 2,004 prisoners in Belarus, out of a planned 3,404. At the G20 summit in Miami that week, European leaders blamed Putin for the war going on, while President Trump said that Zelensky had to work on a deal as well.",
+          "The US also brokered 3 truces of 48 hours each, for Christmas, New Year and Orthodox Christmas on 7 January 2027. The first began on the evening of 23 December. Both leaders said it largely held, though each army accused the other of thousands of violations. Ukraine and its European allies asked for 1 continuous truce, and Russia refused. A little over an hour after it ended, Russian missiles hit Kyiv, killing 1 person and leaving the east bank of the city without water.",
+          "The second truce began late on 30 December 2026, hours after more deadly attacks. Russian officials said a Ukrainian drone strike killed 18 people in the town of Lgov, and a Russian attack killed 1 person in Kyiv. The first night was calm. On the same day the 2 sides swapped 700 prisoners, half of the last 1,400 in the big exchange, and the rest were due to follow on 31 December. Putin and Trump also discussed a new round of talks in Abu Dhabi in January 2027. Zelensky said Putin did not want peace, only to \"inflict pain on Ukraine\".",
         ],
       },
       {
@@ -220,12 +224,14 @@ export const GUIDES: Guide[] = [
       { term: "Security guarantees", meaning: "Commitments by other countries to help defend Ukraine if Russia attacks again after a ceasefire." },
     ],
     watch: [
-      "Whether the New Year and Orthodox Christmas truces hold, and whether they lead to a longer one.",
+      "Whether the Orthodox Christmas truce in January 2027 holds, and whether the truces lead to a longer one.",
+      "Whether talks restart in Abu Dhabi in January 2027.",
       "How Ukraine's power grid and water supply hold up through the winter.",
       "Whether all 27 EU countries can agree on the extra €45 billion loan for Ukraine.",
       "Ukraine's long-range strikes on Russian oil and the Kerch bridge, and how Russia responds.",
     ],
     sources: [
+      { publication: "BBC News", headline: "New year ceasefire between Russia and Ukraine appears to be holding", url: "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo" },
       { publication: "BBC News", headline: "Russia strikes leave much of Kyiv without water after Christmas truce ends, says mayor", url: "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo" },
       { publication: "BBC News", headline: "Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches", url: "https://www.bbc.co.uk/news/articles/cqgkk722013zo" },
       { publication: "BBC News", headline: "Ukraine says strikes on Putin's Crimean Bridge halted rail traffic", url: "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo" },
@@ -243,7 +249,7 @@ export const GUIDES: Guide[] = [
     id: "trump-s-new-tariffs-over-excess-capacity",
     title: "Trump's tariffs and the fight over world trade",
     dek: "What tariffs are, why the Supreme Court struck down Trump's first wave, and why the new 'excess capacity' tariffs target China, Europe and 12 other economies.",
-    asOf: "2026-12-24",
+    asOf: "2026-12-31",
     minutes: 12,
     chapters: [
       {
@@ -273,7 +279,7 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "The November proposal uses Section 301 of the Trade Act of 1974, which lets the US Trade Representative act against foreign practices that are 'unreasonable or discriminatory' and burden US commerce. Trump used the same law against China in 2018.",
           "The White House argues that these 14 economies use subsidies, cheap state loans, low wages and other policies that lead them to overproduce goods such as steel, cars, chips, solar panels and batteries, then sell the surplus abroad at prices American factories cannot match. China is the main target, which is why its proposed rate is highest.",
-          "Because Section 301 requires an investigation and public consultation, the tariffs are not expected to take effect until next year, and they could face legal challenges.",
+          "Because Section 301 requires an investigation and public consultation, the tariffs are not expected to take effect until 2027, and they could face legal challenges.",
         ],
       },
       {
@@ -281,6 +287,14 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "Trading partners responded in different ways. China warned it could retaliate, which put pressure on the US-China trade truce reached in 2025, the Wall Street Journal reported. On 23 December the 2 countries extended that truce by 6 months, to 10 July 2027. Japan and Singapore sought lower rates; others reacted with anger, the BBC and Bloomberg report.",
           "In Washington, Democrats in Congress oppose the plan. Senator Tim Kaine told NPR he is backing bills to limit the president's tariff powers, arguing tariffs raise prices for American families.",
+        ],
+      },
+      {
+        heading: "New barriers at the end of 2026",
+        paragraphs: [
+          "On 30 December 2026 Trump signed 2 more trade measures. The first is a 15% tariff on refined copper from 1 January 2027, which is set to double to 30% a year later. It rests on national security grounds. Copper carries electricity in power grids, cars and data centres, and the main copper price in Shanghai rose by nearly 9% the next morning.",
+          "The second is a law, passed with votes from both parties, that bans the sale of Chinese cars and related technology in the US until at least 2042. High tariffs had already kept almost all of them out. China's Foreign Ministry said it \"firmly opposes\" these \"protectionist measures\" and would protect its interests, but on 31 December it had announced no penalty.",
+          "Trade benefits can also be taken away. From 1 January 2027 South Africa and Rwanda lose duty-free access under the African Growth and Opportunity Act (AGOA), a US programme for African exporters. South Africa sold about $1.7 billion of goods under it in 2025.",
         ],
       },
       {
@@ -308,6 +322,7 @@ export const GUIDES: Guide[] = [
     watch: [
       "The public consultation and any legal challenges to the new tariffs.",
       "Whether China retaliates, and what happens when the truce ends on 10 July 2027.",
+      "Which copper products the US adds to the new tariff in early 2027.",
       "Deals that lower rates for individual countries.",
       "Bills in Congress to limit the president's tariff powers.",
     ],
@@ -317,6 +332,8 @@ export const GUIDES: Guide[] = [
       { publication: "NPR", headline: "Trump administration proposes new tariffs on major trading partners", url: "https://www.npr.org/2026/11/26/nx-s1-6054103/trump-administration-proposes-new-tariffs-on-goods-from-major-u-s-trading-partners" },
       { publication: "The Wall Street Journal", headline: "U.S. set to raise tariffs on China, EU and others", url: "https://www.wsj.com/economy/trade/u-s-set-to-raise-tariffs-on-china-eu-and-others-e991efdb" },
       { publication: "The Wall Street Journal", headline: "New tariffs on China could undermine trade truce", url: "https://www.wsj.com/world/new-tariffs-on-china-could-undermine-trade-truce-with-u-s-bf43adcf" },
+      { publication: "BBC News", headline: "Trump signs legislation to ban Chinese cars from US market", url: "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o" },
+      { publication: "BBC News", headline: "Trump to remove Rwanda and South Africa from US trade deal", url: "https://www.bbc.co.uk/news/articles/c9j346xg0mkvo" },
       { publication: "BBC News", headline: "US and China agree to extend trade truce by six months", url: "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o" },
       { publication: "NPR", headline: "Sen. Tim Kaine shares why he opposes Trump's proposed tariffs", url: "https://www.npr.org/2026/11/26/nx-s1-6053944/sen-tim-kaine-d-va-shares-why-he-opposes-trumps-proposed-tariffs" },
       { publication: "Bloomberg", headline: "Trading partners respond to Trump tariff plans", url: "https://www.bloomberg.com/news/newsletters/2026-11-26/trading-partners-respond-to-trump-tariff-plans" },
@@ -353,23 +370,23 @@ export const GUIDES: Guide[] = [
       {
         heading: "November 2026: closing the loopholes",
         paragraphs: [
-          "In mid-November the US Commerce Department issued a new rule aimed at both loopholes. Exporters now need a licence to send advanced AI chips to Indonesia, Malaysia, Singapore, Thailand and Brazil, which the US says carry an 'unacceptable risk of diversion'. Large data-centre operators anywhere also need a licence to give companies headquartered in China access to those chips. Nvidia paused shipments to partners in the 4 Southeast Asian countries, the New York Times reports.",
+          "In mid-November 2026 the US Commerce Department issued a new rule aimed at both loopholes. Exporters now need a licence to send advanced AI chips to Indonesia, Malaysia, Singapore, Thailand and Brazil, which the US says carry an 'unacceptable risk of diversion'. Large data-centre operators anywhere also need a licence to give companies headquartered in China access to those chips. Nvidia paused shipments to partners in the 4 Southeast Asian countries, the New York Times reports.",
           "The rule came alongside a criminal investigation, led by the Justice Department, into a Singapore-based data-centre company, Megaspeed, accused of funnelling Nvidia chips to China; Megaspeed denies it. Bloomberg found Nvidia's top Blackwell chips, which are banned for sale to China, installed at a Shanghai data centre linked to a former Megaspeed executive, Alice Huang.",
         ],
       },
       {
         heading: "The Nvidia scandal",
         paragraphs: [
-          "The investigation reached the top of Nvidia. Jensen Huang, the co-founder who led Nvidia for more than 30 years, resigned as chief executive in mid-November amid a board investigation into allegations involving Alice Huang (no relation), whom unnamed US officials described in media reports as linked to Chinese intelligence. China called the spying claims groundless. Nvidia's shares fell sharply.",
-          "Then President Trump intervened, pressing Nvidia's board to bring Jensen Huang back despite the security concerns. The board reinstated him on 23 November, less than 2 weeks after he left. In December he told Congress he believes computers with Nvidia chips are being smuggled into China, but not by Nvidia or its direct customers. Huang has long criticised US limits on chip sales to China, arguing they help China build a rival chip industry. The episode shows how tightly business, national security and politics are now wound together in the chip industry.",
+          "The investigation reached the top of Nvidia. Jensen Huang, the co-founder who led Nvidia for more than 30 years, resigned as chief executive in mid-November 2026 amid a board investigation into allegations involving Alice Huang (no relation), whom unnamed US officials described in media reports as linked to Chinese intelligence. China called the spying claims groundless. Nvidia's shares fell sharply.",
+          "Then President Trump intervened, pressing Nvidia's board to bring Jensen Huang back despite the security concerns. The board reinstated him on 23 November 2026, less than 2 weeks after he left. In December he told Congress he believes computers with Nvidia chips are being smuggled into China, but not by Nvidia or its direct customers. Huang has long criticised US limits on chip sales to China, arguing they help China build a rival chip industry. The episode shows how tightly business, national security and politics are now wound together in the chip industry.",
         ],
       },
       {
         heading: "December 2026: Congress steps in",
         paragraphs: [
-          "On 8 December US prosecutors made public charges against 3 men accused of diverting servers with Nvidia chips to China, worth more than $2.5 billion in total. Prosecutors say the buyer behind the deals was Megaspeed, and that 'dummy' servers were used to fool inspectors. Megaspeed says the man accused of acting for it was never authorised to do so. On 28 December Singapore became the first country to charge the company itself: 2 charges linked to 576 servers with Nvidia chips, worth about $162 million.",
-          "Congress then acted almost without dissent. The Senate passed a package of tougher controls unanimously, and the House followed on 21 December by 331 votes to 0. It would make companies track their chips, raise penalties, and press allies to limit sales of chipmaking machines to China. That last part hits ASML of the Netherlands, and the EU has objected strongly.",
-          "President Trump first said he would sign it. On 27 December he reversed course, calling the bill 'hostile and insulting' to China, but said he would let it become law without his signature. The Associated Press reported that this happens on 1 January 2027. China called the rules 'egregious' and promised countermeasures. 2 days after the vote, the US and China still extended their trade truce to 10 July 2027, which keeps tariffs lower and Chinese rare earths flowing. Both sides now have something the other needs: chips on one side, rare earths on the other.",
+          "On 8 December 2026 US prosecutors made public charges against 3 men accused of diverting servers with Nvidia chips to China, worth more than $2.5 billion in total. Prosecutors say the buyer behind the deals was Megaspeed, and that 'dummy' servers were used to fool inspectors. Megaspeed says the man accused of acting for it was never authorised to do so. On 28 December Singapore became the first country to charge the company itself: 2 charges linked to 576 servers with Nvidia chips, worth about $162 million.",
+          "Congress then acted almost without dissent. The Senate passed a package of tougher controls unanimously, and the House followed on 21 December 2026 by 331 votes to 0. It would make companies track their chips, raise penalties, and press allies to limit sales of chipmaking machines to China. That last part hits ASML of the Netherlands, and the EU has objected strongly.",
+          "President Trump first said he would sign it. On 27 December 2026 he reversed course, calling the bill 'hostile and insulting' to China, but said he would let it become law without his signature. The Associated Press reported that this happens on 1 January 2027. China called the rules 'egregious' and promised countermeasures. 2 days after the vote, the US and China still extended their trade truce to 10 July 2027, which keeps tariffs lower and Chinese rare earths flowing. Both sides now have something the other needs: chips on one side, rare earths on the other.",
         ],
       },
       {
@@ -447,8 +464,8 @@ export const GUIDES: Guide[] = [
       {
         heading: "Life in Gaza now",
         paragraphs: [
-          "About 65% of Gaza's people live in tents or makeshift shelters, the UN says. Winter storms in November and again in early December flooded dozens of camps. In the December storm, local authorities said more than 4,900 families lost their shelters and a 5-year-old boy drowned in a rain-filled pond near Khan Younis.",
-          "How much help gets in is one of the sharpest disputes. Israel controls Gaza's crossings. Its military aid agency, Cogat, says it has let in more than 103,000 tents and is blocking only items that could be used for military purposes. UN agencies say Israeli restrictions, including on 'dual use' goods such as engine oil for generators and water plants, and funding shortfalls are holding aid back. In November even the Board of Peace called Israel's response to the floods 'insufficient', while also saying Hamas's refusal to disarm made things worse.",
+          "About 65% of Gaza's people live in tents or makeshift shelters, the UN says. Winter storms in November 2026 and again in early December flooded dozens of camps. In the December storm, local authorities said more than 4,900 families lost their shelters and a 5-year-old boy drowned in a rain-filled pond near Khan Younis.",
+          "How much help gets in is one of the sharpest disputes. Israel controls Gaza's crossings. Its military aid agency, Cogat, says it has let in more than 103,000 tents and is blocking only items that could be used for military purposes. UN agencies say Israeli restrictions, including on 'dual use' goods such as engine oil for generators and water plants, and funding shortfalls are holding aid back. In November 2026 even the Board of Peace called Israel's response to the floods 'insufficient', while also saying Hamas's refusal to disarm made things worse.",
           "Unrwa, the UN agency for Palestinian refugees and the main humanitarian body for Palestinians, is caught in the middle. Israel banned its work inside Israel and occupied East Jerusalem and accuses it of being infiltrated by Hamas; Unrwa denies this and says it vets its staff closely. A UN investigation found evidence of possible involvement in the 7 October attack for 9 staff members, whose contracts were ended.",
         ],
       },
@@ -456,7 +473,7 @@ export const GUIDES: Guide[] = [
         heading: "Israel's politics and Gaza's future",
         paragraphs: [
           "Israel held a general election in October 2026 that left no side with a majority. After 6 weeks of talks, former army chief Gadi Eisenkot won a Knesset confidence vote by 58 votes to 50 on 10 December 2026 and replaced Benjamin Netanyahu as prime minister. His coalition mixes secular and ultra-Orthodox, left, centrist and right-wing parties. It is a minority government: it survives because Arab-led parties, which won a record 19 seats, back it from outside the cabinet. Netanyahu, whose Likud is still the largest party, has vowed to bring it down. His supporters have rallied for several weekends; on 26 December medics treated 123 people, including 37 officers, after clashes with police in Tel Aviv.",
-          "The new government has promised a change of approach more than a reversal. Eisenkot backs the US-led 20-point peace plan and still vows to dismantle Hamas, and Israeli strikes in Gaza have continued: Palestinian health officials counted at least 57 deaths between his first day and 27 December, while Israel says it killed at least 24 militants in that time. But his coalition has dropped the previous government's talk of annexing the West Bank, promised to crack down on violent settlers, and on 14 December approved a state commission of inquiry into the 7 October attack and the war, something Netanyahu had long resisted. New foreign minister Yair Lapid called the suffering of Gaza's civilians a 'human tragedy', while saying a Palestinian state would not be set up in the coming years.",
+          "The new government has promised a change of approach more than a reversal. Eisenkot backs the US-led 20-point peace plan and still vows to dismantle Hamas, and Israeli strikes in Gaza have continued: Palestinian health officials counted at least 57 deaths between his first day and 27 December 2026, while Israel says it killed at least 24 militants in that time. But his coalition has dropped the previous government's talk of annexing the West Bank, promised to crack down on violent settlers, and on 14 December approved a state commission of inquiry into the 7 October attack and the war, something Netanyahu had long resisted. New foreign minister Yair Lapid called the suffering of Gaza's civilians a 'human tragedy', while saying a Palestinian state would not be set up in the coming years.",
         ],
       },
     ],
@@ -520,7 +537,7 @@ export const GUIDES: Guide[] = [
         paragraphs: [
           "As COP31 opened on 9 November 2026, the US research group Berkeley Earth said it was 95% confident that 2026 would beat the record set in 2024. The UN's World Meteorological Organization (WMO), more cautious, said 2026 would be among the 4 warmest years on record. The EU's Copernicus climate service confirmed that October 2026 was the hottest October on record, and in December that November was the first month ever in which global temperatures averaged more than 2C above pre-industrial levels.",
           "The Met Office forecasts that 2027 will average about 1.7C above pre-industrial levels, somewhere between 1.58C and 1.82C. That would be 0.15C above the 2024 record. It may sound small, but for the whole planet over a whole year it is a huge jump: annual records usually rise by about a tenth of that. The scientist who leads the forecast said some colleagues were 'truly shocked'.",
-          "The heat is already costing lives. BBC News reported wildfires across Europe, a collapse of rock and glacier ice in Nepal in August that set off floods killing more than 5,000 people, and an estimated 5,258 deaths linked to hot weather in England in summer 2026, by far the highest since monitoring began in 2016.",
+          "The heat is already costing lives. BBC News reported wildfires across Europe, a collapse of rock and glacier ice in Nepal in August 2026 that set off floods killing more than 5,000 people, and an estimated 5,258 deaths linked to hot weather in England in summer 2026, by far the highest since monitoring began in 2016.",
         ],
       },
       {

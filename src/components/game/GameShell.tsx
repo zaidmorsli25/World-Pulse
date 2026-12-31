@@ -229,12 +229,12 @@ export function GameShell() {
 
       {/* ---------------- HUD ---------------- */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-2 p-2 sm:p-3">
-        <button onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu} className="hud-pill pointer-events-auto !gap-3 !py-1.5 !pl-1.5 !pr-4 text-left transition hover:brightness-110" aria-label={`${player.username}, ${info.rank.name}, level ${info.level}. Open account menu`}>
+        <button onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu} className="hud-pill pointer-events-auto min-w-0 !gap-2 !py-1.5 !pl-1.5 !pr-3 sm:!gap-3 sm:!pr-4 text-left transition hover:brightness-110" aria-label={`${player.username}, ${info.rank.name}, level ${info.level}. Open account menu`}>
           <AvatarFigure avatar={player.avatar} equipped={player.equipped} size={46} />
           <span className="min-w-0">
             <span className="block max-w-[9rem] truncate font-display text-sm font-semibold leading-tight sm:text-base">{player.username}</span>
             <span className="flex items-center gap-1 text-[11px] font-semibold text-gold-300 sm:text-xs">
-              <RankBadge index={info.rankIndex} size={15} /> {info.rank.name} · Lv {info.level}
+              <RankBadge index={info.rankIndex} size={15} className="shrink-0" /> <span className="truncate">{info.rank.name}</span> <span className="shrink-0">· Lv {info.level}</span>
             </span>
             <span className="mt-1 block">
               <XPBar xp={player.xp} compact />
@@ -242,7 +242,7 @@ export function GameShell() {
           </span>
         </button>
 
-        <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-2">
+        <div className="pointer-events-auto flex shrink-0 items-center justify-end gap-1.5 sm:gap-2">
           <span className={`hud-pill hidden !py-1 text-xs font-semibold min-[1720px]:flex ${news?.mode === "demo" ? "!bg-[#5a3d06]/85" : ""}`} title={news?.updatedAt ? `Last news update: ${new Date(news.updatedAt).toLocaleString()}` : undefined}>
             <span className={`h-2 w-2 rounded-full ${news?.mode === "live" ? "bg-land-400" : "bg-gold-400"}`} />
             {news?.mode === "live" ? "Live news" : "Demo scenarios"} · updated {timeAgo(news?.updatedAt ?? null)}

@@ -1,5 +1,6 @@
 "use client";
 import { verifiedRangeLabel } from "@/data/figures";
+import { reminderFile } from "@/lib/client/reminder";
 import { AMBIENCES, MUSIC_TRACKS, sound } from "@/lib/client/sound";
 import { useState } from "react";
 import { DESKS } from "@/lib/game/desks";
@@ -10,7 +11,7 @@ import { fmtDay, SectionPanel, timeAgo } from "../ui/bits";
 function Toggle({ label, hint, on, onChange }: { label: string; hint?: string; on: boolean; onChange: (v: boolean) => void }) {
   return (
     <label className="flex cursor-pointer items-center justify-between gap-4 py-2.5">
-      <span>
+      <span className="min-w-0">
         <span className="block font-semibold text-navy-900">{label}</span>
         {hint && <span className="block text-xs text-navy-700/70">{hint}</span>}
       </span>
@@ -24,30 +25,20 @@ function Toggle({ label, hint, on, onChange }: { label: string; hint?: string; o
 
 function Slider({ label, value, onChange, disabled }: { label: string; value: number; onChange: (v: number) => void; disabled?: boolean }) {
   return (
-    <label className={`flex items-center gap-4 py-2 ${disabled ? "opacity-50" : ""}`}>
-      <span className="w-28 shrink-0 text-sm font-semibold text-navy-800">{label}</span>
-      <input type="range" min={0} max={1} step={0.05} value={value} disabled={disabled} onChange={(e) => onChange(Number(e.target.value))} className="flex-1 accent-ocean-500" />
-      <span className="w-10 text-right text-xs tabular-nums text-navy-700">{Math.round(value * 100)}%</span>
+    <label className={`flex items-center gap-3 py-2 ${disabled ? "opacity-50" : ""}`}>
+      <span className="w-24 shrink-0 sm:w-28 text-sm font-semibold text-navy-800">{label}</span>
+      <input type="range" min={0} max={1} step={0.05} value={value} disabled={disabled} onChange={(e) => onChange(Number(e.target.value))} className="min-w-0 flex-1 accent-ocean-500" />
+      <span className="w-10 shrink-0 text-right text-xs tabular-nums text-navy-700">{Math.round(value * 100)}%</span>
     </label>
   );
 }
 
 const Card = ({ title, children }: { title: string; children: React.ReactNode }) => (
-  <section className="rounded-3xl bg-white p-5 ring-1 ring-parchment-200">
+  <section className="min-w-0 rounded-3xl bg-white p-4 ring-1 sm:p-5 ring-parchment-200">
     <h2 className="mb-1 font-display text-lg font-bold text-navy-900">{title}</h2>
     <div className="divide-y divide-parchment-200">{children}</div>
   </section>
 );
-
-/** A daily repeating calendar event that links back to the game: a reminder that needs no notification permission. */
-function reminderFile(time: string, origin: string): string {
-  const [h, m] = time.split(":").map(Number);
-  const d = new Date();
-  const pad = (n: number) => String(n).padStart(2, "0");
-  const start = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(h)}${pad(m)}00`;
-  const end = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(h + (m >= 50 ? 1 : 0))}${pad((m + 10) % 60)}00`;
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//WorldPulse//Daily reminder//EN", "BEGIN:VEVENT", `UID:worldpulse-daily-${Date.now()}@worldpulse`, `DTSTAMP:${start}`, `DTSTART:${start}`, `DTEND:${end}`, "RRULE:FREQ=DAILY", "SUMMARY:WorldPulse: today's mission", `DESCRIPTION:A few minutes to understand today's news. ${origin}`, `URL:${origin}`, "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:WorldPulse: today's mission", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
-}
 
 function download(name: string, text: string, type: string) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -94,7 +85,7 @@ export function SettingsSection() {
 
   return (
     <SectionPanel title="Settings" subtitle="Sound, display and map preferences are saved on this device. Your learning choices follow your account.">
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-2">
         <Card title="Sound">
           <Toggle
             label="Sound effects"

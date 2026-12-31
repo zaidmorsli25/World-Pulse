@@ -163,21 +163,21 @@ export function HeadquartersSection() {
         </button>
       }
     >
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <div className="relative rounded-3xl bg-gradient-to-b from-[#bfe0f5] via-[#e6f2f8] to-parchment-100 p-2">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <div className="relative min-w-0 rounded-3xl bg-gradient-to-b from-[#bfe0f5] via-[#e6f2f8] to-parchment-100 p-2">
           <div className="mx-auto aspect-[5/6] w-full max-w-[22rem] sm:max-w-[34rem]">
             <Building floors={floors} hover={hover} onHover={setHover} onPick={(r) => (state(r).locked ? setHover(r) : enter(r))} books={books} />
           </div>
           <p className="pb-1 text-center text-xs font-semibold text-navy-700/70">Tap a floor to go inside</p>
         </div>
-        <ul className="grid content-start gap-2.5">
+        <ul className="grid grid-cols-[minmax(0,1fr)] content-start gap-2.5">
           {[...FLOOR_ORDER].reverse().map((r) => {
             const { item, locked, rankLocked } = state(r);
             const short = !!item && player.coins < item.price;
             return (
               <li key={r}>
                 <motion.div layout onPointerEnter={() => setHover(r)} onPointerLeave={() => setHover(null)} className={`flex items-center gap-3 rounded-2xl border-2 bg-white p-2.5 transition ${hover === r ? "border-gold-400 shadow-pop" : "border-parchment-200"}`}>
-                  <div className={`h-14 w-16 shrink-0 ${locked ? "opacity-60 grayscale" : ""}`}>
+                  <div className={`h-14 w-16 shrink-0 max-[340px]:hidden ${locked ? "opacity-60 grayscale" : ""}`}>
                     <RoomDiorama room={r} books={books} className="h-full w-full" />
                   </div>
                   <div className="min-w-0 flex-1">

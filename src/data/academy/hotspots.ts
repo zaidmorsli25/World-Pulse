@@ -45,7 +45,7 @@ export const HOTSPOTS: Course = {
           heading: "2026: the standoff becomes open war",
           paras: [
             "On 28 February 2026 the US and Israel launched large air strikes on Iran. Supreme Leader Ali Khamenei was killed in the opening strikes, and his son Mojtaba Khamenei was named the new Supreme Leader on 8 March. Iran fired missiles and drones at Israel and at Gulf Arab states that host US troops.",
-            "Iran's strongest weapon turned out to be geography. It asserted control over the Strait of Hormuz, the only sea route out of the Persian Gulf, and made shipping there dangerous. A ceasefire in April and an interim deal in June both broke down, and by late 2026 the US was enforcing a naval blockade of Iranian ports while talks stalled.",
+            "Iran's strongest weapon turned out to be geography. It asserted control over the Strait of Hormuz, the only sea route out of the Persian Gulf, and made shipping there dangerous. A ceasefire in April 2026 and an interim deal in June both broke down, and by late 2026 the US was enforcing a naval blockade of Iranian ports while talks stalled.",
             "The war spread through Iran's allies: Israel fought Hezbollah in southern Lebanon, and Yemen's Houthis went back to war with Saudi Arabia, which has its own lesson in this course. Read the Reading Room guide \"The US-Israel war with Iran\" for the full story.",
           ],
         },
@@ -383,7 +383,7 @@ export const HOTSPOTS: Course = {
     },
     {
       id: "hs-cuba",
-      timely: "2026-12-30",
+      timely: "2026-12-31",
       title: "Cuba: How Far Can Pressure Go?",
       minutes: 10,
       hook: "Cuba lies 90 miles (145 km) from Florida and has been at odds with Washington since 1959. In 2026 the US cut off most of its oil, charged a former president with murder and, on 28 December, bombed a shipyard in Havana. What is the goal, and can force or pressure reach it?",
@@ -399,25 +399,25 @@ export const HOTSPOTS: Course = {
           heading: "2026: maximum pressure",
           paras: [
             "Cuba burns imported oil to make much of its electricity. Venezuela sent about 35,000 barrels a day, roughly half of what the island needed. That ended in January 2026, when US forces seized Venezuela's leader Nicolás Maduro. President Trump then threatened tariffs on any country that sent Cuba oil, and the US seized a number of shipments.",
-            "The results were severe. Blackouts have lasted whole days, and by September the grid had failed partly or completely at least 6 times in the year. Hospitals, schools and tourism suffered, and food and medicine ran short. A Russian tanker was allowed through in March with about 730,000 barrels, which experts said would last only weeks.",
-            "The US also added sanctions on officials and state companies. In May it charged Raúl Castro, then 94, with murder over the shooting down of 2 civilian planes in 1996, which killed 4 people. Cuba called the case a political manoeuvre with no legal basis.",
+            "The results were severe. Blackouts have lasted whole days, and by September 2026 the grid had failed partly or completely at least 6 times in the year. Hospitals, schools and tourism suffered, and food and medicine ran short. A Russian tanker was allowed through in March with about 730,000 barrels, which experts said would last only weeks.",
+            "The US also added sanctions on officials and state companies. In May 2026 it charged Raúl Castro, then 94, with murder over the shooting down of 2 civilian planes in 1996, which killed 4 people. Cuba called the case a political manoeuvre with no legal basis.",
           ],
         },
         {
           heading: "What each side says",
           paras: [
             "The Trump administration calls Cuba a national security threat with ties to Russia, China and Iran, and blames the energy crisis on bad management by a corrupt elite. Secretary of State Marco Rubio, whose parents came from Cuba, says the system has failed and must change.",
-            "President Miguel Díaz-Canel says the US is trying to suffocate the economy, and his foreign minister calls the measures \"collective punishment\". Cuba has also offered talks and announced 176 economic reforms, such as looser limits on private firms. In December it announced pardons for 709 prisoners, a step Pope Leo welcomed, though opposition media could confirm only a handful of releases at first.",
+            "President Miguel Díaz-Canel says the US is trying to suffocate the economy, and his foreign minister calls the measures \"collective punishment\". Cuba has also offered talks and announced 176 economic reforms, such as looser limits on private firms. In December 2026 it announced pardons for 709 prisoners, a step Pope Leo welcomed, though opposition media could confirm only a handful of releases at first.",
           ],
         },
         {
           heading: "28 December: from pressure to force",
           paras: [
-            "At 2 a.m. Florida time on 28 December, US F-35 jets struck a naval shipyard in the port of Havana. It was the first US attack on Cuba since the Bay of Pigs in 1961. Trump said the site was used to build and test attack drones that could threaten the United States, and that it had been destroyed.",
+            "At 2 a.m. Florida time on 28 December 2026, US F-35 jets struck a naval shipyard in the port of Havana. It was the first US attack on Cuba since the Bay of Pigs in 1961. Trump said the site was used to build and test attack drones that could threaten the United States, and that it had been destroyed.",
             "Those are the attacker's claims. The first pictures from Havana showed smoke over a warehouse on a navy base, which supports the claim that it was hit. They do not show what was stored inside. Weapons experts doubt that Cuba's drones could seriously threaten the US mainland, and senior Democrats who were briefed said they saw no evidence of an immediate threat. Cuba says 1 person was injured and denies that it had any weapons aimed at the US.",
             "Cuba answered with diplomacy, not force. It cut diplomatic relations with Washington, ordered US diplomats to leave and asked for an emergency meeting of the UN Security Council, where the US can veto any decision. Díaz-Canel said Cuba would do everything possible to avoid an escalation. Trump said he wanted a \"free Cuba\", offered talks for a \"short period\" and warned: \"We're not finished.\"",
-            "Other governments split. France and the UN's leader said the strike broke international law, the UK said it could not support it, and Brazil, Canada and Mexico together called for restraint. Colombia and Argentina praised it. The Security Council met on 29 December. Russia and China condemned the strike, and US ambassador Mike Waltz defended it without new evidence. The lesson \"When Is It Legal to Use Force?\" covers that debate.",
-            "Contacts may continue in private. On 29 December Trump said Rubio was holding \"extremely good talks\" with people in Cuba every day, and warned that US patience has limits. The BBC's report includes no confirmation from Cuba.",
+            "Other governments split. France and the UN's leader said the strike broke international law, the UK said it could not support it, and Brazil, Canada and Mexico together called for restraint. Colombia and Argentina praised it. The Security Council met on 29 December 2026. Russia and China condemned the strike, and US ambassador Mike Waltz defended it without new evidence. The lesson \"When Is It Legal to Use Force?\" covers that debate.",
+            "Contacts may continue in private. On 29 December 2026 Trump said Rubio was holding \"extremely good talks\" with people in Cuba every day, and warned that US patience has limits. A day later Cuba's ambassador to the UN denied it. He told Bloomberg that the 2 sides had not spoken before, during or after the strike, and that Cuba does not negotiate under pressure. 1 of the 2 accounts must be wrong or incomplete, so wait for proof before you believe either.",
           ],
         },
       ],
@@ -573,7 +573,7 @@ export const HOTSPOTS: Course = {
         {
           heading: "December 2026: the war reaches Ethiopia's border",
           paras: [
-            "On 27 December Sudan called Ethiopia an \"aggressor state\" and called its ambassador home. It says it has evidence that Ethiopia lets RSF fighters attack from its land. Ethiopia denies this. About 5,000 people fled the border town of Gallabat in 1 day.",
+            "On 27 December 2026 Sudan called Ethiopia an \"aggressor state\" and called its ambassador home. It says it has evidence that Ethiopia lets RSF fighters attack from its land. Ethiopia denies this. About 5,000 people fled the border town of Gallabat in 1 day.",
             "The UN's leader warned that a wider war would be devastating for civilians across the Horn of Africa. The area was already fragile: Gedaref, the Sudanese state under attack, shelters more than 55,000 refugees and 150,000 people displaced from other parts of Sudan.",
           ],
         },
