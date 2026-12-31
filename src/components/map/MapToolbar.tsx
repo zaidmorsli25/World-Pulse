@@ -57,7 +57,7 @@ export function MapToolbar({ filters, setFilters, onRegion, shown, total, tabs }
   const activeFilterCount = CATEGORIES.length - filters.categories.size + (TIERS.length - filters.tiers.size) + filters.regions.size + (filters.status !== "all" ? 1 : 0);
 
   return (
-    <div className="pointer-events-none absolute inset-x-0 top-[70px] z-20 flex flex-col items-center gap-2 px-2 sm:top-3 sm:px-0">
+    <div className="pointer-events-none absolute inset-x-0 top-[4.375rem] z-20 flex flex-col items-center gap-2 px-2 sm:top-3 sm:px-0">
       {/* above the tabs and trend chips below it, so the search results open over them */}
       <div className="pointer-events-auto relative z-10 flex w-full max-w-xl items-center gap-2 sm:w-[min(36rem,calc(100vw-30rem))]">
         <div className="relative flex-1">

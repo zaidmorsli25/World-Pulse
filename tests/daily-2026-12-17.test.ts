@@ -7,9 +7,8 @@ describe("lessons on current news", () => {
   const economy = COURSES.find((c) => c.id === "global-economy")!;
   const lesson = economy.lessons.find((l) => l.id === "eco-india-trade-pivot")!;
 
-  it("adds the India trade pivot lesson as the last economy lesson, marked as news", () => {
+  it("has the India trade pivot lesson, marked as news", () => {
     expect(lesson).toBeDefined();
-    expect(economy.lessons.at(-1)!.id).toBe("eco-india-trade-pivot");
     expect(lesson.timely).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(lesson.questions).toHaveLength(5);
     const q = lesson.questions.find((x) => x.prompt.includes("2019"))!;

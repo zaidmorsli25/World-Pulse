@@ -15,6 +15,8 @@ const SW_CACHE = "wp-offline-v1";
 
 interface QueuedQuiz {
   quizId: string;
+  /** whose quiz it is: another account on this device must not get it (missing in older queues) */
+  user?: string;
   /** -1 or null marks a question not answered yet (a lesson banked in part) */
   answers: (number | null)[];
   at: string;
@@ -67,16 +69,28 @@ async function refreshPack() {
   }
 }
 
+/**
+ * Whether a finished quiz that failed to send should stay queued. Lost connections, a signed-out
+ * session, "too many requests" and server trouble all pass, so the quiz waits for the next try
+ * (server trouble for up to 30 days). Any other answer, such as a retired quiz, is final.
+ */
+export function keepQueued(status: number, at: string, now = Date.now()): boolean {
+  if (status === 0 || status === 401 || status === 429) return true;
+  return status >= 500 && now - Date.parse(at) < 30 * 86400000;
+}
+
 let syncing = false;
-/** Replays quizzes finished offline. Returns how many were sent. */
+/** Replays quizzes this account finished offline. Returns how many were sent. */
 export async function syncOffline(http: Backend): Promise<number> {
   if (syncing) return 0;
   syncing = true;
   let sent = 0;
   try {
-    let queue = read<QueuedQuiz[]>(K.queue) ?? [];
-    while (queue.length) {
-      const item = queue[0];
+    if (!pendingOfflineQuizzes()) return 0;
+    const me = await http.me().catch(() => null);
+    if (!me) return 0; // signed out or no server: keep everything for later
+    const mine = (read<QueuedQuiz[]>(K.queue) ?? []).filter((q) => !q.user || q.user === me.player.userId);
+    for (const item of mine) {
       try {
         await http.startQuiz(item.quizId);
         for (let i = 0; i < item.answers.length; i++) {
@@ -87,12 +101,13 @@ export async function syncOffline(http: Backend): Promise<number> {
         else await http.completeQuiz(item.quizId);
         sent++;
       } catch (e) {
-        if (isNetwork(e)) break; // still offline: keep the rest for later
-        // Anything else (quiz retired, session expired...) can't be replayed; drop it.
-        if (e instanceof ApiError && e.status === 401) break;
+        const status = e instanceof ApiError ? e.status : 500;
+        if (keepQueued(status, item.at)) {
+          if (status >= 500) continue; // perhaps only this quiz fails: still try the others
+          break;
+        }
       }
-      queue = (read<QueuedQuiz[]>(K.queue) ?? []).filter((q) => !(q.quizId === item.quizId && q.at === item.at));
-      write(K.queue, queue);
+      write(K.queue, (read<QueuedQuiz[]>(K.queue) ?? []).filter((q) => !(q.quizId === item.quizId && q.at === item.at)));
     }
   } finally {
     syncing = false;
@@ -178,7 +193,7 @@ export function withOffline(http: Backend): Backend {
       const r = completeQuiz(p, quiz, quiz.category, localNow());
       local.delete(quizId);
       savePlayer(r.state);
-      write(K.queue, [...(read<QueuedQuiz[]>(K.queue) ?? []), { quizId, answers, at: new Date().toISOString() }]);
+      write(K.queue, [...(read<QueuedQuiz[]>(K.queue) ?? []), { quizId, user: r.state.userId, answers, at: new Date().toISOString() }]);
       return {
         player: r.state,
         events: r.events,
@@ -206,8 +221,8 @@ export function withOffline(http: Backend): Backend {
       local.delete(a.quizId);
       savePlayer(r.state);
       const answers = r.state.quizRecords[quiz.id]?.answers ?? (p.pendingQuiz?.answers as (number | null)[]) ?? [];
-      const queue = (read<QueuedQuiz[]>(K.queue) ?? []).filter((q) => q.quizId !== a.quizId);
-      write(K.queue, [...queue, { quizId: a.quizId, answers, at: new Date().toISOString(), bank: r.done ? undefined : { depth: a.depth, practice } }]);
+      const queue = (read<QueuedQuiz[]>(K.queue) ?? []).filter((q) => q.quizId !== a.quizId || (q.user && q.user !== r.state.userId));
+      write(K.queue, [...queue, { quizId: a.quizId, user: r.state.userId, answers, at: new Date().toISOString(), bank: r.done ? undefined : { depth: a.depth, practice } }]);
       return { player: r.state, events: r.events, data: { correct: r.correct, total: r.total, perfect: r.perfect, firstCompletion: r.firstCompletion, coins: r.attempt.coins, xp: r.attempt.xp, results: r.results, done: r.done, practiceXp: r.practiceXp } };
     },
   };

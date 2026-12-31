@@ -30,7 +30,7 @@ export function AnimatedNumber({ value, className }: { value: number; className?
 export function XPBar({ xp, compact }: { xp: number; compact?: boolean }) {
   const info = levelFromXp(xp);
   return (
-    <div className={compact ? "w-28 sm:w-40" : "w-full"}>
+    <div className={compact ? "w-28 max-w-full sm:w-40" : "w-full"}>
       {!compact && (
         <div className="mb-1 flex justify-between text-xs font-semibold text-navy-700">
           <span>Level {info.level}</span>

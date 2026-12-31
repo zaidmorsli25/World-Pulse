@@ -6,7 +6,7 @@ export const ECONOMY: Course = {
   id: "global-economy",
   desk: "economy",
   title: "The Global Economy for Strategists",
-  tagline: "Money, trade, sanctions and debt: the economic levers of power.",
+  tagline: "Money, trade, sanctions, debt and migrants' pay: the economic levers of power.",
   level: "Core",
   cover: "chart",
   lessons: [
@@ -333,9 +333,9 @@ export const ECONOMY: Course = {
             "Not every \"trade deal\" is the same thing. Analysts sort them by how much each side actually gives up, and India's 3 December deals show the range.",
           ],
           bullets: [
-            "Canada (talks concluded 12 December, not yet signed): a Comprehensive Economic Partnership Agreement that would cut or remove tariffs on 95% of goods and services traded, aiming for C$70 billion in trade by 2030. It also repairs ties that froze after allegations that Indian government agents were linked to the 2023 killing of a Sikh separatist leader on Canadian soil.",
+            "Canada (talks concluded 12 December 2026, not yet signed): a Comprehensive Economic Partnership Agreement that would cut or remove tariffs on 95% of goods and services traded, aiming for C$70 billion in trade by 2030. It also repairs ties that froze after allegations that Indian government agents were linked to the 2023 killing of a Sikh separatist leader on Canadian soil.",
             "United States (signed at the G20 in Miami): a first-phase deal in which India lowers its regular tariffs on US goods and plans to buy $500 billion of American goods, including energy and Boeing aircraft, over 5 years. In return the US eases its extra, punitive tariffs; a proposed 17% rate on Indian goods, instead of 25%, is due to be settled in early 2027.",
-            "European Union (signed in Brussels on 16 December): a full free trade agreement nearly 2 decades in the making, which still needs the European Parliament's approval.",
+            "European Union (signed in Brussels on 16 December 2026): a full free trade agreement nearly 2 decades in the making, which still needs the European Parliament's approval.",
           ],
         },
         {
@@ -388,6 +388,86 @@ export const ECONOMY: Course = {
           { label: "an obstacle after signing", stems: ["rule", "standard", "paperwork", "cbam", "carbon", "parliament", "approv", "complian", "utilis", "utiliz"] },
         ],
         minWords: 45,
+      },
+    },
+    {
+      id: "eco-remittances",
+      timely: "2026-12-31",
+      title: "Remittances: The Money Migrants Send Home",
+      minutes: 8,
+      hook: "On 30 December 2026 President Trump signed an order to ban money transfers from the US to Somalia. For many Somali families that money pays for food, school and medicine. Why do small payments between relatives matter to whole countries, and can a government stop them safely?",
+      sections: [
+        {
+          heading: "Small payments, huge totals",
+          paras: [
+            "A remittance is money that people who live abroad send to family at home. Each payment is small, often a few hundred dollars. Together they are bigger than many aid budgets.",
+            "India receives more than any other country. Indians abroad sent home $119 billion in 2023, which paid for about half of India's goods trade deficit. Mexico, the Philippines, Pakistan and Bangladesh are other big receivers. The US is the largest source.",
+            "In small or poor economies the share matters more than the total. Somalia gets about $2 billion a year, equal to about 25% of its economy, according to a 2025 US State Department report.",
+          ],
+        },
+        {
+          heading: "Why remittances are different from aid",
+          paras: [
+            "Aid passes through governments and agencies. Remittances go straight to households, which decide what they need most. They often rise in bad times, because relatives send more after a drought or a war.",
+            "They also bring in foreign currency, such as dollars, which a country needs to pay for imported fuel and medicine. The BBC reported in 2025 that they were Cuba's largest source of it, ahead of tourism.",
+          ],
+          bullets: [
+            "The strength: money reaches families quickly, with few middlemen",
+            "The weakness: a country can come to depend on jobs and laws in another country that it does not control",
+            "The cost: fees and exchange rates take a slice of every payment",
+          ],
+        },
+        {
+          heading: "The security argument",
+          paras: [
+            "Trump said the money sent to Somalia \"routinely winds up in the hands of criminals, terrorists, and radical jihadists\". The New York Times reported that he gave no evidence. The worry itself is not new. Al-Shabab, an armed group linked to al-Qaeda, controls large parts of Somalia, and the State Department report noted concerns about terrorist funding. It also said that Somalia had tightened its laws.",
+            "Somalia has long had few normal banks, so people use money transfer companies. Many grew out of hawala, an old system built on trust: you pay an agent in 1 city, and a partner agent pays your family in another. It is fast and cheap, but it can be harder for police to follow.",
+            "Here is the dilemma. If legal companies are closed, families may still send cash through smugglers or unregistered agents. Then officials see less, not more. That is why many experts prefer checks on senders and companies to a full ban.",
+          ],
+        },
+        {
+          heading: "Money as a lever",
+          paras: [
+            "Remittances can also be used to put pressure on a government. After the US strike on Havana on 28 December 2026, flights paused and Cuba cut diplomatic ties, and the Wall Street Journal reported that the flow of cash and medicine from Miami was at risk.",
+            "This kind of pressure is hard to aim. A ruling elite usually has other ways to get money. A grandmother who relies on $100 a month does not. An analyst should always ask who feels the pain first, and whether they have any power to change the policy.",
+          ],
+        },
+      ],
+      caseStudy: {
+        title: "2013 and 2015: when the banks walked away",
+        paras: [
+          "Somali transfer companies have faced a cut-off before. In 2013 Barclays, the last big UK bank that served them, decided to close their accounts because of the risk of money laundering. Dahabshiil, the largest company, went to court and won a temporary order that kept its account open.",
+          "In February 2015 Merchants Bank of California, which handled about 80% of transfers from the US to Somalia, stopped the service because of rules against money laundering. Somalia's government warned that a black market would make it easier to move money to militants. The UN's envoy called remittances \"the lifeblood\" for many Somalis.",
+          "Those were decisions by banks that feared fines. The 2026 order comes from the president and covers a whole country. On 31 December early reports did not say when it would start, or whether money for food or medical care would be exempt. Somalia's embassy asked the US to keep legal channels open. The details will decide how much harm it does.",
+        ],
+      },
+      keyTerms: [
+        { term: "Remittance", meaning: "Money that someone living abroad sends to family in their home country." },
+        { term: "Diaspora", meaning: "People from 1 country who live in other countries, often keeping close ties with home." },
+        { term: "Hawala", meaning: "A system of money transfer based on trust between agents, common where there are few banks." },
+        { term: "De-risking", meaning: "When a bank drops a whole group of customers because checking each one seems too costly or risky." },
+        { term: "Money laundering", meaning: "Hiding where illegal money came from, so that it looks clean." },
+      ],
+      takeaways: [
+        "Remittances are small payments that add up: about $2 billion a year for Somalia, or about 25% of its economy.",
+        "They reach families directly, but they leave a country exposed to decisions made abroad.",
+        "Closing legal channels can push money underground, where it is harder to track.",
+      ],
+      questions: [
+        q("recall", "What is a remittance?", ["A loan that a rich government gives to a poorer one, to be repaid with interest", "Money that people living abroad send to family at home", "A tax on imported food", "A payment from the IMF to a country in crisis"], 1, "Remittances are private payments between relatives, not loans or aid from governments."),
+        q("recall", "About how large are remittances compared with Somalia's economy?", ["About 1%", "About 5%, a little less than the country earns from exports of livestock", "About 25%", "About 90%"], 2, "A 2025 US State Department report put them at about $2 billion a year, or about 25% of the economy."),
+        q("inference", "India receives far more remittances than Somalia. Why could a sudden stop still hurt Somalia more?", ["Somalia's payments are worth more because each dollar buys more dollars there", "India has banned remittances from the US and so would not notice any change", "They are a much bigger share of Somalia's economy", "Somalia has more people living abroad than India does"], 2, "A total tells you the size of the flow. The share tells you how much a country depends on it."),
+        q("inference", "Why could a ban on legal transfers make it harder to stop money for terrorists?", ["Cash may move through smugglers and unregistered agents, where officials see less", "Banks would have to share all of their customers' records with every armed group", "Armed groups would be allowed to open bank accounts in the US", "It would raise the price of oil"], 0, "Legal companies keep records and check customers. Underground channels do not."),
+        q("critical", "A leader says that money sent to a country \"routinely\" ends up with terrorists. What should you do first?", ["Accept it, because leaders receive secret briefings that the public cannot see", "Reject it, because no remittance has ever been misused by anyone", "Check who else said it before, and trust the claim if it is an old one", "Ask what evidence there is of how much money is diverted, and by whom"], 3, "Misuse is possible, and officials have raised it before. \"Routinely\" is a claim about how often it happens, and that needs numbers."),
+      ],
+      exercise: {
+        prompt: "Your government worries that some money sent abroad reaches an armed group. Advise it: should it ban all transfers to that country? Give your choice, 1 risk of a full ban, and 1 way to reduce the danger without one.",
+        concepts: [
+          { label: "a clear choice", stems: ["should", "recommend", "advise", "oppose", "support", "not ban", "instead"] },
+          { label: "a risk of a ban", stems: ["famil", "hunger", "food", "underground", "black market", "smuggl", "informal", "poverty", "medic"] },
+          { label: "a safer alternative", stems: ["check", "limit", "licen", "record", "monitor", "exempt", "track", "regulat", "identity"] },
+        ],
+        minWords: 50,
       },
     },
   ],

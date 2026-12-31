@@ -270,8 +270,8 @@ export const HUMANITARIAN: Course = {
             "On 3 December 2026 the UN's World Meteorological Organization (WMO) said this El Niño was the strongest since records began. Sea temperatures in the main monitoring area were more than 3C above average. The same event does opposite things in different places:",
           ],
           bullets: [
-            "Too much rain: Peru, Ecuador and Bolivia. A landslide in Peru's Puno region on 21 December killed at least 54 people",
-            "Too little rain: Central America, southern Africa and Fiji, where a national state of disaster runs until at least 16 January",
+            "Too much rain: Peru, Ecuador and Bolivia. A landslide in Peru's Puno region on 21 December 2026 killed at least 54 people",
+            "Too little rain: Central America, southern Africa and Fiji, where a national state of disaster runs until at least 16 January 2027",
             "Fire and smoke: Indonesia, where smoke from burning forests and peatland spread to Malaysia, Singapore and the Philippines",
           ],
         },
@@ -295,7 +295,7 @@ export const HUMANITARIAN: Course = {
         paras: [
           "In 1997 and 1998 a strong El Niño brought floods that killed 2,000 people in Somalia and caused widespread damage in Kenya. In September 2026 a regional forecast gave an 81% chance of a very strong El Niño between October and December.",
           "Kenya used the warning. Work crews cleared rubbish from Nairobi's rivers and drains, and the city chose 167 sites where people could shelter and receive food. But a city official said the drains were built 30 years ago for about 2.5 million residents, and more than 5 million now sleep there. Upgrading them would cost up to $192 million, which neither the city nor the country had.",
-          "By early November the heavy rain had not come. That does not make the forecast a mistake: 81% also means about a 1 in 5 chance that it does not happen. And clean drains help in any rainy season.",
+          "By early November 2026 the heavy rain had not come. That does not make the forecast a mistake: 81% also means about a 1 in 5 chance that it does not happen. And clean drains help in any rainy season.",
         ],
       },
       keyTerms: [

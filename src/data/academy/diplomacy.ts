@@ -95,7 +95,7 @@ export const DIPLOMACY: Course = {
           heading: "The deadlock of 2026",
           paras: [
             "The front-runner, Rebeca Grynspan of Costa Rica, has the most support but is opposed by the US and Russia. Lana Nusseibeh of the United Arab Emirates is blocked by the UK and is short of 9 votes. Some groups protest against her because she denies UN experts' findings that her country arms a paramilitary force in Sudan's war.",
-            "On 21 December the Council recommended a stopgap: Catherine Pollard of Guyana, who joined the UN in 1989 and runs its management department. The General Assembly appointed her on 23 December. She serves as caretaker from 1 January to 28 February 2027. She has the full powers of the office but is not expected to launch big projects, and she will not be considered for the permanent job.",
+            "On 21 December 2026 the Council recommended a stopgap: Catherine Pollard of Guyana, who joined the UN in 1989 and runs its management department. The General Assembly appointed her on 23 December. She serves as caretaker from 1 January to 28 February 2027. She has the full powers of the office but is not expected to launch big projects, and she will not be considered for the permanent job.",
           ],
         },
       ],

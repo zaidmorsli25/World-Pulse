@@ -69,7 +69,7 @@ export function USFocusView({ events, completed, showUi, onExit }: { events: New
       {showUi && (
       <>
       {/* title bar with the way out */}
-      <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} className="pointer-events-none absolute inset-x-0 top-[70px] z-20 flex justify-center px-2 sm:top-3">
+      <motion.div initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} className="pointer-events-none absolute inset-x-0 top-[4.375rem] z-20 flex justify-center px-2 sm:top-3">
         <div className="pointer-events-auto flex items-center gap-3 rounded-2xl bg-navy-900/90 py-1.5 pl-3 pr-1.5 text-white shadow-game ring-1 ring-white/15 backdrop-blur">
           <span className="text-2xl leading-none">🇺🇸</span>
           <span>
